@@ -65,6 +65,7 @@ fs.mkdirSync(output,{recursive:true});
   await p.locator('#answer').fill('bank');await p.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();
   await p.getByText('กล่อง 1 → 4',{exact:false}).waitFor();await p.reload();await p.getByText('กล่อง 1 → 4',{exact:false}).waitFor();
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('five_stage_mvp_v1')).items['english_a1|bank%20(money)'].box),4);
+  await p.getByRole('button',{name:'เพิ่มเติม',exact:true}).click();
   await p.getByRole('button',{name:'แก้คำ / แจ้งโจทย์ผิด',exact:true}).click();await p.locator('[name=meaning]').fill('ธนาคารที่เก็บเงิน');await p.getByRole('button',{name:'บันทึกในเครื่อง',exact:true}).click();
   await p.getByRole('heading',{name:'ข้อมูลโจทย์เปลี่ยนแล้ว',exact:true}).waitFor();
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('five_stage_mvp_v1')).items['english_a1|bank%20(money)'].box),1);

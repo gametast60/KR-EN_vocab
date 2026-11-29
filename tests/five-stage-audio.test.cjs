@@ -4,3 +4,22 @@ test('audio plays Korean then Thai sequentially and completes once',()=>{const a
 test('replaying cancels old audio callbacks and does not advance a stale question',()=>{const a=setup();let done=0;a.audio.play([{text:'old',lang:'en-US'},{text:'stale',lang:'en-US'}],()=>done++);const old=a.spoken[0];a.audio.play([{text:'new',lang:'en-US'}],()=>done++);old.onend();assert.equal(a.spoken.length,2);assert.equal(done,0);a.spoken[1].onend();assert.equal(done,1);});
 test('audio errors and unsupported voices keep the UI able to continue',()=>{for(const supported of [true,false]){const a=setup(supported);let done=0,error=0;a.audio.play([{text:'bank',lang:'en-US'}],()=>done++,()=>error++);if(supported)a.spoken[0].onerror();assert.equal(done,1);assert.equal(error,1);}});
 test('stopping a paused session prevents any pending completion',()=>{const a=setup();let done=0;a.audio.play([{text:'bank',lang:'en-US'}],()=>done++);a.audio.stop();a.spoken[0].onend();a.spoken[0].onerror();assert.equal(done,0);});
+
+test('deferred dialog close does not cancel the first study card audio',()=>{
+  const source=fs.readFileSync(path.join(__dirname,'../five-stage/app.js'),'utf8');
+  const a=setup(),listeners={},queued=[];
+  const context=vm.createContext({Audio:a.audio,editing:{},page:'study',current:()=>({t:{}}),renderStudy:()=>{},dialog:{
+    close:()=>queued.push(()=>listeners.close()),
+    addEventListener:(type,handler)=>{listeners[type]=handler;}
+  }});
+  vm.runInContext(source.match(/function closeDialog\(\)\{[^\n]+/)[0],context);
+  for(const line of source.split('\n').filter(line=>/dialog.addEventListener\('(close|cancel)'/.test(line)))vm.runInContext(line,context);
+  vm.runInContext('closeDialog()',context);
+  let done=0;
+  a.audio.play([{text:'ธนาคาร',lang:'th-TH'}],()=>done++);
+  const cancels=a.cancels;
+  queued.shift()();
+  assert.equal(a.cancels,cancels,'closing the setup must not stop the new card');
+  a.spoken[0].onend();assert.equal(done,1);
+  listeners.cancel();assert.equal(a.cancels,cancels+1,'Escape still stops dialog audio');
+});

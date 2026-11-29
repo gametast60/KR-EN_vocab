@@ -38,7 +38,7 @@
     return cards;
   }
   function showDialog(title,html){stop();$('dialog-title').textContent=title;$('dialog-body').innerHTML=html;if(!dialog.open)dialog.showModal();observeExposures();}
-  function closeDialog(){dialog.close();editing=null;}
+  function closeDialog(){Audio.stop();dialog.close();editing=null;}
   function go(target){flushExposures();stop();if(dialog.open)closeDialog();location.hash=target;render(target);window.scrollTo(0,0);}
   function row(card,selectable=false){const i=item(card.id);return `<li class="word-row" data-exposure="${esc(card.id)}">${selectable?`<input type="checkbox" data-select="${esc(card.id)}" aria-label="เลือก ${esc(card.displayWord)}" ${selected.has(card.id)?'checked':''}>`:''}<button class="word-link" data-action="detail" data-id="${esc(card.id)}"><span class="word-name" lang="${card.language}">${esc(card.displayWord)}</span><small>${esc(card.meaning)}</small><span class="word-meta"><span class="badge">${i.box?'กล่อง '+i.box:'คำใหม่'}</span>${i.needsWord||i.needsContext?'<span class="badge accent">ยังต้องฝึก</span>':''}<span class="badge">${esc(labels[card.levelId])}</span></span></button></li>`;}
   function heading(kicker,title,description=''){return `<div class="stack"><p class="eyebrow">${kicker}</p><h1>${title}</h1>${description?`<p class="muted">${description}</p>`:''}</div>`;}
@@ -46,6 +46,7 @@
     const grammar=target.startsWith('grammar-');
     page=grammar?target:['today','library','progress','settings','study','summary'].includes(target)?target:'today';
     if(page==='study'&&!data.session)page='today';
+    document.body.classList.toggle('vocab-study',page==='study');syncStudyViewport();
     document.body.classList.toggle('studying',page==='study'||page==='grammar-study'||page==='grammar-guided');$('level').value=data.settings.level;
     $('level').closest('label').hidden=grammar;
     $('mode-switch').hidden=document.body.classList.contains('studying');
@@ -98,7 +99,9 @@
       save(d=>Session.complete(d,'invalidated','',Date.now()));({s,t,c}=current());
     }
     const feedback=s.phase==='feedback', event=s.events.find(e=>e.id===t.id);
-    const remaining=new Set(s.tasks.slice(s.cursor+(feedback?1:0)).map(x=>x.cardId)),finished=s.cards.filter(x=>!remaining.has(x.id)).length;
+    const pendingTasks=s.tasks.slice(s.cursor+(feedback?1:0));
+    const remaining=new Set(pendingTasks.map(x=>x.cardId)),finished=s.cards.filter(x=>!remaining.has(x.id)).length;
+    const retryCount=new Set(pendingTasks.filter(x=>x.attempt>0&&!x.invalidated).map(x=>x.cardId)).size;
     const titles={1:'เรียนคำศัพท์',2:'ลองนึกความหมาย',3:'พิมพ์คำศัพท์',4:'เรียนประโยค',5:'เติมคำในประโยค',6:'ฟังแล้วพิมพ์คำ'};
     let content='';
     if(t.stage===1||t.stage===3)content=`${c.file?`<img src="${esc(c.file)}" alt="ภาพประกอบโจทย์" width="210" height="210">`:''}${t.stage===1?`<p class="word" lang="${c.language}">${esc(c.displayWord)}</p>`:''}<p class="meaning">${esc(c.meaning)}</p>`;
@@ -106,26 +109,36 @@
     if(t.stage===4)content=`<p class="word" lang="${c.language}">${esc(c.displayWord)} → ${esc(c.exercise.targetAnswer)}</p><p class="sentence" lang="${c.language}">${esc(c.exercise.before)}<mark>${esc(c.exercise.targetAnswer)}</mark>${esc(c.exercise.after)}</p><p>${esc(c.exercise.translation)}</p>`;
     if(t.stage===5)content=`<p class="sentence" lang="${c.language}">${esc(feedback?c.exercise.sentence:c.exercise.blankedSentence)}</p><p>${esc(c.exercise.translation)}</p>`;
     if(t.stage===6)content=`<p class="word" aria-hidden="true">♫</p><p>ฟังคำศัพท์ แล้วลองพิมพ์</p>${button('ฟังอีกครั้ง','speak')}`;
-    main.innerHTML=`<div class="study-head"><div><p class="eyebrow">${esc(labels[s.level])}</p><p class="small muted">จัดการแล้ว ${finished} จาก ${s.cards.length} คำ</p></div>${button('พัก','pause','','quiet')}</div><div class="study-progress" role="progressbar" aria-label="คำที่จัดการแล้ว" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${finished/s.cards.length*100}%"></span></div><div class="study-label"><h2>${titles[t.stage]}</h2><span class="badge">${t.stage===6?'ฝึกฟัง':'Stage '+t.stage}</span></div><p class="muted small" style="margin-bottom:12px">${t.assess?'ทวนตามกำหนด · ประเมินก่อนเห็นเฉลย':s.mode==='new'?'เรียนคำใหม่ · ฝึกให้คุ้นเคย':'ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ'}</p><section class="panel study-card">${content}</section><p id="audio-status" class="muted small" role="status"></p>`;
+    main.innerHTML=`<div class="study-head"><div><p class="eyebrow">${esc(labels[s.level])}</p><p class="small muted">เรียนครบแล้ว ${finished}/${s.cards.length} คำ</p></div><div class="study-tools">${button('เพิ่มเติม','study-menu','','quiet')}${button('พัก','pause','','quiet')}</div></div><div class="study-progress" role="progressbar" aria-label="คำที่เรียนครบแล้วในรอบนี้" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${finished/s.cards.length*100}%"></span></div><p class="small muted study-retry" role="status">รอฝึกซ้ำ ${retryCount} คำ</p><div class="study-label"><h2>${titles[t.stage]}</h2><span class="badge">${t.stage===6?'ฝึกฟัง':'Stage '+t.stage}</span></div><p class="study-context muted small">${t.assess?'ทวนตามกำหนด · ประเมินก่อนเห็นเฉลย':s.mode==='new'?'เรียนคำใหม่ · ฝึกให้คุ้นเคย':'ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ'}</p><section class="panel study-card">${content}</section><p id="audio-status" class="muted small" role="status"></p>`;
     if(feedback){
       const i=item(c.id),status=event?.status;const title={correct:'ถูกต้อง',incorrect:'ยังต้องฝึก',revealed:'เปิดเฉลยแล้ว',skipped:'ข้ามไว้ก่อน',invalidated:'ข้อมูลโจทย์เปลี่ยนแล้ว',learned:'เรียนแล้ว',known:'นึกออก',unknown:'ยังนึกไม่ออก'}[status];
       main.insertAdjacentHTML('beforeend',`<section class="feedback ${status}" role="status"><h3 class="${status==='correct'?'success':status==='incorrect'?'error':''}">${title}</h3>${['skipped','invalidated'].includes(status)?'<p class="muted">ไม่เปลี่ยนกล่องจากข้อนี้</p>':`<p class="answer" lang="${c.language}">${esc(t.stage>=4&&t.stage!==6?c.exercise.targetAnswer:c.displayWord)}</p><p>${esc(c.meaning)}</p>${event?.answer&&status==='incorrect'?`<p class="muted small">คุณตอบ: ${esc(event.answer)}</p>`:''}<p class="small">${event?.rated&&t.skill==='word'?`กล่อง ${event.from} → ${event.to} · ทวน ${esc(i.nextReview)}`:t.skill==='context'?`ฝึกประโยคอีกครั้ง ${esc(i.contextDue||'—')}`:event?.enrolled?'เริ่มกล่อง 1 · ทวนพรุ่งนี้':'บันทึกการฝึกแล้ว'}</p>${scoreExplanation(event||{})}`}</section><div class="study-footer">${button('ฟังคำตอบ','speak','','quiet')}${button(status==='correct'?'คำถัดไป':'ฝึกต่อ','next','','primary')}</div>`);
       if(!['skipped','invalidated'].includes(status)&&data.settings.autoAudio)speakCurrent(()=>autoNext(event));else autoNext(event);
     }else if([3,5,6].includes(t.stage)){
-      main.insertAdjacentHTML('beforeend',`<form id="answer-form" class="answer-form"><label for="answer">${t.stage===5?'เติมรูปคำตามประโยค':'พิมพ์คำศัพท์'}</label><input id="answer" lang="${c.language}" value="${esc(s.draft)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-describedby="answer-error"><p id="answer-error" class="error small" role="status"></p><button type="submit" class="primary">ตรวจคำตอบ</button></form><div class="study-secondary">${button('ดูเฉลย','reveal')}${button('ข้ามไว้ก่อน','skip')}</div>`);
-      if(t.stage===6&&data.settings.autoAudio)speakCurrent();
+      main.insertAdjacentHTML('beforeend',`<form id="answer-form" class="answer-form"><label for="answer">${t.stage===5?'เติมรูปคำตามประโยค':'พิมพ์คำศัพท์'}</label><input id="answer" lang="${c.language}" value="${esc(s.draft)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-describedby="answer-error"><p id="answer-error" class="error small" role="status"></p><button type="submit" class="primary">ตรวจคำตอบ</button></form><div class="study-secondary">${t.stage===3?button('ฟังคำแปล','speak'):''}${button('ดูเฉลย','reveal')}${button('ข้ามไว้ก่อน','skip')}</div>`);
+      if([3,6].includes(t.stage)&&data.settings.autoAudio)speakCurrent();
     }else if(t.stage===2){main.insertAdjacentHTML('beforeend',s.recognition?`<div class="grid section-title">${button('ยังนึกไม่ออก','recognition-no')}${button('นึกออก','recognition-yes','','primary')}</div>`:button('เปิดความหมาย','recognition','','primary wide section-title'));}
     else {main.insertAdjacentHTML('beforeend',`<div class="study-footer">${button('ฟังอีกครั้ง','speak','','quiet')}${button('เรียนต่อ','learned','','primary')}</div>`);if(data.settings.autoAudio)speakCurrent();}
-    main.insertAdjacentHTML('beforeend',`<div class="study-footer">${button('แก้คำ / แจ้งโจทย์ผิด','edit',`data-id="${esc(c.id)}"`,'quiet small')}${button('เสียงและการเลื่อน','study-settings','','quiet small')}</div>`);
     main.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.hidden=true));
     if(!feedback&&[1,2,4,6].includes(t.stage))save(d=>{const i=d.items[c.id]||S.blank();i.lastExposure=Date.now();i.contextExposure=Date.now();d.items[c.id]=i;});
   }
+  function syncStudyViewport(){
+    const viewport=window.visualViewport;
+    const height=viewport?.height||window.innerHeight;
+    document.documentElement.style.setProperty('--study-height',height+'px');
+    document.documentElement.style.setProperty('--study-top',(viewport?.offsetTop||0)+'px');
+    document.body.classList.toggle('study-compact',height<540);
+  }
+  window.visualViewport?.addEventListener('resize',syncStudyViewport);
+  window.visualViewport?.addEventListener('scroll',syncStudyViewport);
+  window.addEventListener('resize',syncStudyViewport);
   function autoNext(e){if(e?.status==='correct'&&data.settings.autoNext){const id=e.id;timer=setTimeout(()=>{if(!dialog.open&&page==='study'&&data.session?.events.some(x=>x.id===id)&&current().t?.id===id)advance();},1500);}}
   function speakCurrent(done=()=>{}){
     const {s,t,c}=current();if(!c)return;
-    if(s.phase==='question'&&[3,5].includes(t.stage)){done();return;}
+    if(s.phase==='question'&&t.stage===5){done();return;}
     const lang=c.language==='en'?'en-US':'ko-KR';let texts;
-    if(t.stage===4)texts=[c.displayWord,c.exercise.targetAnswer,c.exercise.sentence].map(text=>({text,lang}));
+    if(s.phase==='question'&&t.stage===3)texts=[{text:c.meaning,lang:'th-TH'}];
+    else if(t.stage===4)texts=[c.displayWord,c.exercise.targetAnswer,c.exercise.sentence].map(text=>({text,lang}));
     else if(t.stage===5)texts=[c.exercise.targetAnswer,c.exercise.sentence].map(text=>({text,lang}));
     else if(t.stage===2)texts=[{text:s.recognition?c.meaning:c.displayWord,lang:s.recognition?'th-TH':lang}];
     else texts=[{text:c.displayWord,lang},...(t.stage===6?[]:[{text:c.meaning,lang:'th-TH'}])];
@@ -198,6 +211,7 @@
   function resetBoxes(){showDialog('รีเซ็ตกล่องที่เลือก',`<p>${esc(labels[data.settings.level])} · คำในกล่องที่เลือกจะกลับเป็นคำใหม่</p><fieldset><legend>เลือกกล่อง</legend>${[1,2,3,4,5].map(n=>`<label class="check"><input type="checkbox" name="reset-box" value="${n}">กล่อง ${n}</label>`).join('')}</fieldset><p class="muted small">ล้างประวัติการทวนและสถานะประโยคของคำที่เลือกด้วย</p>${button('ตรวจรายการก่อนรีเซ็ต','confirm-reset-boxes','','danger wide')}`);}
   function orphanHistory(){const ids=Object.keys(data.items).filter(id=>!rowsById.has(id));showDialog('ประวัติที่ไม่พบคำในคลัง',`<p class="muted">เก็บไว้ได้ หรือเลือกนำออกหลังสำรองข้อมูล คำที่มีปัญหาข้อมูลยังไม่ถูกนำมาลบในหน้านี้</p><fieldset><legend>${ids.length} รายการ</legend>${ids.map(id=>`<label class="check"><input name="orphan" type="checkbox" value="${esc(id)}"><span>${esc(labels[id.split('|')[0]])} · ${esc(decodeURIComponent(id.slice(id.indexOf('|')+1)))}</span></label>`).join('')}</fieldset><div class="actions">${button('สำรองข้อมูลก่อน','backup')}${button('นำรายการที่เลือกออก','purge-orphans','','danger')}</div>`);}
   const actions={
+    'study-menu':()=>{const {c}=current();showDialog('เพิ่มเติม',`<div class="stack">${button('แก้คำ / แจ้งโจทย์ผิด','edit',`data-id="${esc(c.id)}"`)}${button('เสียงและการเลื่อน','study-settings')}${button('กลับไปเรียน','close-dialog','','primary')}</div>`);},
     'close-dialog':closeDialog, today:()=>go('today'), progress:()=>go('progress'),
     setup:b=>setup(b.dataset.mode),'set-count':b=>{$('setup-form').elements.count.value=b.dataset.count;},resume:()=>{save(d=>{d.session.suspended=false;d.settings.level=d.session.level;});go('study');},
     needs:()=>{library.status='needs';library.box='all';go('library');},'due-list':()=>{library.status='due';library.box='all';go('library');},
@@ -229,7 +243,26 @@
     'clear-exported':()=>confirmAction('ล้างสถานะรอส่งออก?', 'คำที่แก้ไขยังใช้งานในเครื่องตามเดิม กรุณาตรวจว่าได้รับไฟล์แล้ว',()=>{save(d=>exported.forEach(id=>delete d.pending[id]));exported=[];pending();}),
     sync:()=>{rebuild();const missing=Object.keys(data.items).filter(id=>!catalog.some(c=>c.id===id));showDialog('ผลตรวจคลังคำศัพท์',`<p>พร้อมเรียน ${catalog.length.toLocaleString()} คำ</p><p>คำที่ยังไม่มีภาพเรียนได้ตามปกติ</p><p class="muted small">ประวัติที่ไม่มีคำตรงในคลัง ${missing.length} รายการ ยังคงเก็บไว้ในข้อมูลสำรอง</p><details><summary>ข้อมูลที่ต้องตรวจ ${issues.length} รายการ</summary>${issues.map(i=>`<p class="small">${esc(labels[i.levelId])}: ${esc(i.word)} · ${esc(i.reason)}</p>`).join('')}</details>${button('ส่งออกรายงาน','export-issues','','wide quiet')}${button('จัดการประวัติที่ไม่พบคำ','orphans','','wide quiet')}`);},
     'export-issues':()=>download(`vocab-check-${today()}.json`,issues),
-    update:async()=>{if(data.session&&data.session.phase!=='summary')save(d=>d.session.suspended=true);if(!('serviceWorker'in navigator))throw Error('เบราว์เซอร์นี้ไม่รองรับการอัปเดตออฟไลน์');const reg=await navigator.serviceWorker.getRegistration();if(!reg)throw Error('เปิดแอปผ่าน HTTPS หรือ localhost ก่อน');await reg.update();if(reg.waiting){updateRequested=true;reg.waiting.postMessage({type:'ACTIVATE_UPDATE'});notify('กำลังอัปเดต แอปจะโหลดใหม่เมื่อพร้อม');}else notify('ตรวจเวอร์ชันแล้ว หากมีเวอร์ชันใหม่กำลังดาวน์โหลดให้กดอัปเดตอีกครั้ง');},
+    update:async()=>{
+      if(data.session&&data.session.phase!=='summary')save(d=>d.session.suspended=true);
+      if(!('serviceWorker'in navigator))throw Error('เบราว์เซอร์นี้ไม่รองรับการอัปเดตออฟไลน์');
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(!reg)throw Error('เปิดแอปผ่าน HTTPS หรือ localhost ก่อน');
+      notify('กำลังตรวจสอบและดาวน์โหลดอัปเดต…');
+      await reg.update();
+      if(reg.installing){
+        const worker=reg.installing;
+        await new Promise((resolve,reject)=>{
+          const check=()=>{
+            if(worker.state==='redundant'){worker.removeEventListener('statechange',check);reject(Error('ดาวน์โหลดอัปเดตไม่สำเร็จ กรุณาลองอีกครั้ง'));}
+            else if(['installed','activating','activated'].includes(worker.state)){worker.removeEventListener('statechange',check);resolve();}
+          };
+          worker.addEventListener('statechange',check);check();
+        });
+      }
+      if(reg.waiting){updateRequested=true;reg.waiting.postMessage({type:'ACTIVATE_UPDATE'});notify('กำลังติดตั้งอัปเดต เมื่อเสร็จจะกลับหน้าแรก');}
+      else {go('today');notify('ตรวจสอบเรียบร้อย แอปเป็นเวอร์ชันล่าสุดแล้ว');}
+    },
     'reset-boxes':resetBoxes,
     'confirm-reset-boxes':()=>{const boxes=[...dialog.querySelectorAll('[name=reset-box]:checked')].map(x=>Number(x.value)),ids=levelCards().filter(c=>boxes.includes(item(c.id).box)).map(c=>c.id);if(!ids.length)throw Error('เลือกกล่องที่มีคำก่อน');confirmAction(`รีเซ็ต ${ids.length} คำ?`,'ล้างความคืบหน้าของคำที่เลือก คำศัพท์และการแก้ไขยังคงอยู่',()=>{save(d=>{for(const id of ids)d.items[id]=S.blank();d.session=null;});go('progress');});},
     'clear-needs':()=>confirmAction('ล้างรายการยังต้องฝึก?', 'ล้างป้ายรายการของระดับนี้ กล่องและวันทวนยังอยู่',()=>{save(d=>{for(const c of levelCards())if(d.items[c.id]){d.items[c.id].needsWord=false;d.items[c.id].needsContext=false;}});render();}),
@@ -266,8 +299,9 @@
   document.addEventListener('visibilitychange',()=>{try{if(document.hidden){flushExposures();stop();}else if(data&&page!=='study')render();}catch(e){handleError(e);}});
   window.addEventListener('pagehide',()=>{try{flushExposures();}catch(_){/* Stored answers remain intact if the device is out of space. */}stop();});
   window.addEventListener('storage',event=>{if(event.key===Store.KEY){stop();notify('ข้อมูลเปลี่ยนจากอีกหน้าต่าง กรุณาโหลดหน้าใหม่เพื่อใช้ข้อมูลล่าสุด');}});
-  dialog.addEventListener('close',()=>{Audio.stop();if(page==='study'&&current().t?.invalidated)renderStudy();});
-  try{store=Store.create(localStorage);data=store.read();grammarUI=GrammarUI.create({read:()=>data,save,go,notify,main,showDialog,closeDialog,exposeWords});rebuild();render(location.hash.slice(1)||'today');}
+  dialog.addEventListener('cancel',()=>Audio.stop());
+  dialog.addEventListener('close',()=>{if(page==='study'&&current().t?.invalidated)renderStudy();});
+  try{store=Store.create(localStorage);data=store.read();grammarUI=GrammarUI.create({read:()=>data,save,go,notify,main,showDialog,closeDialog,exposeWords});rebuild();const updated=location.hash==='#update-complete';if(updated)history.replaceState(null,'','#today');render(location.hash.slice(1)||'today');if(updated)notify('อัปเดตแอปเรียบร้อยแล้ว');}
   catch(error){$('level').disabled=true;$('nav').hidden=true;main.innerHTML=`<div class="empty"><h1>เปิดข้อมูลไม่ได้</h1><p>${esc(error.message)}</p><div class="stack">${button('สำรองข้อมูลดิบ','raw-backup')}${button('กู้คืนจากไฟล์สำรอง','restore','','primary')}</div><p class="small">ข้อมูลเดิมยังไม่ถูกลบ ลองเปิดผ่านเบราว์เซอร์ปกติ หรือกู้คืนจากไฟล์สำรองหลังเก็บข้อมูลดิบแล้ว</p></div>`;}
-  if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>notify('ยังติดตั้งออฟไลน์ไม่ได้ การเรียนยังใช้งานได้'));let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updateRequested&&!reloading&&navigator.serviceWorker.controller){reloading=true;location.reload();}});}
+  if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>notify('ยังติดตั้งออฟไลน์ไม่ได้ การเรียนยังใช้งานได้'));let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updateRequested&&!reloading&&navigator.serviceWorker.controller){reloading=true;history.replaceState(null,'','#update-complete');location.reload();}});}
 })();
