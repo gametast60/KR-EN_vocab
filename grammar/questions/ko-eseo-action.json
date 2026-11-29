@@ -1,161 +1,100 @@
 {
   "schemaVersion": 1,
   "lessonId": "ko.eseo.action",
-  "revision": 1,
+  "revision": 2,
   "questions": [
     {
-      "id": "ko.eseo.action.q01",
-      "contextId": "ko.eseo.action.context0",
+      "id": "ko.eseo.action.v2.checkpoint.use.1",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.1",
       "pool": "checkpoint",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้เรียนที่บ้าน”",
-      "sentence": "오늘 집___ 공부해요.",
+      "prompt": "เติมคำช่วยให้บอกว่าเรียนที่ห้องสมุด",
+      "sentence": "도서관___ 공부해요.",
       "accepted": [
         "에서"
       ],
       "choices": [],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ บ้าน จึงใช้ 집에서",
-      "glossary": [
-        {
-          "ko": "집",
-          "th": "บ้าน"
-        },
-        {
-          "ko": "공부해요",
-          "th": "เรียน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q02",
-      "contextId": "ko.eseo.action.context1",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ทำงานที่โรงเรียน”",
-      "sentence": "오늘 학교___ 일해요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ โรงเรียน จึงใช้ 학교에서",
-      "glossary": [
-        {
-          "ko": "학교",
-          "th": "โรงเรียน"
-        },
-        {
-          "ko": "일해요",
-          "th": "ทำงาน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q03",
-      "contextId": "ko.eseo.action.context2",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้อ่านหนังสือที่ห้องสมุด”",
-      "sentence": "오늘 도서관___ 책을 읽어요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม อ่านหนังสือ เกิดขึ้นที่ ห้องสมุด จึงใช้ 도서관에서",
+      "explanation": "เรียนเป็นกิจกรรมที่เกิดขึ้นที่ห้องสมุด จึงใช้ 에서",
+      "objective": "action",
       "glossary": [
         {
           "ko": "도서관",
           "th": "ห้องสมุด"
         },
         {
-          "ko": "책을 읽어요",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q04",
-      "contextId": "ko.eseo.action.context3",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้พบเพื่อนที่ร้านอาหาร”",
-      "sentence": "오늘 식당___ 친구를 만나요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม พบเพื่อน เกิดขึ้นที่ ร้านอาหาร จึงใช้ 식당에서",
-      "glossary": [
-        {
-          "ko": "식당",
-          "th": "ร้านอาหาร"
-        },
-        {
-          "ko": "친구를 만나요",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q05",
-      "contextId": "ko.eseo.action.context4",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้เรียนที่ร้านกาแฟ”",
-      "sentence": "오늘 카페___ 공부해요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ ร้านกาแฟ จึงใช้ 카페에서",
-      "glossary": [
-        {
-          "ko": "카페",
-          "th": "ร้านกาแฟ"
-        },
-        {
           "ko": "공부해요",
           "th": "เรียน"
+        }
+      ],
+      "knownMistakes": {
+        "에": "ตรงนี้บอกสถานที่เรียน ใช้ 에서 ไม่ใช่ 에"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.use.2",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.2",
+      "pool": "checkpoint",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยให้บอกว่าอยู่บ้าน",
+      "sentence": "집___ 있어요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "있어요 ในประโยคนี้บอกตำแหน่งที่อยู่ จึงใช้ 에",
+      "objective": "location",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "있어요",
+          "th": "อยู่"
         }
       ]
     },
     {
-      "id": "ko.eseo.action.q06",
-      "contextId": "ko.eseo.action.context5",
+      "id": "ko.eseo.action.v2.checkpoint.use.3",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.3",
       "pool": "checkpoint",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ทำงานที่บริษัท”",
-      "sentence": "오늘 회사___ 일해요.",
+      "prompt": "เติมคำช่วยให้บอกจุดหมายว่าไปโรงเรียน",
+      "sentence": "학교___ 가요.",
       "accepted": [
-        "에서"
+        "에"
       ],
       "choices": [],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ บริษัท จึงใช้ 회사에서",
+      "explanation": "โรงเรียนเป็นจุดหมายของการไป ใช้ 에",
+      "objective": "destination",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ]
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.use.4",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.4",
+      "pool": "checkpoint",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “ทำงานที่บริษัท” ด้วย 회사 / 일해요 และคำช่วยที่เหมาะ",
+      "sentence": "คำที่กำหนด: 회사 / 일해요",
+      "accepted": [
+        "회사에서 일해요"
+      ],
+      "choices": [],
+      "explanation": "회사 เป็นสถานที่ทำงาน ใช้ 회사에서 แล้วตามด้วย 일해요",
+      "objective": "sentence",
       "glossary": [
         {
           "ko": "회사",
@@ -164,458 +103,23 @@
         {
           "ko": "일해요",
           "th": "ทำงาน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
         }
       ]
     },
     {
-      "id": "ko.eseo.action.q07",
-      "contextId": "ko.eseo.action.context6",
+      "id": "ko.eseo.action.v2.checkpoint.use.5",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.5",
       "pool": "checkpoint",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้อ่านหนังสือที่สวนสาธารณะ”",
-      "sentence": "오늘 공원___ 책을 읽어요.",
+      "prompt": "แก้คำช่วยผิด แล้วพิมพ์ทั้งประโยคให้สื่อว่าเรียนที่บ้าน",
+      "sentence": "집에 공부해요.",
       "accepted": [
-        "에서"
+        "집에서 공부해요"
       ],
       "choices": [],
-      "explanation": "กิจกรรม อ่านหนังสือ เกิดขึ้นที่ สวนสาธารณะ จึงใช้ 공원에서",
-      "glossary": [
-        {
-          "ko": "공원",
-          "th": "สวนสาธารณะ"
-        },
-        {
-          "ko": "책을 읽어요",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q08",
-      "contextId": "ko.eseo.action.context7",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้พบเพื่อนที่ห้อง”",
-      "sentence": "오늘 방___ 친구를 만나요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม พบเพื่อน เกิดขึ้นที่ ห้อง จึงใช้ 방에서",
-      "glossary": [
-        {
-          "ko": "방",
-          "th": "ห้อง"
-        },
-        {
-          "ko": "친구를 만나요",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q09",
-      "contextId": "ko.eseo.action.context8",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้เรียนที่ห้องเรียน”",
-      "sentence": "오늘 교실___ 공부해요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ ห้องเรียน จึงใช้ 교실에서",
-      "glossary": [
-        {
-          "ko": "교실",
-          "th": "ห้องเรียน"
-        },
-        {
-          "ko": "공부해요",
-          "th": "เรียน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q10",
-      "contextId": "ko.eseo.action.context9",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ทำงานที่สำนักงาน”",
-      "sentence": "오늘 사무실___ 일해요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ สำนักงาน จึงใช้ 사무실에서",
-      "glossary": [
-        {
-          "ko": "사무실",
-          "th": "สำนักงาน"
-        },
-        {
-          "ko": "일해요",
-          "th": "ทำงาน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q11",
-      "contextId": "ko.eseo.action.context10",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 호텔에서 책을 읽어요.",
-      "accepted": [
-        "วันนี้อ่านหนังสือที่โรงแรม"
-      ],
-      "choices": [
-        "วันนี้ไปโรงแรม",
-        "วันนี้ออกมาจากโรงแรม",
-        "วันนี้อ่านหนังสือที่โรงแรม"
-      ],
-      "explanation": "กิจกรรม อ่านหนังสือ เกิดขึ้นที่ โรงแรม จึงใช้ 호텔에서",
-      "glossary": [
-        {
-          "ko": "호텔",
-          "th": "โรงแรม"
-        },
-        {
-          "ko": "책을 읽어요",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q12",
-      "contextId": "ko.eseo.action.context11",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 은행에서 친구를 만나요.",
-      "accepted": [
-        "วันนี้พบเพื่อนที่ธนาคาร"
-      ],
-      "choices": [
-        "วันนี้ออกมาจากธนาคาร",
-        "วันนี้พบเพื่อนที่ธนาคาร",
-        "วันนี้ไปธนาคาร"
-      ],
-      "explanation": "กิจกรรม พบเพื่อน เกิดขึ้นที่ ธนาคาร จึงใช้ 은행에서",
-      "glossary": [
-        {
-          "ko": "은행",
-          "th": "ธนาคาร"
-        },
-        {
-          "ko": "친구를 만나요",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q13",
-      "contextId": "ko.eseo.action.context12",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 병원에서 공부해요.",
-      "accepted": [
-        "วันนี้เรียนที่โรงพยาบาล"
-      ],
-      "choices": [
-        "วันนี้เรียนที่โรงพยาบาล",
-        "วันนี้ไปโรงพยาบาล",
-        "วันนี้ออกมาจากโรงพยาบาล"
-      ],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ โรงพยาบาล จึงใช้ 병원에서",
-      "glossary": [
-        {
-          "ko": "병원",
-          "th": "โรงพยาบาล"
-        },
-        {
-          "ko": "공부해요",
-          "th": "เรียน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q14",
-      "contextId": "ko.eseo.action.context13",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 가게에서 일해요.",
-      "accepted": [
-        "วันนี้ทำงานที่ร้านค้า"
-      ],
-      "choices": [
-        "วันนี้ไปร้านค้า",
-        "วันนี้ออกมาจากร้านค้า",
-        "วันนี้ทำงานที่ร้านค้า"
-      ],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ ร้านค้า จึงใช้ 가게에서",
-      "glossary": [
-        {
-          "ko": "가게",
-          "th": "ร้านค้า"
-        },
-        {
-          "ko": "일해요",
-          "th": "ทำงาน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q15",
-      "contextId": "ko.eseo.action.context14",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 시장에서 책을 읽어요.",
-      "accepted": [
-        "วันนี้อ่านหนังสือที่ตลาด"
-      ],
-      "choices": [
-        "วันนี้ออกมาจากตลาด",
-        "วันนี้อ่านหนังสือที่ตลาด",
-        "วันนี้ไปตลาด"
-      ],
-      "explanation": "กิจกรรม อ่านหนังสือ เกิดขึ้นที่ ตลาด จึงใช้ 시장에서",
-      "glossary": [
-        {
-          "ko": "시장",
-          "th": "ตลาด"
-        },
-        {
-          "ko": "책을 읽어요",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q16",
-      "contextId": "ko.eseo.action.context15",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 공항에서 친구를 만나요.",
-      "accepted": [
-        "วันนี้พบเพื่อนที่สนามบิน"
-      ],
-      "choices": [
-        "วันนี้พบเพื่อนที่สนามบิน",
-        "วันนี้ไปสนามบิน",
-        "วันนี้ออกมาจากสนามบิน"
-      ],
-      "explanation": "กิจกรรม พบเพื่อน เกิดขึ้นที่ สนามบิน จึงใช้ 공항에서",
-      "glossary": [
-        {
-          "ko": "공항",
-          "th": "สนามบิน"
-        },
-        {
-          "ko": "친구를 만나요",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q17",
-      "contextId": "ko.eseo.action.context16",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 역에서 공부해요.",
-      "accepted": [
-        "วันนี้เรียนที่สถานี"
-      ],
-      "choices": [
-        "วันนี้ไปสถานี",
-        "วันนี้ออกมาจากสถานี",
-        "วันนี้เรียนที่สถานี"
-      ],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ สถานี จึงใช้ 역에서",
-      "glossary": [
-        {
-          "ko": "역",
-          "th": "สถานี"
-        },
-        {
-          "ko": "공부해요",
-          "th": "เรียน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q18",
-      "contextId": "ko.eseo.action.context17",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 서점에서 일해요.",
-      "accepted": [
-        "วันนี้ทำงานที่ร้านหนังสือ"
-      ],
-      "choices": [
-        "วันนี้ออกมาจากร้านหนังสือ",
-        "วันนี้ทำงานที่ร้านหนังสือ",
-        "วันนี้ไปร้านหนังสือ"
-      ],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ ร้านหนังสือ จึงใช้ 서점에서",
-      "glossary": [
-        {
-          "ko": "서점",
-          "th": "ร้านหนังสือ"
-        },
-        {
-          "ko": "일해요",
-          "th": "ทำงาน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q19",
-      "contextId": "ko.eseo.action.context18",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 박물관에서 책을 읽어요.",
-      "accepted": [
-        "วันนี้อ่านหนังสือที่พิพิธภัณฑ์"
-      ],
-      "choices": [
-        "วันนี้อ่านหนังสือที่พิพิธภัณฑ์",
-        "วันนี้ไปพิพิธภัณฑ์",
-        "วันนี้ออกมาจากพิพิธภัณฑ์"
-      ],
-      "explanation": "กิจกรรม อ่านหนังสือ เกิดขึ้นที่ พิพิธภัณฑ์ จึงใช้ 박물관에서",
-      "glossary": [
-        {
-          "ko": "박물관",
-          "th": "พิพิธภัณฑ์"
-        },
-        {
-          "ko": "책을 읽어요",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q20",
-      "contextId": "ko.eseo.action.context19",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 학교 앞에서 친구를 만나요.",
-      "accepted": [
-        "วันนี้พบเพื่อนที่หน้าโรงเรียน"
-      ],
-      "choices": [
-        "วันนี้ไปหน้าโรงเรียน",
-        "วันนี้ออกมาจากหน้าโรงเรียน",
-        "วันนี้พบเพื่อนที่หน้าโรงเรียน"
-      ],
-      "explanation": "กิจกรรม พบเพื่อน เกิดขึ้นที่ หน้าโรงเรียน จึงใช้ 학교 앞에서",
-      "glossary": [
-        {
-          "ko": "학교 앞",
-          "th": "หน้าโรงเรียน"
-        },
-        {
-          "ko": "친구를 만나요",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q21",
-      "contextId": "ko.eseo.action.context20",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์เรียนที่บ้าน”",
-      "sentence": "주말에 집___ 공부해요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ บ้าน จึงใช้ 집에서",
+      "explanation": "การเรียนเกิดที่บ้าน ต้องใช้ 집에서",
+      "objective": "repair",
       "glossary": [
         {
           "ko": "집",
@@ -624,226 +128,280 @@
         {
           "ko": "공부해요",
           "th": "เรียน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "집에 공부해요": "กิจกรรม 공부해요 ใช้ 에서 บอกสถานที่"
+      }
     },
     {
-      "id": "ko.eseo.action.q22",
-      "contextId": "ko.eseo.action.context21",
-      "pool": "review",
+      "id": "ko.eseo.action.v2.checkpoint.use.6",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.6",
+      "pool": "checkpoint",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ทำงานที่โรงเรียน”",
-      "sentence": "주말에 학교___ 일해요.",
+      "prompt": "เติมคำช่วยบอกสถานที่ออกกำลังกาย",
+      "sentence": "공원___ 운동해요.",
       "accepted": [
         "에서"
       ],
       "choices": [],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ โรงเรียน จึงใช้ 학교에서",
+      "explanation": "สวนเป็นที่ที่ออกกำลังกาย ใช้ 에서",
+      "objective": "action",
       "glossary": [
         {
-          "ko": "학교",
-          "th": "โรงเรียน"
+          "ko": "공원",
+          "th": "สวน"
         },
         {
-          "ko": "일해요",
-          "th": "ทำงาน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "운동해요",
+          "th": "ออกกำลังกาย"
         }
       ]
     },
     {
-      "id": "ko.eseo.action.q23",
-      "contextId": "ko.eseo.action.context22",
-      "pool": "review",
+      "id": "ko.eseo.action.v2.checkpoint.use.7",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.7",
+      "pool": "checkpoint",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์อ่านหนังสือที่ห้องสมุด”",
-      "sentence": "주말에 도서관___ 책을 읽어요.",
+      "prompt": "เติมคำช่วยให้บอกว่าไม่ได้อยู่ห้องเรียน",
+      "sentence": "교실___ 없어요.",
       "accepted": [
-        "에서"
+        "에"
       ],
       "choices": [],
-      "explanation": "กิจกรรม อ่านหนังสือ เกิดขึ้นที่ ห้องสมุด จึงใช้ 도서관에서",
+      "explanation": "없어요 ในบริบทนี้บอกว่าไม่ได้อยู่ที่นั่น ใช้ 에",
+      "objective": "location",
       "glossary": [
         {
-          "ko": "도서관",
-          "th": "ห้องสมุด"
+          "ko": "교실",
+          "th": "ห้องเรียน"
         },
         {
-          "ko": "책을 읽어요",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "없어요",
+          "th": "ไม่อยู่"
         }
       ]
     },
     {
-      "id": "ko.eseo.action.q24",
-      "contextId": "ko.eseo.action.context23",
-      "pool": "review",
+      "id": "ko.eseo.action.v2.checkpoint.use.8",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.8",
+      "pool": "checkpoint",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์พบเพื่อนที่ร้านอาหาร”",
-      "sentence": "주말에 식당___ 친구를 만나요.",
+      "prompt": "เติมคำช่วยให้บอกจุดหมายว่าไปบริษัท",
+      "sentence": "회사___ 가요.",
       "accepted": [
-        "에서"
+        "에"
       ],
       "choices": [],
-      "explanation": "กิจกรรม พบเพื่อน เกิดขึ้นที่ ร้านอาหาร จึงใช้ 식당에서",
-      "glossary": [
-        {
-          "ko": "식당",
-          "th": "ร้านอาหาร"
-        },
-        {
-          "ko": "친구를 만나요",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q25",
-      "contextId": "ko.eseo.action.context24",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์เรียนที่ร้านกาแฟ”",
-      "sentence": "주말에 카페___ 공부해요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ ร้านกาแฟ จึงใช้ 카페에서",
-      "glossary": [
-        {
-          "ko": "카페",
-          "th": "ร้านกาแฟ"
-        },
-        {
-          "ko": "공부해요",
-          "th": "เรียน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q26",
-      "contextId": "ko.eseo.action.context25",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ทำงานที่บริษัท”",
-      "sentence": "주말에 회사___ 일해요.",
-      "accepted": [
-        "에서"
-      ],
-      "choices": [],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ บริษัท จึงใช้ 회사에서",
+      "explanation": "บริษัทเป็นจุดหมายของ 가요 ไม่ใช่สถานที่ทำงานในประโยคนี้",
+      "objective": "destination",
       "glossary": [
         {
           "ko": "회사",
           "th": "บริษัท"
         },
         {
-          "ko": "일해요",
-          "th": "ทำงาน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "가요",
+          "th": "ไป"
         }
       ]
     },
     {
-      "id": "ko.eseo.action.q27",
-      "contextId": "ko.eseo.action.context26",
-      "pool": "review",
+      "id": "ko.eseo.action.v2.checkpoint.use.9",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.9",
+      "pool": "checkpoint",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์อ่านหนังสือที่สวนสาธารณะ”",
-      "sentence": "주말에 공원___ 책을 읽어요.",
+      "prompt": "เขียน “อยู่ที่โรงเรียน” ด้วย 학교 / 있어요 และคำช่วยที่เหมาะ",
+      "sentence": "คำที่กำหนด: 학교 / 있어요",
+      "accepted": [
+        "학교에 있어요"
+      ],
+      "choices": [],
+      "explanation": "ใช้ 에 บอกตำแหน่งกับ 있어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        }
+      ]
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.use.10",
+      "contextId": "ko.eseo.action.v2.checkpoint.use.10",
+      "pool": "checkpoint",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยให้ตอบว่าเรียนที่บ้าน",
+      "sentence": "어디에서 공부해요? — 집___ 공부해요.",
       "accepted": [
         "에서"
       ],
       "choices": [],
-      "explanation": "กิจกรรม อ่านหนังสือ เกิดขึ้นที่ สวนสาธารณะ จึงใช้ 공원에서",
+      "explanation": "คำถามถามสถานที่เรียน คำตอบใช้ 집에서",
+      "objective": "action",
+      "glossary": [
+        {
+          "ko": "어디",
+          "th": "ที่ไหน"
+        },
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "공부해요",
+          "th": "เรียน"
+        }
+      ]
+    },
+    {
+      "id": "ko.eseo.action.v2.review.use.11",
+      "contextId": "ko.eseo.action.v2.review.use.11",
+      "pool": "review",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยบอกสถานที่พัก",
+      "sentence": "카페___ 쉬어요.",
+      "accepted": [
+        "에서"
+      ],
+      "choices": [],
+      "explanation": "คาเฟ่เป็นสถานที่ที่ทำกิจกรรมพัก ใช้ 에서",
+      "objective": "action",
+      "glossary": [
+        {
+          "ko": "카페",
+          "th": "คาเฟ่"
+        },
+        {
+          "ko": "쉬어요",
+          "th": "พัก"
+        }
+      ]
+    },
+    {
+      "id": "ko.eseo.action.v2.review.use.12",
+      "contextId": "ko.eseo.action.v2.review.use.12",
+      "pool": "review",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยบอกตำแหน่งว่าอยู่ห้องสมุด",
+      "sentence": "도서관___ 있어요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "บอกว่าอยู่ที่ห้องสมุด ใช้ 에",
+      "objective": "location",
+      "glossary": [
+        {
+          "ko": "도서관",
+          "th": "ห้องสมุด"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        }
+      ]
+    },
+    {
+      "id": "ko.eseo.action.v2.review.use.13",
+      "contextId": "ko.eseo.action.v2.review.use.13",
+      "pool": "review",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยบอกจุดหมายว่าไปสวน",
+      "sentence": "공원___ 가요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "สวนเป็นจุดหมายของการไป ใช้ 에",
+      "objective": "destination",
       "glossary": [
         {
           "ko": "공원",
-          "th": "สวนสาธารณะ"
+          "th": "สวน"
         },
         {
-          "ko": "책을 읽어요",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "가요",
+          "th": "ไป"
         }
       ]
     },
     {
-      "id": "ko.eseo.action.q28",
-      "contextId": "ko.eseo.action.context27",
+      "id": "ko.eseo.action.v2.review.use.14",
+      "contextId": "ko.eseo.action.v2.review.use.14",
       "pool": "review",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์พบเพื่อนที่ห้อง”",
-      "sentence": "주말에 방___ 친구를 만나요.",
+      "prompt": "เขียน “เรียนที่โรงเรียน” ด้วย 학교 / 공부해요 และคำช่วยที่เหมาะ",
+      "sentence": "คำที่กำหนด: 학교 / 공부해요",
+      "accepted": [
+        "학교에서 공부해요"
+      ],
+      "choices": [],
+      "explanation": "บอกสถานที่เรียน ใช้ 학교에서",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "공부해요",
+          "th": "เรียน"
+        }
+      ]
+    },
+    {
+      "id": "ko.eseo.action.v2.review.use.15",
+      "contextId": "ko.eseo.action.v2.review.use.15",
+      "pool": "review",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้คำช่วย แล้วพิมพ์ทั้งประโยคให้สื่อว่าทำงานที่บ้าน",
+      "sentence": "집에 일해요.",
+      "accepted": [
+        "집에서 일해요"
+      ],
+      "choices": [],
+      "explanation": "ทำงานเป็นกิจกรรมที่เกิดที่บ้าน ใช้ 에서",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "일해요",
+          "th": "ทำงาน"
+        }
+      ]
+    },
+    {
+      "id": "ko.eseo.action.v2.review.use.16",
+      "contextId": "ko.eseo.action.v2.review.use.16",
+      "pool": "review",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยบอกสถานที่เรียนในห้องเรียน",
+      "sentence": "교실___ 공부해요.",
       "accepted": [
         "에서"
       ],
       "choices": [],
-      "explanation": "กิจกรรม พบเพื่อน เกิดขึ้นที่ ห้อง จึงใช้ 방에서",
-      "glossary": [
-        {
-          "ko": "방",
-          "th": "ห้อง"
-        },
-        {
-          "ko": "친구를 만나요",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q29",
-      "contextId": "ko.eseo.action.context28",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 교실에서 공부해요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์เรียนที่ห้องเรียน"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ไปห้องเรียน",
-        "ช่วงสุดสัปดาห์ออกมาจากห้องเรียน",
-        "ช่วงสุดสัปดาห์เรียนที่ห้องเรียน"
-      ],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ ห้องเรียน จึงใช้ 교실에서",
+      "explanation": "สถานที่ทำกิจกรรมเรียนใช้ 에서",
+      "objective": "action",
       "glossary": [
         {
           "ko": "교실",
@@ -852,294 +410,860 @@
         {
           "ko": "공부해요",
           "th": "เรียน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
         }
       ]
     },
     {
-      "id": "ko.eseo.action.q30",
-      "contextId": "ko.eseo.action.context29",
+      "id": "ko.eseo.action.v2.review.use.17",
+      "contextId": "ko.eseo.action.v2.review.use.17",
       "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 사무실에서 일해요.",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “ไปคาเฟ่” ด้วย 카페 / 가요 และคำช่วยที่เหมาะ",
+      "sentence": "คำที่กำหนด: 카페 / 가요",
       "accepted": [
-        "ช่วงสุดสัปดาห์ทำงานที่สำนักงาน"
+        "카페에 가요"
       ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ออกมาจากสำนักงาน",
-        "ช่วงสุดสัปดาห์ทำงานที่สำนักงาน",
-        "ช่วงสุดสัปดาห์ไปสำนักงาน"
-      ],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ สำนักงาน จึงใช้ 사무실에서",
+      "choices": [],
+      "explanation": "คาเฟ่เป็นจุดหมาย ใช้ 카페에",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "사무실",
-          "th": "สำนักงาน"
+          "ko": "카페",
+          "th": "คาเฟ่"
         },
         {
-          "ko": "일해요",
-          "th": "ทำงาน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "가요",
+          "th": "ไป"
         }
       ]
     },
     {
-      "id": "ko.eseo.action.q31",
-      "contextId": "ko.eseo.action.context30",
+      "id": "ko.eseo.action.v2.review.use.18",
+      "contextId": "ko.eseo.action.v2.review.use.18",
       "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 호텔에서 책을 읽어요.",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยให้บอกว่าไม่ได้อยู่ที่บริษัท",
+      "sentence": "회사___ 없어요.",
       "accepted": [
-        "ช่วงสุดสัปดาห์อ่านหนังสือที่โรงแรม"
+        "에"
       ],
-      "choices": [
-        "ช่วงสุดสัปดาห์อ่านหนังสือที่โรงแรม",
-        "ช่วงสุดสัปดาห์ไปโรงแรม",
-        "ช่วงสุดสัปดาห์ออกมาจากโรงแรม"
-      ],
-      "explanation": "กิจกรรม อ่านหนังสือ เกิดขึ้นที่ โรงแรม จึงใช้ 호텔에서",
+      "choices": [],
+      "explanation": "บริบทนี้บอกตำแหน่งที่ไม่ได้อยู่ ใช้ 에",
+      "objective": "location",
       "glossary": [
         {
-          "ko": "호텔",
-          "th": "โรงแรม"
+          "ko": "회사",
+          "th": "บริษัท"
         },
         {
-          "ko": "책을 읽어요",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "없어요",
+          "th": "ไม่อยู่"
         }
       ]
     },
     {
-      "id": "ko.eseo.action.q32",
-      "contextId": "ko.eseo.action.context31",
-      "pool": "review",
+      "id": "ko.eseo.action.v2.checkpoint.understand.1",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.1",
+      "pool": "checkpoint",
       "skill": "understand",
       "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 은행에서 친구를 만나요.",
+      "prompt": "ประโยคนี้บอกอะไร",
+      "sentence": "집에서 공부해요.",
       "accepted": [
-        "ช่วงสุดสัปดาห์พบเพื่อนที่ธนาคาร"
+        "เรียนที่บ้าน"
       ],
       "choices": [
-        "ช่วงสุดสัปดาห์ไปธนาคาร",
-        "ช่วงสุดสัปดาห์ออกมาจากธนาคาร",
-        "ช่วงสุดสัปดาห์พบเพื่อนที่ธนาคาร"
+        "เรียนที่บ้าน",
+        "อยู่ที่บ้าน",
+        "ไปบ้าน"
       ],
-      "explanation": "กิจกรรม พบเพื่อน เกิดขึ้นที่ ธนาคาร จึงใช้ 은행에서",
+      "explanation": "에서 ระบุสถานที่ที่เรียน ไม่ใช่จุดหมายของการไป",
+      "objective": "meaning",
       "glossary": [
         {
-          "ko": "은행",
-          "th": "ธนาคาร"
-        },
-        {
-          "ko": "친구를 만나요",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q33",
-      "contextId": "ko.eseo.action.context32",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 병원에서 공부해요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์เรียนที่โรงพยาบาล"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ออกมาจากโรงพยาบาล",
-        "ช่วงสุดสัปดาห์เรียนที่โรงพยาบาล",
-        "ช่วงสุดสัปดาห์ไปโรงพยาบาล"
-      ],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ โรงพยาบาล จึงใช้ 병원에서",
-      "glossary": [
-        {
-          "ko": "병원",
-          "th": "โรงพยาบาล"
+          "ko": "집",
+          "th": "บ้าน"
         },
         {
           "ko": "공부해요",
           "th": "เรียน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
         }
-      ]
+      ],
+      "choiceExplanations": {
+        "เรียนที่บ้าน": "에서 ระบุสถานที่ที่เรียน ไม่ใช่จุดหมายของการไป",
+        "อยู่ที่บ้าน": "อยู่ที่บ้านใช้ 집에 있어요",
+        "ไปบ้าน": "ไปบ้านใช้ 집에 가요"
+      }
     },
     {
-      "id": "ko.eseo.action.q34",
-      "contextId": "ko.eseo.action.context33",
-      "pool": "review",
+      "id": "ko.eseo.action.v2.checkpoint.understand.2",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.2",
+      "pool": "checkpoint",
       "skill": "understand",
       "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 가게에서 일해요.",
+      "prompt": "ต้องการบอกสถานที่ทำงาน เลือกประโยคที่ตรง",
+      "sentence": "บริษัท: 회사 / ทำงาน: 일해요",
       "accepted": [
-        "ช่วงสุดสัปดาห์ทำงานที่ร้านค้า"
+        "회사에서 일해요."
       ],
       "choices": [
-        "ช่วงสุดสัปดาห์ทำงานที่ร้านค้า",
-        "ช่วงสุดสัปดาห์ไปร้านค้า",
-        "ช่วงสุดสัปดาห์ออกมาจากร้านค้า"
+        "회사에서 일해요.",
+        "회사에 있어요.",
+        "회사에 가요."
       ],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ ร้านค้า จึงใช้ 가게에서",
+      "explanation": "에서 일해요 บอกทำงานที่นั่น; 에 있어요 บอกตำแหน่ง; 에 가요 บอกจุดหมาย",
+      "objective": "context",
+      "glossary": [],
+      "choiceExplanations": {
+        "회사에서 일해요.": "에서 일해요 บอกทำงานที่นั่น; 에 있어요 บอกตำแหน่ง; 에 가요 บอกจุดหมาย",
+        "회사에 있어요.": "회사에 있어요 บอกว่าอยู่บริษัท ไม่ได้บอกทำงาน",
+        "회사에 가요.": "회사에 가요 บอกว่าไปบริษัท"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.understand.3",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.3",
+      "pool": "checkpoint",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำช่วยในสองประโยคเหมือนกัน แต่ความหมายต่างกันอย่างไร",
+      "sentence": "집에 있어요. / 집에 가요.",
+      "accepted": [
+        "ประโยคแรกอยู่บ้าน ประโยคหลังไปบ้าน"
+      ],
+      "choices": [
+        "ประโยคแรกอยู่บ้าน ประโยคหลังไปบ้าน",
+        "ทั้งสองประโยคบอกทำงานที่บ้าน",
+        "ประโยคแรกไปบ้าน ประโยคหลังอยู่บ้าน"
+      ],
+      "explanation": "ดูทั้งคำช่วยและกริยา 있어요 กับ 가요",
+      "objective": "contrast",
       "glossary": [
         {
-          "ko": "가게",
-          "th": "ร้านค้า"
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "choiceExplanations": {
+        "ประโยคแรกอยู่บ้าน ประโยคหลังไปบ้าน": "ดูทั้งคำช่วยและกริยา 있어요 กับ 가요",
+        "ทั้งสองประโยคบอกทำงานที่บ้าน": "ไม่มี 일해요 ที่หมายถึงทำงานในสองประโยคนี้",
+        "ประโยคแรกไปบ้าน ประโยคหลังอยู่บ้าน": "있어요 คืออยู่ ส่วน 가요 คือไป จึงเรียงกลับกัน"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.understand.4",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.4",
+      "pool": "checkpoint",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "แก้ข้อใดให้บอกสถานที่เรียนได้ถูกต้อง",
+      "sentence": "도서관에 공부해요.",
+      "accepted": [
+        "เปลี่ยน 에 เป็น 에서"
+      ],
+      "choices": [
+        "เปลี่ยน 에 เป็น 에서",
+        "เปลี่ยนชื่อห้องสมุดเป็นบ้านเท่านั้น",
+        "เติม 에 อีกตัวหลัง 공부해요"
+      ],
+      "explanation": "คำช่วยต้องแสดงว่าห้องสมุดเป็นสถานที่ทำกิจกรรมเรียน",
+      "objective": "error",
+      "glossary": [
+        {
+          "ko": "도서관",
+          "th": "ห้องสมุด"
+        },
+        {
+          "ko": "공부해요",
+          "th": "เรียน"
+        }
+      ],
+      "choiceExplanations": {
+        "เปลี่ยน 에 เป็น 에서": "คำช่วยต้องแสดงว่าห้องสมุดเป็นสถานที่ทำกิจกรรมเรียน",
+        "เปลี่ยนชื่อห้องสมุดเป็นบ้านเท่านั้น": "เปลี่ยนชื่อสถานที่ยังไม่แก้คำช่วยที่ใช้กับกิจกรรมเรียน",
+        "เติม 에 อีกตัวหลัง 공부해요": "คำช่วยติดหลังสถานที่ ไม่ใช่เติมท้ายกริยา"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.understand.5",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.5",
+      "pool": "checkpoint",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคไหนบอกว่าอยู่โรงเรียน โดยยังไม่ได้บอกกิจกรรม",
+      "sentence": "โรงเรียน: 학교",
+      "accepted": [
+        "학교에 있어요."
+      ],
+      "choices": [
+        "학교에 있어요.",
+        "학교에서 공부해요.",
+        "학교에 가요."
+      ],
+      "explanation": "있어요 บอกตำแหน่ง ส่วน 공부해요 บอกการเรียนและ 가요 บอกการไป",
+      "objective": "context",
+      "glossary": [],
+      "choiceExplanations": {
+        "학교에 있어요.": "있어요 บอกตำแหน่ง ส่วน 공부해요 บอกการเรียนและ 가요 บอกการไป",
+        "학교에서 공부해요.": "공부해요 บอกกิจกรรมเรียน ไม่ใช่เพียงอยู่",
+        "학교에 가요.": "가요 บอกว่าไป ยังไม่ใช่อยู่ที่โรงเรียน"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.understand.6",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.6",
+      "pool": "checkpoint",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้บอกอะไร",
+      "sentence": "공원에서 운동해요.",
+      "accepted": [
+        "ออกกำลังกายที่สวน"
+      ],
+      "choices": [
+        "ออกกำลังกายที่สวน",
+        "ไปสวน",
+        "ไม่ได้อยู่สวน"
+      ],
+      "explanation": "에서 บอกสถานที่ที่ออกกำลังกาย",
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "공원",
+          "th": "สวน"
+        },
+        {
+          "ko": "운동해요",
+          "th": "ออกกำลังกาย"
+        }
+      ],
+      "choiceExplanations": {
+        "ออกกำลังกายที่สวน": "에서 บอกสถานที่ที่ออกกำลังกาย",
+        "ไปสวน": "ไปสวนใช้ 공원에 가요",
+        "ไม่ได้อยู่สวน": "없어요 จึงจะบอกว่าไม่อยู่ ส่วน 운동해요 คือออกกำลังกาย"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.understand.7",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.7",
+      "pool": "checkpoint",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดอธิบายความต่างได้ตรง",
+      "sentence": "도서관에 가요. / 도서관에서 공부해요.",
+      "accepted": [
+        "ไปยังห้องสมุด / เรียนที่ห้องสมุด"
+      ],
+      "choices": [
+        "ไปยังห้องสมุด / เรียนที่ห้องสมุด",
+        "เรียนที่ห้องสมุดทั้งสองประโยค",
+        "อยู่ที่ห้องสมุด / ไม่อยู่ห้องสมุด"
+      ],
+      "explanation": "에 가요 บอกจุดหมาย ส่วน 에서 공부해요 บอกสถานที่เรียน",
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "도서관",
+          "th": "ห้องสมุด"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        },
+        {
+          "ko": "공부해요",
+          "th": "เรียน"
+        }
+      ],
+      "choiceExplanations": {
+        "ไปยังห้องสมุด / เรียนที่ห้องสมุด": "에 가요 บอกจุดหมาย ส่วน 에서 공부해요 บอกสถานที่เรียน",
+        "เรียนที่ห้องสมุดทั้งสองประโยค": "ประโยคแรกใช้ 가요 จึงหมายถึงไป ไม่ใช่เรียน",
+        "อยู่ที่ห้องสมุด / ไม่อยู่ห้องสมุด": "ประโยคแรกไม่ได้ใช้ 있어요 และประโยคหลังไม่ได้ใช้ 없어요"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.understand.8",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.8",
+      "pool": "checkpoint",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำช่วยควรเขียนอย่างไรกับคำนามสถานที่",
+      "sentence": "집 + 에서",
+      "accepted": [
+        "집에서"
+      ],
+      "choices": [
+        "집에서",
+        "집 에서",
+        "에서집"
+      ],
+      "explanation": "คำช่วยตามหลังคำนามและเขียนติดกัน",
+      "objective": "error",
+      "glossary": [],
+      "choiceExplanations": {
+        "집에서": "คำช่วยตามหลังคำนามและเขียนติดกัน",
+        "집 에서": "คำช่วยเขียนติดคำนาม ไม่เว้นช่องว่าง",
+        "에서집": "คำช่วยวางหลังคำนาม ไม่ใช่ก่อน"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.checkpoint.understand.9",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.9",
+      "pool": "checkpoint",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ต้องการบอกว่าไปบริษัท ยังไม่ได้บอกว่าทำงานที่นั่น เลือกประโยค",
+      "sentence": "회사 …",
+      "accepted": [
+        "회사에 가요."
+      ],
+      "choices": [
+        "회사에 가요.",
+        "회사에서 일해요.",
+        "회사에 없어요."
+      ],
+      "explanation": "ใช้ 에 กับ 가요 เพื่อบอกจุดหมาย",
+      "objective": "context",
+      "glossary": [
+        {
+          "ko": "회사",
+          "th": "บริษัท"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
         },
         {
           "ko": "일해요",
           "th": "ทำงาน"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "없어요",
+          "th": "ไม่อยู่"
         }
-      ]
+      ],
+      "choiceExplanations": {
+        "회사에 가요.": "ใช้ 에 กับ 가요 เพื่อบอกจุดหมาย",
+        "회사에서 일해요.": "일해요 คือทำงาน ไม่ได้บอกเดินทางไป",
+        "회사에 없어요.": "없어요 คือไม่อยู่ ไม่ได้บอกเดินทางไป"
+      }
     },
     {
-      "id": "ko.eseo.action.q35",
-      "contextId": "ko.eseo.action.context34",
+      "id": "ko.eseo.action.v2.checkpoint.understand.10",
+      "contextId": "ko.eseo.action.v2.checkpoint.understand.10",
+      "pool": "checkpoint",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "สถานที่เดียวกันต้องใช้คำช่วยเดียวกันเสมอหรือไม่",
+      "sentence": "집에 있어요. / 집에서 공부해요.",
+      "accepted": [
+        "ไม่ ต้องดูหน้าที่ของสถานที่ในประโยค"
+      ],
+      "choices": [
+        "ไม่ ต้องดูหน้าที่ของสถานที่ในประโยค",
+        "ใช่ คำว่า 집 ต้องใช้ 에 เสมอ",
+        "ใช่ คำว่า 집 ต้องใช้ 에서 เสมอ"
+      ],
+      "explanation": "ชื่อสถานที่ไม่ได้กำหนดคำช่วยเอง ต้องดูว่าอยู่ ไป หรือทำกิจกรรม",
+      "objective": "contrast",
+      "glossary": [],
+      "choiceExplanations": {
+        "ไม่ ต้องดูหน้าที่ของสถานที่ในประโยค": "ชื่อสถานที่ไม่ได้กำหนดคำช่วยเอง ต้องดูว่าอยู่ ไป หรือทำกิจกรรม",
+        "ใช่ คำว่า 집 ต้องใช้ 에 เสมอ": "집 ใช้ 에서 ได้เมื่อเป็นสถานที่ทำกิจกรรม",
+        "ใช่ คำว่า 집 ต้องใช้ 에서 เสมอ": "집 ใช้ 에 ได้เมื่อบอกที่อยู่หรือจุดหมาย"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.review.understand.11",
+      "contextId": "ko.eseo.action.v2.review.understand.11",
       "pool": "review",
       "skill": "understand",
       "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 시장에서 책을 읽어요.",
+      "prompt": "ประโยคนี้บอกอะไร",
+      "sentence": "카페에서 쉬어요.",
       "accepted": [
-        "ช่วงสุดสัปดาห์อ่านหนังสือที่ตลาด"
+        "พักที่คาเฟ่"
       ],
       "choices": [
-        "ช่วงสุดสัปดาห์ไปตลาด",
-        "ช่วงสุดสัปดาห์ออกมาจากตลาด",
-        "ช่วงสุดสัปดาห์อ่านหนังสือที่ตลาด"
+        "พักที่คาเฟ่",
+        "ไปคาเฟ่",
+        "ไม่อยู่คาเฟ่"
       ],
-      "explanation": "กิจกรรม อ่านหนังสือ เกิดขึ้นที่ ตลาด จึงใช้ 시장에서",
+      "explanation": "카페 เป็นสถานที่ที่พัก จึงใช้ 에서",
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "카페",
+          "th": "คาเฟ่"
+        },
+        {
+          "ko": "쉬어요",
+          "th": "พัก"
+        }
+      ],
+      "choiceExplanations": {
+        "พักที่คาเฟ่": "카페 เป็นสถานที่ที่พัก จึงใช้ 에서",
+        "ไปคาเฟ่": "ไปใช้ 가요 แต่ประโยคนี้ใช้ 쉬어요 คือพัก",
+        "ไม่อยู่คาเฟ่": "ไม่อยู่ใช้ 없어요 แต่ประโยคนี้ใช้ 쉬어요 คือพัก"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.review.understand.12",
+      "contextId": "ko.eseo.action.v2.review.understand.12",
+      "pool": "review",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ต้องการบอกว่าเรียนในห้องเรียน เลือกประโยค",
+      "sentence": "ห้องเรียน: 교실 / เรียน: 공부해요",
+      "accepted": [
+        "교실에서 공부해요."
+      ],
+      "choices": [
+        "교실에서 공부해요.",
+        "교실에 있어요.",
+        "교실에 가요."
+      ],
+      "explanation": "ต้องการบอกสถานที่เรียน ไม่ใช่แค่ตำแหน่งหรือจุดหมาย",
+      "objective": "context",
+      "glossary": [],
+      "choiceExplanations": {
+        "교실에서 공부해요.": "ต้องการบอกสถานที่เรียน ไม่ใช่แค่ตำแหน่งหรือจุดหมาย",
+        "교실에 있어요.": "있어요 บอกว่าอยู่ ไม่ได้บอกกิจกรรมเรียน",
+        "교실에 가요.": "가요 บอกว่าไป ไม่ได้บอกกิจกรรมเรียน"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.review.understand.13",
+      "contextId": "ko.eseo.action.v2.review.understand.13",
+      "pool": "review",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "สองประโยคต่างกันตรงไหน",
+      "sentence": "회사에 있어요. / 회사에서 일해요.",
+      "accepted": [
+        "อยู่บริษัท / ทำงานที่บริษัท"
+      ],
+      "choices": [
+        "อยู่บริษัท / ทำงานที่บริษัท",
+        "ไปบริษัท / อยู่บริษัท",
+        "ทำงานที่บริษัททั้งสองประโยค"
+      ],
+      "explanation": "ประโยคแรกบอกตำแหน่ง ประโยคหลังบอกสถานที่ทำงาน",
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "회사",
+          "th": "บริษัท"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        },
+        {
+          "ko": "일해요",
+          "th": "ทำงาน"
+        }
+      ],
+      "choiceExplanations": {
+        "อยู่บริษัท / ทำงานที่บริษัท": "ประโยคแรกบอกตำแหน่ง ประโยคหลังบอกสถานที่ทำงาน",
+        "ไปบริษัท / อยู่บริษัท": "ประโยคแรกไม่มี 가요 และประโยคหลังใช้ 일해요 คือทำงาน",
+        "ทำงานที่บริษัททั้งสองประโยค": "ประโยคแรกบอกเพียงว่าอยู่ด้วย 있어요"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.review.understand.14",
+      "contextId": "ko.eseo.action.v2.review.understand.14",
+      "pool": "review",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "จะแก้คำช่วยอย่างไรเมื่อหมายถึงออกกำลังกายที่สวน",
+      "sentence": "공원에 운동해요.",
+      "accepted": [
+        "ใช้ 공원에서"
+      ],
+      "choices": [
+        "ใช้ 공원에서",
+        "ใช้ 공원에에",
+        "ย้าย 에 ไปท้ายประโยค"
+      ],
+      "explanation": "ออกกำลังกายเป็นกิจกรรมที่เกิดที่สวน ใช้ 에서",
+      "objective": "error",
+      "glossary": [
+        {
+          "ko": "공원",
+          "th": "สวน"
+        },
+        {
+          "ko": "운동해요",
+          "th": "ออกกำลังกาย"
+        }
+      ],
+      "choiceExplanations": {
+        "ใช้ 공원에서": "ออกกำลังกายเป็นกิจกรรมที่เกิดที่สวน ใช้ 에서",
+        "ใช้ 공원에에": "การเติม 에 ซ้ำไม่ได้เปลี่ยนเป็นคำช่วยที่ถูก ต้องใช้ 에서",
+        "ย้าย 에 ไปท้ายประโยค": "คำช่วยอยู่หลังสถานที่ ก่อนกริยา ไม่ย้ายไปท้ายประโยค"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.review.understand.15",
+      "contextId": "ko.eseo.action.v2.review.understand.15",
+      "pool": "review",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกประโยคที่บอกจุดหมายว่ากำลังจะไปห้องสมุด โดยใช้ 가요",
+      "sentence": "ห้องสมุด: 도서관",
+      "accepted": [
+        "도서관에 가요."
+      ],
+      "choices": [
+        "도서관에 가요.",
+        "도서관에 있어요.",
+        "도서관에서 공부해요."
+      ],
+      "explanation": "ใช้ 에 ระบุจุดหมายกับ 가요 ในบริบทที่กำหนด",
+      "objective": "context",
+      "glossary": [],
+      "choiceExplanations": {
+        "도서관에 가요.": "ใช้ 에 ระบุจุดหมายกับ 가요 ในบริบทที่กำหนด",
+        "도서관에 있어요.": "있어요 บอกอยู่ ไม่ใช่เดินทางไป",
+        "도서관에서 공부해요.": "공부해요 บอกเรียน ไม่ใช่เดินทางไป"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.review.understand.16",
+      "contextId": "ko.eseo.action.v2.review.understand.16",
+      "pool": "review",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้บอกสถานที่ในฐานะอะไร",
+      "sentence": "학교에서 공부해요.",
+      "accepted": [
+        "สถานที่ที่เรียน"
+      ],
+      "choices": [
+        "สถานที่ที่เรียน",
+        "จุดหมายของการไป",
+        "ต้นทางของการเดินทาง"
+      ],
+      "explanation": "กับ 공부해요 ในประโยคนี้ 에서 บอกสถานที่เรียน ไม่ใช่ต้นทาง",
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "공부해요",
+          "th": "เรียน"
+        }
+      ],
+      "choiceExplanations": {
+        "สถานที่ที่เรียน": "กับ 공부해요 ในประโยคนี้ 에서 บอกสถานที่เรียน ไม่ใช่ต้นทาง",
+        "จุดหมายของการไป": "ประโยคนี้ใช้ 공부해요 ไม่ใช่กริยาไป",
+        "ต้นทางของการเดินทาง": "에서 มีความหมายต้นทางในบริบทอื่น แต่ที่นี่เป็นสถานที่เรียน"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.review.understand.17",
+      "contextId": "ko.eseo.action.v2.review.understand.17",
+      "pool": "review",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "การเขียนใดตรงกับกฎการวางคำช่วย",
+      "sentence": "학교 + 에",
+      "accepted": [
+        "학교에"
+      ],
+      "choices": [
+        "학교에",
+        "에학교",
+        "학교 에"
+      ],
+      "explanation": "เขียนคำช่วยหลังคำนามและติดกัน",
+      "objective": "error",
+      "glossary": [],
+      "choiceExplanations": {
+        "학교에": "เขียนคำช่วยหลังคำนามและติดกัน",
+        "에학교": "คำช่วยต้องวางหลัง 학교",
+        "학교 에": "คำช่วยเขียนติด 학교 ไม่เว้นวรรค"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.review.understand.18",
+      "contextId": "ko.eseo.action.v2.review.understand.18",
+      "pool": "review",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกคำอธิบายที่ตรงกับคู่นี้",
+      "sentence": "공원에 가요. / 공원에서 운동해요.",
+      "accepted": [
+        "ไปสวน / ออกกำลังกายที่สวน"
+      ],
+      "choices": [
+        "ไปสวน / ออกกำลังกายที่สวน",
+        "พักที่สวน / อยู่สวน",
+        "ออกกำลังกายทั้งสองประโยค"
+      ],
+      "explanation": "กริยาและบริบททำให้หน้าที่ของสถานที่ต่างกัน",
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "공원",
+          "th": "สวน"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        },
+        {
+          "ko": "운동해요",
+          "th": "ออกกำลังกาย"
+        }
+      ],
+      "choiceExplanations": {
+        "ไปสวน / ออกกำลังกายที่สวน": "กริยาและบริบททำให้หน้าที่ของสถานที่ต่างกัน",
+        "พักที่สวน / อยู่สวน": "ไม่มี 쉬어요 หรือ 있어요 ในสองประโยคนี้",
+        "ออกกำลังกายทั้งสองประโยค": "ประโยคแรกใช้ 가요 คือไป ยังไม่ใช่ออกกำลังกาย"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.guided.use.1",
+      "contextId": "ko.eseo.action.v2.guided.use.1",
+      "pool": "guided",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยให้บอกว่าอยู่โรงเรียน",
+      "sentence": "학교___ 있어요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "있어요 ในประโยคนี้บอกตำแหน่งที่อยู่ จึงใช้ 에",
+      "objective": "location",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        }
+      ],
+      "hint": "있어요 ในประโยคนี้บอกตำแหน่งที่อยู่"
+    },
+    {
+      "id": "ko.eseo.action.v2.guided.use.2",
+      "contextId": "ko.eseo.action.v2.guided.use.2",
+      "pool": "guided",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยให้บอกจุดหมายว่าไปตลาด",
+      "sentence": "시장___ 가요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "ตลาดเป็นจุดหมายของการไป ใช้ 에",
+      "objective": "destination",
       "glossary": [
         {
           "ko": "시장",
           "th": "ตลาด"
         },
         {
-          "ko": "책을 읽어요",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "가요",
+          "th": "ไป"
         }
-      ]
+      ],
+      "hint": "สถานที่เป็นจุดหมายของ 가요 ใช้ 에"
     },
     {
-      "id": "ko.eseo.action.q36",
-      "contextId": "ko.eseo.action.context35",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 공항에서 친구를 만나요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์พบเพื่อนที่สนามบิน"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ออกมาจากสนามบิน",
-        "ช่วงสุดสัปดาห์พบเพื่อนที่สนามบิน",
-        "ช่วงสุดสัปดาห์ไปสนามบิน"
-      ],
-      "explanation": "กิจกรรม พบเพื่อน เกิดขึ้นที่ สนามบิน จึงใช้ 공항에서",
-      "glossary": [
-        {
-          "ko": "공항",
-          "th": "สนามบิน"
-        },
-        {
-          "ko": "친구를 만나요",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.eseo.action.q37",
-      "contextId": "ko.eseo.action.context36",
+      "id": "ko.eseo.action.v2.guided.use.3",
+      "contextId": "ko.eseo.action.v2.guided.use.3",
       "pool": "guided",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์เรียนที่สถานี”",
-      "sentence": "주말에 역___ 공부해요.",
+      "prompt": "เติมคำช่วยให้บอกว่าออกกำลังกายที่บ้าน",
+      "sentence": "집___ 운동해요.",
       "accepted": [
         "에서"
       ],
       "choices": [],
-      "explanation": "กิจกรรม เรียน เกิดขึ้นที่ สถานี จึงใช้ 역에서",
+      "explanation": "ออกกำลังกายเป็นกิจกรรมที่เกิดขึ้นที่บ้าน จึงใช้ 에서",
+      "objective": "action",
       "glossary": [
         {
-          "ko": "역",
-          "th": "สถานี"
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "운동해요",
+          "th": "ออกกำลังกาย"
+        }
+      ],
+      "knownMistakes": {
+        "에": "ตรงนี้บอกสถานที่ออกกำลังกาย ใช้ 에서 ไม่ใช่ 에"
+      },
+      "hint": "ถ้ากิจกรรมออกกำลังกายเกิดที่นั่น ให้ใช้ 에서"
+    },
+    {
+      "id": "ko.eseo.action.v2.guided.understand.4",
+      "contextId": "ko.eseo.action.v2.guided.understand.4",
+      "pool": "guided",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำช่วยในสองประโยคเหมือนกัน แต่ความหมายต่างกันอย่างไร",
+      "sentence": "카페에 있어요. / 카페에 가요.",
+      "accepted": [
+        "ประโยคแรกอยู่ร้านกาแฟ ประโยคหลังไปร้านกาแฟ"
+      ],
+      "choices": [
+        "ประโยคแรกอยู่ร้านกาแฟ ประโยคหลังไปร้านกาแฟ",
+        "ทั้งสองประโยคบอกทำงานที่ร้านกาแฟ",
+        "ประโยคแรกไปร้านกาแฟ ประโยคหลังอยู่ร้านกาแฟ"
+      ],
+      "explanation": "ดูทั้งคำช่วยและกริยา 있어요 กับ 가요",
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "카페",
+          "th": "ร้านกาแฟ"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "choiceExplanations": {
+        "ประโยคแรกอยู่ร้านกาแฟ ประโยคหลังไปร้านกาแฟ": "ดูทั้งคำช่วยและกริยา 있어요 กับ 가요",
+        "ทั้งสองประโยคบอกทำงานที่ร้านกาแฟ": "ทั้งสองประโยคไม่ได้ใช้ 일해요 ที่แปลว่าทำงาน",
+        "ประโยคแรกไปร้านกาแฟ ประโยคหลังอยู่ร้านกาแฟ": "있어요 คืออยู่ และ 가요 คือไป จึงเรียงกลับกัน"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.guided.use.5",
+      "contextId": "ko.eseo.action.v2.guided.use.5",
+      "pool": "guided",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แตะเรียงคำหรือพิมพ์ “เรียนที่ห้องเรียน”",
+      "sentence": "คำที่ให้: 교실에서 / 공부해요",
+      "accepted": [
+        "교실에서 공부해요"
+      ],
+      "choices": [],
+      "explanation": "วาง 교실에서 ก่อนกริยา 공부해요",
+      "objective": "sentence",
+      "glossary": [],
+      "wordBank": [
+        "공부해요",
+        "교실에서"
+      ],
+      "hint": "สถานที่พร้อมคำช่วยมาก่อนกริยา"
+    },
+    {
+      "id": "ko.eseo.action.v2.guided.use.6",
+      "contextId": "ko.eseo.action.v2.guided.use.6",
+      "pool": "guided",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้คำช่วยผิด แล้วพิมพ์ทั้งประโยคให้สื่อว่าออกกำลังกายที่โรงออกกำลังกาย",
+      "sentence": "학교에 운동해요.",
+      "accepted": [
+        "학교에서 운동해요"
+      ],
+      "choices": [],
+      "explanation": "การออกกำลังกายเกิดที่โรงออกกำลังกาย ต้องใช้ 학교에서",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงออกกำลังกาย"
+        },
+        {
+          "ko": "운동해요",
+          "th": "ออกกำลังกาย"
+        }
+      ],
+      "knownMistakes": {
+        "학교에 운동해요": "กิจกรรม 운동해요 ใช้ 에서 บอกสถานที่"
+      }
+    },
+    {
+      "id": "ko.eseo.action.v2.guided.understand.7",
+      "contextId": "ko.eseo.action.v2.guided.understand.7",
+      "pool": "guided",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดอธิบายความต่างได้ตรง",
+      "sentence": "교실에 가요. / 교실에서 공부해요.",
+      "accepted": [
+        "ไปยังห้องเรียน / เรียนที่ห้องเรียน"
+      ],
+      "choices": [
+        "ไปยังห้องเรียน / เรียนที่ห้องเรียน",
+        "เรียนที่ห้องเรียนทั้งสองประโยค",
+        "อยู่ที่ห้องเรียน / ไม่อยู่ห้องเรียน"
+      ],
+      "explanation": "에 가요 บอกจุดหมาย ส่วน 에서 공부해요 บอกสถานที่เรียน",
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "교실",
+          "th": "ห้องเรียน"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
         },
         {
           "ko": "공부해요",
           "th": "เรียน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
         }
-      ]
+      ],
+      "choiceExplanations": {
+        "ไปยังห้องเรียน / เรียนที่ห้องเรียน": "에 가요 บอกจุดหมาย ส่วน 에서 공부해요 บอกสถานที่เรียน",
+        "เรียนที่ห้องเรียนทั้งสองประโยค": "ประโยคแรกใช้ 가요 คือไป ไม่ใช่เรียน",
+        "อยู่ที่ห้องเรียน / ไม่อยู่ห้องเรียน": "ไม่มี 있어요 หรือ 없어요 ในสองประโยคนี้"
+      }
     },
     {
-      "id": "ko.eseo.action.q38",
-      "contextId": "ko.eseo.action.context37",
+      "id": "ko.eseo.action.v2.guided.use.8",
+      "contextId": "ko.eseo.action.v2.guided.use.8",
       "pool": "guided",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 서점에서 일해요.",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ลองใช้กฎด้วยตัวเอง: เขียน “เรียนที่ห้องเรียน” ด้วย 학교 / 공부해요 และคำช่วยที่เหมาะ",
+      "sentence": "คำที่กำหนด: 교실 / 공부해요",
       "accepted": [
-        "ช่วงสุดสัปดาห์ทำงานที่ร้านหนังสือ"
+        "교실에서 공부해요"
       ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ไปร้านหนังสือ",
-        "ช่วงสุดสัปดาห์ออกมาจากร้านหนังสือ",
-        "ช่วงสุดสัปดาห์ทำงานที่ร้านหนังสือ"
-      ],
-      "explanation": "กิจกรรม ทำงาน เกิดขึ้นที่ ร้านหนังสือ จึงใช้ 서점에서",
+      "choices": [],
+      "explanation": "교실 เป็นสถานที่เรียน ใช้ 교실에서 แล้วตามด้วย 공부해요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "서점",
-          "th": "ร้านหนังสือ"
+          "ko": "교실",
+          "th": "ห้องเรียน"
         },
         {
-          "ko": "일해요",
-          "th": "ทำงาน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "공부해요",
+          "th": "เรียน"
         }
       ]
     }

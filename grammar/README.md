@@ -32,11 +32,14 @@ grammar/
 ```powershell
 node tools/build-grammar.cjs
 node tools/build-grammar.cjs --check
+node tools/lint-grammar.cjs
+node tools/build-service-worker.cjs
+node tools/build-service-worker.cjs --check
 node --test tests/*.test.cjs
 node tools/serve.cjs
 ```
 
-เปิด `http://127.0.0.1:8787/#grammar-library` เพื่อดูเนื้อหาจริง เบราว์เซอร์ใช้ไฟล์ generated จึงต้อง build หลังแก้ JSON ทุกครั้ง ไม่ต้องเพิ่ม script tag หรือแก้ service worker เมื่อเพิ่มบท: hash ของเนื้อหาทำให้เกิด cache รุ่นใหม่อัตโนมัติ หากแก้โค้ด runtime ให้เพิ่มเวอร์ชัน CACHE ใน `sw.js` ด้วย
+เปิด `http://127.0.0.1:8787/#grammar-library` เพื่อดูเนื้อหาจริง เบราว์เซอร์ใช้ไฟล์ generated จึงต้อง build หลังแก้ JSON ทุกครั้ง ไม่ต้องเพิ่ม script tag หรือแก้ service worker เมื่อเพิ่มบท: hash ของเนื้อหาทำให้เกิด cache รุ่นใหม่อัตโนมัติ หลังแก้เนื้อหาหรือ runtime ให้เอเจนต์รัน build-service-worker และ --check ตาม AGENTS.md เสมอ ห้ามแก้ sw.js ที่สร้างอัตโนมัติโดยตรง
 
 หากเปลี่ยนการใช้งานหรือความหมายอย่างมีนัยสำคัญ ให้สร้างรหัสบทใหม่ อย่านำประวัติเดิมไปอ้างว่าเรียนความหมายใหม่แล้ว บทความหมายเดิมที่อยู่ทั้ง TOPIK I และ II ควรอ้างความรู้เดียวกัน ไม่สร้างประวัติซ้ำตามระดับสอบ ห้ามนำรหัสที่เลิกใช้แล้วกลับมาใช้กับความรู้อื่น ระบบเก็บประวัติที่ไม่พบในคลังไว้ใน backup และไม่ลบทิ้งเอง
 
@@ -84,3 +87,13 @@ node tools/serve.cjs
 ข้อมูลสำรองเดิมที่ไม่มี grammar จะเพิ่มส่วน grammar ว่างเมื่อเปิด โดยรักษารายการคำศัพท์เดิมไว้ การกู้คืนแบบเลื่อนวันนัดเปลี่ยนเฉพาะ due dates และไม่เลื่อนเวลาหลักฐานการจำ หากข้อมูลไวยากรณ์ผิด schema ระบบปฏิเสธไฟล์และให้เก็บข้อมูลดิบแทนการรีเซ็ตเอง
 
 นำเข้าดัชนี PDF ใหม่ด้วย `tools/import-grammar-pdfs.py <ไฟล์ TOPIK I> <ไฟล์ TOPIK II>` โดยใช้ Python ที่มี pypdf เครื่องมือนี้เก็บต้นฉบับและตรวจเลขรายการครบ แต่ไม่แก้บทเรียนหรือประวัติผู้เรียน ไม่จำเป็นต้องติดตั้ง Python เพื่อเปิดแอป
+
+## Two pilot learning paths (2026-11-30)
+
+Only ko.polite.present and ko.eseo.action use learningPath v1: six reading pages, eight guided exercises, then a ten-question checkpoint. The other ten lessons retain their content. Total remains twelve.
+
+Reading position/readSteps/readAt/guidedAt are independent of passedAt and SRS history. Reading is exposure but does not grant a pass. The overview is not exposure. Due reviews have priority and open directly without showing teaching content. Existing passes are retained and marked as previous achievement when new teaching is available.
+
+Each pilot is self-contained within its stated basic scope; prerequisites remain documented but do not block these two checkpoints. Objective coverage is preferred during selection, then unseen/oldest questions. Choice order is shuffled once and persisted in the round snapshot. Hints and word tiles are guided-only. LearningPath.version invalidates reading progress when the teaching sequence changes; lesson fingerprint invalidates in-progress questions. Never reuse old question IDs for different prompts.
+
+Run lint-grammar for advisory quality signals, then manually check language, ambiguity, alternative answers, and transfer beyond memorized examples. Automated checks do not certify linguistic quality.

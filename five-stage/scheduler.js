@@ -5,25 +5,31 @@
   const date = time => { const d = new Date(time); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
   function addDays(time, days) { const d = new Date(time); d.setDate(d.getDate()+days); return date(d); }
   const blank = () => ({ box: 0, nextReview: null, contextDue: null, contextStep: 0, needsWord: false, needsContext: false, history: [] });
+  function eligibility(item=blank(),now=Date.now(),skill='word') {
+    const context=skill==='context',today=date(now);
+    const exposure=context?item.contextExposure:item.lastExposure;
+    const elapsed=exposure?Math.max(0,now-exposure):0;
+    const due=!!(context?item.contextDue&&item.contextDue<=today:item.box===0||item.nextReview&&item.nextReview<=today);
+    const sameDay=(context?item.contextRatedDay:item.ratedDay)===today;
+    const independent=!exposure||elapsed>=DAY;
+    return {due,sameDay,independent,elapsed,exposure,eligible:due&&!sameDay&&independent,reviewReady:due&&!sameDay&&independent&&(context||item.box>0)};
+  }
   function assess(previous, event) {
-    if (!event || typeof event.id !== 'string' || !Number.isFinite(event.at) || !['word','context'].includes(event.skill) || !['correct','incorrect','revealed','skipped','invalidated'].includes(event.status)) throw Error('Invalid assessment event');
+    if (!event || typeof event.id !== 'string' || !Number.isFinite(event.at) || !['word','context'].includes(event.skill) || !['correct','incorrect','revealed','skipped','invalidated','alternative'].includes(event.status)) throw Error('Invalid assessment event');
     const item = JSON.parse(JSON.stringify(previous || blank()));
     item.history ||= [];
     if (item.history.some(row => row.id === event.id)) return item;
     const now = event.at, today = date(now), context = event.skill === 'context';
-    const exposure = context ? item.contextExposure : item.lastExposure;
-    const elapsed = exposure ? Math.max(0, now - exposure) : 0;
-    const sameDay = (context ? item.contextRatedDay : item.ratedDay) === today;
-    const due = context ? item.contextDue && item.contextDue <= today : item.box === 0 || item.nextReview && item.nextReview <= today;
-    const independent = !exposure || elapsed >= DAY;
-    const rated = !!(event.assess && due && !sameDay && independent && !event.tainted);
+    const {exposure,elapsed,eligible}=eligibility(item,now,event.skill);
+    const rated=!!(event.assess&&eligible&&!event.tainted&&event.status!=='alternative');
     const skipped = event.status === 'skipped' || event.status === 'invalidated';
     const result = { ...event, rated: rated && !skipped, score: null, from: item.box, to: item.box };
     if (!skipped) {
       // Any feedback/answer exposure is recorded, including voluntary early practice.
       item.lastExposure = now;
       item.contextExposure = now;
-      if (context) {
+      if(event.status==='alternative'){ /* Exposure only; retain schedule and flags. */ }
+      else if (context) {
         if (rated || !item.contextDue) {
           const good = event.status === 'correct';
           item.contextStep = good ? Math.min((item.contextStep || 0) + 1, 5) : 1;
@@ -73,6 +79,6 @@
     }
     return groups;
   }
-  root.FiveStageScheduler = Object.freeze({ DAY, intervals, date, addDays, blank, assess, retention });
+  root.FiveStageScheduler = Object.freeze({ DAY, intervals, date, addDays, blank, eligibility, assess, retention });
   if (typeof module !== 'undefined') module.exports = root.FiveStageScheduler;
 })(typeof window !== 'undefined' ? window : globalThis);

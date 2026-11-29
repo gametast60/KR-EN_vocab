@@ -2,7 +2,7 @@
   'use strict';
   const S = root.FiveStageScheduler;
   const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const fingerprint = card => JSON.stringify([card.word,card.displayWord,card.meaning,card.file,card.exercise]);
+  const fingerprint = card => JSON.stringify([card.word,card.displayWord,card.meaning,card.file,card.exercise,...(card.wordAcceptedAnswers?.length||card.wordAlternatives?.length?[card.wordAcceptedAnswers||[],card.wordAlternatives||[]]:[])]);
   const shuffle = rows => { const result=rows.slice(); for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [result[i],result[j]]=[result[j],result[i]];}return result; };
   function add(session, card, stage, assess = false, attempt = 0) {
     session.tasks.push({ id: `${session.id}:${session.tasks.length}`, cardId: card.id, stage, assess, attempt, skill: stage===4||stage===5?'context':'word' });
@@ -11,8 +11,8 @@
     const session = { id: uid(), level: options.level, mode: options.mode, format: options.format || 'adaptive', startedAt: now, cards: cards.map(card=>({...card,fingerprint:fingerprint(card)})), tasks: [], cursor: 0, phase:'question', draft:'', events:[], before: {}, contextStarted:[], suspended: false };
     for(const card of session.cards) {
       const item = items[card.id] || S.blank(), today=S.date(now);
-      const wordDue = item.box>0 && item.nextReview && item.nextReview<=today && item.ratedDay!==today && (!item.lastExposure||now-item.lastExposure>=S.DAY);
-      const contextDue = card.exercise.status==='ready' && item.contextDue && item.contextDue<=today && item.contextRatedDay!==today && (!item.contextExposure||now-item.contextExposure>=S.DAY);
+      const wordDue = S.eligibility(item,now).reviewReady;
+      const contextDue = card.exercise.status==='ready' && S.eligibility(item,now,'context').reviewReady;
       if (session.format==='listen') add(session,card,6);
       else if (session.format==='sentence' || options.mode==='due' && contextDue && !wordDue) {
         if(card.exercise.status==='ready') { add(session,card,5,options.mode==='due'); session.contextStarted.push(card.id); }
@@ -51,6 +51,17 @@
     }
     session.phase='feedback'; session.draft='';
   }
+  function reportAnswer(state, now) {
+    const s=state.session,t=s?.tasks[s.cursor],event=s?.events.find(e=>e.id===t?.id);
+    if(s?.phase!=='feedback'||t?.stage!==3||event?.status!=='incorrect'||!s.before?.[t.id])return;
+    const current=state.items[t.cardId],restored=JSON.parse(JSON.stringify(s.before[t.id]));
+    // Undo this result only; revealing the target remains a learning exposure.
+    restored.lastExposure=current.lastExposure;restored.contextExposure=current.contextExposure;
+    restored.answerReports=[...(current.answerReports||[]),{id:t.id,answer:event.answer,at:now}];
+    const neutral={...event,status:'invalidated',rated:false,score:null,parts:undefined,to:restored.box};
+    restored.history.push(neutral);state.items[t.cardId]=restored;
+    s.events[s.events.indexOf(event)]=neutral;
+  }
   function next(state) {
     const session=state.session;
     if(!session || session.phase!=='feedback') return;
@@ -71,6 +82,6 @@
     }
     for(let i=session.cursor;i<session.tasks.length;i++) if(session.tasks[i].cardId===cardId) session.tasks[i].invalidated=true;
   }
-  root.FiveStageSession=Object.freeze({create,complete,next,invalidate,fingerprint,shuffle,uid});
+  root.FiveStageSession=Object.freeze({create,complete,next,invalidate,reportAnswer,fingerprint,shuffle,uid});
   if(typeof module!=='undefined') module.exports=root.FiveStageSession;
 })(typeof window!=='undefined'?window:globalThis);

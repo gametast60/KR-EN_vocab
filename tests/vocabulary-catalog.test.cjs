@@ -42,20 +42,19 @@ test('invalid IDs, duplicate words and conflicting file types fail closed', () =
   assert.equal(conflict.issues[0].reason, 'conflicting_image_extension');
 });
 
-test('service worker derives assets and cache revision from added vocabulary', () => {
-  function worker(extra) {
-    const ctx = vm.createContext({ self: { addEventListener() {} } });
-    ctx.importScripts = (...files) => {
-      for (const file of files) {
-        if (file === 'vocabulary-catalog.js' && extra) ctx.self.flashVocabData1.push(extra);
-        vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), ctx);
-      }
-    };
-    vm.runInContext(fs.readFileSync(path.join(root, 'sw.js'), 'utf8') + '\nglobalThis.snapshot = { cache: CACHE, files: FILES };', ctx);
-    return ctx.snapshot;
+test('service worker revision covers code, data, icons and its own implementation', () => {
+  const {build}=require('../tools/build-service-worker.cjs');
+  const read=file=>fs.readFileSync(path.join(root,file));
+  const before=build(root);
+  assert.equal(before,build(root),'build is deterministic');
+  for(const changed of ['five-stage/app.js','five-stage/app.css','five-stage/scheduler.js','grammar/generated/content.js','manifest.json','icon-192.png','tools/service-worker.template.js']){
+    const after=build(root,file=>file===changed?Buffer.concat([read(file),Buffer.from(' ')]):read(file));
+    assert.notEqual(before.match(/const CACHE = (.*);/)[1],after.match(/const CACHE = (.*);/)[1],changed+' must invalidate cache');
   }
-  const before = worker(), after = worker({ word: 'test-only', meaning: 'test', imageId: '9999', imageExtension: 'png' });
-  assert.notEqual(before.cache, after.cache);
-  assert.ok(after.files.includes('visual/images/9999.png'));
-  assert.ok(!before.files.includes('visual/images/9999.png'));
+  const after=build(root,file=>file==='flashcard1.js'?Buffer.from(read(file).toString()+'\nwindow.flashVocabData1.push({word:"test-only",meaning:"test",imageId:"9999",imageExtension:"png"});'):read(file));
+  assert.notEqual(before,after);
+  assert.ok(after.includes('visual/images/9999.png'));
+  assert.ok(!before.includes('visual/images/9999.png'));
+  assert.ok(!before.includes('importScripts('),'no vocabulary parsing on the phone');
+  assert.equal(fs.readFileSync(path.join(root,'sw.js'),'utf8'),before,'generated worker must be current');
 });

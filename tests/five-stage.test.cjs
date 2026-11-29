@@ -9,6 +9,35 @@ function memory(seed={}){const map=new Map(Object.entries(seed));return {get len
 function json(value){return JSON.parse(JSON.stringify(value));}
 
 test('fresh cold recall starts box 1; next day earns 90 and jumps two boxes',()=>{const first=S.assess(S.blank(),event('a',1));assert.equal(first.box,1);assert.equal(first.history[0].score,60);assert.equal(first.nextReview,'2026-11-02');const next=S.assess(first,event('b',2));assert.equal(next.box,3);assert.equal(next.history[1].score,90);assert.equal(next.nextReview,'2026-11-09');});
+
+test('shared eligibility preserves new-word, elapsed-day, context and already-rated rules',()=>{
+  const fresh=S.eligibility(S.blank(),at(1));assert.equal(fresh.eligible,true);assert.equal(fresh.reviewReady,false);
+  for(const skill of ['word','context'])for(const elapsed of [S.DAY-1,S.DAY,7*S.DAY]){
+    const old={...S.blank(),box:2,nextReview:'2026-11-01',contextDue:'2026-11-01',lastExposure:at(2)-elapsed,contextExposure:at(2)-elapsed};
+    const gate=S.eligibility(old,at(2),skill);assert.equal(gate.reviewReady,elapsed>=S.DAY);
+    const result=S.assess(old,event('eligibility',2,{skill}));assert.equal(result.history.at(-1).rated,gate.eligible);
+    old[skill==='word'?'ratedDay':'contextRatedDay']='2026-11-02';assert.equal(S.eligibility(old,at(2),skill).eligible,false);
+  }
+});
+test('pre-migration sessions retain their fingerprints when no reviewed alternatives exist',()=>{
+  const c=card(),old=JSON.stringify([c.word,c.displayWord,c.meaning,c.file,c.exercise]);
+  assert.equal(Session.fingerprint(c),old);assert.equal(Session.fingerprint({...c,wordAcceptedAnswers:[],wordAlternatives:[]}),old);
+  assert.notEqual(Session.fingerprint({...c,wordAlternatives:['other']}),old);
+});
+test('only reviewed aliases are correct; other reviewed words are neutral and queue target repair',()=>{
+  const c={...card('big'),wordAcceptedAnswers:['BIG (adjective)'],wordAlternatives:['large']};
+  assert.equal(w.VisualEngine.checkWord(c,' BIG ').status,'correct');assert.equal(w.VisualEngine.checkWord(c,'large').status,'alternative');assert.equal(w.VisualEngine.checkWord(c,'huge').status,'incorrect');
+  const old={...S.blank(),box:4,nextReview:'2026-11-01',needsWord:false},state={items:{[c.id]:old},session:Session.create([c],{[c.id]:old},{level:c.levelId,mode:'due'},at(1))};
+  Session.complete(state,'alternative','large',at(1));const updated=state.items[c.id];
+  assert.equal(updated.box,4);assert.equal(updated.nextReview,old.nextReview);assert.equal(updated.needsWord,false);assert.equal(updated.lastExposure,at(1));assert.equal(updated.history.at(-1).rated,false);
+  assert.deepEqual(Array.from(state.session.tasks,t=>t.stage),[3,1,2,3]);assert.equal(Store.validate({...Store.defaults(),items:state.items,session:state.session}).session.phase,'feedback');
+});
+test('disputed answer rolls back this penalty, preserves exposure and queues, never approves an alias',()=>{
+  const c=card(),old={...S.blank(),box:4,nextReview:'2026-11-01'},state={items:{[c.id]:old},session:Session.create([c],{[c.id]:old},{level:c.levelId,mode:'due'},at(1))};
+  Session.complete(state,'incorrect','another word',at(1));assert.equal(state.items[c.id].box,1);
+  Session.reportAnswer(state,at(1)+100);assert.equal(state.items[c.id].box,4);assert.equal(state.items[c.id].lastExposure,at(1));assert.equal(state.items[c.id].answerReports.length,1);assert.equal(state.session.cards[0].wordAcceptedAnswers,undefined);assert.equal(state.session.tasks.length,4);
+  Session.reportAnswer(state,at(1)+200);assert.equal(state.items[c.id].answerReports.length,1);
+});
 test('100 points requires both spaced history and seven days, with box 5 ceiling',()=>{const first=S.assess(S.blank(),event('a',1));const next=S.assess(first,event('b',8));assert.equal(next.box,4);assert.equal(next.history[1].score,100);assert.equal(next.nextReview,'2026-11-22');const last=S.assess(next,event('c',22));assert.equal(last.box,5);assert.equal(last.nextReview,'2026-12-22');});
 test('wrong/reveal resets to box 1; retry never erases first failure',()=>{for(const status of ['incorrect','revealed']){const old={...S.blank(),box:5,nextReview:'2026-11-01',lastExposure:at(1)-30*S.DAY,lastCold:{at:at(1)-30*S.DAY,correct:true}};const failed=S.assess(old,event('a',1,{status}));assert.equal(failed.box,1);assert.equal(failed.needsWord,true);const retry=S.assess(failed,event('b',1));assert.equal(retry.box,1);assert.equal(retry.lastCold.correct,false);assert.equal(retry.history[1].rated,false);}});
 test('first input after seeing the word is learning, with optional initial enrollment',()=>{let item={...S.blank(),lastExposure:at(1)};item=S.assess(item,event('a',1,{enroll:true}));assert.equal(item.box,1);assert.equal(item.lastCold,undefined);assert.equal(item.history[0].rated,false);assert.equal(item.history[0].enrolled,true);});

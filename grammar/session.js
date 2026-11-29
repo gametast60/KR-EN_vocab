@@ -8,7 +8,17 @@
     for(const skill of ['use','understand']){
       const available=lesson.questions.filter(q=>q.pool===pool&&q.skill===skill).sort((a,b)=>(item.seen[a.id]||0)-(item.seen[b.id]||0)||a.id.localeCompare(b.id));
       const fresh=available.filter(q=>!contexts.has(q.contextId)&&(mode!=='review'||!item.seen[q.id]||now-item.seen[q.id]>=S.DAY));
-      for(const q of fresh){if(selected.filter(x=>x.skill===skill).length>=n)break;selected.push(clone(q));contexts.add(q.contextId);}
+      // Prefer distinct taught objectives within the equally-fresh candidates.
+      const objectives=new Set();
+      for(const distinct of [true,false])for(const q of fresh){
+        if(selected.filter(x=>x.skill===skill).length>=n)break;
+        if(contexts.has(q.contextId)||distinct&&objectives.has(q.objective||'default'))continue;
+        // Do not prefer an already-seen objective over unseen material.
+        const oldest=fresh.filter(x=>!contexts.has(x.contextId)).reduce((min,x)=>Math.min(min,item.seen[x.id]||0),Infinity);
+        if((item.seen[q.id]||0)>oldest)continue;
+        const snapshot=clone(q);if(snapshot.type==='choice')snapshot.choices=root.FiveStageSession.shuffle(snapshot.choices);
+        selected.push(snapshot);contexts.add(q.contextId);objectives.add(q.objective||'default');
+      }
       if(selected.filter(x=>x.skill===skill).length<n)throw Error('โจทย์ที่เว้นช่วงพอยังไม่ครบ ฝึกเพิ่มเติมหรือกลับมาภายหลังได้');
     }
     return selected;

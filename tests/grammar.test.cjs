@@ -1,10 +1,28 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const base=path.resolve(__dirname,'..'),window={},ctx=vm.createContext({window,Date,crypto:require('node:crypto').webcrypto});
-for(const file of ['five-stage/scheduler.js','grammar/scheduler.js','five-stage/store.js','five-stage/session.js','grammar/generated/content.js','grammar/catalog.js','grammar/session.js','grammar/integration.js'])vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),ctx);
+for(const file of ['five-stage/scheduler.js','grammar/scheduler.js','five-stage/store.js','five-stage/session.js','grammar/generated/content.js','grammar/catalog.js','grammar/session.js','grammar/learning.js','grammar/integration.js'])vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),ctx);
 const S=window.GrammarScheduler,Q=window.GrammarSession,Store=window.FiveStageStore,C=window.GrammarContent,copy=x=>JSON.parse(JSON.stringify(x));
 const t=Date.parse('2026-11-27T12:00:00+09:00'),day=n=>t+n*S.DAY;
 const event=(id,n,extra={})=>({id,at:day(n),startedAt:day(n),mode:'review',status:'completed',use:2,understand:2,perSkill:2,...extra});
 const enroll=()=>S.assess(S.blank(),event('enroll',0,{mode:'checkpoint',use:5,understand:5,perSkill:5}));
+
+test('pilot reading progress is separate from existing passes and survives backup validation',()=>{
+  const L=window.GrammarLearning,l=C.lessons.find(l=>l.learningPath),g=S.defaults();
+  g.items[l.id]=enroll();const before=copy(g.items[l.id]);
+  L.begin(g,l,t+1);L.move(g,l,1,t+2);
+  assert.equal(L.progress(l,g.items[l.id]).step,1);
+  assert.equal(g.items[l.id].passedAt,before.passedAt);assert.equal(g.items[l.id].dueAt,before.dueAt);
+  assert.deepEqual(copy(g.items[l.id].history),before.history);
+  S.validate(copy(g));assert.equal(L.status(l,g.items[l.id],day(1)).key,'due');
+  const fresh=S.defaults();L.begin(fresh,l,t);
+  assert.equal(L.status(l,fresh.items[l.id],t).key,'learning');
+  for(let n=0;n<l.learningPath.steps.length;n++)L.move(fresh,l,1,t+1);
+  assert.equal(L.status(l,fresh.items[l.id],t+2).key,'read');
+  assert.equal(fresh.items[l.id].passedAt,null);
+  fresh.items[l.id].learning.guidedAt=t+3;
+  assert.equal(L.status(l,fresh.items[l.id],t+4).key,'ready');
+  assert.equal(L.progress({...l,learningPath:{...l.learningPath,version:2}},fresh.items[l.id]).step,0);
+});
 function memory(seed={}){const map=new Map(Object.entries(seed));return {get length(){return map.size;},key:i=>[...map.keys()][i],getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v))};}
 function state(mode='checkpoint',record=S.blank(),lesson=C.lessons[0],at=t){const g=S.defaults();g.items[lesson.id]=record;g.session=Q.create(lesson,record,mode,at);return g;}
 function complete(g,wrong=[]){while(g.session.phase==='question'){const s=g.session,q=s.questions[s.cursor];Q.answer(g,wrong.includes(s.cursor)?'ผิด':q.accepted[0],s.startedAt);}}

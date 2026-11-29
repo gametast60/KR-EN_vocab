@@ -9,13 +9,16 @@
   function validate(data) {
     function safe(value) { if(!value || typeof value!=='object')return;for(const key of Object.keys(value)){if(['__proto__','constructor','prototype'].includes(key))throw Error('ไฟล์มีคีย์ที่ไม่รองรับ');safe(value[key]);} }
     safe(data);
+    const aliases=value=>value===undefined||Array.isArray(value)&&value.every(x=>typeof x==='string'&&x.trim());
+    for(const row of [...Object.values(data?.edits||{}),...(data?.session?.cards||[])])if(!aliases(row?.wordAcceptedAnswers)||!aliases(row?.wordAlternatives))throw Error('คำตอบทางเลือกต้องเป็นรายการคำที่ตรวจแล้ว');
     if(data && root.GrammarScheduler){if(data.grammar===undefined)data.grammar=root.GrammarScheduler.defaults();root.GrammarScheduler.validate(data.grammar);}
     if (!data || data.version !== 1 || !data.settings || !levels.includes(data.settings.level) || !Number.isInteger(data.settings.count) || data.settings.count < 1 || data.settings.count > 200) throw Error('ไฟล์ข้อมูลหรือการตั้งค่าไม่ถูกต้อง');
     if(!Number.isInteger(data.revision)||data.revision<0||!Array.isArray(data.migrationNotes)||!data.migrationNotes.every(x=>typeof x==='string')||!Array.isArray(data.settings.practiceBoxes)||!data.settings.practiceBoxes.every(n=>Number.isInteger(n)&&n>=0&&n<=5)||!Number.isInteger(data.settings.warning)||data.settings.warning<1||data.settings.warning>9999||typeof data.settings.autoAudio!=='boolean'||typeof data.settings.autoNext!=='boolean')throw Error('การตั้งค่าหรือเวอร์ชันข้อมูลไม่ถูกต้อง');
-    const eventOK = e => e && typeof e.id==='string' && Number.isFinite(e.at) && ['word','context',undefined].includes(e.skill) && ['correct','incorrect','revealed','skipped','invalidated','learned','known','unknown'].includes(e.status) && (e.answer===undefined||typeof e.answer==='string');
+    const eventOK = e => e && typeof e.id==='string' && Number.isFinite(e.at) && ['word','context',undefined].includes(e.skill) && ['correct','incorrect','revealed','skipped','invalidated','learned','known','unknown','alternative'].includes(e.status) && (e.answer===undefined||typeof e.answer==='string');
     for (const key of ['items','edits','pending']) if (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key])) throw Error('โครงสร้างข้อมูลไม่ถูกต้อง');
     for (const [key, item] of Object.entries(data.items)) {
       if (!levels.some(level => key.startsWith(level+'|')) || !Number.isInteger(item.box) || item.box < 0 || item.box > 5 || !validDate(item.nextReview) || !validDate(item.contextDue ?? null) || !Array.isArray(item.history)||!item.history.every(eventOK)) throw Error('ข้อมูลกล่องหรือวันทวนไม่ถูกต้อง');
+      if(item.answerReports!==undefined&&(!Array.isArray(item.answerReports)||!item.answerReports.every(r=>r&&typeof r.id==='string'&&typeof r.answer==='string'&&Number.isFinite(r.at)&&(r.reviewedAt===undefined||Number.isFinite(r.reviewedAt)))))throw Error('รายการคำตอบรอตรวจไม่ถูกต้อง');
       for(const time of [item.lastExposure,item.contextExposure,item.lastCold?.at])if(time!==undefined&&!Number.isFinite(time))throw Error('เวลาทบทวนไม่ถูกต้อง');
     }
     for (const [key, edit] of Object.entries(data.edits)) if (!levels.some(level=>key.startsWith(level+'|')) || !edit || typeof edit.word !== 'string' || !edit.word.trim() || typeof edit.meaning !== 'string' || !edit.meaning.trim()) throw Error('ข้อมูลคำศัพท์ที่แก้ไขไม่ถูกต้อง');

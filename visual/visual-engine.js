@@ -13,6 +13,7 @@
       const validImage = picture && picture.binding.sourceMeaning === item.meaning;
       cards.push({ id: item._id || `${levelId}|${encodeURIComponent(item.word)}`,
         imageId: validImage ? picture.image.id : null, file: validImage ? picture.image.file : null,
+        wordAcceptedAnswers: item.wordAcceptedAnswers||[], wordAlternatives:item.wordAlternatives||[],
         meaning: item.meaning, word: item.word, displayWord: item.displayWord || item.word, levelId,
         language: levelId.startsWith('english_') ? 'en' : 'ko',
         exercise: root.SentenceEngine.createExercise(levelId, item.word, vocabulary, records) });
@@ -32,7 +33,10 @@
   function checkWord(card, answer) {
     const normalized = root.SentenceEngine.normalizeAnswer(withoutNotes(answer), card.language);
     if (!normalized) return { status: 'empty' };
-    return { status: normalized === root.SentenceEngine.normalizeAnswer(withoutNotes(card.displayWord), card.language) ? 'correct' : 'incorrect' };
+    const matches=value=>normalized===root.SentenceEngine.normalizeAnswer(withoutNotes(value),card.language);
+    if([card.displayWord,...(card.wordAcceptedAnswers||[])].some(matches))return {status:'correct'};
+    if((card.wordAlternatives||[]).some(matches))return {status:'alternative'};
+    return {status:'incorrect'};
   }
   function checkSentence(exercise, answer) {
     if (!exercise || exercise.status !== 'ready') return root.SentenceEngine.checkAnswer(exercise, answer);

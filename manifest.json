@@ -1,7 +1,9 @@
 {
   "name": "5 Stage · Vocab by 톤님",
   "short_name": "5 Stage",
-  "version": "6.1.1",
+  "id": "index.html",
+  "scope": "./",
+  "lang": "th",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#15151c",
@@ -11,6 +13,12 @@
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
