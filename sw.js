@@ -6,7 +6,7 @@ importScripts('flashcard1.js', 'flashcard2.js', 'flashcard_en_a1.js', 'flashcard
 const vocabularyRevision = JSON.stringify(Object.values(self.VocabularyCatalog.levels).map(key => self[key]))
   .split('').reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0, 2166136261).toString(16);
 const grammarRevision=JSON.stringify(self.GrammarContent).split('').reduce((hash,char)=>Math.imul(hash^char.charCodeAt(0),16777619)>>>0,2166136261).toString(16);
-const CACHE = "vocab-v6.1.7-" + vocabularyRevision + '-' + grammarRevision;
+const CACHE = "vocab-v6.1.8-" + vocabularyRevision + '-' + grammarRevision;
 const FILES = [
   "index.html","five-stage/app.css","five-stage/app.js",
   "five-stage/scheduler.js","five-stage/store.js","five-stage/session.js","five-stage/audio.js",
