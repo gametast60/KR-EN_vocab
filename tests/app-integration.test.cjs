@@ -25,6 +25,11 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today'}
 }
 const snapshot=storage=>Object.fromEntries(Array.from({length:storage.length},(_,n)=>storage.key(n)).map(k=>[k,storage.getItem(k)]));
 
+function installSpeakingSpeech(a){
+  const spoken=[];a.w.SpeechSynthesisUtterance=function(text){this.text=text;};
+  a.w.speechSynthesis={speak:u=>spoken.push(u),cancel:()=>{}};
+  return spoken;
+}
 function installSpeakingMic(a){
   let stopped=0,revoked=0;const w=a.w;
   Object.defineProperty(w.navigator,'mediaDevices',{value:{getUserMedia:async()=>({getTracks:()=>[{stop:()=>stopped++}]})},configurable:true});
@@ -36,14 +41,16 @@ test('speaking lesson entry uses exact set, records exposure only, resumes sente
   let a=await boot();try{
     await startPractice(a,'autumn');await a.click('[data-action=skip]');await a.click('[data-action=next]');
     const lesson=a.w.testStore.read().session,word=lesson.cards[0],before=a.w.testStore.read().items[word.id]||a.w.FiveStageScheduler.blank();
-    await a.click('[data-action=speaking-lesson]');let mic=installSpeakingMic(a);
+    const spoken=installSpeakingSpeech(a);await a.click('[data-action=speaking-lesson]');let mic=installSpeakingMic(a);
+    assert.equal(spoken.length,1);assert.equal(spoken[0].text,word.displayWord);
     assert.deepEqual(Array.from(a.w.testStore.read().speaking.session.ids),Array.from(lesson.cards,c=>c.id));
     assert.equal(a.w.document.querySelector('[data-speaking=next]').disabled,true);
     await a.click('[data-speaking=record]');await a.click('[data-speaking=stop-record]');assert.equal(mic.stopped,1);
     await a.click('[data-speaking=next]');assert.equal(mic.revoked,1);assert.ok(a.w.document.querySelector('[data-speaking=sentences]'),JSON.stringify({exercise:word.exercise,session:a.w.testStore.read().speaking.session,text:a.w.document.querySelector('main').textContent}));
     const after=a.w.testStore.read().items[word.id];for(const key of ['box','nextReview','contextDue'])assert.equal(after[key],before[key]);assert.equal(after.history.length,before.history.length);assert.ok(after.lastExposure);
     await a.click('[data-speaking=home]');await a.w.testStore.flush();const args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);mic=installSpeakingMic(a);
-    await a.click('[data-speaking=resume]');await a.click('[data-speaking=sentences]');
+    const resumedSpeech=installSpeakingSpeech(a);await a.click('[data-speaking=resume]');await a.click('[data-speaking=sentences]');
+    assert.equal(resumedSpeech.length,1);assert.equal(resumedSpeech[0].text,word.exercise.sentence);
     assert.match(a.w.document.querySelector('h1').textContent,/พูดประโยค/);
     await a.click('[data-speaking=record]');await a.click('[data-speaking=stop-record]');
     await a.click('[data-speaking=home]');assert.equal(mic.revoked,1);assert.equal(mic.stopped,1);
@@ -59,11 +66,14 @@ test('separate speaking menu filters due words and preserves unfinished queue ac
     assert.ok(cards.length>10);const chosen=cards.slice(0,10),day=w.FiveStageScheduler.addDays(Date.now(),1);
     w.testStore.transact(d=>{for(const [i,c] of chosen.entries())d.items[c.id]={...w.FiveStageScheduler.blank(),box:i%5+1,nextReview:i===0?'2000-01-01':day};});
     await w.testStore.flush();let args={factory:a.factory,local:snapshot(w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);
-    await a.click('[data-speaking=start]');const first=a.w.testStore.read().speaking.session;
+    const spoken=installSpeakingSpeech(a);await a.click('[data-speaking=start]');const first=a.w.testStore.read().speaking.session;
+    assert.equal(spoken.length,1);assert.equal(spoken[0].text,cards.find(c=>c.id===first.tasks[0].id).displayWord);
     assert.equal(first.ids.length,9);assert.ok(!first.ids.includes(chosen[0].id));
     await a.click('[data-speaking=skip]');const order=Array.from(a.w.testStore.read().speaking.order);
+    assert.equal(spoken.length,2);assert.equal(spoken[1].text,cards.find(c=>c.id===first.tasks[1].id).displayWord);
     await a.click('[data-speaking=home]');await a.w.testStore.flush();args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);
-    assert.deepEqual(Array.from(a.w.testStore.read().speaking.order),order);await a.click('[data-speaking=resume]');assert.equal(a.w.testStore.read().speaking.session.cursor,1);assert.deepEqual(a.errors,[]);
+    assert.deepEqual(Array.from(a.w.testStore.read().speaking.order),order);const resumed=installSpeakingSpeech(a);await a.click('[data-speaking=resume]');
+    assert.equal(a.w.testStore.read().speaking.session.cursor,1);assert.equal(resumed.length,1);assert.equal(resumed[0].text,cards.find(c=>c.id===first.tasks[1].id).displayWord);assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
 });
 test('update errors stay visible with retry and close actions in settings',async()=>{

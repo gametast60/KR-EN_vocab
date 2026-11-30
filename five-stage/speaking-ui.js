@@ -16,6 +16,7 @@
     function leave(){active=false;recorder.clear();A.stop();exposed=null;view='home';}
     function suspend(){recorder.clear();A.stop();}
     const pool=()=>cards();
+    function playSample(t,c){A.play([{text:t.kind==='word'?c.displayWord:c.exercise.sentence,lang:c.language==='en'?'en-US':'ko-KR'}],()=>{},()=>notify('ยังเล่นเสียงตัวอย่างไม่ได้ ตรวจเสียงภาษานี้ในอุปกรณ์'));}
     function sync(){save(d=>{d.speaking||=P.defaults();P.sync(d.speaking,pool().filter(c=>d.items[c.id]?.box>0||d.speaking.records[c.id]));});}
     function render(){active=true;if(view==='exercise')exercise();else home();}
     function home(){
@@ -45,11 +46,13 @@
         recorder.clear();main.innerHTML=`<section class="panel stack"><p class="eyebrow">ช่วงที่ 2</p><h1>ต่อด้วยประโยค</h1><p>เหลือ ${s.tasks.length-s.cursor} ประโยคจากคำชุดเดิม</p>${button('เริ่มฝึกประโยค','sentences',false,'primary')}${button('พักไว้ กลับหน้าหลัก','home')}</section>`;return;
       }
       const key=s.source+':'+s.ids.join('|')+':'+s.cursor+':'+t.version;
-      if(exposed!==key){recorder.clear();A.stop();save(next=>{next.items[c.id]||=S.blank();next.items[c.id].lastExposure=Date.now();next.items[c.id].contextExposure=Date.now();});exposed=key;}
+      const newExercise=exposed!==key;
+      if(newExercise){recorder.clear();A.stop();save(next=>{next.items[c.id]||=S.blank();next.items[c.id].lastExposure=Date.now();next.items[c.id].contextExposure=Date.now();});exposed=key;}
       const word=t.kind==='word',ex=c.exercise;
       const text=word?esc(c.displayWord):`${esc(ex.before)}<mark>${esc(ex.targetAnswer)}</mark>${esc(ex.after)}`;
       main.innerHTML=`<div class="row between"><p class="eyebrow">${s.source==='lesson'?'ชุดจากบทเรียน':'คิวสุ่มถาวร'}</p>${button('พัก / กลับหน้าหลัก','home')}</div><h1>${word?'ช่วงที่ 1 · พูดคำศัพท์':'ช่วงที่ 2 · พูดประโยค'}</h1><p class="muted small">กิจกรรม ${s.cursor+1}/${s.tasks.length} · ชุดนี้ ${s.ids.length} คำ / ${s.tasks.filter(t=>t.kind==='sentence').length} ประโยค</p><progress class="speaking-progress" max="${s.tasks.length}" value="${s.cursor}" aria-label="ความคืบหน้าฝึกพูด"></progress><section class="panel speaking-card"><p class="${word?'word':'sentence'}" lang="${esc(c.language)}">${text}</p><p>${esc(word?c.meaning:ex.translation)}</p></section><p class="muted small">อัดได้ไม่เกิน ${word?10:20} วินาที · ไม่ตรวจถูกผิด · เปลี่ยนข้อแล้วเสียงจะถูกทิ้ง</p><div id="speaking-controls"></div>`;
       controls();
+      if(newExercise)playSample(t,c);
     }
     function summary(){
       recorder.clear();A.stop();const s=read().speaking.session;
@@ -70,7 +73,7 @@
       }
       const s=read().speaking.session,t=s?.tasks[s.cursor],c=pool().find(c=>c.id===t?.id);if(!t||!c)return;
       if(name==='sentences'){save(d=>d.speaking.session.sentenceStarted=true);exercise();}
-      if(name==='sample'){recorder.pausePlayback();A.play([{text:t.kind==='word'?c.displayWord:c.exercise.sentence,lang:c.language==='en'?'en-US':'ko-KR'}],()=>{},()=>notify('ยังเล่นเสียงตัวอย่างไม่ได้ ตรวจเสียงภาษานี้ในอุปกรณ์'));}
+      if(name==='sample'){recorder.pausePlayback();playSample(t,c);}
       if(name==='record'){A.stop();await recorder.start(t.kind==='word'?10:20);}
       if(name==='stop-record')recorder.stop();
       if(name==='play'){A.stop();await recorder.play();}
