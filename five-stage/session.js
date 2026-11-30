@@ -68,6 +68,7 @@
     // Rollback is available only while the current feedback is open; do not duplicate old histories.
     session.before={};
     session.cursor++; session.phase=session.cursor>=session.tasks.length?'summary':'question'; session.draft='';
+    root.FiveStageSpeaking?.trackLesson(state);
   }
   function invalidate(state, cardId) {
     const session=state.session;

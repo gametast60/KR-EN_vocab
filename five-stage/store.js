@@ -9,6 +9,7 @@
   function validate(data) {
     function safe(value) { if(!value || typeof value!=='object')return;for(const key of Object.keys(value)){if(['__proto__','constructor','prototype'].includes(key))throw Error('ไฟล์มีคีย์ที่ไม่รองรับ');safe(value[key]);} }
     safe(data);
+    if(data && root.FiveStageSpeaking){if(data.speaking===undefined)data.speaking=root.FiveStageSpeaking.defaults();root.FiveStageSpeaking.validate(data.speaking);}
     const aliases=value=>value===undefined||Array.isArray(value)&&value.every(x=>typeof x==='string'&&x.trim());
     for(const row of [...Object.values(data?.edits||{}),...(data?.session?.cards||[])])if(!aliases(row?.wordAcceptedAnswers)||!aliases(row?.wordAlternatives))throw Error('คำตอบทางเลือกต้องเป็นรายการคำที่ตรวจแล้ว');
     if(data && root.GrammarScheduler){if(data.grammar===undefined)data.grammar=root.GrammarScheduler.defaults();root.GrammarScheduler.validate(data.grammar);}
