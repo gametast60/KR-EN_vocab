@@ -1,1166 +1,1286 @@
 {
   "schemaVersion": 1,
   "lessonId": "ko.go.progressive",
-  "revision": 1,
+  "revision": 2,
   "questions": [
     {
-      "id": "ko.go.progressive.q01",
-      "contextId": "ko.go.progressive.context0",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.1",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.1",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังไปโรงเรียน”",
-      "sentence": "지금 저는 학교에 가___ .",
+      "prompt": "เปลี่ยน 먹다 เป็นรูป “กำลังทำ” ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "먹다 → ___",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "먹고 있어요"
       ],
       "choices": [],
-      "explanation": "가- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "먹다 ตัด 다 ต่อ 고 있어요 ได้ 먹고 있어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "학교에 가다",
-          "th": "ไปโรงเรียน"
+          "ko": "먹다",
+          "th": "กิน"
         },
         {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "밥을",
+          "th": "ข้าว"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q02",
-      "contextId": "ko.go.progressive.context1",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.2",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.2",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังมาที่บ้าน”",
-      "sentence": "지금 저는 집에 오___ .",
+      "prompt": "ใช้ 책을 ไว้หน้า แล้วผัน 읽다 เป็นรูปกำลังทำ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 책을 / 읽다",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "책을 읽고 있어요"
       ],
       "choices": [],
-      "explanation": "오- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "읽다 ตัด 다 ต่อ 고 있어요 ได้ 읽고 있어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "집에 오다",
-          "th": "มาที่บ้าน"
+          "ko": "읽다",
+          "th": "อ่าน"
         },
         {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "책을",
+          "th": "หนังสือ"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q03",
-      "contextId": "ko.go.progressive.context2",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.3",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.3",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังดูหนัง”",
-      "sentence": "지금 저는 영화를 보___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปกำลังทำ",
+      "sentence": "한국어를 공부하다고 있어요.",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "한국어를 공부하고 있어요"
       ],
       "choices": [],
-      "explanation": "보- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "공부하다 ตัด 다 ต่อ 고 있어요 ได้ 공부하고 있어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "영화를 보다",
-          "th": "ดูหนัง"
+          "ko": "공부하다",
+          "th": "เรียน"
         },
         {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "한국어를",
+          "th": "ภาษาเกาหลี"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "한국어를 공부하다고 있어요": "공부하다 ตัด 다 ต่อ 고 있어요 ได้ 공부하고 있어요"
+      },
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q04",
-      "contextId": "ko.go.progressive.context3",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.4",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.4",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังกินข้าว”",
-      "sentence": "지금 저는 밥을 먹___ .",
+      "prompt": "เปลี่ยน 보다 เป็นรูป “กำลังทำ” ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "보다 → ___",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "보고 있어요"
       ],
       "choices": [],
-      "explanation": "먹- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "보다 ตัด 다 ต่อ 고 있어요 ได้ 보고 있어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "밥을 먹다",
-          "th": "กินข้าว"
+          "ko": "보다",
+          "th": "ดู"
         },
         {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "영화를",
+          "th": "หนัง"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q05",
-      "contextId": "ko.go.progressive.context4",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.5",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.5",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังอ่านหนังสือ”",
-      "sentence": "지금 저는 책을 읽___ .",
+      "prompt": "ใช้ 물을 ไว้หน้า แล้วผัน 마시다 เป็นรูปกำลังทำ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 물을 / 마시다",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "물을 마시고 있어요"
       ],
       "choices": [],
-      "explanation": "읽- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "마시다 ตัด 다 ต่อ 고 있어요 ได้ 마시고 있어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "책을 읽다",
-          "th": "อ่านหนังสือ"
+          "ko": "마시다",
+          "th": "ดื่ม"
         },
         {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "물을",
+          "th": "น้ำ"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q06",
-      "contextId": "ko.go.progressive.context5",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.6",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.6",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังเขียนจดหมาย”",
-      "sentence": "지금 저는 편지를 쓰___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปกำลังทำ",
+      "sentence": "친구를 기다리다고 있어요.",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "친구를 기다리고 있어요"
       ],
       "choices": [],
-      "explanation": "쓰- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "기다리다 ตัด 다 ต่อ 고 있어요 ได้ 기다리고 있어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "편지를 쓰다",
-          "th": "เขียนจดหมาย"
+          "ko": "기다리다",
+          "th": "รอ"
         },
         {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
+          "ko": "친구를",
           "th": "เพื่อน"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "친구를 기다리다고 있어요": "기다리다 ตัด 다 ต่อ 고 있어요 ได้ 기다리고 있어요"
+      },
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q07",
-      "contextId": "ko.go.progressive.context6",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.7",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.7",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังดื่มน้ำ”",
-      "sentence": "지금 저는 물을 마시___ .",
+      "prompt": "เปลี่ยน 운동하다 เป็นรูป “กำลังทำ” ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "운동하다 → ___",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "운동하고 있어요"
       ],
       "choices": [],
-      "explanation": "마시- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "운동하다 ตัด 다 ต่อ 고 있어요 ได้ 운동하고 있어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "물을 마시다",
-          "th": "ดื่มน้ำ"
+          "ko": "운동하다",
+          "th": "ออกกำลังกาย"
         },
         {
           "ko": "지금",
           "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q08",
-      "contextId": "ko.go.progressive.context7",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.8",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.8",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังเรียนภาษาเกาหลี”",
-      "sentence": "지금 저는 한국어를 배우___ .",
+      "prompt": "ใช้ 지금 ไว้หน้า แล้วผัน 청소하다 เป็นรูปกำลังทำ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 지금 / 청소하다",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "지금 청소하고 있어요"
       ],
       "choices": [],
-      "explanation": "배우- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "청소하다 ตัด 다 ต่อ 고 있어요 ได้ 청소하고 있어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "한국어를 배우다",
-          "th": "เรียนภาษาเกาหลี"
+          "ko": "청소하다",
+          "th": "ทำความสะอาด"
         },
         {
           "ko": "지금",
           "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q09",
-      "contextId": "ko.go.progressive.context8",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.9",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.9",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังพบเพื่อน”",
-      "sentence": "지금 저는 친구를 만나___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปกำลังทำ",
+      "sentence": "빵을 만들다고 있어요.",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "빵을 만들고 있어요"
       ],
       "choices": [],
-      "explanation": "만나- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "만들다 ตัด 다 ต่อ 고 있어요 ได้ 만들고 있어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "친구를 만나다",
-          "th": "พบเพื่อน"
+          "ko": "만들다",
+          "th": "ทำ/สร้าง"
         },
         {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "빵을",
+          "th": "ขนมปัง"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "빵을 만들다고 있어요": "만들다 ตัด 다 ต่อ 고 있어요 ได้ 만들고 있어요"
+      },
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q10",
-      "contextId": "ko.go.progressive.context9",
-      "pool": "checkpoint",
+      "id": "ko.go.progressive.v2.checkpoint.use.10",
+      "contextId": "ko.go.progressive.v2.checkpoint.use.10",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันกำลังรอรถเมล์”",
-      "sentence": "지금 저는 버스를 기다리___ .",
+      "prompt": "เปลี่ยน 자다 เป็นรูป “กำลังทำ” ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "자다 → ___",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "자고 있어요"
       ],
       "choices": [],
-      "explanation": "기다리- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "자다 ตัด 다 ต่อ 고 있어요 ได้ 자고 있어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "버스를 기다리다",
-          "th": "รอรถเมล์"
+          "ko": "자다",
+          "th": "นอน"
         },
         {
           "ko": "지금",
           "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q11",
-      "contextId": "ko.go.progressive.context10",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 과일을 사고 있어요.",
-      "accepted": [
-        "ฉันกำลังซื้อผลไม้"
-      ],
-      "choices": [
-        "ฉันอยากซื้อผลไม้",
-        "ฉันซื้อผลไม้เสร็จแล้ว",
-        "ฉันกำลังซื้อผลไม้"
-      ],
-      "explanation": "사- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "과일을 사다",
-          "th": "ซื้อผลไม้"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q12",
-      "contextId": "ko.go.progressive.context11",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 집에서 쉬고 있어요.",
-      "accepted": [
-        "ฉันกำลังพักที่บ้าน"
-      ],
-      "choices": [
-        "ฉันพักที่บ้านเสร็จแล้ว",
-        "ฉันกำลังพักที่บ้าน",
-        "ฉันอยากพักที่บ้าน"
-      ],
-      "explanation": "쉬- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "집에서 쉬다",
-          "th": "พักที่บ้าน"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q13",
-      "contextId": "ko.go.progressive.context12",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 회사에서 일하고 있어요.",
-      "accepted": [
-        "ฉันกำลังทำงานที่บริษัท"
-      ],
-      "choices": [
-        "ฉันกำลังทำงานที่บริษัท",
-        "ฉันอยากทำงานที่บริษัท",
-        "ฉันทำงานที่บริษัทเสร็จแล้ว"
-      ],
-      "explanation": "일하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "회사에서 일하다",
-          "th": "ทำงานที่บริษัท"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q14",
-      "contextId": "ko.go.progressive.context13",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 도서관에서 공부하고 있어요.",
-      "accepted": [
-        "ฉันกำลังเรียนที่ห้องสมุด"
-      ],
-      "choices": [
-        "ฉันอยากเรียนที่ห้องสมุด",
-        "ฉันเรียนที่ห้องสมุดเสร็จแล้ว",
-        "ฉันกำลังเรียนที่ห้องสมุด"
-      ],
-      "explanation": "공부하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "도서관에서 공부하다",
-          "th": "เรียนที่ห้องสมุด"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q15",
-      "contextId": "ko.go.progressive.context14",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 공원에서 운동하고 있어요.",
-      "accepted": [
-        "ฉันกำลังออกกำลังกายที่สวน"
-      ],
-      "choices": [
-        "ฉันออกกำลังกายที่สวนเสร็จแล้ว",
-        "ฉันกำลังออกกำลังกายที่สวน",
-        "ฉันอยากออกกำลังกายที่สวน"
-      ],
-      "explanation": "운동하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "공원에서 운동하다",
-          "th": "ออกกำลังกายที่สวน"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q16",
-      "contextId": "ko.go.progressive.context15",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 집에서 요리하고 있어요.",
-      "accepted": [
-        "ฉันกำลังทำอาหารที่บ้าน"
-      ],
-      "choices": [
-        "ฉันกำลังทำอาหารที่บ้าน",
-        "ฉันอยากทำอาหารที่บ้าน",
-        "ฉันทำอาหารที่บ้านเสร็จแล้ว"
-      ],
-      "explanation": "요리하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "집에서 요리하다",
-          "th": "ทำอาหารที่บ้าน"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q17",
-      "contextId": "ko.go.progressive.context16",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 친구에게 전화하고 있어요.",
-      "accepted": [
-        "ฉันกำลังโทรหาเพื่อน"
-      ],
-      "choices": [
-        "ฉันอยากโทรหาเพื่อน",
-        "ฉันโทรหาเพื่อนเสร็จแล้ว",
-        "ฉันกำลังโทรหาเพื่อน"
-      ],
-      "explanation": "전화하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "친구에게 전화하다",
-          "th": "โทรหาเพื่อน"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q18",
-      "contextId": "ko.go.progressive.context17",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 방을 청소하고 있어요.",
-      "accepted": [
-        "ฉันกำลังทำความสะอาดห้อง"
-      ],
-      "choices": [
-        "ฉันทำความสะอาดห้องเสร็จแล้ว",
-        "ฉันกำลังทำความสะอาดห้อง",
-        "ฉันอยากทำความสะอาดห้อง"
-      ],
-      "explanation": "청소하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "방을 청소하다",
-          "th": "ทำความสะอาดห้อง"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q19",
-      "contextId": "ko.go.progressive.context18",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 사진을 찍고 있어요.",
-      "accepted": [
-        "ฉันกำลังถ่ายรูป"
-      ],
-      "choices": [
-        "ฉันกำลังถ่ายรูป",
-        "ฉันอยากถ่ายรูป",
-        "ฉันถ่ายรูปเสร็จแล้ว"
-      ],
-      "explanation": "찍- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "사진을 찍다",
-          "th": "ถ่ายรูป"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q20",
-      "contextId": "ko.go.progressive.context19",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 저는 가방을 찾고 있어요.",
-      "accepted": [
-        "ฉันกำลังหากระเป๋า"
-      ],
-      "choices": [
-        "ฉันอยากหากระเป๋า",
-        "ฉันหากระเป๋าเสร็จแล้ว",
-        "ฉันกำลังหากระเป๋า"
-      ],
-      "explanation": "찾- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "가방을 찾다",
-          "th": "หากระเป๋า"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q21",
-      "contextId": "ko.go.progressive.context20",
-      "pool": "review",
+      "id": "ko.go.progressive.v2.review.use.11",
+      "contextId": "ko.go.progressive.v2.review.use.11",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนกำลังล้างมือ”",
-      "sentence": "지금 친구는 손을 씻___ .",
+      "prompt": "ใช้ 천천히 ไว้หน้า แล้วผัน 걷다 เป็นรูปกำลังทำ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 천천히 / 걷다",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "천천히 걷고 있어요"
       ],
       "choices": [],
-      "explanation": "씻- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "걷다 ตัด 다 ต่อ 고 있어요 ได้ 걷고 있어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "손을 씻다",
-          "th": "ล้างมือ"
+          "ko": "걷다",
+          "th": "เดิน"
+        },
+        {
+          "ko": "천천히",
+          "th": "ช้า ๆ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.use.12",
+      "contextId": "ko.go.progressive.v2.review.use.12",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปกำลังทำ",
+      "sentence": "편지를 쓰다고 있어요.",
+      "accepted": [
+        "편지를 쓰고 있어요"
+      ],
+      "choices": [],
+      "explanation": "쓰다 ตัด 다 ต่อ 고 있어요 ได้ 쓰고 있어요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "쓰다",
+          "th": "เขียน"
+        },
+        {
+          "ko": "편지를",
+          "th": "จดหมาย"
+        }
+      ],
+      "knownMistakes": {
+        "편지를 쓰다고 있어요": "쓰다 ตัด 다 ต่อ 고 있어요 ได้ 쓰고 있어요"
+      },
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.use.13",
+      "contextId": "ko.go.progressive.v2.review.use.13",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 전화하다 เป็นรูป “กำลังทำ” ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "전화하다 → ___",
+      "accepted": [
+        "전화하고 있어요"
+      ],
+      "choices": [],
+      "explanation": "전화하다 ตัด 다 ต่อ 고 있어요 ได้ 전화하고 있어요",
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "전화하다",
+          "th": "โทรศัพท์"
         },
         {
           "ko": "지금",
           "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.go.progressive.q22",
-      "contextId": "ko.go.progressive.context21",
-      "pool": "review",
+      "id": "ko.go.progressive.v2.review.use.14",
+      "contextId": "ko.go.progressive.v2.review.use.14",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนกำลังขายผลไม้”",
-      "sentence": "지금 친구는 과일을 팔___ .",
+      "prompt": "ใช้ 지금 ไว้หน้า แล้วผัน 일하다 เป็นรูปกำลังทำ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 지금 / 일하다",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "지금 일하고 있어요"
       ],
       "choices": [],
-      "explanation": "팔- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "일하다 ตัด 다 ต่อ 고 있어요 ได้ 일하고 있어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "과일을 팔다",
-          "th": "ขายผลไม้"
+          "ko": "일하다",
+          "th": "ทำงาน"
         },
         {
           "ko": "지금",
           "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.go.progressive.q23",
-      "contextId": "ko.go.progressive.context22",
-      "pool": "review",
+      "id": "ko.go.progressive.v2.review.use.15",
+      "contextId": "ko.go.progressive.v2.review.use.15",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนกำลังทำอาหาร”",
-      "sentence": "지금 친구는 음식을 만들___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปกำลังทำ",
+      "sentence": "지금 요리하다고 있어요.",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "지금 요리하고 있어요"
       ],
       "choices": [],
-      "explanation": "만들- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "요리하다 ตัด 다 ต่อ 고 있어요 ได้ 요리하고 있어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "음식을 만들다",
+          "ko": "요리하다",
           "th": "ทำอาหาร"
         },
         {
           "ko": "지금",
           "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "지금 요리하다고 있어요": "요리하다 ตัด 다 ต่อ 고 있어요 ได้ 요리하고 있어요"
+      },
+      "pool": "review"
     },
     {
-      "id": "ko.go.progressive.q24",
-      "contextId": "ko.go.progressive.context23",
-      "pool": "review",
+      "id": "ko.go.progressive.v2.review.use.16",
+      "contextId": "ko.go.progressive.v2.review.use.16",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนกำลังยืมหนังสือ”",
-      "sentence": "지금 친구는 책을 빌리___ .",
+      "prompt": "เปลี่ยน 배우다 เป็นรูป “กำลังทำ” ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "배우다 → ___",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "배우고 있어요"
       ],
       "choices": [],
-      "explanation": "빌리- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "배우다 ตัด 다 ต่อ 고 있어요 ได้ 배우고 있어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "책을 빌리다",
-          "th": "ยืมหนังสือ"
+          "ko": "배우다",
+          "th": "เรียนรู้"
         },
         {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "한국어를",
+          "th": "ภาษาเกาหลี"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.go.progressive.q25",
-      "contextId": "ko.go.progressive.context24",
-      "pool": "review",
+      "id": "ko.go.progressive.v2.review.use.17",
+      "contextId": "ko.go.progressive.v2.review.use.17",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนกำลังส่งจดหมาย”",
-      "sentence": "지금 친구는 편지를 보내___ .",
+      "prompt": "ใช้ 지금 ไว้หน้า แล้วผัน 놀다 เป็นรูปกำลังทำ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 지금 / 놀다",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "지금 놀고 있어요"
       ],
       "choices": [],
-      "explanation": "보내- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "놀다 ตัด 다 ต่อ 고 있어요 ได้ 놀고 있어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "편지를 보내다",
-          "th": "ส่งจดหมาย"
+          "ko": "놀다",
+          "th": "เล่น"
         },
         {
           "ko": "지금",
           "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.go.progressive.q26",
-      "contextId": "ko.go.progressive.context25",
-      "pool": "review",
+      "id": "ko.go.progressive.v2.review.use.18",
+      "contextId": "ko.go.progressive.v2.review.use.18",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนกำลังขึ้นรถเมล์”",
-      "sentence": "지금 친구는 버스를 타___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปกำลังทำ",
+      "sentence": "음악을 듣다고 있어요.",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "음악을 듣고 있어요"
       ],
       "choices": [],
-      "explanation": "타- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "듣다 ตัด 다 ต่อ 고 있어요 ได้ 듣고 있어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "버스를 타다",
-          "th": "ขึ้นรถเมล์"
+          "ko": "듣다",
+          "th": "ฟัง"
         },
+        {
+          "ko": "음악을",
+          "th": "เพลง"
+        }
+      ],
+      "knownMistakes": {
+        "음악을 듣다고 있어요": "듣다 ตัด 다 ต่อ 고 있어요 ได้ 듣고 있어요"
+      },
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.checkpoint.understand.19",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.19",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รูปนี้เน้นข้อมูลใด",
+      "sentence": "지금 먹고 있어요.",
+      "accepted": [
+        "กำลังกินตอนนี้"
+      ],
+      "choices": [
+        "กำลังกินตอนนี้",
+        "อยากกิน",
+        "กินเสร็จแล้วแน่นอน"
+      ],
+      "explanation": "고 있어요 เน้นกิจกรรมที่กำลังดำเนิน",
+      "choiceExplanations": {
+        "กำลังกินตอนนี้": "고 있어요 เน้นกิจกรรมที่กำลังดำเนิน",
+        "อยากกิน": "อยากกินใช้ 고 싶어요",
+        "กินเสร็จแล้วแน่นอน": "กำลังทำไม่ยืนยันเสร็จแล้ว"
+      },
+      "objective": "meaning",
+      "glossary": [
         {
           "ko": "지금",
           "th": "ตอนนี้"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "먹다",
+          "th": "กิน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.progressive.q27",
-      "contextId": "ko.go.progressive.context26",
-      "pool": "review",
+      "id": "ko.go.progressive.v2.checkpoint.understand.20",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.20",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกรูปกำลังอ่าน",
+      "sentence": "읽다",
+      "accepted": [
+        "읽고 있어요."
+      ],
+      "choices": [
+        "읽고 있어요.",
+        "읽다고 있어요.",
+        "읽어요고 있어요."
+      ],
+      "explanation": "ราก 읽- ต่อ 고 있어요",
+      "choiceExplanations": {
+        "읽고 있어요.": "ราก 읽- ต่อ 고 있어요",
+        "읽다고 있어요.": "ยังเก็บ 다 ก่อน 고",
+        "읽어요고 있어요.": "ต้องไม่ต่อจากรูปที่มี 요"
+      },
+      "objective": "stem",
+      "glossary": [
+        {
+          "ko": "읽다",
+          "th": "อ่าน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.progressive.v2.checkpoint.understand.21",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.21",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "การเว้นวรรคแบบใดถูก",
+      "sentence": "กำลังดู",
+      "accepted": [
+        "보고 있어요."
+      ],
+      "choices": [
+        "보고 있어요.",
+        "보고있어요.",
+        "보 고있어요."
+      ],
+      "explanation": "고 ติดราก เว้นก่อน 있어요",
+      "choiceExplanations": {
+        "보고 있어요.": "고 ติดราก เว้นก่อน 있어요",
+        "보고있어요.": "ต้องเว้นก่อน 있어요",
+        "보 고있어요.": "ไม่แยก 고 จากราก"
+      },
+      "objective": "spacing",
+      "glossary": [],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.progressive.v2.checkpoint.understand.22",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.22",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ตอบว่ากำลังเรียนโดยใช้ 공부하다",
+      "sentence": "공부하다",
+      "accepted": [
+        "공부하고 있어요."
+      ],
+      "choices": [
+        "공부하고 있어요.",
+        "공부해고 있어요.",
+        "공부고 있어요."
+      ],
+      "explanation": "เก็บราก 공부하- ก่อน 고",
+      "choiceExplanations": {
+        "공부하고 있어요.": "เก็บราก 공부하- ก่อน 고",
+        "공부해고 있어요.": "ไม่ย่อ 하 เป็น 해 ก่อน 고",
+        "공부고 있어요.": "ต้องเก็บ 하 ซึ่งอยู่ในราก"
+      },
+      "objective": "hada",
+      "glossary": [
+        {
+          "ko": "공부하다",
+          "th": "เรียน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.progressive.v2.checkpoint.understand.23",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.23",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "อยู่บ้านกับกำลังเรียน ต่างกันอย่างไร",
+      "sentence": "집에 있어요. / 공부하고 있어요.",
+      "accepted": [
+        "ประโยคแรกบอกตำแหน่ง หลังบอกกิจกรรมกำลังดำเนิน"
+      ],
+      "choices": [
+        "ประโยคแรกบอกตำแหน่ง หลังบอกกิจกรรมกำลังดำเนิน",
+        "ทั้งสองบอกตำแหน่งเท่านั้น",
+        "ทั้งสองบอกความอยาก"
+      ],
+      "explanation": "있어요 เดี่ยวคู่สถานที่ต่างจาก 고 있어요",
+      "choiceExplanations": {
+        "ประโยคแรกบอกตำแหน่ง หลังบอกกิจกรรมกำลังดำเนิน": "있어요 เดี่ยวคู่สถานที่ต่างจาก 고 있어요",
+        "ทั้งสองบอกตำแหน่งเท่านั้น": "ประโยคหลังบอกกิจกรรมเรียน",
+        "ทั้งสองบอกความอยาก": "ไม่มี 싶어요"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "공부하다",
+          "th": "เรียน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.progressive.v2.checkpoint.understand.24",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.24",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคใดกำลังดื่มน้ำ",
+      "sentence": "물을 = น้ำ / 마시다 = ดื่ม",
+      "accepted": [
+        "물을 마시고 있어요."
+      ],
+      "choices": [
+        "물을 마시고 있어요.",
+        "물을 마시고 싶어요.",
+        "물을 마셨어요."
+      ],
+      "explanation": "고 있어요 บอกกำลังดื่ม",
+      "choiceExplanations": {
+        "물을 마시고 있어요.": "고 있어요 บอกกำลังดื่ม",
+        "물을 마시고 싶어요.": "고 싶어요 คืออยากดื่ม",
+        "물을 마셨어요.": "마셨어요 เล่าอดีต"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "물",
+          "th": "น้ำ"
+        },
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.progressive.v2.checkpoint.understand.25",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.25",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "จะสรุปว่ารอเพื่อนเสร็จแล้วได้ไหม",
+      "sentence": "친구를 기다리고 있어요.",
+      "accepted": [
+        "ไม่ได้ กำลังรออยู่"
+      ],
+      "choices": [
+        "ไม่ได้ กำลังรออยู่",
+        "ได้ รอเสร็จแน่นอน",
+        "ได้ และเพื่อนกลับบ้านแล้ว"
+      ],
+      "explanation": "รูปนี้บอกกิจกรรมที่ยังดำเนิน",
+      "choiceExplanations": {
+        "ไม่ได้ กำลังรออยู่": "รูปนี้บอกกิจกรรมที่ยังดำเนิน",
+        "ได้ รอเสร็จแน่นอน": "ไม่ได้บอกการเสร็จ",
+        "ได้ และเพื่อนกลับบ้านแล้ว": "ไม่มีข้อมูลว่าเพื่อนกลับบ้าน"
+      },
+      "objective": "inference",
+      "glossary": [
+        {
+          "ko": "친구",
+          "th": "เพื่อน"
+        },
+        {
+          "ko": "기다리다",
+          "th": "รอ"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.progressive.v2.checkpoint.understand.26",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.26",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "สถานที่เรียนควรใช้รูปใด",
+      "sentence": "집에서 공부하고 있어요.",
+      "accepted": [
+        "에서 เพราะบ้านเป็นสถานที่ทำกิจกรรม"
+      ],
+      "choices": [
+        "에서 เพราะบ้านเป็นสถานที่ทำกิจกรรม",
+        "에 เสมอเพราะท้ายมี 있어요",
+        "을 เพราะบ้านเป็นสิ่งที่เรียน"
+      ],
+      "explanation": "ต้องดูทั้งกลุ่ม 공부하고 있어요",
+      "choiceExplanations": {
+        "에서 เพราะบ้านเป็นสถานที่ทำกิจกรรม": "ต้องดูทั้งกลุ่ม 공부하고 있어요",
+        "에 เสมอเพราะท้ายมี 있어요": "있어요 ในกลุ่มนี้ไม่ใช่กริยาบอกตำแหน่งเดี่ยว ๆ",
+        "을 เพราะบ้านเป็นสิ่งที่เรียน": "집 เป็นสถานที่ ไม่ใช่กรรมการเรียน"
+      },
+      "objective": "location",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "공부하다",
+          "th": "เรียน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.progressive.v2.checkpoint.understand.27",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.27",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ราก 만들- ต่อ 고 อย่างไร",
+      "sentence": "만들다",
+      "accepted": [
+        "만들고 있어요."
+      ],
+      "choices": [
+        "만들고 있어요.",
+        "만드고 있어요.",
+        "만들을고 있어요."
+      ],
+      "explanation": "เก็บ ㄹ ก่อน 고",
+      "choiceExplanations": {
+        "만들고 있어요.": "เก็บ ㄹ ก่อน 고",
+        "만드고 있어요.": "ลบ ㄹ ผิดในรูปนี้",
+        "만들을고 있어요.": "ไม่เติม 을 ก่อน 고"
+      },
+      "objective": "rieul",
+      "glossary": [
+        {
+          "ko": "만들다",
+          "th": "ทำ/สร้าง"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.progressive.v2.checkpoint.understand.28",
+      "contextId": "ko.go.progressive.v2.checkpoint.understand.28",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกความต่างที่ถูก",
+      "sentence": "자고 있어요. / 자고 싶어요.",
+      "accepted": [
+        "กำลังนอน / อยากนอน"
+      ],
+      "choices": [
+        "กำลังนอน / อยากนอน",
+        "อยากนอน / นอนแล้ว",
+        "นอนแล้วทั้งสอง"
+      ],
+      "explanation": "อ่าน 있어요 เทียบ 싶어요",
+      "choiceExplanations": {
+        "กำลังนอน / อยากนอน": "อ่าน 있어요 เทียบ 싶어요",
+        "อยากนอน / นอนแล้ว": "กลับความหมายและประโยคหลังไม่ใช่อดีต",
+        "นอนแล้วทั้งสอง": "ไม่มีรูปอดีตในทั้งสอง"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "자다",
+          "th": "นอน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.understand.29",
+      "contextId": "ko.go.progressive.v2.review.understand.29",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "กิจกรรมอะไรดำเนินอยู่",
+      "sentence": "천천히 걷고 있어요.",
+      "accepted": [
+        "กำลังเดินช้า ๆ"
+      ],
+      "choices": [
+        "กำลังเดินช้า ๆ",
+        "อยากเดินช้า ๆ",
+        "กำลังวิ่งเร็ว"
+      ],
+      "explanation": "걷다 คือเดิน และ 천천히 คือช้า ๆ",
+      "choiceExplanations": {
+        "กำลังเดินช้า ๆ": "걷다 คือเดิน และ 천천히 คือช้า ๆ",
+        "อยากเดินช้า ๆ": "ไม่มี 싶어요",
+        "กำลังวิ่งเร็ว": "ไม่ได้ใช้กริยาวิ่งและไม่ได้บอกเร็ว"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "천천히",
+          "th": "ช้า ๆ"
+        },
+        {
+          "ko": "걷다",
+          "th": "เดิน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.understand.30",
+      "contextId": "ko.go.progressive.v2.review.understand.30",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกการสร้างจากรากของ 쓰다",
+      "sentence": "쓰다 = เขียน",
+      "accepted": [
+        "쓰고 있어요."
+      ],
+      "choices": [
+        "쓰고 있어요.",
+        "써요고 있어요.",
+        "쓰다고 있어요."
+      ],
+      "explanation": "ก่อน 고 ใช้ราก 쓰- ตรง ๆ",
+      "choiceExplanations": {
+        "쓰고 있어요.": "ก่อน 고 ใช้ราก 쓰- ตรง ๆ",
+        "써요고 있어요.": "ไม่ต่อจากรูปสุภาพ 써요",
+        "쓰다고 있어요.": "ยังเก็บ 다 อยู่"
+      },
+      "objective": "stem",
+      "glossary": [
+        {
+          "ko": "쓰다",
+          "th": "เขียน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.understand.31",
+      "contextId": "ko.go.progressive.v2.review.understand.31",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รูปนี้คือแผนโทรวันพรุ่งนี้ไหม",
+      "sentence": "지금 전화하고 있어요.",
+      "accepted": [
+        "ไม่ เป็นการกำลังโทรตอนนี้"
+      ],
+      "choices": [
+        "ไม่ เป็นการกำลังโทรตอนนี้",
+        "ใช่ เพราะ 하고 แปลว่าจะ",
+        "ใช่ เพราะ 있어요 แปลว่าพรุ่งนี้"
+      ],
+      "explanation": "지금 คือขณะนี้และ 고 있어요 คือกำลัง",
+      "choiceExplanations": {
+        "ไม่ เป็นการกำลังโทรตอนนี้": "지금 คือขณะนี้และ 고 있어요 คือกำลัง",
+        "ใช่ เพราะ 하고 แปลว่าจะ": "하고 ไม่ได้บอกอนาคตด้วยตัวเอง",
+        "ใช่ เพราะ 있어요 แปลว่าพรุ่งนี้": "있어요 ไม่ได้แปลว่าพรุ่งนี้"
+      },
+      "objective": "time",
+      "glossary": [
+        {
+          "ko": "지금",
+          "th": "ตอนนี้"
+        },
+        {
+          "ko": "전화하다",
+          "th": "โทรศัพท์"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.understand.32",
+      "contextId": "ko.go.progressive.v2.review.understand.32",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้บอกกิจกรรมใด",
+      "sentence": "일하고 있어요.",
+      "accepted": [
+        "กำลังทำงาน"
+      ],
+      "choices": [
+        "กำลังทำงาน",
+        "กำลังเรียน",
+        "กำลังพัก"
+      ],
+      "explanation": "일하다 แปลว่าทำงาน",
+      "choiceExplanations": {
+        "กำลังทำงาน": "일하다 แปลว่าทำงาน",
+        "กำลังเรียน": "เรียนใช้ 공부하다",
+        "กำลังพัก": "พักใช้ 쉬다"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "일하다",
+          "th": "ทำงาน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.understand.33",
+      "contextId": "ko.go.progressive.v2.review.understand.33",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำว่า 지금 ต้องมีทุกครั้งไหมเพื่อใช้รูปนี้",
+      "sentence": "요리하고 있어요.",
+      "accepted": [
+        "ไม่จำเป็น ถ้าบริบทชัดเจน"
+      ],
+      "choices": [
+        "ไม่จำเป็น ถ้าบริบทชัดเจน",
+        "จำเป็น ไม่เช่นนั้นผิดเสมอ",
+        "ถ้าไม่มี 지금 จะแปลว่าอยากทำอาหาร"
+      ],
+      "explanation": "고 있어요 เองสื่อการดำเนินกิจกรรมได้",
+      "choiceExplanations": {
+        "ไม่จำเป็น ถ้าบริบทชัดเจน": "고 있어요 เองสื่อการดำเนินกิจกรรมได้",
+        "จำเป็น ไม่เช่นนั้นผิดเสมอ": "ไม่ต้องมีคำบอกเวลาทุกครั้ง",
+        "ถ้าไม่มี 지금 จะแปลว่าอยากทำอาหาร": "ไม่มี 싶어요 จึงไม่เปลี่ยนเป็นความอยาก"
+      },
+      "objective": "time",
+      "glossary": [
+        {
+          "ko": "지금",
+          "th": "ตอนนี้"
+        },
+        {
+          "ko": "요리하다",
+          "th": "ทำอาหาร"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.understand.34",
+      "contextId": "ko.go.progressive.v2.review.understand.34",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ทำไม 배우다 ไม่ต้องเป็น 배워 ก่อน 고",
+      "sentence": "배우고 있어요.",
+      "accepted": [
+        "고 ต่อราก 배우- โดยตรง"
+      ],
+      "choices": [
+        "고 ต่อราก 배우- โดยตรง",
+        "เพราะทุกกริยาไม่เคยผันเลย",
+        "ต้องตัด 우 ทิ้ง"
+      ],
+      "explanation": "รูปเชื่อมนี้ใช้รากตามด้วย 고",
+      "choiceExplanations": {
+        "고 ต่อราก 배우- โดยตรง": "รูปเชื่อมนี้ใช้รากตามด้วย 고",
+        "เพราะทุกกริยาไม่เคยผันเลย": "กริยามีการผันในรูปอื่น แต่ไม่ใช่เหตุผลนี้",
+        "ต้องตัด 우 ทิ้ง": "우 ยังเป็นส่วนราก"
+      },
+      "objective": "stem",
+      "glossary": [
+        {
+          "ko": "배우다",
+          "th": "เรียนรู้"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.understand.35",
+      "contextId": "ko.go.progressive.v2.review.understand.35",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกข้อความที่ถูกเกี่ยวกับ 고 있어요 ในบทนี้",
+      "sentence": "กิจกรรมอ่าน กิน และรอ",
+      "accepted": [
+        "ใช้ฝึกกิจกรรมกำลังดำเนิน"
+      ],
+      "choices": [
+        "ใช้ฝึกกิจกรรมกำลังดำเนิน",
+        "ยืนยันว่าทำเสร็จแล้วทั้งหมด",
+        "แปลว่าอยากทำเสมอ"
+      ],
+      "explanation": "นี่คือขอบเขตที่บทนี้ประเมิน",
+      "choiceExplanations": {
+        "ใช้ฝึกกิจกรรมกำลังดำเนิน": "นี่คือขอบเขตที่บทนี้ประเมิน",
+        "ยืนยันว่าทำเสร็จแล้วทั้งหมด": "ไม่ใช่เครื่องหมายทำเสร็จทั้งหมด",
+        "แปลว่าอยากทำเสมอ": "ความอยากใช้ 고 싶어요"
+      },
+      "objective": "scope",
+      "glossary": [
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.review.understand.36",
+      "contextId": "ko.go.progressive.v2.review.understand.36",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ถ้าฟังเพลงอยู่ตอนนี้ เลือกข้อใด",
+      "sentence": "음악을 = เพลง / 듣다 = ฟัง",
+      "accepted": [
+        "음악을 듣고 있어요."
+      ],
+      "choices": [
+        "음악을 듣고 있어요.",
+        "음악을 듣고 싶어요.",
+        "음악을 들었어요."
+      ],
+      "explanation": "듣- ต่อ 고 있어요 บอกกำลังฟัง",
+      "choiceExplanations": {
+        "음악을 듣고 있어요.": "듣- ต่อ 고 있어요 บอกกำลังฟัง",
+        "음악을 듣고 싶어요.": "고 싶어요 แค่ความอยาก",
+        "음악을 들었어요.": "들었어요 เล่าอดีต ไม่ใช่รูปกำลังที่ถาม"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "음악",
+          "th": "เพลง"
+        },
+        {
+          "ko": "듣다",
+          "th": "ฟัง"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.progressive.v2.guided.use.37",
+      "contextId": "ko.go.progressive.v2.guided.use.37",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนกำลังลงจากรถเมล์”",
-      "sentence": "지금 친구는 버스에서 내리___ .",
+      "prompt": "สร้างรูปกำลังพัก",
+      "sentence": "쉬다 → ___",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "쉬고 있어요"
       ],
       "choices": [],
-      "explanation": "내리- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "쉬- ต่อ 고 있어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "버스에서 내리다",
-          "th": "ลงจากรถเมล์"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "쉬다",
+          "th": "พัก"
         }
-      ]
+      ],
+      "hint": "ตัด 다 ก่อน",
+      "pool": "guided"
     },
     {
-      "id": "ko.go.progressive.q28",
-      "contextId": "ko.go.progressive.context27",
-      "pool": "review",
+      "id": "ko.go.progressive.v2.guided.use.38",
+      "contextId": "ko.go.progressive.v2.guided.use.38",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนกำลังเตรียมการเดินทาง”",
-      "sentence": "지금 친구는 여행을 준비하___ .",
+      "prompt": "เก็บตัวสะกดแล้วสร้างรูปกำลังกิน",
+      "sentence": "먹다 → ___",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "먹고 있어요"
       ],
       "choices": [],
-      "explanation": "준비하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "เก็บ ㄱ ใน 먹-",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "여행을 준비하다",
-          "th": "เตรียมการเดินทาง"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "먹다",
+          "th": "กิน"
         }
-      ]
+      ],
+      "pool": "guided"
     },
     {
-      "id": "ko.go.progressive.q29",
-      "contextId": "ko.go.progressive.context28",
-      "pool": "review",
+      "id": "ko.go.progressive.v2.guided.understand.39",
+      "contextId": "ko.go.progressive.v2.guided.understand.39",
       "skill": "understand",
       "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 친구는 한국어를 연습하고 있어요.",
+      "prompt": "เลือกประโยคที่บอกกำลังทำ ไม่ใช่อยากทำ",
+      "sentence": "운동하다 = ออกกำลังกาย",
       "accepted": [
-        "เพื่อนกำลังฝึกภาษาเกาหลี"
+        "운동하고 있어요."
       ],
       "choices": [
-        "เพื่อนอยากฝึกภาษาเกาหลี",
-        "เพื่อนฝึกภาษาเกาหลีเสร็จแล้ว",
-        "เพื่อนกำลังฝึกภาษาเกาหลี"
+        "운동하고 있어요.",
+        "운동하고 싶어요.",
+        "운동했어요."
       ],
-      "explanation": "연습하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "explanation": "고 있어요 บอกกำลัง",
+      "choiceExplanations": {
+        "운동하고 있어요.": "고 있어요 บอกกำลัง",
+        "운동하고 싶어요.": "고 싶어요 บอกอยาก",
+        "운동했어요.": "했어요 เล่าอดีต"
+      },
+      "objective": "contrast",
       "glossary": [
         {
-          "ko": "한국어를 연습하다",
-          "th": "ฝึกภาษาเกาหลี"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "운동하다",
+          "th": "ออกกำลังกาย"
         }
-      ]
+      ],
+      "pool": "guided"
     },
     {
-      "id": "ko.go.progressive.q30",
-      "contextId": "ko.go.progressive.context29",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 친구는 수영장에서 수영하고 있어요.",
-      "accepted": [
-        "เพื่อนกำลังว่ายน้ำที่สระ"
-      ],
-      "choices": [
-        "เพื่อนว่ายน้ำที่สระเสร็จแล้ว",
-        "เพื่อนกำลังว่ายน้ำที่สระ",
-        "เพื่อนอยากว่ายน้ำที่สระ"
-      ],
-      "explanation": "수영하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "수영장에서 수영하다",
-          "th": "ว่ายน้ำที่สระ"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q31",
-      "contextId": "ko.go.progressive.context30",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 친구는 공원에서 산책하고 있어요.",
-      "accepted": [
-        "เพื่อนกำลังเดินเล่นในสวน"
-      ],
-      "choices": [
-        "เพื่อนกำลังเดินเล่นในสวน",
-        "เพื่อนอยากเดินเล่นในสวน",
-        "เพื่อนเดินเล่นในสวนเสร็จแล้ว"
-      ],
-      "explanation": "산책하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "공원에서 산책하다",
-          "th": "เดินเล่นในสวน"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q32",
-      "contextId": "ko.go.progressive.context31",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 친구는 호텔을 예약하고 있어요.",
-      "accepted": [
-        "เพื่อนกำลังจองโรงแรม"
-      ],
-      "choices": [
-        "เพื่อนอยากจองโรงแรม",
-        "เพื่อนจองโรงแรมเสร็จแล้ว",
-        "เพื่อนกำลังจองโรงแรม"
-      ],
-      "explanation": "예약하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "호텔을 예약하다",
-          "th": "จองโรงแรม"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q33",
-      "contextId": "ko.go.progressive.context32",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 친구는 집에서 출발하고 있어요.",
-      "accepted": [
-        "เพื่อนกำลังออกเดินทางจากบ้าน"
-      ],
-      "choices": [
-        "เพื่อนออกเดินทางจากบ้านเสร็จแล้ว",
-        "เพื่อนกำลังออกเดินทางจากบ้าน",
-        "เพื่อนอยากออกเดินทางจากบ้าน"
-      ],
-      "explanation": "출발하- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "집에서 출발하다",
-          "th": "ออกเดินทางจากบ้าน"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q34",
-      "contextId": "ko.go.progressive.context33",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 친구는 학교에 가고 있어요.",
-      "accepted": [
-        "เพื่อนกำลังไปโรงเรียน"
-      ],
-      "choices": [
-        "เพื่อนกำลังไปโรงเรียน",
-        "เพื่อนอยากไปโรงเรียน",
-        "เพื่อนไปโรงเรียนเสร็จแล้ว"
-      ],
-      "explanation": "가- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "학교에 가다",
-          "th": "ไปโรงเรียน"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q35",
-      "contextId": "ko.go.progressive.context34",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 친구는 집에 오고 있어요.",
-      "accepted": [
-        "เพื่อนกำลังมาที่บ้าน"
-      ],
-      "choices": [
-        "เพื่อนอยากมาที่บ้าน",
-        "เพื่อนมาที่บ้านเสร็จแล้ว",
-        "เพื่อนกำลังมาที่บ้าน"
-      ],
-      "explanation": "오- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "집에 오다",
-          "th": "มาที่บ้าน"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q36",
-      "contextId": "ko.go.progressive.context35",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 친구는 영화를 보고 있어요.",
-      "accepted": [
-        "เพื่อนกำลังดูหนัง"
-      ],
-      "choices": [
-        "เพื่อนดูหนังเสร็จแล้ว",
-        "เพื่อนกำลังดูหนัง",
-        "เพื่อนอยากดูหนัง"
-      ],
-      "explanation": "보- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "영화를 보다",
-          "th": "ดูหนัง"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.progressive.q37",
-      "contextId": "ko.go.progressive.context36",
-      "pool": "guided",
+      "id": "ko.go.progressive.v2.guided.use.40",
+      "contextId": "ko.go.progressive.v2.guided.use.40",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนกำลังกินข้าว”",
-      "sentence": "지금 친구는 밥을 먹___ .",
+      "prompt": "เรียงคำว่าตอนนี้กำลังอ่าน",
+      "sentence": "지금 / 읽고 / 있어요",
       "accepted": [
-        "고 있어요",
-        "고있어요"
+        "지금 읽고 있어요"
       ],
       "choices": [],
-      "explanation": "먹- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
-      "glossary": [
-        {
-          "ko": "밥을 먹다",
-          "th": "กินข้าว"
-        },
-        {
-          "ko": "지금",
-          "th": "ตอนนี้"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        }
-      ]
+      "explanation": "고 ติดรากและ 있어요 แยกคำ",
+      "objective": "sentence",
+      "glossary": [],
+      "wordBank": [
+        "있어요",
+        "지금",
+        "읽고"
+      ],
+      "pool": "guided"
     },
     {
-      "id": "ko.go.progressive.q38",
-      "contextId": "ko.go.progressive.context37",
-      "pool": "guided",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지금 친구는 책을 읽고 있어요.",
+      "id": "ko.go.progressive.v2.guided.use.41",
+      "contextId": "ko.go.progressive.v2.guided.use.41",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้การต่อจากรูปสุภาพให้ถูก",
+      "sentence": "지금 공부해요고 있어요.",
       "accepted": [
-        "เพื่อนกำลังอ่านหนังสือ"
+        "지금 공부하고 있어요"
       ],
-      "choices": [
-        "เพื่อนอยากอ่านหนังสือ",
-        "เพื่อนอ่านหนังสือเสร็จแล้ว",
-        "เพื่อนกำลังอ่านหนังสือ"
-      ],
-      "explanation": "읽- + 고 있어요 บอกว่ากำลังทำกิจกรรมอยู่",
+      "choices": [],
+      "explanation": "เริ่มจาก 공부하- ก่อน 고",
+      "objective": "repair",
       "glossary": [
-        {
-          "ko": "책을 읽다",
-          "th": "อ่านหนังสือ"
-        },
         {
           "ko": "지금",
           "th": "ตอนนี้"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
+          "ko": "공부하다",
+          "th": "เรียน"
         }
-      ]
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.go.progressive.v2.guided.understand.42",
+      "contextId": "ko.go.progressive.v2.guided.understand.42",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รูปนี้บอกสถานที่หรือกิจกรรม",
+      "sentence": "집에 있어요.",
+      "accepted": [
+        "ตำแหน่งที่อยู่"
+      ],
+      "choices": [
+        "ตำแหน่งที่อยู่",
+        "กิจกรรมกำลังเรียน",
+        "ความอยากกลับบ้าน"
+      ],
+      "explanation": "ไม่มี 고 และกริยากิจกรรม จึงบอกตำแหน่ง",
+      "choiceExplanations": {
+        "ตำแหน่งที่อยู่": "ไม่มี 고 และกริยากิจกรรม จึงบอกตำแหน่ง",
+        "กิจกรรมกำลังเรียน": "ไม่มี 공부하다 ในประโยค",
+        "ความอยากกลับบ้าน": "ไม่มีรูปความอยาก"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.go.progressive.v2.guided.use.43",
+      "contextId": "ko.go.progressive.v2.guided.use.43",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียนว่ากำลังรอ โดยไม่เปลี่ยนรากเป็นรูปสุภาพก่อน",
+      "sentence": "기다리다 → ___",
+      "accepted": [
+        "기다리고 있어요"
+      ],
+      "choices": [],
+      "explanation": "기다리- ต่อ 고 있어요",
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "기다리다",
+          "th": "รอ"
+        }
+      ],
+      "hint": "เก็บ 기다리- ทั้งหมด",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.go.progressive.v2.guided.use.44",
+      "contextId": "ko.go.progressive.v2.guided.use.44",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ลองเอง: ใช้ 지금 ไว้หน้า แล้วบอกกำลังว่ายน้ำ",
+      "sentence": "지금 / 수영하다",
+      "accepted": [
+        "지금 수영하고 있어요"
+      ],
+      "choices": [],
+      "explanation": "수영하- ต่อ 고 있어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "지금",
+          "th": "ตอนนี้"
+        },
+        {
+          "ko": "수영하다",
+          "th": "ว่ายน้ำ"
+        }
+      ],
+      "pool": "guided"
     }
   ]
 }

@@ -1,6 +1,6 @@
 // Advisory pedagogical checks; schema/build checks remain authoritative.
 const fs=require('node:fs'),path=require('node:path');
-const dir=path.resolve(__dirname,'../grammar'),manifest=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json')));
+const dir=path.resolve(__dirname,'../grammar');
 let warnings=0;
 for(const file of fs.readdirSync(path.join(dir,'lessons')).filter(f=>f.endsWith('.json'))){
   const l=JSON.parse(fs.readFileSync(path.join(dir,'lessons',file))),bank=JSON.parse(fs.readFileSync(path.join(dir,'questions',file))).questions;
@@ -11,6 +11,6 @@ for(const file of fs.readdirSync(path.join(dir,'lessons')).filter(f=>f.endsWith(
   const repeated=guided.filter(g=>exam.some(q=>q.prompt===g.prompt&&q.sentence===g.sentence));
   if(repeated.length)notes.push(repeated.length+' guided prompts identical to assessment');
   if(bank.some(q=>q.type==='choice'&&!q.choiceExplanations))notes.push('some distractors lack explanations');
-  warnings+=notes.length;console.log(l.id+': '+(notes.join('; ')||'pilot structural checks passed'));
+  warnings+=notes.length;console.log(l.id+': '+(notes.join('; ')||'course structural checks passed'));
 }
 console.log(`${warnings} advisory signals; language and ambiguity still require human review.`);

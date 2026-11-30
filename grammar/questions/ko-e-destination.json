@@ -1,1147 +1,1260 @@
 {
   "schemaVersion": 1,
   "lessonId": "ko.e.destination",
-  "revision": 1,
+  "revision": 2,
   "questions": [
     {
-      "id": "ko.e.destination.q01",
-      "contextId": "ko.e.destination.context0",
-      "pool": "checkpoint",
+      "id": "ko.e.destination.v2.checkpoint.use.1",
+      "contextId": "ko.e.destination.v2.checkpoint.use.1",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปบ้าน”",
-      "sentence": "오늘 집___ 가요.",
+      "prompt": "เติมคำช่วยให้บอกจุดหมาย: ไปโรงเรียน",
+      "sentence": "학교___ 가요.",
       "accepted": [
         "에"
       ],
       "choices": [],
-      "explanation": "집에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "집",
-          "th": "บ้าน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q02",
-      "contextId": "ko.e.destination.context1",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปโรงเรียน”",
-      "sentence": "오늘 학교___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "학교에 เป็นจุดหมายของ 가요 (ไป)",
+      "explanation": "학교 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "destination",
       "glossary": [
         {
           "ko": "학교",
           "th": "โรงเรียน"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
+          "ko": "가요",
           "th": "ไป"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.destination.q03",
-      "contextId": "ko.e.destination.context2",
-      "pool": "checkpoint",
+      "id": "ko.e.destination.v2.checkpoint.use.2",
+      "contextId": "ko.e.destination.v2.checkpoint.use.2",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปห้องสมุด”",
-      "sentence": "오늘 도서관___ 가요.",
+      "prompt": "เขียน “มาหาฉันที่บ้าน” โดยใช้คำที่ให้และ 에",
+      "sentence": "คำที่ให้: 집 / 와요",
       "accepted": [
-        "에"
+        "집에 와요"
       ],
       "choices": [],
-      "explanation": "도서관에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "도서관",
-          "th": "ห้องสมุด"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q04",
-      "contextId": "ko.e.destination.context3",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปร้านอาหาร”",
-      "sentence": "오늘 식당___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "식당에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "식당",
-          "th": "ร้านอาหาร"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q05",
-      "contextId": "ko.e.destination.context4",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปร้านกาแฟ”",
-      "sentence": "오늘 카페___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "카페에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "카페",
-          "th": "ร้านกาแฟ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q06",
-      "contextId": "ko.e.destination.context5",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปบริษัท”",
-      "sentence": "오늘 회사___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "회사에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "회사",
-          "th": "บริษัท"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q07",
-      "contextId": "ko.e.destination.context6",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปสวนสาธารณะ”",
-      "sentence": "오늘 공원___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "공원에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "공원",
-          "th": "สวนสาธารณะ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q08",
-      "contextId": "ko.e.destination.context7",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปห้อง”",
-      "sentence": "오늘 방___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "방에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "방",
-          "th": "ห้อง"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q09",
-      "contextId": "ko.e.destination.context8",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปห้องเรียน”",
-      "sentence": "오늘 교실___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "교실에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "교실",
-          "th": "ห้องเรียน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q10",
-      "contextId": "ko.e.destination.context9",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไปสำนักงาน”",
-      "sentence": "오늘 사무실___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "사무실에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "사무실",
-          "th": "สำนักงาน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q11",
-      "contextId": "ko.e.destination.context10",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 호텔에 가요.",
-      "accepted": [
-        "วันนี้ไปโรงแรม"
-      ],
-      "choices": [
-        "วันนี้อยู่ที่โรงแรม",
-        "วันนี้ทำงานที่โรงแรม",
-        "วันนี้ไปโรงแรม"
-      ],
-      "explanation": "호텔에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "호텔",
-          "th": "โรงแรม"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q12",
-      "contextId": "ko.e.destination.context11",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 은행에 가요.",
-      "accepted": [
-        "วันนี้ไปธนาคาร"
-      ],
-      "choices": [
-        "วันนี้ทำงานที่ธนาคาร",
-        "วันนี้ไปธนาคาร",
-        "วันนี้อยู่ที่ธนาคาร"
-      ],
-      "explanation": "은행에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "은행",
-          "th": "ธนาคาร"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q13",
-      "contextId": "ko.e.destination.context12",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 병원에 가요.",
-      "accepted": [
-        "วันนี้ไปโรงพยาบาล"
-      ],
-      "choices": [
-        "วันนี้ไปโรงพยาบาล",
-        "วันนี้อยู่ที่โรงพยาบาล",
-        "วันนี้ทำงานที่โรงพยาบาล"
-      ],
-      "explanation": "병원에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "병원",
-          "th": "โรงพยาบาล"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q14",
-      "contextId": "ko.e.destination.context13",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 가게에 가요.",
-      "accepted": [
-        "วันนี้ไปร้านค้า"
-      ],
-      "choices": [
-        "วันนี้อยู่ที่ร้านค้า",
-        "วันนี้ทำงานที่ร้านค้า",
-        "วันนี้ไปร้านค้า"
-      ],
-      "explanation": "가게에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "가게",
-          "th": "ร้านค้า"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q15",
-      "contextId": "ko.e.destination.context14",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 시장에 가요.",
-      "accepted": [
-        "วันนี้ไปตลาด"
-      ],
-      "choices": [
-        "วันนี้ทำงานที่ตลาด",
-        "วันนี้ไปตลาด",
-        "วันนี้อยู่ที่ตลาด"
-      ],
-      "explanation": "시장에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "시장",
-          "th": "ตลาด"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q16",
-      "contextId": "ko.e.destination.context15",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 공항에 가요.",
-      "accepted": [
-        "วันนี้ไปสนามบิน"
-      ],
-      "choices": [
-        "วันนี้ไปสนามบิน",
-        "วันนี้อยู่ที่สนามบิน",
-        "วันนี้ทำงานที่สนามบิน"
-      ],
-      "explanation": "공항에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "공항",
-          "th": "สนามบิน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q17",
-      "contextId": "ko.e.destination.context16",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 역에 가요.",
-      "accepted": [
-        "วันนี้ไปสถานี"
-      ],
-      "choices": [
-        "วันนี้อยู่ที่สถานี",
-        "วันนี้ทำงานที่สถานี",
-        "วันนี้ไปสถานี"
-      ],
-      "explanation": "역에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "역",
-          "th": "สถานี"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q18",
-      "contextId": "ko.e.destination.context17",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 서점에 가요.",
-      "accepted": [
-        "วันนี้ไปร้านหนังสือ"
-      ],
-      "choices": [
-        "วันนี้ทำงานที่ร้านหนังสือ",
-        "วันนี้ไปร้านหนังสือ",
-        "วันนี้อยู่ที่ร้านหนังสือ"
-      ],
-      "explanation": "서점에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "서점",
-          "th": "ร้านหนังสือ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q19",
-      "contextId": "ko.e.destination.context18",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 박물관에 가요.",
-      "accepted": [
-        "วันนี้ไปพิพิธภัณฑ์"
-      ],
-      "choices": [
-        "วันนี้ไปพิพิธภัณฑ์",
-        "วันนี้อยู่ที่พิพิธภัณฑ์",
-        "วันนี้ทำงานที่พิพิธภัณฑ์"
-      ],
-      "explanation": "박물관에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "박물관",
-          "th": "พิพิธภัณฑ์"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q20",
-      "contextId": "ko.e.destination.context19",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 학교 앞에 가요.",
-      "accepted": [
-        "วันนี้ไปหน้าโรงเรียน"
-      ],
-      "choices": [
-        "วันนี้อยู่ที่หน้าโรงเรียน",
-        "วันนี้ทำงานที่หน้าโรงเรียน",
-        "วันนี้ไปหน้าโรงเรียน"
-      ],
-      "explanation": "학교 앞에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "학교 앞",
-          "th": "หน้าโรงเรียน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q21",
-      "contextId": "ko.e.destination.context20",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไปบ้าน”",
-      "sentence": "주말에 집___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "집에 เป็นจุดหมายของ 가요 (ไป)",
+      "explanation": "집 เป็นจุดหมายใช้ 에 และ 와요 หมายถึงมา",
+      "objective": "sentence",
       "glossary": [
         {
           "ko": "집",
           "th": "บ้าน"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
+          "ko": "와요",
+          "th": "มา"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.destination.q22",
-      "contextId": "ko.e.destination.context21",
-      "pool": "review",
+      "id": "ko.e.destination.v2.checkpoint.use.3",
+      "contextId": "ko.e.destination.v2.checkpoint.use.3",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไปโรงเรียน”",
-      "sentence": "주말에 학교___ 가요.",
+      "prompt": "แก้ตำแหน่งคำช่วยแล้วพิมพ์ทั้งประโยค: ไปตลาด",
+      "sentence": "에시장 가요.",
       "accepted": [
-        "에"
+        "시장에 가요"
       ],
       "choices": [],
-      "explanation": "학교에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "학교",
-          "th": "โรงเรียน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q23",
-      "contextId": "ko.e.destination.context22",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไปห้องสมุด”",
-      "sentence": "주말에 도서관___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "도서관에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "도서관",
-          "th": "ห้องสมุด"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q24",
-      "contextId": "ko.e.destination.context23",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไปร้านอาหาร”",
-      "sentence": "주말에 식당___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "식당에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "식당",
-          "th": "ร้านอาหาร"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q25",
-      "contextId": "ko.e.destination.context24",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไปร้านกาแฟ”",
-      "sentence": "주말에 카페___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "카페에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "카페",
-          "th": "ร้านกาแฟ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q26",
-      "contextId": "ko.e.destination.context25",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไปบริษัท”",
-      "sentence": "주말에 회사___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "회사에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "회사",
-          "th": "บริษัท"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q27",
-      "contextId": "ko.e.destination.context26",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไปสวนสาธารณะ”",
-      "sentence": "주말에 공원___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "공원에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "공원",
-          "th": "สวนสาธารณะ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q28",
-      "contextId": "ko.e.destination.context27",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไปห้อง”",
-      "sentence": "주말에 방___ 가요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "방에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "방",
-          "th": "ห้อง"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q29",
-      "contextId": "ko.e.destination.context28",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 교실에 가요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไปห้องเรียน"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์อยู่ที่ห้องเรียน",
-        "ช่วงสุดสัปดาห์ทำงานที่ห้องเรียน",
-        "ช่วงสุดสัปดาห์ไปห้องเรียน"
-      ],
-      "explanation": "교실에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "교실",
-          "th": "ห้องเรียน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q30",
-      "contextId": "ko.e.destination.context29",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 사무실에 가요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไปสำนักงาน"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ทำงานที่สำนักงาน",
-        "ช่วงสุดสัปดาห์ไปสำนักงาน",
-        "ช่วงสุดสัปดาห์อยู่ที่สำนักงาน"
-      ],
-      "explanation": "사무실에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "사무실",
-          "th": "สำนักงาน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q31",
-      "contextId": "ko.e.destination.context30",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 호텔에 가요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไปโรงแรม"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ไปโรงแรม",
-        "ช่วงสุดสัปดาห์อยู่ที่โรงแรม",
-        "ช่วงสุดสัปดาห์ทำงานที่โรงแรม"
-      ],
-      "explanation": "호텔에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "호텔",
-          "th": "โรงแรม"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q32",
-      "contextId": "ko.e.destination.context31",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 은행에 가요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไปธนาคาร"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์อยู่ที่ธนาคาร",
-        "ช่วงสุดสัปดาห์ทำงานที่ธนาคาร",
-        "ช่วงสุดสัปดาห์ไปธนาคาร"
-      ],
-      "explanation": "은행에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "은행",
-          "th": "ธนาคาร"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q33",
-      "contextId": "ko.e.destination.context32",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 병원에 가요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไปโรงพยาบาล"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ทำงานที่โรงพยาบาล",
-        "ช่วงสุดสัปดาห์ไปโรงพยาบาล",
-        "ช่วงสุดสัปดาห์อยู่ที่โรงพยาบาล"
-      ],
-      "explanation": "병원에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "병원",
-          "th": "โรงพยาบาล"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q34",
-      "contextId": "ko.e.destination.context33",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 가게에 가요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไปร้านค้า"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ไปร้านค้า",
-        "ช่วงสุดสัปดาห์อยู่ที่ร้านค้า",
-        "ช่วงสุดสัปดาห์ทำงานที่ร้านค้า"
-      ],
-      "explanation": "가게에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "가게",
-          "th": "ร้านค้า"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q35",
-      "contextId": "ko.e.destination.context34",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 시장에 가요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไปตลาด"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์อยู่ที่ตลาด",
-        "ช่วงสุดสัปดาห์ทำงานที่ตลาด",
-        "ช่วงสุดสัปดาห์ไปตลาด"
-      ],
-      "explanation": "시장에 เป็นจุดหมายของ 가요 (ไป)",
+      "explanation": "시장 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "repair",
       "glossary": [
         {
           "ko": "시장",
           "th": "ตลาด"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
+          "ko": "가요",
           "th": "ไป"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.destination.q36",
-      "contextId": "ko.e.destination.context35",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 공항에 가요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไปสนามบิน"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ทำงานที่สนามบิน",
-        "ช่วงสุดสัปดาห์ไปสนามบิน",
-        "ช่วงสุดสัปดาห์อยู่ที่สนามบิน"
-      ],
-      "explanation": "공항에 เป็นจุดหมายของ 가요 (ไป)",
-      "glossary": [
-        {
-          "ko": "공항",
-          "th": "สนามบิน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
-          "th": "ไป"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.destination.q37",
-      "contextId": "ko.e.destination.context36",
-      "pool": "guided",
+      "id": "ko.e.destination.v2.checkpoint.use.4",
+      "contextId": "ko.e.destination.v2.checkpoint.use.4",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไปสถานี”",
-      "sentence": "주말에 역___ 가요.",
+      "prompt": "เติมคำช่วยให้บอกจุดหมาย: ไปโรงพยาบาล",
+      "sentence": "병원___ 가요.",
       "accepted": [
         "에"
       ],
       "choices": [],
-      "explanation": "역에 เป็นจุดหมายของ 가요 (ไป)",
+      "explanation": "병원 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "destination",
+      "glossary": [
+        {
+          "ko": "병원",
+          "th": "โรงพยาบาล"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.use.5",
+      "contextId": "ko.e.destination.v2.checkpoint.use.5",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “มาหาฉันที่บริษัท” โดยใช้คำที่ให้และ 에",
+      "sentence": "คำที่ให้: 회사 / 와요",
+      "accepted": [
+        "회사에 와요"
+      ],
+      "choices": [],
+      "explanation": "회사 เป็นจุดหมายใช้ 에 และ 와요 หมายถึงมา",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "회사",
+          "th": "บริษัท"
+        },
+        {
+          "ko": "와요",
+          "th": "มา"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.use.6",
+      "contextId": "ko.e.destination.v2.checkpoint.use.6",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยแล้วพิมพ์ทั้งประโยค: ไปสวน",
+      "sentence": "에공원 가요.",
+      "accepted": [
+        "공원에 가요"
+      ],
+      "choices": [],
+      "explanation": "공원 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "공원",
+          "th": "สวน"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.use.7",
+      "contextId": "ko.e.destination.v2.checkpoint.use.7",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยให้บอกจุดหมาย: มาหาฉันที่ห้องสมุด",
+      "sentence": "도서관___ 와요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "도서관 เป็นจุดหมายใช้ 에 และ 와요 หมายถึงมา",
+      "objective": "destination",
+      "glossary": [
+        {
+          "ko": "도서관",
+          "th": "ห้องสมุด"
+        },
+        {
+          "ko": "와요",
+          "th": "มา"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.use.8",
+      "contextId": "ko.e.destination.v2.checkpoint.use.8",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “ไปธนาคาร” โดยใช้คำที่ให้และ 에",
+      "sentence": "คำที่ให้: 은행 / 가요",
+      "accepted": [
+        "은행에 가요"
+      ],
+      "choices": [],
+      "explanation": "은행 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "은행",
+          "th": "ธนาคาร"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.use.9",
+      "contextId": "ko.e.destination.v2.checkpoint.use.9",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยแล้วพิมพ์ทั้งประโยค: ไปร้านกาแฟ",
+      "sentence": "에카페 가요.",
+      "accepted": [
+        "카페에 가요"
+      ],
+      "choices": [],
+      "explanation": "카페 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "카페",
+          "th": "ร้านกาแฟ"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.use.10",
+      "contextId": "ko.e.destination.v2.checkpoint.use.10",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยให้บอกจุดหมาย: มาหาฉันที่ห้องเรียน",
+      "sentence": "교실___ 와요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "교실 เป็นจุดหมายใช้ 에 และ 와요 หมายถึงมา",
+      "objective": "destination",
+      "glossary": [
+        {
+          "ko": "교실",
+          "th": "ห้องเรียน"
+        },
+        {
+          "ko": "와요",
+          "th": "มา"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.review.use.11",
+      "contextId": "ko.e.destination.v2.review.use.11",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “ไปร้านอาหาร” โดยใช้คำที่ให้และ 에",
+      "sentence": "คำที่ให้: 식당 / 가요",
+      "accepted": [
+        "식당에 가요"
+      ],
+      "choices": [],
+      "explanation": "식당 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "식당",
+          "th": "ร้านอาหาร"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.use.12",
+      "contextId": "ko.e.destination.v2.review.use.12",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยแล้วพิมพ์ทั้งประโยค: มาหาฉันที่สำนักงาน",
+      "sentence": "에사무실 와요.",
+      "accepted": [
+        "사무실에 와요"
+      ],
+      "choices": [],
+      "explanation": "사무실 เป็นจุดหมายใช้ 에 และ 와요 หมายถึงมา",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "사무실",
+          "th": "สำนักงาน"
+        },
+        {
+          "ko": "와요",
+          "th": "มา"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.use.13",
+      "contextId": "ko.e.destination.v2.review.use.13",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยให้บอกจุดหมาย: ไปสถานี",
+      "sentence": "역___ 가요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "역 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "destination",
       "glossary": [
         {
           "ko": "역",
           "th": "สถานี"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        },
-        {
-          "ko": "가다",
+          "ko": "가요",
           "th": "ไป"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.e.destination.q38",
-      "contextId": "ko.e.destination.context37",
-      "pool": "guided",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 서점에 가요.",
+      "id": "ko.e.destination.v2.review.use.14",
+      "contextId": "ko.e.destination.v2.review.use.14",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “มาหาฉันที่โรงแรม” โดยใช้คำที่ให้และ 에",
+      "sentence": "คำที่ให้: 호텔 / 와요",
       "accepted": [
-        "ช่วงสุดสัปดาห์ไปร้านหนังสือ"
+        "호텔에 와요"
       ],
-      "choices": [
-        "ช่วงสุดสัปดาห์อยู่ที่ร้านหนังสือ",
-        "ช่วงสุดสัปดาห์ทำงานที่ร้านหนังสือ",
-        "ช่วงสุดสัปดาห์ไปร้านหนังสือ"
-      ],
-      "explanation": "서점에 เป็นจุดหมายของ 가요 (ไป)",
+      "choices": [],
+      "explanation": "호텔 เป็นจุดหมายใช้ 에 และ 와요 หมายถึงมา",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "서점",
-          "th": "ร้านหนังสือ"
+          "ko": "호텔",
+          "th": "โรงแรม"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "와요",
+          "th": "มา"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.use.15",
+      "contextId": "ko.e.destination.v2.review.use.15",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยแล้วพิมพ์ทั้งประโยค: ไปร้านค้า",
+      "sentence": "에가게 가요.",
+      "accepted": [
+        "가게에 가요"
+      ],
+      "choices": [],
+      "explanation": "가게 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "가게",
+          "th": "ร้านค้า"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.use.16",
+      "contextId": "ko.e.destination.v2.review.use.16",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยให้บอกจุดหมาย: ไปโซล",
+      "sentence": "서울___ 가요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "서울 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "destination",
+      "glossary": [
+        {
+          "ko": "서울",
+          "th": "โซล"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.use.17",
+      "contextId": "ko.e.destination.v2.review.use.17",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “มาหาฉันที่โรงเรียน” โดยใช้คำที่ให้และ 에",
+      "sentence": "คำที่ให้: 학교 / 와요",
+      "accepted": [
+        "학교에 와요"
+      ],
+      "choices": [],
+      "explanation": "학교 เป็นจุดหมายใช้ 에 และ 와요 หมายถึงมา",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "와요",
+          "th": "มา"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.use.18",
+      "contextId": "ko.e.destination.v2.review.use.18",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยแล้วพิมพ์ทั้งประโยค: ไปบ้าน",
+      "sentence": "에집 가요.",
+      "accepted": [
+        "집에 가요"
+      ],
+      "choices": [],
+      "explanation": "집 เป็นจุดหมายใช้ 에 และ 가요 หมายถึงไป",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.19",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.19",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้บอกอะไร",
+      "sentence": "학교에 가요.",
+      "accepted": [
+        "ไปโรงเรียน"
+      ],
+      "choices": [
+        "ไปโรงเรียน",
+        "อยู่โรงเรียน",
+        "เรียนที่โรงเรียน"
+      ],
+      "explanation": "에 가요 บอกจุดหมายการไป",
+      "choiceExplanations": {
+        "ไปโรงเรียน": "에 가요 บอกจุดหมายการไป",
+        "อยู่โรงเรียน": "ไม่มี 있어요",
+        "เรียนที่โรงเรียน": "ไม่มี 공부해요"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
         },
         {
           "ko": "가다",
           "th": "ไป"
         }
-      ]
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.20",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.20",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ฉันอยู่คาเฟ่ เพื่อนบอกว่าจะมาหาฉัน เลือกรูป “มา”",
+      "sentence": "카페 = คาเฟ่",
+      "accepted": [
+        "카페에 와요."
+      ],
+      "choices": [
+        "카페에 와요.",
+        "카페에 가요.",
+        "카페에 있어요."
+      ],
+      "explanation": "와요 สื่อมาหาจุดอ้างอิง",
+      "choiceExplanations": {
+        "카페에 와요.": "와요 สื่อมาหาจุดอ้างอิง",
+        "카페에 가요.": "가요 สื่อไป ไม่ตรงคำว่า “มา” ที่กำหนด",
+        "카페에 있어요.": "있어요 บอกอยู่ ไม่ได้สื่อการมา"
+      },
+      "objective": "direction",
+      "glossary": [
+        {
+          "ko": "카페",
+          "th": "คาเฟ่/ร้านกาแฟ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.21",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.21",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำไหนบอกว่าประโยคนี้เป็นการไป",
+      "sentence": "시장에 가요.",
+      "accepted": [
+        "가요"
+      ],
+      "choices": [
+        "가요",
+        "시장 อย่างเดียว",
+        "에 อย่างเดียว"
+      ],
+      "explanation": "กริยา 가요 บอกไป",
+      "choiceExplanations": {
+        "가요": "กริยา 가요 บอกไป",
+        "시장 อย่างเดียว": "시장 ระบุชื่อตลาด",
+        "에 อย่างเดียว": "에 มีหลายหน้าที่ ต้องอ่านกริยาด้วย"
+      },
+      "objective": "verb",
+      "glossary": [
+        {
+          "ko": "시장",
+          "th": "ตลาด"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.22",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.22",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดเขียนจุดหมายกับคำช่วยถูก",
+      "sentence": "병원 + 에",
+      "accepted": [
+        "병원에"
+      ],
+      "choices": [
+        "병원에",
+        "에병원",
+        "병원 에"
+      ],
+      "explanation": "คำช่วยติดหลังชื่อสถานที่",
+      "choiceExplanations": {
+        "병원에": "คำช่วยติดหลังชื่อสถานที่",
+        "에병원": "คำช่วยไม่อยู่หน้าคำนาม",
+        "병원 에": "ไม่เว้นวรรคก่อนคำช่วย"
+      },
+      "objective": "spacing",
+      "glossary": [
+        {
+          "ko": "병원",
+          "th": "โรงพยาบาล"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.23",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.23",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ไปบ้าน กับอยู่บ้าน ต่างตรงไหน",
+      "sentence": "집에 가요. / 집에 있어요.",
+      "accepted": [
+        "กริยาบอกการไปเทียบกับตำแหน่งที่อยู่"
+      ],
+      "choices": [
+        "กริยาบอกการไปเทียบกับตำแหน่งที่อยู่",
+        "집 เปลี่ยนความหมายเป็นบริษัท",
+        "에 แปลว่าต้นทางเสมอ"
+      ],
+      "explanation": "가요 คือไป และ 있어요 คืออยู่",
+      "choiceExplanations": {
+        "กริยาบอกการไปเทียบกับตำแหน่งที่อยู่": "가요 คือไป และ 있어요 คืออยู่",
+        "집 เปลี่ยนความหมายเป็นบริษัท": "집 ยังแปลว่าบ้านทั้งคู่",
+        "에 แปลว่าต้นทางเสมอ": "ในสองประโยคนี้ไม่ใช่ต้นทาง"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.24",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.24",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกคำตอบที่บอกจุดหมายการไป",
+      "sentence": "어디에 가요? / 은행 = ธนาคาร",
+      "accepted": [
+        "은행에 가요."
+      ],
+      "choices": [
+        "은행에 가요.",
+        "은행에 있어요.",
+        "은행에서 일해요."
+      ],
+      "explanation": "ตอบว่าไปธนาคาร",
+      "choiceExplanations": {
+        "은행에 가요.": "ตอบว่าไปธนาคาร",
+        "은행에 있어요.": "บอกอยู่ ไม่ตรงคำถามการไป",
+        "은행에서 일해요.": "บอกทำงานที่ธนาคาร ไม่ใช่จุดหมาย"
+      },
+      "objective": "question",
+      "glossary": [
+        {
+          "ko": "은행",
+          "th": "ธนาคาร"
+        },
+        {
+          "ko": "어디",
+          "th": "ที่ไหน"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.25",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.25",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ถ้าไปห้องสมุด ต้องเลือกคำช่วยใดตามบท",
+      "sentence": "도서관___ 가요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [
+        "에",
+        "에서",
+        "을"
+      ],
+      "explanation": "에 ชี้จุดหมายในโครงที่กำหนด",
+      "choiceExplanations": {
+        "에": "에 ชี้จุดหมายในโครงที่กำหนด",
+        "에서": "에서 กับการเคลื่อนที่อาจชี้ต้นทาง ไม่ตรงจุดหมายที่ถาม",
+        "을": "을 เป็นคำช่วยกรรม ไม่ใช่รูปที่กำหนด"
+      },
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "도서관",
+          "th": "ห้องสมุด"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.26",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.26",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำถามนี้ถามข้อมูลใด",
+      "sentence": "어디에 가요?",
+      "accepted": [
+        "จุดหมายที่จะไป"
+      ],
+      "choices": [
+        "จุดหมายที่จะไป",
+        "ชื่อคนที่ไปด้วย",
+        "สิ่งที่กิน"
+      ],
+      "explanation": "어디에 คู่ 가요 ถามไปที่ไหน",
+      "choiceExplanations": {
+        "จุดหมายที่จะไป": "어디에 คู่ 가요 ถามไปที่ไหน",
+        "ชื่อคนที่ไปด้วย": "ไม่มีคำถามว่าไปกับใคร",
+        "สิ่งที่กิน": "ไม่มีกริยากินในประโยค"
+      },
+      "objective": "question",
+      "glossary": [
+        {
+          "ko": "어디",
+          "th": "ที่ไหน"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.27",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.27",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "อ่าน 에 กับ 가요 แล้วสรุปได้อะไร",
+      "sentence": "회사에 가요.",
+      "accepted": [
+        "บริษัทเป็นจุดหมาย"
+      ],
+      "choices": [
+        "บริษัทเป็นจุดหมาย",
+        "ถึงบริษัทและนั่งทำงานแล้วแน่นอน",
+        "บริษัทเป็นสิ่งที่กิน"
+      ],
+      "explanation": "โครงนี้ระบุจุดหมายการไป",
+      "choiceExplanations": {
+        "บริษัทเป็นจุดหมาย": "โครงนี้ระบุจุดหมายการไป",
+        "ถึงบริษัทและนั่งทำงานแล้วแน่นอน": "ไม่ได้ยืนยันว่าถึงหรือเริ่มงานแล้ว",
+        "บริษัทเป็นสิ่งที่กิน": "회사 ไม่ใช่กรรมของการกินในประโยคนี้"
+      },
+      "objective": "inference",
+      "glossary": [
+        {
+          "ko": "회사",
+          "th": "บริษัท"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.checkpoint.understand.28",
+      "contextId": "ko.e.destination.v2.checkpoint.understand.28",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "สถานที่มีตัวสะกดต้องเปลี่ยน 에 ไหม",
+      "sentence": "집에 / 학교에",
+      "accepted": [
+        "ไม่ต้อง ทั้งคู่ใช้ 에"
+      ],
+      "choices": [
+        "ไม่ต้อง ทั้งคู่ใช้ 에",
+        "ต้องใช้ 을 หลัง 집",
+        "ต้องเติม 에 สองครั้งหลัง 학교"
+      ],
+      "explanation": "에 ใช้รูปเดิมกับสถานที่ทั้งสอง",
+      "choiceExplanations": {
+        "ไม่ต้อง ทั้งคู่ใช้ 에": "에 ใช้รูปเดิมกับสถานที่ทั้งสอง",
+        "ต้องใช้ 을 หลัง 집": "을 ไม่ใช่คำช่วยจุดหมายที่ฝึก",
+        "ต้องเติม 에 สองครั้งหลัง 학교": "ไม่เติมคำช่วยซ้ำ"
+      },
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.destination.v2.review.understand.29",
+      "contextId": "ko.e.destination.v2.review.understand.29",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกประโยคว่าไปสวน",
+      "sentence": "공원 = สวน",
+      "accepted": [
+        "공원에 가요."
+      ],
+      "choices": [
+        "공원에 가요.",
+        "공원에 와요.",
+        "공원에 없어요."
+      ],
+      "explanation": "가요 คือไปตามโจทย์",
+      "choiceExplanations": {
+        "공원에 가요.": "가요 คือไปตามโจทย์",
+        "공원에 와요.": "와요 คือมา ซึ่งต่างมุมมองที่ระบุ",
+        "공원에 없어요.": "없어요 บอกไม่อยู่"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "공원",
+          "th": "สวน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.understand.30",
+      "contextId": "ko.e.destination.v2.review.understand.30",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "จากประโยคนี้รู้ว่าอยู่ที่สถานีแล้วแน่หรือไม่",
+      "sentence": "역에 가요.",
+      "accepted": [
+        "ไม่แน่ รู้ว่าไปสถานี"
+      ],
+      "choices": [
+        "ไม่แน่ รู้ว่าไปสถานี",
+        "แน่ เพราะมี 에",
+        "แน่ เพราะ 가요 แปลว่าอยู่"
+      ],
+      "explanation": "ประโยคบอกการไป ไม่ยืนยันถึงแล้ว",
+      "choiceExplanations": {
+        "ไม่แน่ รู้ว่าไปสถานี": "ประโยคบอกการไป ไม่ยืนยันถึงแล้ว",
+        "แน่ เพราะมี 에": "에 ไม่ได้ยืนยันว่าอยู่แล้ว",
+        "แน่ เพราะ 가요 แปลว่าอยู่": "가요 แปลว่าไป ไม่ใช่อยู่"
+      },
+      "objective": "inference",
+      "glossary": [
+        {
+          "ko": "역",
+          "th": "สถานี"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.understand.31",
+      "contextId": "ko.e.destination.v2.review.understand.31",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ฉันรออยู่สำนักงาน บอกอีกคนให้พูดรูป “มา” ใช้ข้อใด",
+      "sentence": "사무실 = สำนักงาน",
+      "accepted": [
+        "사무실에 와요."
+      ],
+      "choices": [
+        "사무실에 와요.",
+        "사무실에 없어요.",
+        "사무실에서 공부해요."
+      ],
+      "explanation": "와요 สื่อมาสำนักงาน",
+      "choiceExplanations": {
+        "사무실에 와요.": "와요 สื่อมาสำนักงาน",
+        "사무실에 없어요.": "없어요 บอกไม่อยู่",
+        "사무실에서 공부해요.": "공부해요 บอกกิจกรรมเรียน"
+      },
+      "objective": "direction",
+      "glossary": [
+        {
+          "ko": "사무실",
+          "th": "สำนักงาน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.understand.32",
+      "contextId": "ko.e.destination.v2.review.understand.32",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดชี้ว่าเป็นสถานที่ทำกิจกรรม ต่างจากจุดหมาย",
+      "sentence": "학교에 가요. / 학교에서 공부해요.",
+      "accepted": [
+        "에서 공부해요"
+      ],
+      "choices": [
+        "에서 공부해요",
+        "에 가요",
+        "학교 อย่างเดียว"
+      ],
+      "explanation": "에서 공부해요 บอกเรียนที่นั่น",
+      "choiceExplanations": {
+        "에서 공부해요": "에서 공부해요 บอกเรียนที่นั่น",
+        "에 가요": "에 가요 บอกจุดหมายการไป",
+        "학교 อย่างเดียว": "학교 เป็นสถานที่เดียวกัน แต่หน้าที่ดูจากทั้งประโยค"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        },
+        {
+          "ko": "공부하다",
+          "th": "เรียน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.understand.33",
+      "contextId": "ko.e.destination.v2.review.understand.33",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "จะแก้คำช่วยที่อยู่ผิดตำแหน่งอย่างไร",
+      "sentence": "에식당 가요.",
+      "accepted": [
+        "식당에 가요."
+      ],
+      "choices": [
+        "식당에 가요.",
+        "식당 가요에.",
+        "에 가요식당."
+      ],
+      "explanation": "ย้าย 에 มาติดหลัง 식당",
+      "choiceExplanations": {
+        "식당에 가요.": "ย้าย 에 มาติดหลัง 식당",
+        "식당 가요에.": "เอาคำช่วยไว้หลังกริยาไม่ใช่โครงที่ฝึก",
+        "에 가요식당.": "คำช่วยและกริยาเรียงผิดตำแหน่ง"
+      },
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.understand.34",
+      "contextId": "ko.e.destination.v2.review.understand.34",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "สองรูปนี้ต่างกันอย่างไร",
+      "sentence": "호텔에 가요. / 호텔에 와요.",
+      "accepted": [
+        "ไปโรงแรม / มาโรงแรม"
+      ],
+      "choices": [
+        "ไปโรงแรม / มาโรงแรม",
+        "อยู่โรงแรม / ไม่อยู่โรงแรม",
+        "กิน / ดื่ม"
+      ],
+      "explanation": "ต่างกันที่มุมมองไปและมา",
+      "choiceExplanations": {
+        "ไปโรงแรม / มาโรงแรม": "ต่างกันที่มุมมองไปและมา",
+        "อยู่โรงแรม / ไม่อยู่โรงแรม": "ไม่มี 있어요 / 없어요",
+        "กิน / ดื่ม": "ไม่มีคำกริยากินหรือดื่ม"
+      },
+      "objective": "direction",
+      "glossary": [
+        {
+          "ko": "호텔",
+          "th": "โรงแรม"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        },
+        {
+          "ko": "오다",
+          "th": "มา"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.understand.35",
+      "contextId": "ko.e.destination.v2.review.understand.35",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกการเว้นวรรคตามโครงที่เรียน",
+      "sentence": "서울 = โซล",
+      "accepted": [
+        "서울에 가요."
+      ],
+      "choices": [
+        "서울에 가요.",
+        "서울 에가요.",
+        "에서울 가요."
+      ],
+      "explanation": "에 ติดสถานที่แล้วเว้นก่อนกริยา",
+      "choiceExplanations": {
+        "서울에 가요.": "에 ติดสถานที่แล้วเว้นก่อนกริยา",
+        "서울 에가요.": "แยก 에 จากสถานที่และติดกริยาผิด",
+        "에서울 가요.": "เอาคำช่วยไปก่อนสถานที่"
+      },
+      "objective": "spacing",
+      "glossary": [
+        {
+          "ko": "서울",
+          "th": "โซล"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.review.understand.36",
+      "contextId": "ko.e.destination.v2.review.understand.36",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อมูลใดต้องรู้เพิ่มเพื่อแยก “ไป” กับ “มา”",
+      "sentence": "가요 / 와요",
+      "accepted": [
+        "ทิศทางเทียบกับจุดอ้างอิงในบทสนทนา"
+      ],
+      "choices": [
+        "ทิศทางเทียบกับจุดอ้างอิงในบทสนทนา",
+        "จำนวนพยางค์ของสถานที่",
+        "สถานที่มีตัวสะกดไหม"
+      ],
+      "explanation": "การไปมาขึ้นกับมุมมองที่อ้างถึง",
+      "choiceExplanations": {
+        "ทิศทางเทียบกับจุดอ้างอิงในบทสนทนา": "การไปมาขึ้นกับมุมมองที่อ้างถึง",
+        "จำนวนพยางค์ของสถานที่": "ความยาวชื่อสถานที่ไม่กำหนด 가요 / 와요",
+        "สถานที่มีตัวสะกดไหม": "ตัวสะกดไม่กำหนดไปหรือมา"
+      },
+      "objective": "direction",
+      "glossary": [
+        {
+          "ko": "가다",
+          "th": "ไป"
+        },
+        {
+          "ko": "오다",
+          "th": "มา"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.destination.v2.guided.use.37",
+      "contextId": "ko.e.destination.v2.guided.use.37",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยจุดหมายว่าจะไปบ้าน",
+      "sentence": "집___ 가요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "บ้านเป็นจุดหมายใช้ 집에",
+      "objective": "destination",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "hint": "คำช่วยที่ติดหลังจุดหมายคือ 에",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.destination.v2.guided.use.38",
+      "contextId": "ko.e.destination.v2.guided.use.38",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียนชื่อจุดหมายรวมคำช่วย",
+      "sentence": "도서관 + 에 → ___",
+      "accepted": [
+        "도서관에"
+      ],
+      "choices": [],
+      "explanation": "เขียน 에 ติดชื่อห้องสมุด",
+      "objective": "attach",
+      "glossary": [
+        {
+          "ko": "도서관",
+          "th": "ห้องสมุด"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.destination.v2.guided.understand.39",
+      "contextId": "ko.e.destination.v2.guided.understand.39",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ฉันอยู่โรงเรียน เพื่อนกำลังมาหาฉัน เลือกคำว่า “มา”",
+      "sentence": "학교에 …",
+      "accepted": [
+        "와요."
+      ],
+      "choices": [
+        "와요.",
+        "가요.",
+        "있어요."
+      ],
+      "explanation": "와요 คือมา",
+      "choiceExplanations": {
+        "와요.": "와요 คือมา",
+        "가요.": "가요 คือไป ไม่ตรงมุมมองที่ให้",
+        "있어요.": "있어요 คืออยู่ ไม่ใช่การมา"
+      },
+      "objective": "direction",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.destination.v2.guided.use.40",
+      "contextId": "ko.e.destination.v2.guided.use.40",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เรียงคำให้บอกว่าไปคาเฟ่",
+      "sentence": "카페에 / 가요",
+      "accepted": [
+        "카페에 가요"
+      ],
+      "choices": [],
+      "explanation": "จุดหมายพร้อม 에 มาก่อนกริยา",
+      "objective": "sentence",
+      "glossary": [],
+      "wordBank": [
+        "가요",
+        "카페에"
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.destination.v2.guided.use.41",
+      "contextId": "ko.e.destination.v2.guided.use.41",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ช่องว่างแล้วเขียนทั้งประโยค",
+      "sentence": "공원 에 가요.",
+      "accepted": [
+        "공원에 가요"
+      ],
+      "choices": [],
+      "explanation": "เอา 에 ติดกับ 공원",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "공원",
+          "th": "สวน"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.destination.v2.guided.understand.42",
+      "contextId": "ko.e.destination.v2.guided.understand.42",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคไหนบอกการไป ไม่ใช่แค่อยู่",
+      "sentence": "병원 = โรงพยาบาล",
+      "accepted": [
+        "병원에 가요."
+      ],
+      "choices": [
+        "병원에 가요.",
+        "병원에 있어요.",
+        "병원에 없어요."
+      ],
+      "explanation": "가요 คือไป",
+      "choiceExplanations": {
+        "병원에 가요.": "가요 คือไป",
+        "병원에 있어요.": "있어요 คืออยู่",
+        "병원에 없어요.": "없어요 คือไม่อยู่"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "병원",
+          "th": "โรงพยาบาล"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.destination.v2.guided.use.43",
+      "contextId": "ko.e.destination.v2.guided.use.43",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ฉันอยู่ตลาด ให้เขียน “มาหาฉันที่ตลาด” ใช้คำที่ให้",
+      "sentence": "시장 / 와요",
+      "accepted": [
+        "시장에 와요"
+      ],
+      "choices": [],
+      "explanation": "ตลาดเป็นจุดหมายของการมา",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "시장",
+          "th": "ตลาด"
+        },
+        {
+          "ko": "와요",
+          "th": "มา"
+        }
+      ],
+      "hint": "เติม 에 หลัง 시장",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.destination.v2.guided.use.44",
+      "contextId": "ko.e.destination.v2.guided.use.44",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ลองเอง: เขียนว่าไปบริษัท ใช้คำที่ให้",
+      "sentence": "회사 / 가요",
+      "accepted": [
+        "회사에 가요"
+      ],
+      "choices": [],
+      "explanation": "회사에 가요 บอกบริษัทเป็นจุดหมาย",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "회사",
+          "th": "บริษัท"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "guided"
     }
   ]
 }

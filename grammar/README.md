@@ -1,6 +1,6 @@
 # คลังไวยากรณ์และ SRS
 
-โมดูลนี้ใช้หน้าหลักและการสำรองข้อมูลร่วมกับแอปคำศัพท์ ปัจจุบันมีบทนำร่อง TOPIK I 12 เป้าหมายการเรียนและโจทย์ 456 ข้อ ส่วน TOPIK II เก็บดัชนีต้นฉบับไว้สำหรับจัดทำบทถัดไป ดัชนี PDF 84 + 148 แถวไม่ใช่จำนวนบทที่พร้อมเรียน และไม่ใช่การรับรองความครอบคลุมระดับสอบทั้งหมด
+โมดูลนี้ใช้หน้าหลักและการสำรองข้อมูลร่วมกับแอปคำศัพท์ ปัจจุบันมีบทเรียน TOPIK I 12 เป้าหมายการเรียน หน้าสอน 72 หน้า และโจทย์ 528 ข้อ ส่วน TOPIK II เก็บดัชนีต้นฉบับไว้สำหรับจัดทำบทถัดไป ดัชนี PDF 84 + 148 แถวไม่ใช่จำนวนบทที่พร้อมเรียน และไม่ใช่การรับรองความครอบคลุมระดับสอบทั้งหมด
 
 ## แก้เนื้อหาที่ไหน
 
@@ -88,12 +88,16 @@ node tools/serve.cjs
 
 นำเข้าดัชนี PDF ใหม่ด้วย `tools/import-grammar-pdfs.py <ไฟล์ TOPIK I> <ไฟล์ TOPIK II>` โดยใช้ Python ที่มี pypdf เครื่องมือนี้เก็บต้นฉบับและตรวจเลขรายการครบ แต่ไม่แก้บทเรียนหรือประวัติผู้เรียน ไม่จำเป็นต้องติดตั้ง Python เพื่อเปิดแอป
 
-## Two pilot learning paths (2026-11-30)
+## Complete 12-lesson course (2026-11-30)
 
-Only ko.polite.present and ko.eseo.action use learningPath v1: six reading pages, eight guided exercises, then a ten-question checkpoint. The other ten lessons retain their content. Total remains twelve.
+All twelve lessons use learningPath v1: six reading pages, eight guided exercises, then a ten-question checkpoint. Each bank has 20 checkpoint + 16 review + 8 guided questions. The approved two pilot lessons retain their content. The other ten have new v2 question IDs; old IDs and historical results are never repurposed. Total remains twelve; this release does not add 24 lessons.
 
 Reading position/readSteps/readAt/guidedAt are independent of passedAt and SRS history. Reading is exposure but does not grant a pass. The overview is not exposure. Due reviews have priority and open directly without showing teaching content. Existing passes are retained and marked as previous achievement when new teaching is available.
 
-Each pilot is self-contained within its stated basic scope; prerequisites remain documented but do not block these two checkpoints. Objective coverage is preferred during selection, then unseen/oldest questions. Choice order is shuffled once and persisted in the round snapshot. Hints and word tiles are guided-only. LearningPath.version invalidates reading progress when the teaching sequence changes; lesson fingerprint invalidates in-progress questions. Never reuse old question IDs for different prompts.
+Each lesson provides the foundations or supplied vocabulary/forms needed for its stated scope. Prerequisites remain a recommended sequence rather than blocking checkpoints. Objective coverage is preferred during selection, then unseen/oldest questions. Choice order is shuffled once and persisted in the round snapshot. Hints and word tiles are guided-only. LearningPath.version invalidates reading progress when the teaching sequence changes; lesson fingerprint invalidates in-progress questions. Never reuse old question IDs for different prompts.
 
 Run lint-grammar for advisory quality signals, then manually check language, ambiguity, alternative answers, and transfer beyond memorized examples. Automated checks do not certify linguistic quality.
+
+The home screen recommends resuming an active assessment, a due review, or the most recently studied unfinished lesson before starting a new one. It shows at most three suggested cards and links to the full course. After a pass it recommends the next unpassed lesson in course order, then earlier gaps. Legacy passes remain passes; reading progress for revised teaching is separate. Obsolete guided rounds return to the overview without recording a new exposure.
+
+Content QA covers explicit scope, original Thai explanations/examples, vowel/consonant/ㄹ distinctions, lexical glosses separate from target inflection, constrained sentence answers, each distractor explained, distinct practiced/assessed prompts, and source references per lesson. Validate Korean meaning manually before publishing; passing automated tests is not native-speaker certification.

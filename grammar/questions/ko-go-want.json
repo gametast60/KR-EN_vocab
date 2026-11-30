@@ -1,1014 +1,1238 @@
 {
   "schemaVersion": 1,
   "lessonId": "ko.go.want",
-  "revision": 1,
+  "revision": 2,
   "questions": [
     {
-      "id": "ko.go.want.q01",
-      "contextId": "ko.go.want.context0",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.1",
+      "contextId": "ko.go.want.v2.checkpoint.use.1",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากไปโรงเรียน”",
-      "sentence": "저는 학교에 가___ .",
+      "prompt": "เปลี่ยน 가다 เป็นรูป “อยากทำ” ของตัวเอง ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "가다 → ___",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "가고 싶어요"
       ],
       "choices": [],
-      "explanation": "가- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "가다 ตัด 다 ต่อ 고 싶어요 ได้ 가고 싶어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "학교에 가다",
-          "th": "ไปโรงเรียน"
+          "ko": "가다",
+          "th": "ไป"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "한국에",
+          "th": "เกาหลี: จุดหมาย"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q02",
-      "contextId": "ko.go.want.context1",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.2",
+      "contextId": "ko.go.want.v2.checkpoint.use.2",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากมาที่บ้าน”",
-      "sentence": "저는 집에 오___ .",
+      "prompt": "ใช้ 빵을 ไว้หน้า แล้วผัน 먹다 เป็นรูปความอยากของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 빵을 / 먹다",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "빵을 먹고 싶어요"
       ],
       "choices": [],
-      "explanation": "오- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "먹다 ตัด 다 ต่อ 고 싶어요 ได้ 먹고 싶어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "집에 오다",
-          "th": "มาที่บ้าน"
+          "ko": "먹다",
+          "th": "กิน"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "빵을",
+          "th": "ขนมปัง"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q03",
-      "contextId": "ko.go.want.context2",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.3",
+      "contextId": "ko.go.want.v2.checkpoint.use.3",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากดูหนัง”",
-      "sentence": "저는 영화를 보___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปอยากทำของตัวเอง",
+      "sentence": "한국어를 공부하다고 싶어요.",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "한국어를 공부하고 싶어요"
       ],
       "choices": [],
-      "explanation": "보- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "공부하다 ตัด 다 ต่อ 고 싶어요 ได้ 공부하고 싶어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "영화를 보다",
-          "th": "ดูหนัง"
+          "ko": "공부하다",
+          "th": "เรียน"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "한국어를",
+          "th": "ภาษาเกาหลี"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "한국어를 공부하다고 싶어요": "공부하다 ตัด 다 ต่อ 고 싶어요 ได้ 공부하고 싶어요"
+      },
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q04",
-      "contextId": "ko.go.want.context3",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.4",
+      "contextId": "ko.go.want.v2.checkpoint.use.4",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากกินข้าว”",
-      "sentence": "저는 밥을 먹___ .",
+      "prompt": "เปลี่ยน 읽다 เป็นรูป “อยากทำ” ของตัวเอง ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "읽다 → ___",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "읽고 싶어요"
       ],
       "choices": [],
-      "explanation": "먹- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "읽다 ตัด 다 ต่อ 고 싶어요 ได้ 읽고 싶어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "밥을 먹다",
-          "th": "กินข้าว"
+          "ko": "읽다",
+          "th": "อ่าน"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "책을",
+          "th": "หนังสือ"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q05",
-      "contextId": "ko.go.want.context4",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.5",
+      "contextId": "ko.go.want.v2.checkpoint.use.5",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากอ่านหนังสือ”",
-      "sentence": "저는 책을 읽___ .",
+      "prompt": "ใช้ 차를 ไว้หน้า แล้วผัน 마시다 เป็นรูปความอยากของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 차를 / 마시다",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "차를 마시고 싶어요"
       ],
       "choices": [],
-      "explanation": "읽- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "마시다 ตัด 다 ต่อ 고 싶어요 ได้ 마시고 싶어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "책을 읽다",
-          "th": "อ่านหนังสือ"
+          "ko": "마시다",
+          "th": "ดื่ม"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "차를",
+          "th": "ชา"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q06",
-      "contextId": "ko.go.want.context5",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.6",
+      "contextId": "ko.go.want.v2.checkpoint.use.6",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากเขียนจดหมาย”",
-      "sentence": "저는 편지를 쓰___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปอยากทำของตัวเอง",
+      "sentence": "영화를 보다고 싶어요.",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "영화를 보고 싶어요"
       ],
       "choices": [],
-      "explanation": "쓰- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "보다 ตัด 다 ต่อ 고 싶어요 ได้ 보고 싶어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "편지를 쓰다",
-          "th": "เขียนจดหมาย"
+          "ko": "보다",
+          "th": "ดู"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "영화를",
+          "th": "หนัง"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "영화를 보다고 싶어요": "보다 ตัด 다 ต่อ 고 싶어요 ได้ 보고 싶어요"
+      },
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q07",
-      "contextId": "ko.go.want.context6",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.7",
+      "contextId": "ko.go.want.v2.checkpoint.use.7",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากดื่มน้ำ”",
-      "sentence": "저는 물을 마시___ .",
+      "prompt": "เปลี่ยน 쉬다 เป็นรูป “อยากทำ” ของตัวเอง ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "쉬다 → ___",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "쉬고 싶어요"
       ],
       "choices": [],
-      "explanation": "마시- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "쉬다 ตัด 다 ต่อ 고 싶어요 ได้ 쉬고 싶어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "물을 마시다",
-          "th": "ดื่มน้ำ"
+          "ko": "쉬다",
+          "th": "พัก"
         },
         {
           "ko": "오늘",
           "th": "วันนี้"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q08",
-      "contextId": "ko.go.want.context7",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.8",
+      "contextId": "ko.go.want.v2.checkpoint.use.8",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากเรียนภาษาเกาหลี”",
-      "sentence": "저는 한국어를 배우___ .",
+      "prompt": "ใช้ 빵을 ไว้หน้า แล้วผัน 만들다 เป็นรูปความอยากของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 빵을 / 만들다",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "빵을 만들고 싶어요"
       ],
       "choices": [],
-      "explanation": "배우- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "만들다 ตัด 다 ต่อ 고 싶어요 ได้ 만들고 싶어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "한국어를 배우다",
-          "th": "เรียนภาษาเกาหลี"
+          "ko": "만들다",
+          "th": "ทำ/สร้าง"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "빵을",
+          "th": "ขนมปัง"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q09",
-      "contextId": "ko.go.want.context8",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.9",
+      "contextId": "ko.go.want.v2.checkpoint.use.9",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากพบเพื่อน”",
-      "sentence": "저는 친구를 만나___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปอยากทำของตัวเอง",
+      "sentence": "오늘 운동하다고 싶어요.",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "오늘 운동하고 싶어요"
       ],
       "choices": [],
-      "explanation": "만나- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "운동하다 ตัด 다 ต่อ 고 싶어요 ได้ 운동하고 싶어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "친구를 만나다",
-          "th": "พบเพื่อน"
+          "ko": "운동하다",
+          "th": "ออกกำลังกาย"
         },
         {
           "ko": "오늘",
           "th": "วันนี้"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "오늘 운동하다고 싶어요": "운동하다 ตัด 다 ต่อ 고 싶어요 ได้ 운동하고 싶어요"
+      },
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q10",
-      "contextId": "ko.go.want.context9",
-      "pool": "checkpoint",
+      "id": "ko.go.want.v2.checkpoint.use.10",
+      "contextId": "ko.go.want.v2.checkpoint.use.10",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากรอรถเมล์”",
-      "sentence": "저는 버스를 기다리___ .",
+      "prompt": "เปลี่ยน 사다 เป็นรูป “อยากทำ” ของตัวเอง ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "사다 → ___",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "사고 싶어요"
       ],
       "choices": [],
-      "explanation": "기다리- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "사다 ตัด 다 ต่อ 고 싶어요 ได้ 사고 싶어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "버스를 기다리다",
-          "th": "รอรถเมล์"
+          "ko": "사다",
+          "th": "ซื้อ"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "옷을",
+          "th": "เสื้อผ้า"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.go.want.q11",
-      "contextId": "ko.go.want.context10",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 과일을 사고 싶어요.",
-      "accepted": [
-        "ฉันอยากซื้อผลไม้"
-      ],
-      "choices": [
-        "ฉันกำลังซื้อผลไม้",
-        "ฉันซื้อผลไม้แล้ว",
-        "ฉันอยากซื้อผลไม้"
-      ],
-      "explanation": "사- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "과일을 사다",
-          "th": "ซื้อผลไม้"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q12",
-      "contextId": "ko.go.want.context11",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 방에서 자고 싶어요.",
-      "accepted": [
-        "ฉันอยากนอนในห้อง"
-      ],
-      "choices": [
-        "ฉันนอนในห้องแล้ว",
-        "ฉันอยากนอนในห้อง",
-        "ฉันกำลังนอนในห้อง"
-      ],
-      "explanation": "자- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "방에서 자다",
-          "th": "นอนในห้อง"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q13",
-      "contextId": "ko.go.want.context12",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 집에서 쉬고 싶어요.",
-      "accepted": [
-        "ฉันอยากพักที่บ้าน"
-      ],
-      "choices": [
-        "ฉันอยากพักที่บ้าน",
-        "ฉันกำลังพักที่บ้าน",
-        "ฉันพักที่บ้านแล้ว"
-      ],
-      "explanation": "쉬- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "집에서 쉬다",
-          "th": "พักที่บ้าน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q14",
-      "contextId": "ko.go.want.context13",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 회사에서 일하고 싶어요.",
-      "accepted": [
-        "ฉันอยากทำงานที่บริษัท"
-      ],
-      "choices": [
-        "ฉันกำลังทำงานที่บริษัท",
-        "ฉันทำงานที่บริษัทแล้ว",
-        "ฉันอยากทำงานที่บริษัท"
-      ],
-      "explanation": "일하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "회사에서 일하다",
-          "th": "ทำงานที่บริษัท"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q15",
-      "contextId": "ko.go.want.context14",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 도서관에서 공부하고 싶어요.",
-      "accepted": [
-        "ฉันอยากเรียนที่ห้องสมุด"
-      ],
-      "choices": [
-        "ฉันเรียนที่ห้องสมุดแล้ว",
-        "ฉันอยากเรียนที่ห้องสมุด",
-        "ฉันกำลังเรียนที่ห้องสมุด"
-      ],
-      "explanation": "공부하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "도서관에서 공부하다",
-          "th": "เรียนที่ห้องสมุด"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q16",
-      "contextId": "ko.go.want.context15",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 공원에서 운동하고 싶어요.",
-      "accepted": [
-        "ฉันอยากออกกำลังกายที่สวน"
-      ],
-      "choices": [
-        "ฉันอยากออกกำลังกายที่สวน",
-        "ฉันกำลังออกกำลังกายที่สวน",
-        "ฉันออกกำลังกายที่สวนแล้ว"
-      ],
-      "explanation": "운동하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "공원에서 운동하다",
-          "th": "ออกกำลังกายที่สวน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q17",
-      "contextId": "ko.go.want.context16",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 집에서 요리하고 싶어요.",
-      "accepted": [
-        "ฉันอยากทำอาหารที่บ้าน"
-      ],
-      "choices": [
-        "ฉันกำลังทำอาหารที่บ้าน",
-        "ฉันทำอาหารที่บ้านแล้ว",
-        "ฉันอยากทำอาหารที่บ้าน"
-      ],
-      "explanation": "요리하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "집에서 요리하다",
-          "th": "ทำอาหารที่บ้าน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q18",
-      "contextId": "ko.go.want.context17",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 친구에게 전화하고 싶어요.",
-      "accepted": [
-        "ฉันอยากโทรหาเพื่อน"
-      ],
-      "choices": [
-        "ฉันโทรหาเพื่อนแล้ว",
-        "ฉันอยากโทรหาเพื่อน",
-        "ฉันกำลังโทรหาเพื่อน"
-      ],
-      "explanation": "전화하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "친구에게 전화하다",
-          "th": "โทรหาเพื่อน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q19",
-      "contextId": "ko.go.want.context18",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 방을 청소하고 싶어요.",
-      "accepted": [
-        "ฉันอยากทำความสะอาดห้อง"
-      ],
-      "choices": [
-        "ฉันอยากทำความสะอาดห้อง",
-        "ฉันกำลังทำความสะอาดห้อง",
-        "ฉันทำความสะอาดห้องแล้ว"
-      ],
-      "explanation": "청소하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "방을 청소하다",
-          "th": "ทำความสะอาดห้อง"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q20",
-      "contextId": "ko.go.want.context19",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 사진을 찍고 싶어요.",
-      "accepted": [
-        "ฉันอยากถ่ายรูป"
-      ],
-      "choices": [
-        "ฉันกำลังถ่ายรูป",
-        "ฉันถ่ายรูปแล้ว",
-        "ฉันอยากถ่ายรูป"
-      ],
-      "explanation": "찍- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "사진을 찍다",
-          "th": "ถ่ายรูป"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q21",
-      "contextId": "ko.go.want.context20",
-      "pool": "review",
+      "id": "ko.go.want.v2.review.use.11",
+      "contextId": "ko.go.want.v2.review.use.11",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากสวมเสื้อผ้า”",
-      "sentence": "저는 옷을 입___ .",
+      "prompt": "ใช้ 여기에 ไว้หน้า แล้วผัน 오다 เป็นรูปความอยากของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 여기에 / 오다",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "여기에 오고 싶어요"
       ],
       "choices": [],
-      "explanation": "입- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "오다 ตัด 다 ต่อ 고 싶어요 ได้ 오고 싶어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "옷을 입다",
-          "th": "สวมเสื้อผ้า"
+          "ko": "오다",
+          "th": "มา"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "여기에",
+          "th": "ที่นี่: จุดหมาย"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.go.want.q22",
-      "contextId": "ko.go.want.context21",
-      "pool": "review",
+      "id": "ko.go.want.v2.review.use.12",
+      "contextId": "ko.go.want.v2.review.use.12",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากหากระเป๋า”",
-      "sentence": "저는 가방을 찾___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปอยากทำของตัวเอง",
+      "sentence": "한국어를 배우다고 싶어요.",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "한국어를 배우고 싶어요"
       ],
       "choices": [],
-      "explanation": "찾- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "배우다 ตัด 다 ต่อ 고 싶어요 ได้ 배우고 싶어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "가방을 찾다",
-          "th": "หากระเป๋า"
+          "ko": "배우다",
+          "th": "เรียนรู้"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "한국어를",
+          "th": "ภาษาเกาหลี"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "한국어를 배우다고 싶어요": "배우다 ตัด 다 ต่อ 고 싶어요 ได้ 배우고 싶어요"
+      },
+      "pool": "review"
     },
     {
-      "id": "ko.go.want.q23",
-      "contextId": "ko.go.want.context22",
-      "pool": "review",
+      "id": "ko.go.want.v2.review.use.13",
+      "contextId": "ko.go.want.v2.review.use.13",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากปิดประตู”",
-      "sentence": "저는 문을 닫___ .",
+      "prompt": "เปลี่ยน 자다 เป็นรูป “อยากทำ” ของตัวเอง ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "자다 → ___",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "자고 싶어요"
       ],
       "choices": [],
-      "explanation": "닫- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "자다 ตัด 다 ต่อ 고 싶어요 ได้ 자고 싶어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "문을 닫다",
-          "th": "ปิดประตู"
+          "ko": "자다",
+          "th": "นอน"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "지금",
+          "th": "ตอนนี้"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.go.want.q24",
-      "contextId": "ko.go.want.context23",
-      "pool": "review",
+      "id": "ko.go.want.v2.review.use.14",
+      "contextId": "ko.go.want.v2.review.use.14",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากล้างมือ”",
-      "sentence": "저는 손을 씻___ .",
+      "prompt": "ใช้ 친구를 ไว้หน้า แล้วผัน 만나다 เป็นรูปความอยากของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 친구를 / 만나다",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "친구를 만나고 싶어요"
       ],
       "choices": [],
-      "explanation": "씻- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "만나다 ตัด 다 ต่อ 고 싶어요 ได้ 만나고 싶어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "손을 씻다",
-          "th": "ล้างมือ"
+          "ko": "만나다",
+          "th": "พบ"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "친구를",
+          "th": "เพื่อน"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.go.want.q25",
-      "contextId": "ko.go.want.context24",
-      "pool": "review",
+      "id": "ko.go.want.v2.review.use.15",
+      "contextId": "ko.go.want.v2.review.use.15",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากขายผลไม้”",
-      "sentence": "저는 과일을 팔___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปอยากทำของตัวเอง",
+      "sentence": "내일 여행하다고 싶어요.",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "내일 여행하고 싶어요"
       ],
       "choices": [],
-      "explanation": "팔- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "여행하다 ตัด 다 ต่อ 고 싶어요 ได้ 여행하고 싶어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "과일을 팔다",
-          "th": "ขายผลไม้"
+          "ko": "여행하다",
+          "th": "ท่องเที่ยว"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "내일",
+          "th": "พรุ่งนี้"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "내일 여행하다고 싶어요": "여행하다 ตัด 다 ต่อ 고 싶어요 ได้ 여행하고 싶어요"
+      },
+      "pool": "review"
     },
     {
-      "id": "ko.go.want.q26",
-      "contextId": "ko.go.want.context25",
-      "pool": "review",
+      "id": "ko.go.want.v2.review.use.16",
+      "contextId": "ko.go.want.v2.review.use.16",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากทำอาหาร”",
-      "sentence": "저는 음식을 만들___ .",
+      "prompt": "เปลี่ยน 놀다 เป็นรูป “อยากทำ” ของตัวเอง ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "놀다 → ___",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "놀고 싶어요"
       ],
       "choices": [],
-      "explanation": "만들- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "놀다 ตัด 다 ต่อ 고 싶어요 ได้ 놀고 싶어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "음식을 만들다",
+          "ko": "놀다",
+          "th": "เล่น"
+        },
+        {
+          "ko": "오늘",
+          "th": "วันนี้"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.want.v2.review.use.17",
+      "contextId": "ko.go.want.v2.review.use.17",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 오늘 ไว้หน้า แล้วผัน 요리하다 เป็นรูปความอยากของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 오늘 / 요리하다",
+      "accepted": [
+        "오늘 요리하고 싶어요"
+      ],
+      "choices": [],
+      "explanation": "요리하다 ตัด 다 ต่อ 고 싶어요 ได้ 요리하고 싶어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "요리하다",
           "th": "ทำอาหาร"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "오늘",
+          "th": "วันนี้"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.go.want.q27",
-      "contextId": "ko.go.want.context26",
-      "pool": "review",
+      "id": "ko.go.want.v2.review.use.18",
+      "contextId": "ko.go.want.v2.review.use.18",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากยืมหนังสือ”",
-      "sentence": "저는 책을 빌리___ .",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปอยากทำของตัวเอง",
+      "sentence": "천천히 걷다고 싶어요.",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "천천히 걷고 싶어요"
       ],
       "choices": [],
-      "explanation": "빌리- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "걷다 ตัด 다 ต่อ 고 싶어요 ได้ 걷고 싶어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "책을 빌리다",
-          "th": "ยืมหนังสือ"
+          "ko": "걷다",
+          "th": "เดิน"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "천천히",
+          "th": "ช้า ๆ"
         }
-      ]
+      ],
+      "knownMistakes": {
+        "천천히 걷다고 싶어요": "걷다 ตัด 다 ต่อ 고 싶어요 ได้ 걷고 싶어요"
+      },
+      "pool": "review"
     },
     {
-      "id": "ko.go.want.q28",
-      "contextId": "ko.go.want.context27",
-      "pool": "review",
+      "id": "ko.go.want.v2.checkpoint.understand.19",
+      "contextId": "ko.go.want.v2.checkpoint.understand.19",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้บอกอะไรของผู้พูด",
+      "sentence": "가고 싶어요.",
+      "accepted": [
+        "อยากไป"
+      ],
+      "choices": [
+        "อยากไป",
+        "ไปแล้ว",
+        "กำลังไปแน่นอน"
+      ],
+      "explanation": "고 싶어요 บอกความอยาก",
+      "choiceExplanations": {
+        "อยากไป": "고 싶어요 บอกความอยาก",
+        "ไปแล้ว": "ไม่ได้เล่าอดีต",
+        "กำลังไปแน่นอน": "ความอยากไม่ยืนยันว่ากำลังทำ"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.checkpoint.understand.20",
+      "contextId": "ko.go.want.v2.checkpoint.understand.20",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ต้องเริ่มจากส่วนใดเพื่อสร้าง 먹고 싶어요",
+      "sentence": "먹다",
+      "accepted": [
+        "ราก 먹-"
+      ],
+      "choices": [
+        "ราก 먹-",
+        "รูป 먹어요 ทั้งคำ",
+        "เฉพาะ 다"
+      ],
+      "explanation": "ตัด 다 แล้วใช้ 먹-",
+      "choiceExplanations": {
+        "ราก 먹-": "ตัด 다 แล้วใช้ 먹-",
+        "รูป 먹어요 ทั้งคำ": "ไม่ต่อ 고 หลังรูปที่มี 요",
+        "เฉพาะ 다": "다 เป็นส่วนที่ตัดออก"
+      },
+      "objective": "stem",
+      "glossary": [
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.checkpoint.understand.21",
+      "contextId": "ko.go.want.v2.checkpoint.understand.21",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดเว้นวรรคถูก",
+      "sentence": "อยากอ่าน",
+      "accepted": [
+        "읽고 싶어요."
+      ],
+      "choices": [
+        "읽고 싶어요.",
+        "읽고싶어요.",
+        "읽 고싶어요."
+      ],
+      "explanation": "고 ติดราก แต่เว้นก่อน 싶어요",
+      "choiceExplanations": {
+        "읽고 싶어요.": "고 ติดราก แต่เว้นก่อน 싶어요",
+        "읽고싶어요.": "ต้องเว้นก่อน 싶어요",
+        "읽 고싶어요.": "ไม่แยก 고 ออกจากราก"
+      },
+      "objective": "spacing",
+      "glossary": [],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.checkpoint.understand.22",
+      "contextId": "ko.go.want.v2.checkpoint.understand.22",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ตอบความอยากเรียนของตัวเอง",
+      "sentence": "공부하다",
+      "accepted": [
+        "공부하고 싶어요."
+      ],
+      "choices": [
+        "공부하고 싶어요.",
+        "공부해요고 싶어요.",
+        "공부고 싶어요."
+      ],
+      "explanation": "ราก 공부하- ต่อ 고 싶어요",
+      "choiceExplanations": {
+        "공부하고 싶어요.": "ราก 공부하- ต่อ 고 싶어요",
+        "공부해요고 싶어요.": "ไม่ใช้รูปสุภาพก่อน 고",
+        "공부고 싶어요.": "ตัด 하 ทิ้งจากราก"
+      },
+      "objective": "hada",
+      "glossary": [
+        {
+          "ko": "공부하다",
+          "th": "เรียน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.checkpoint.understand.23",
+      "contextId": "ko.go.want.v2.checkpoint.understand.23",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รู้หรือยังว่าผู้พูดกำลังกินจริง",
+      "sentence": "빵을 먹고 싶어요.",
+      "accepted": [
+        "ยัง บอกว่าอยากกินขนมปัง"
+      ],
+      "choices": [
+        "ยัง บอกว่าอยากกินขนมปัง",
+        "รู้ว่ากำลังกินแน่นอน",
+        "รู้ว่ากินเสร็จแล้ว"
+      ],
+      "explanation": "ความอยากต่างจากการลงมือทำ",
+      "choiceExplanations": {
+        "ยัง บอกว่าอยากกินขนมปัง": "ความอยากต่างจากการลงมือทำ",
+        "รู้ว่ากำลังกินแน่นอน": "ไม่ได้ใช้รูปกำลังทำ",
+        "รู้ว่ากินเสร็จแล้ว": "ไม่มีรูปอดีตหรือการเสร็จ"
+      },
+      "objective": "inference",
+      "glossary": [
+        {
+          "ko": "빵",
+          "th": "ขนมปัง"
+        },
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.checkpoint.understand.24",
+      "contextId": "ko.go.want.v2.checkpoint.understand.24",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำถามนี้ถามอะไร",
+      "sentence": "뭐 하고 싶어요?",
+      "accepted": [
+        "อยากทำอะไร"
+      ],
+      "choices": [
+        "อยากทำอะไร",
+        "ทำอะไรไปแล้ว",
+        "อยู่ที่ไหน"
+      ],
+      "explanation": "뭐 ถามอะไร และ 고 싶어요 ถามความอยาก",
+      "choiceExplanations": {
+        "อยากทำอะไร": "뭐 ถามอะไร และ 고 싶어요 ถามความอยาก",
+        "ทำอะไรไปแล้ว": "ไม่มีอดีต 했어요",
+        "อยู่ที่ไหน": "ไม่มี 어디 ที่ถามสถานที่"
+      },
+      "objective": "question",
+      "glossary": [
+        {
+          "ko": "뭐",
+          "th": "อะไร"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.checkpoint.understand.25",
+      "contextId": "ko.go.want.v2.checkpoint.understand.25",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกตอบว่าอยากพัก",
+      "sentence": "쉬다 = พัก",
+      "accepted": [
+        "쉬고 싶어요."
+      ],
+      "choices": [
+        "쉬고 싶어요.",
+        "쉬고 있어요.",
+        "쉬었어요."
+      ],
+      "explanation": "고 싶어요 สื่ออยากพัก",
+      "choiceExplanations": {
+        "쉬고 싶어요.": "고 싶어요 สื่ออยากพัก",
+        "쉬고 있어요.": "고 있어요 คือกำลังพัก",
+        "쉬었어요.": "었어요 เป็นอดีต"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "쉬다",
+          "th": "พัก"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.checkpoint.understand.26",
+      "contextId": "ko.go.want.v2.checkpoint.understand.26",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ความหมายกรรมในประโยคนี้คืออะไร",
+      "sentence": "차를 마시고 싶어요.",
+      "accepted": [
+        "ชาเป็นสิ่งที่อยากดื่ม"
+      ],
+      "choices": [
+        "ชาเป็นสิ่งที่อยากดื่ม",
+        "ชาเป็นสถานที่ที่จะไป",
+        "ชาเป็นคนอยากดื่ม"
+      ],
+      "explanation": "차를 เป็นกรรมของ 마시다",
+      "choiceExplanations": {
+        "ชาเป็นสิ่งที่อยากดื่ม": "차를 เป็นกรรมของ 마시다",
+        "ชาเป็นสถานที่ที่จะไป": "를 ไม่ชี้สถานที่ในประโยคนี้",
+        "ชาเป็นคนอยากดื่ม": "ประธานละไว้คือผู้พูดตามบริบท ไม่ใช่ชา"
+      },
+      "objective": "role",
+      "glossary": [
+        {
+          "ko": "차",
+          "th": "ชา"
+        },
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.checkpoint.understand.27",
+      "contextId": "ko.go.want.v2.checkpoint.understand.27",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "고 เปลี่ยนตามตัวสะกดหรือไม่ในรูปนี้",
+      "sentence": "가고 싶어요 / 먹고 싶어요",
+      "accepted": [
+        "ไม่เปลี่ยน ใช้ 고 หลังรากทั้งสอง"
+      ],
+      "choices": [
+        "ไม่เปลี่ยน ใช้ 고 หลังรากทั้งสอง",
+        "ต้องเปลี่ยน 먹고 เป็น 먹으고",
+        "ต้องเติม 아 หลัง 가 เสมอ"
+      ],
+      "explanation": "รูป 고 ใช้เหมือนกันในโครงนี้",
+      "choiceExplanations": {
+        "ไม่เปลี่ยน ใช้ 고 หลังรากทั้งสอง": "รูป 고 ใช้เหมือนกันในโครงนี้",
+        "ต้องเปลี่ยน 먹고 เป็น 먹으고": "ไม่มี 으 ก่อน 고",
+        "ต้องเติม 아 หลัง 가 เสมอ": "ไม่ผัน 아/어 ก่อน 고"
+      },
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.checkpoint.understand.28",
+      "contextId": "ko.go.want.v2.checkpoint.understand.28",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคใดตรงความอยากซื้อเสื้อผ้า",
+      "sentence": "옷을 = เสื้อผ้า / 사다 = ซื้อ",
+      "accepted": [
+        "옷을 사고 싶어요."
+      ],
+      "choices": [
+        "옷을 사고 싶어요.",
+        "옷을 사고 있어요.",
+        "옷을 샀어요."
+      ],
+      "explanation": "사고 싶어요 คืออยากซื้อ",
+      "choiceExplanations": {
+        "옷을 사고 싶어요.": "사고 싶어요 คืออยากซื้อ",
+        "옷을 사고 있어요.": "사고 있어요 บอกกำลังซื้อ",
+        "옷을 샀어요.": "샀어요 คือซื้อแล้วในอดีต"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "옷",
+          "th": "เสื้อผ้า"
+        },
+        {
+          "ko": "사다",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.go.want.v2.review.understand.29",
+      "contextId": "ko.go.want.v2.review.understand.29",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ความอยากมาที่นี่พูดอย่างไร",
+      "sentence": "오다 = มา",
+      "accepted": [
+        "오고 싶어요."
+      ],
+      "choices": [
+        "오고 싶어요.",
+        "오다고 싶어요.",
+        "와요고 싶어요."
+      ],
+      "explanation": "ตัด 다 เหลือ 오- ต่อ 고 싶어요",
+      "choiceExplanations": {
+        "오고 싶어요.": "ตัด 다 เหลือ 오- ต่อ 고 싶어요",
+        "오다고 싶어요.": "ยังเก็บ 다 อยู่",
+        "와요고 싶어요.": "ไม่ใช้ 와요 ต่อ 고"
+      },
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "오다",
+          "th": "มา"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.want.v2.review.understand.30",
+      "contextId": "ko.go.want.v2.review.understand.30",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ทำไม 배우다 เป็น 배우고 싶어요",
+      "sentence": "배우다 = เรียนรู้",
+      "accepted": [
+        "ตัด 다 แล้วต่อ 고 โดยไม่ย่อเป็น 배워 ก่อน"
+      ],
+      "choices": [
+        "ตัด 다 แล้วต่อ 고 โดยไม่ย่อเป็น 배워 ก่อน",
+        "ต้องย่อ 우 เป็น 워 ก่อน 고 ทุกครั้ง",
+        "ตัด 우 ทิ้งก่อน"
+      ],
+      "explanation": "เก็บราก 배우- ก่อน 고",
+      "choiceExplanations": {
+        "ตัด 다 แล้วต่อ 고 โดยไม่ย่อเป็น 배워 ก่อน": "เก็บราก 배우- ก่อน 고",
+        "ต้องย่อ 우 เป็น 워 ก่อน 고 ทุกครั้ง": "การย่อ 아/어 ไม่ใช้ก่อน 고",
+        "ตัด 우 ทิ้งก่อน": "우 ยังเป็นส่วนของราก"
+      },
+      "objective": "stem",
+      "glossary": [
+        {
+          "ko": "배우다",
+          "th": "เรียนรู้"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.want.v2.review.understand.31",
+      "contextId": "ko.go.want.v2.review.understand.31",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "อ่านสองประโยคแล้วความหมายต่างกันอย่างไร",
+      "sentence": "자고 싶어요. / 자고 있어요.",
+      "accepted": [
+        "อยากนอน / กำลังนอน"
+      ],
+      "choices": [
+        "อยากนอน / กำลังนอน",
+        "กำลังนอนทั้งสอง",
+        "นอนแล้วทั้งสอง"
+      ],
+      "explanation": "싶어요 กับ 있어요 ทำให้ความหมายต่าง",
+      "choiceExplanations": {
+        "อยากนอน / กำลังนอน": "싶어요 กับ 있어요 ทำให้ความหมายต่าง",
+        "กำลังนอนทั้งสอง": "ประโยคแรกไม่ได้ยืนยันว่าหลับอยู่",
+        "นอนแล้วทั้งสอง": "ทั้งคู่ไม่ใช่รูปอดีตที่ถาม"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "자다",
+          "th": "นอน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.want.v2.review.understand.32",
+      "contextId": "ko.go.want.v2.review.understand.32",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดตรงอยากพบเพื่อน",
+      "sentence": "친구를 = เพื่อน / 만나다 = พบ",
+      "accepted": [
+        "친구를 만나고 싶어요."
+      ],
+      "choices": [
+        "친구를 만나고 싶어요.",
+        "친구를 기다리고 싶어요.",
+        "친구를 만났어요."
+      ],
+      "explanation": "만나고 싶어요 คืออยากพบ",
+      "choiceExplanations": {
+        "친구를 만나고 싶어요.": "만나고 싶어요 คืออยากพบ",
+        "친구를 기다리고 싶어요.": "기다리다 คือรอ เปลี่ยนกิจกรรม",
+        "친구를 만났어요.": "만났어요 เล่าอดีต ไม่ใช่ความอยาก"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "친구",
+          "th": "เพื่อน"
+        },
+        {
+          "ko": "만나다",
+          "th": "พบ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.want.v2.review.understand.33",
+      "contextId": "ko.go.want.v2.review.understand.33",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รูปนี้รับรองว่าจองทริปแล้วไหม",
+      "sentence": "여행하고 싶어요.",
+      "accepted": [
+        "ไม่ บอกเพียงความอยากเที่ยว"
+      ],
+      "choices": [
+        "ไม่ บอกเพียงความอยากเที่ยว",
+        "รับรองว่าจองแล้ว",
+        "รับรองว่ากลับจากเที่ยวแล้ว"
+      ],
+      "explanation": "ความอยากไม่ใช่หลักฐานการจอง",
+      "choiceExplanations": {
+        "ไม่ บอกเพียงความอยากเที่ยว": "ความอยากไม่ใช่หลักฐานการจอง",
+        "รับรองว่าจองแล้ว": "ไม่มีข้อมูลการจอง",
+        "รับรองว่ากลับจากเที่ยวแล้ว": "ไม่มีข้อมูลว่าทำแล้ว"
+      },
+      "objective": "inference",
+      "glossary": [
+        {
+          "ko": "여행하다",
+          "th": "ท่องเที่ยว"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.want.v2.review.understand.34",
+      "contextId": "ko.go.want.v2.review.understand.34",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รากลงท้าย ㄹ ก่อน 고 คงไว้หรือไม่",
+      "sentence": "놀다 → 놀고 싶어요",
+      "accepted": [
+        "คง ㄹ ของ 놀-"
+      ],
+      "choices": [
+        "คง ㄹ ของ 놀-",
+        "ลบ ㄹ เหลือ 노고",
+        "เติม 을 ก่อน 고"
+      ],
+      "explanation": "고 ต่อราก 놀- โดยตรง",
+      "choiceExplanations": {
+        "คง ㄹ ของ 놀-": "고 ต่อราก 놀- โดยตรง",
+        "ลบ ㄹ เหลือ 노고": "ไม่ลบ ㄹ ก่อน 고 ในรูปนี้",
+        "เติม 을 ก่อน 고": "ไม่ต้องเติม 을 ก่อน 고"
+      },
+      "objective": "rieul",
+      "glossary": [
+        {
+          "ko": "놀다",
+          "th": "เล่น"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.want.v2.review.understand.35",
+      "contextId": "ko.go.want.v2.review.understand.35",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกประโยคความอยากทำอาหารของตัวเอง",
+      "sentence": "요리하다",
+      "accepted": [
+        "요리하고 싶어요."
+      ],
+      "choices": [
+        "요리하고 싶어요.",
+        "요리해요고 싶어요.",
+        "요리다 싶어요."
+      ],
+      "explanation": "ราก 요리하- ต่อ 고 싶어요",
+      "choiceExplanations": {
+        "요리하고 싶어요.": "ราก 요리하- ต่อ 고 싶어요",
+        "요리해요고 싶어요.": "ไม่ต่อหลัง 해요",
+        "요리다 싶어요.": "ขาด 고 และยังไม่ได้ใช้รากถูก"
+      },
+      "objective": "hada",
+      "glossary": [
+        {
+          "ko": "요리하다",
+          "th": "ทำอาหาร"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.want.v2.review.understand.36",
+      "contextId": "ko.go.want.v2.review.understand.36",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำสั่งให้บอกความอยากของตัวเอง ควรตีความอย่างไร",
+      "sentence": "천천히 걷고 싶어요.",
+      "accepted": [
+        "ฉันอยากเดินช้า ๆ"
+      ],
+      "choices": [
+        "ฉันอยากเดินช้า ๆ",
+        "ทุกคนต้องเดินช้า ๆ",
+        "เขากำลังเดินช้า ๆ แน่นอน"
+      ],
+      "explanation": "ตามบริบทผู้พูดบอกความอยากของตัวเอง",
+      "choiceExplanations": {
+        "ฉันอยากเดินช้า ๆ": "ตามบริบทผู้พูดบอกความอยากของตัวเอง",
+        "ทุกคนต้องเดินช้า ๆ": "ไม่มีคำสั่งบังคับทุกคน",
+        "เขากำลังเดินช้า ๆ แน่นอน": "ไม่ได้ยืนยันกิจกรรมของบุคคลที่สาม"
+      },
+      "objective": "scope",
+      "glossary": [
+        {
+          "ko": "천천히",
+          "th": "ช้า ๆ"
+        },
+        {
+          "ko": "걷다",
+          "th": "เดิน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.go.want.v2.guided.use.37",
+      "contextId": "ko.go.want.v2.guided.use.37",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากส่งจดหมาย”",
-      "sentence": "저는 편지를 보내___ .",
+      "prompt": "บอกความอยากของตัวเอง ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "자다 → ___",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "자고 싶어요"
       ],
       "choices": [],
-      "explanation": "보내- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "ตัด 다 เหลือ 자- ต่อ 고 싶어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "편지를 보내다",
-          "th": "ส่งจดหมาย"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "자다",
+          "th": "นอน"
         }
-      ]
+      ],
+      "hint": "เริ่มจาก 자-",
+      "pool": "guided"
     },
     {
-      "id": "ko.go.want.q29",
-      "contextId": "ko.go.want.context28",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 버스를 타고 싶어요.",
-      "accepted": [
-        "ฉันอยากขึ้นรถเมล์"
-      ],
-      "choices": [
-        "ฉันกำลังขึ้นรถเมล์",
-        "ฉันขึ้นรถเมล์แล้ว",
-        "ฉันอยากขึ้นรถเมล์"
-      ],
-      "explanation": "타- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "버스를 타다",
-          "th": "ขึ้นรถเมล์"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q30",
-      "contextId": "ko.go.want.context29",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 버스에서 내리고 싶어요.",
-      "accepted": [
-        "ฉันอยากลงจากรถเมล์"
-      ],
-      "choices": [
-        "ฉันลงจากรถเมล์แล้ว",
-        "ฉันอยากลงจากรถเมล์",
-        "ฉันกำลังลงจากรถเมล์"
-      ],
-      "explanation": "내리- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "버스에서 내리다",
-          "th": "ลงจากรถเมล์"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q31",
-      "contextId": "ko.go.want.context30",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 창문을 열고 싶어요.",
-      "accepted": [
-        "ฉันอยากเปิดหน้าต่าง"
-      ],
-      "choices": [
-        "ฉันอยากเปิดหน้าต่าง",
-        "ฉันกำลังเปิดหน้าต่าง",
-        "ฉันเปิดหน้าต่างแล้ว"
-      ],
-      "explanation": "열- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "창문을 열다",
-          "th": "เปิดหน้าต่าง"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q32",
-      "contextId": "ko.go.want.context31",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 의자에 앉고 싶어요.",
-      "accepted": [
-        "ฉันอยากนั่งบนเก้าอี้"
-      ],
-      "choices": [
-        "ฉันกำลังนั่งบนเก้าอี้",
-        "ฉันนั่งบนเก้าอี้แล้ว",
-        "ฉันอยากนั่งบนเก้าอี้"
-      ],
-      "explanation": "앉- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "의자에 앉다",
-          "th": "นั่งบนเก้าอี้"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q33",
-      "contextId": "ko.go.want.context32",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 여행을 준비하고 싶어요.",
-      "accepted": [
-        "ฉันอยากเตรียมการเดินทาง"
-      ],
-      "choices": [
-        "ฉันเตรียมการเดินทางแล้ว",
-        "ฉันอยากเตรียมการเดินทาง",
-        "ฉันกำลังเตรียมการเดินทาง"
-      ],
-      "explanation": "준비하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "여행을 준비하다",
-          "th": "เตรียมการเดินทาง"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q34",
-      "contextId": "ko.go.want.context33",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 한국어를 연습하고 싶어요.",
-      "accepted": [
-        "ฉันอยากฝึกภาษาเกาหลี"
-      ],
-      "choices": [
-        "ฉันอยากฝึกภาษาเกาหลี",
-        "ฉันกำลังฝึกภาษาเกาหลี",
-        "ฉันฝึกภาษาเกาหลีแล้ว"
-      ],
-      "explanation": "연습하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "한국어를 연습하다",
-          "th": "ฝึกภาษาเกาหลี"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q35",
-      "contextId": "ko.go.want.context34",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 수영장에서 수영하고 싶어요.",
-      "accepted": [
-        "ฉันอยากว่ายน้ำที่สระ"
-      ],
-      "choices": [
-        "ฉันกำลังว่ายน้ำที่สระ",
-        "ฉันว่ายน้ำที่สระแล้ว",
-        "ฉันอยากว่ายน้ำที่สระ"
-      ],
-      "explanation": "수영하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "수영장에서 수영하다",
-          "th": "ว่ายน้ำที่สระ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q36",
-      "contextId": "ko.go.want.context35",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 공원에서 산책하고 싶어요.",
-      "accepted": [
-        "ฉันอยากเดินเล่นในสวน"
-      ],
-      "choices": [
-        "ฉันเดินเล่นในสวนแล้ว",
-        "ฉันอยากเดินเล่นในสวน",
-        "ฉันกำลังเดินเล่นในสวน"
-      ],
-      "explanation": "산책하- + 고 싶어요 บอกความต้องการของผู้พูด",
-      "glossary": [
-        {
-          "ko": "공원에서 산책하다",
-          "th": "เดินเล่นในสวน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.go.want.q37",
-      "contextId": "ko.go.want.context36",
-      "pool": "guided",
+      "id": "ko.go.want.v2.guided.use.38",
+      "contextId": "ko.go.want.v2.guided.use.38",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยากจองโรงแรม”",
-      "sentence": "저는 호텔을 예약하___ .",
+      "prompt": "ผันอ่านเป็นรูปอยากอ่าน",
+      "sentence": "읽다 → ___",
       "accepted": [
-        "고 싶어요",
-        "고싶어요"
+        "읽고 싶어요"
       ],
       "choices": [],
-      "explanation": "예약하- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "เก็บตัวสะกด ㄺ ก่อน 고",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "호텔을 예약하다",
-          "th": "จองโรงแรม"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "읽다",
+          "th": "อ่าน"
         }
-      ]
+      ],
+      "pool": "guided"
     },
     {
-      "id": "ko.go.want.q38",
-      "contextId": "ko.go.want.context37",
-      "pool": "guided",
+      "id": "ko.go.want.v2.guided.understand.39",
+      "contextId": "ko.go.want.v2.guided.understand.39",
       "skill": "understand",
       "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 집에서 출발하고 싶어요.",
+      "prompt": "รูปไหนบอกความอยาก ไม่ใช่การทำอยู่",
+      "sentence": "마시다 = ดื่ม",
       "accepted": [
-        "ฉันอยากออกเดินทางจากบ้าน"
+        "마시고 싶어요."
       ],
       "choices": [
-        "ฉันกำลังออกเดินทางจากบ้าน",
-        "ฉันออกเดินทางจากบ้านแล้ว",
-        "ฉันอยากออกเดินทางจากบ้าน"
+        "마시고 싶어요.",
+        "마시고 있어요.",
+        "마셨어요."
       ],
-      "explanation": "출발하- + 고 싶어요 บอกความต้องการของผู้พูด",
+      "explanation": "싶어요 บอกอยาก",
+      "choiceExplanations": {
+        "마시고 싶어요.": "싶어요 บอกอยาก",
+        "마시고 있어요.": "있어요 คู่ 고 บอกกำลัง",
+        "마셨어요.": "마셨어요 เล่าอดีต"
+      },
+      "objective": "contrast",
       "glossary": [
         {
-          "ko": "집에서 출발하다",
-          "th": "ออกเดินทางจากบ้าน"
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.go.want.v2.guided.use.40",
+      "contextId": "ko.go.want.v2.guided.use.40",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เรียงประโยคว่าอยากดื่มกาแฟ",
+      "sentence": "커피를 / 마시고 / 싶어요",
+      "accepted": [
+        "커피를 마시고 싶어요"
+      ],
+      "choices": [],
+      "explanation": "กรรมมาก่อนกริยาและเว้นก่อน 싶어요",
+      "objective": "sentence",
+      "glossary": [],
+      "wordBank": [
+        "싶어요",
+        "커피를",
+        "마시고"
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.go.want.v2.guided.use.41",
+      "contextId": "ko.go.want.v2.guided.use.41",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาตามความอยากของตัวเอง",
+      "sentence": "오늘 공부해요고 싶어요.",
+      "accepted": [
+        "오늘 공부하고 싶어요"
+      ],
+      "choices": [],
+      "explanation": "ใช้ราก 공부하- ต่อ 고",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "오늘",
+          "th": "วันนี้"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "공부하다",
+          "th": "เรียน"
         }
-      ]
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.go.want.v2.guided.understand.42",
+      "contextId": "ko.go.want.v2.guided.understand.42",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ผู้พูดเล่าว่าอะไร",
+      "sentence": "책을 읽고 싶어요.",
+      "accepted": [
+        "อยากอ่านหนังสือ"
+      ],
+      "choices": [
+        "อยากอ่านหนังสือ",
+        "อ่านหนังสือเสร็จแล้ว",
+        "ไม่อ่านหนังสือ"
+      ],
+      "explanation": "고 싶어요 บอกอยากอ่าน",
+      "choiceExplanations": {
+        "อยากอ่านหนังสือ": "고 싶어요 บอกอยากอ่าน",
+        "อ่านหนังสือเสร็จแล้ว": "ยังไม่ยืนยันว่าทำแล้ว",
+        "ไม่อ่านหนังสือ": "ไม่มีคำปฏิเสธ"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "책",
+          "th": "หนังสือ"
+        },
+        {
+          "ko": "읽다",
+          "th": "อ่าน"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.go.want.v2.guided.use.43",
+      "contextId": "ko.go.want.v2.guided.use.43",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมรูปอยากทำของ 만들다",
+      "sentence": "만들다 → ___",
+      "accepted": [
+        "만들고 싶어요"
+      ],
+      "choices": [],
+      "explanation": "คง ㄹ ของราก 만들-",
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "만들다",
+          "th": "ทำ/สร้าง"
+        }
+      ],
+      "hint": "고 ต่อได้โดยเก็บรากเดิม",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.go.want.v2.guided.use.44",
+      "contextId": "ko.go.want.v2.guided.use.44",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ลองเอง: ใช้ 오늘 ไว้หน้าแล้วบอกอยากโทรศัพท์",
+      "sentence": "오늘 / 전화하다",
+      "accepted": [
+        "오늘 전화하고 싶어요"
+      ],
+      "choices": [],
+      "explanation": "전화하- ต่อ 고 싶어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "오늘",
+          "th": "วันนี้"
+        },
+        {
+          "ko": "전화하다",
+          "th": "โทรศัพท์"
+        }
+      ],
+      "pool": "guided"
     }
   ]
 }

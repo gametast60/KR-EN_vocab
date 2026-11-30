@@ -1,1147 +1,1252 @@
 {
   "schemaVersion": 1,
   "lessonId": "ko.e.location",
-  "revision": 1,
+  "revision": 2,
   "questions": [
     {
-      "id": "ko.e.location.q01",
-      "contextId": "ko.e.location.context0",
-      "pool": "checkpoint",
+      "id": "ko.e.location.v2.checkpoint.use.1",
+      "contextId": "ko.e.location.v2.checkpoint.use.1",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันไม่ได้อยู่ที่บ้าน”",
-      "sentence": "저는 집___ 없어요.",
+      "prompt": "เติมเฉพาะคำช่วยเพื่อบอกว่าอยู่ที่โรงเรียน",
+      "sentence": "학교___ 있어요.",
       "accepted": [
         "에"
       ],
       "choices": [],
-      "explanation": "집에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "집",
-          "th": "บ้าน"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q02",
-      "contextId": "ko.e.location.context1",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยู่ที่โรงเรียน”",
-      "sentence": "저는 학교___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "학교에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "explanation": "บอกตำแหน่งใช้ 학교에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "particle",
       "glossary": [
         {
           "ko": "학교",
           "th": "โรงเรียน"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "있어요",
+          "th": "อยู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.location.q03",
-      "contextId": "ko.e.location.context2",
-      "pool": "checkpoint",
+      "id": "ko.e.location.v2.checkpoint.use.2",
+      "contextId": "ko.e.location.v2.checkpoint.use.2",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยู่ที่ห้องสมุด”",
-      "sentence": "저는 도서관___ 있어요.",
+      "prompt": "เขียน “ไม่อยู่บริษัท” ใช้คำที่ให้และใส่ 에",
+      "sentence": "คำที่ให้: 회사 / 없어요",
       "accepted": [
-        "에"
+        "회사에 없어요"
       ],
       "choices": [],
-      "explanation": "도서관에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "도서관",
-          "th": "ห้องสมุด"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q04",
-      "contextId": "ko.e.location.context3",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันไม่ได้อยู่ที่ร้านอาหาร”",
-      "sentence": "저는 식당___ 없어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "식당에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "식당",
-          "th": "ร้านอาหาร"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q05",
-      "contextId": "ko.e.location.context4",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยู่ที่ร้านกาแฟ”",
-      "sentence": "저는 카페___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "카페에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "카페",
-          "th": "ร้านกาแฟ"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q06",
-      "contextId": "ko.e.location.context5",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยู่ที่บริษัท”",
-      "sentence": "저는 회사___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "회사에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "explanation": "บอกตำแหน่งใช้ 회사에 แล้ว 없어요 บอกว่าไม่อยู่",
+      "objective": "sentence",
       "glossary": [
         {
           "ko": "회사",
           "th": "บริษัท"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "없어요",
+          "th": "ไม่อยู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.location.q07",
-      "contextId": "ko.e.location.context6",
-      "pool": "checkpoint",
+      "id": "ko.e.location.v2.checkpoint.use.3",
+      "contextId": "ko.e.location.v2.checkpoint.use.3",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันไม่ได้อยู่ที่สวนสาธารณะ”",
-      "sentence": "저는 공원___ 없어요.",
+      "prompt": "แก้ตำแหน่งคำช่วยและพิมพ์ทั้งประโยคให้บอกว่าอยู่ห้องสมุด",
+      "sentence": "에도서관 있어요.",
+      "accepted": [
+        "도서관에 있어요"
+      ],
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 도서관에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "도서관",
+          "th": "ห้องสมุด"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.use.4",
+      "contextId": "ko.e.location.v2.checkpoint.use.4",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำช่วยเพื่อบอกว่าไม่อยู่ที่บ้าน",
+      "sentence": "집___ 없어요.",
       "accepted": [
         "에"
       ],
       "choices": [],
-      "explanation": "공원에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "공원",
-          "th": "สวนสาธารณะ"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q08",
-      "contextId": "ko.e.location.context7",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยู่ที่ห้อง”",
-      "sentence": "저는 방___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "방에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "방",
-          "th": "ห้อง"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q09",
-      "contextId": "ko.e.location.context8",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันอยู่ที่ห้องเรียน”",
-      "sentence": "저는 교실___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "교실에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "교실",
-          "th": "ห้องเรียน"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q10",
-      "contextId": "ko.e.location.context9",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันไม่ได้อยู่ที่สำนักงาน”",
-      "sentence": "저는 사무실___ 없어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "사무실에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "사무실",
-          "th": "สำนักงาน"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q11",
-      "contextId": "ko.e.location.context10",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 호텔에 있어요.",
-      "accepted": [
-        "ฉันอยู่ที่โรงแรม"
-      ],
-      "choices": [
-        "ฉันไปโรงแรม",
-        "ฉันเรียนที่โรงแรม",
-        "ฉันอยู่ที่โรงแรม"
-      ],
-      "explanation": "호텔에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "호텔",
-          "th": "โรงแรม"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q12",
-      "contextId": "ko.e.location.context11",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 은행에 있어요.",
-      "accepted": [
-        "ฉันอยู่ที่ธนาคาร"
-      ],
-      "choices": [
-        "ฉันเรียนที่ธนาคาร",
-        "ฉันอยู่ที่ธนาคาร",
-        "ฉันไปธนาคาร"
-      ],
-      "explanation": "은행에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "은행",
-          "th": "ธนาคาร"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q13",
-      "contextId": "ko.e.location.context12",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 병원에 없어요.",
-      "accepted": [
-        "ฉันไม่ได้อยู่ที่โรงพยาบาล"
-      ],
-      "choices": [
-        "ฉันไม่ได้อยู่ที่โรงพยาบาล",
-        "ฉันไปโรงพยาบาล",
-        "ฉันเรียนที่โรงพยาบาล"
-      ],
-      "explanation": "병원에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "병원",
-          "th": "โรงพยาบาล"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q14",
-      "contextId": "ko.e.location.context13",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 가게에 있어요.",
-      "accepted": [
-        "ฉันอยู่ที่ร้านค้า"
-      ],
-      "choices": [
-        "ฉันไปร้านค้า",
-        "ฉันเรียนที่ร้านค้า",
-        "ฉันอยู่ที่ร้านค้า"
-      ],
-      "explanation": "가게에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "가게",
-          "th": "ร้านค้า"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q15",
-      "contextId": "ko.e.location.context14",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 시장에 있어요.",
-      "accepted": [
-        "ฉันอยู่ที่ตลาด"
-      ],
-      "choices": [
-        "ฉันเรียนที่ตลาด",
-        "ฉันอยู่ที่ตลาด",
-        "ฉันไปตลาด"
-      ],
-      "explanation": "시장에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "시장",
-          "th": "ตลาด"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q16",
-      "contextId": "ko.e.location.context15",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 공항에 없어요.",
-      "accepted": [
-        "ฉันไม่ได้อยู่ที่สนามบิน"
-      ],
-      "choices": [
-        "ฉันไม่ได้อยู่ที่สนามบิน",
-        "ฉันไปสนามบิน",
-        "ฉันเรียนที่สนามบิน"
-      ],
-      "explanation": "공항에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "공항",
-          "th": "สนามบิน"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q17",
-      "contextId": "ko.e.location.context16",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 역에 있어요.",
-      "accepted": [
-        "ฉันอยู่ที่สถานี"
-      ],
-      "choices": [
-        "ฉันไปสถานี",
-        "ฉันเรียนที่สถานี",
-        "ฉันอยู่ที่สถานี"
-      ],
-      "explanation": "역에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "역",
-          "th": "สถานี"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q18",
-      "contextId": "ko.e.location.context17",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 서점에 있어요.",
-      "accepted": [
-        "ฉันอยู่ที่ร้านหนังสือ"
-      ],
-      "choices": [
-        "ฉันเรียนที่ร้านหนังสือ",
-        "ฉันอยู่ที่ร้านหนังสือ",
-        "ฉันไปร้านหนังสือ"
-      ],
-      "explanation": "서점에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "서점",
-          "th": "ร้านหนังสือ"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q19",
-      "contextId": "ko.e.location.context18",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 박물관에 없어요.",
-      "accepted": [
-        "ฉันไม่ได้อยู่ที่พิพิธภัณฑ์"
-      ],
-      "choices": [
-        "ฉันไม่ได้อยู่ที่พิพิธภัณฑ์",
-        "ฉันไปพิพิธภัณฑ์",
-        "ฉันเรียนที่พิพิธภัณฑ์"
-      ],
-      "explanation": "박물관에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "박물관",
-          "th": "พิพิธภัณฑ์"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q20",
-      "contextId": "ko.e.location.context19",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 학교 앞에 있어요.",
-      "accepted": [
-        "ฉันอยู่ที่หน้าโรงเรียน"
-      ],
-      "choices": [
-        "ฉันไปหน้าโรงเรียน",
-        "ฉันเรียนที่หน้าโรงเรียน",
-        "ฉันอยู่ที่หน้าโรงเรียน"
-      ],
-      "explanation": "학교 앞에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "학교 앞",
-          "th": "หน้าโรงเรียน"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q21",
-      "contextId": "ko.e.location.context20",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนอยู่ที่บ้าน”",
-      "sentence": "친구는 집___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "집에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "explanation": "บอกตำแหน่งใช้ 집에 แล้ว 없어요 บอกว่าไม่อยู่",
+      "objective": "particle",
       "glossary": [
         {
           "ko": "집",
           "th": "บ้าน"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "없어요",
+          "th": "ไม่อยู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.location.q22",
-      "contextId": "ko.e.location.context21",
-      "pool": "review",
+      "id": "ko.e.location.v2.checkpoint.use.5",
+      "contextId": "ko.e.location.v2.checkpoint.use.5",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนไม่ได้อยู่ที่โรงเรียน”",
-      "sentence": "친구는 학교___ 없어요.",
+      "prompt": "เขียน “อยู่ห้องเรียน” ใช้คำที่ให้และใส่ 에",
+      "sentence": "คำที่ให้: 교실 / 있어요",
       "accepted": [
-        "에"
+        "교실에 있어요"
       ],
       "choices": [],
-      "explanation": "학교에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "학교",
-          "th": "โรงเรียน"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q23",
-      "contextId": "ko.e.location.context22",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนอยู่ที่ห้องสมุด”",
-      "sentence": "친구는 도서관___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "도서관에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "도서관",
-          "th": "ห้องสมุด"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q24",
-      "contextId": "ko.e.location.context23",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนอยู่ที่ร้านอาหาร”",
-      "sentence": "친구는 식당___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "식당에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "식당",
-          "th": "ร้านอาหาร"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q25",
-      "contextId": "ko.e.location.context24",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนไม่ได้อยู่ที่ร้านกาแฟ”",
-      "sentence": "친구는 카페___ 없어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "카페에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "카페",
-          "th": "ร้านกาแฟ"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q26",
-      "contextId": "ko.e.location.context25",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนอยู่ที่บริษัท”",
-      "sentence": "친구는 회사___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "회사에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "회사",
-          "th": "บริษัท"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q27",
-      "contextId": "ko.e.location.context26",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนอยู่ที่สวนสาธารณะ”",
-      "sentence": "친구는 공원___ 있어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "공원에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "공원",
-          "th": "สวนสาธารณะ"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q28",
-      "contextId": "ko.e.location.context27",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนไม่ได้อยู่ที่ห้อง”",
-      "sentence": "친구는 방___ 없어요.",
-      "accepted": [
-        "에"
-      ],
-      "choices": [],
-      "explanation": "방에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "방",
-          "th": "ห้อง"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q29",
-      "contextId": "ko.e.location.context28",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "친구는 교실에 있어요.",
-      "accepted": [
-        "เพื่อนอยู่ที่ห้องเรียน"
-      ],
-      "choices": [
-        "เพื่อนไปห้องเรียน",
-        "เพื่อนเรียนที่ห้องเรียน",
-        "เพื่อนอยู่ที่ห้องเรียน"
-      ],
-      "explanation": "교실에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "explanation": "บอกตำแหน่งใช้ 교실에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "sentence",
       "glossary": [
         {
           "ko": "교실",
           "th": "ห้องเรียน"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "있어요",
+          "th": "อยู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.location.q30",
-      "contextId": "ko.e.location.context29",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "친구는 사무실에 있어요.",
+      "id": "ko.e.location.v2.checkpoint.use.6",
+      "contextId": "ko.e.location.v2.checkpoint.use.6",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยและพิมพ์ทั้งประโยคให้บอกว่าอยู่สวน",
+      "sentence": "에공원 있어요.",
       "accepted": [
-        "เพื่อนอยู่ที่สำนักงาน"
+        "공원에 있어요"
       ],
-      "choices": [
-        "เพื่อนเรียนที่สำนักงาน",
-        "เพื่อนอยู่ที่สำนักงาน",
-        "เพื่อนไปสำนักงาน"
-      ],
-      "explanation": "사무실에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 공원에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "사무실",
-          "th": "สำนักงาน"
+          "ko": "공원",
+          "th": "สวน"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "있어요",
+          "th": "อยู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.location.q31",
-      "contextId": "ko.e.location.context30",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "친구는 호텔에 없어요.",
+      "id": "ko.e.location.v2.checkpoint.use.7",
+      "contextId": "ko.e.location.v2.checkpoint.use.7",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำช่วยเพื่อบอกว่าไม่อยู่ที่ร้านกาแฟ",
+      "sentence": "카페___ 없어요.",
       "accepted": [
-        "เพื่อนไม่ได้อยู่ที่โรงแรม"
+        "에"
       ],
-      "choices": [
-        "เพื่อนไม่ได้อยู่ที่โรงแรม",
-        "เพื่อนไปโรงแรม",
-        "เพื่อนเรียนที่โรงแรม"
-      ],
-      "explanation": "호텔에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 카페에 แล้ว 없어요 บอกว่าไม่อยู่",
+      "objective": "particle",
       "glossary": [
         {
-          "ko": "호텔",
-          "th": "โรงแรม"
+          "ko": "카페",
+          "th": "ร้านกาแฟ"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "없어요",
+          "th": "ไม่อยู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.location.q32",
-      "contextId": "ko.e.location.context31",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "친구는 은행에 있어요.",
+      "id": "ko.e.location.v2.checkpoint.use.8",
+      "contextId": "ko.e.location.v2.checkpoint.use.8",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “อยู่ธนาคาร” ใช้คำที่ให้และใส่ 에",
+      "sentence": "คำที่ให้: 은행 / 있어요",
       "accepted": [
-        "เพื่อนอยู่ที่ธนาคาร"
+        "은행에 있어요"
       ],
-      "choices": [
-        "เพื่อนไปธนาคาร",
-        "เพื่อนเรียนที่ธนาคาร",
-        "เพื่อนอยู่ที่ธนาคาร"
-      ],
-      "explanation": "은행에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 은행에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "sentence",
       "glossary": [
         {
           "ko": "은행",
           "th": "ธนาคาร"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "있어요",
+          "th": "อยู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.location.q33",
-      "contextId": "ko.e.location.context32",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "친구는 병원에 있어요.",
+      "id": "ko.e.location.v2.checkpoint.use.9",
+      "contextId": "ko.e.location.v2.checkpoint.use.9",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยและพิมพ์ทั้งประโยคให้บอกว่าไม่อยู่โรงพยาบาล",
+      "sentence": "에병원 없어요.",
       "accepted": [
-        "เพื่อนอยู่ที่โรงพยาบาล"
+        "병원에 없어요"
       ],
-      "choices": [
-        "เพื่อนเรียนที่โรงพยาบาล",
-        "เพื่อนอยู่ที่โรงพยาบาล",
-        "เพื่อนไปโรงพยาบาล"
-      ],
-      "explanation": "병원에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 병원에 แล้ว 없어요 บอกว่าไม่อยู่",
+      "objective": "repair",
       "glossary": [
         {
           "ko": "병원",
           "th": "โรงพยาบาล"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "없어요",
+          "th": "ไม่อยู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.location.q34",
-      "contextId": "ko.e.location.context33",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "친구는 가게에 없어요.",
+      "id": "ko.e.location.v2.checkpoint.use.10",
+      "contextId": "ko.e.location.v2.checkpoint.use.10",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำช่วยเพื่อบอกว่าอยู่ที่ตลาด",
+      "sentence": "시장___ 있어요.",
       "accepted": [
-        "เพื่อนไม่ได้อยู่ที่ร้านค้า"
+        "에"
       ],
-      "choices": [
-        "เพื่อนไม่ได้อยู่ที่ร้านค้า",
-        "เพื่อนไปร้านค้า",
-        "เพื่อนเรียนที่ร้านค้า"
-      ],
-      "explanation": "가게에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "가게",
-          "th": "ร้านค้า"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q35",
-      "contextId": "ko.e.location.context34",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "친구는 시장에 있어요.",
-      "accepted": [
-        "เพื่อนอยู่ที่ตลาด"
-      ],
-      "choices": [
-        "เพื่อนไปตลาด",
-        "เพื่อนเรียนที่ตลาด",
-        "เพื่อนอยู่ที่ตลาด"
-      ],
-      "explanation": "시장에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 시장에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "particle",
       "glossary": [
         {
           "ko": "시장",
           "th": "ตลาด"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "있어요",
+          "th": "อยู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.e.location.q36",
-      "contextId": "ko.e.location.context35",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "친구는 공항에 있어요.",
-      "accepted": [
-        "เพื่อนอยู่ที่สนามบิน"
-      ],
-      "choices": [
-        "เพื่อนเรียนที่สนามบิน",
-        "เพื่อนอยู่ที่สนามบิน",
-        "เพื่อนไปสนามบิน"
-      ],
-      "explanation": "공항에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
-      "glossary": [
-        {
-          "ko": "공항",
-          "th": "สนามบิน"
-        },
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
-        }
-      ]
-    },
-    {
-      "id": "ko.e.location.q37",
-      "contextId": "ko.e.location.context36",
-      "pool": "guided",
+      "id": "ko.e.location.v2.review.use.11",
+      "contextId": "ko.e.location.v2.review.use.11",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เพื่อนไม่ได้อยู่ที่สถานี”",
-      "sentence": "친구는 역___ 없어요.",
+      "prompt": "เขียน “ไม่อยู่ร้านอาหาร” ใช้คำที่ให้และใส่ 에",
+      "sentence": "คำที่ให้: 식당 / 없어요",
+      "accepted": [
+        "식당에 없어요"
+      ],
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 식당에 แล้ว 없어요 บอกว่าไม่อยู่",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "식당",
+          "th": "ร้านอาหาร"
+        },
+        {
+          "ko": "없어요",
+          "th": "ไม่อยู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.use.12",
+      "contextId": "ko.e.location.v2.review.use.12",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยและพิมพ์ทั้งประโยคให้บอกว่าอยู่ห้อง",
+      "sentence": "에방 있어요.",
+      "accepted": [
+        "방에 있어요"
+      ],
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 방에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "방",
+          "th": "ห้อง"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.use.13",
+      "contextId": "ko.e.location.v2.review.use.13",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำช่วยเพื่อบอกว่าอยู่ที่สำนักงาน",
+      "sentence": "사무실___ 있어요.",
       "accepted": [
         "에"
       ],
       "choices": [],
-      "explanation": "역에 บอกตำแหน่ง 없어요 บอกว่าไม่ได้อยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "explanation": "บอกตำแหน่งใช้ 사무실에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "사무실",
+          "th": "สำนักงาน"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.use.14",
+      "contextId": "ko.e.location.v2.review.use.14",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “ไม่อยู่โรงแรม” ใช้คำที่ให้และใส่ 에",
+      "sentence": "คำที่ให้: 호텔 / 없어요",
+      "accepted": [
+        "호텔에 없어요"
+      ],
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 호텔에 แล้ว 없어요 บอกว่าไม่อยู่",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "호텔",
+          "th": "โรงแรม"
+        },
+        {
+          "ko": "없어요",
+          "th": "ไม่อยู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.use.15",
+      "contextId": "ko.e.location.v2.review.use.15",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยและพิมพ์ทั้งประโยคให้บอกว่าอยู่สถานี",
+      "sentence": "에역 있어요.",
+      "accepted": [
+        "역에 있어요"
+      ],
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 역에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "repair",
       "glossary": [
         {
           "ko": "역",
           "th": "สถานี"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "있어요",
+          "th": "อยู่"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.e.location.q38",
-      "contextId": "ko.e.location.context37",
-      "pool": "guided",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "친구는 서점에 있어요.",
+      "id": "ko.e.location.v2.review.use.16",
+      "contextId": "ko.e.location.v2.review.use.16",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำช่วยเพื่อบอกว่าไม่อยู่ที่ร้านค้า",
+      "sentence": "가게___ 없어요.",
       "accepted": [
-        "เพื่อนอยู่ที่ร้านหนังสือ"
+        "에"
       ],
-      "choices": [
-        "เพื่อนไปร้านหนังสือ",
-        "เพื่อนเรียนที่ร้านหนังสือ",
-        "เพื่อนอยู่ที่ร้านหนังสือ"
-      ],
-      "explanation": "서점에 บอกตำแหน่ง 있어요 บอกว่าอยู่ ไม่ใช่สถานที่ทำกิจกรรม",
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 가게에 แล้ว 없어요 บอกว่าไม่อยู่",
+      "objective": "particle",
       "glossary": [
         {
-          "ko": "서점",
-          "th": "ร้านหนังสือ"
+          "ko": "가게",
+          "th": "ร้านค้า"
         },
         {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "저",
-          "th": "ฉัน"
+          "ko": "없어요",
+          "th": "ไม่อยู่"
         }
-      ]
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.use.17",
+      "contextId": "ko.e.location.v2.review.use.17",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “ไม่อยู่โรงเรียน” ใช้คำที่ให้และใส่ 에",
+      "sentence": "คำที่ให้: 학교 / 없어요",
+      "accepted": [
+        "학교에 없어요"
+      ],
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 학교에 แล้ว 없어요 บอกว่าไม่อยู่",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "없어요",
+          "th": "ไม่อยู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.use.18",
+      "contextId": "ko.e.location.v2.review.use.18",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่งคำช่วยและพิมพ์ทั้งประโยคให้บอกว่าอยู่บริษัท",
+      "sentence": "에회사 있어요.",
+      "accepted": [
+        "회사에 있어요"
+      ],
+      "choices": [],
+      "explanation": "บอกตำแหน่งใช้ 회사에 แล้ว 있어요 บอกว่าอยู่",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "회사",
+          "th": "บริษัท"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.19",
+      "contextId": "ko.e.location.v2.checkpoint.understand.19",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้บอกข้อมูลใด",
+      "sentence": "집에 있어요.",
+      "accepted": [
+        "อยู่ที่บ้าน"
+      ],
+      "choices": [
+        "อยู่ที่บ้าน",
+        "กำลังไปบ้าน",
+        "เรียนที่บ้าน"
+      ],
+      "explanation": "에 있어요 บอกตำแหน่ง",
+      "choiceExplanations": {
+        "อยู่ที่บ้าน": "에 있어요 บอกตำแหน่ง",
+        "กำลังไปบ้าน": "ไม่มี 가요 ที่แปลว่าไป",
+        "เรียนที่บ้าน": "ไม่มี 공부해요 ที่แปลว่าเรียน"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.20",
+      "contextId": "ko.e.location.v2.checkpoint.understand.20",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ต้องการบอกว่าไม่อยู่บริษัท เลือกข้อใด",
+      "sentence": "회사 = บริษัท",
+      "accepted": [
+        "회사에 없어요."
+      ],
+      "choices": [
+        "회사에 없어요.",
+        "회사에 있어요.",
+        "회사에 가요."
+      ],
+      "explanation": "없어요 บอกไม่อยู่",
+      "choiceExplanations": {
+        "회사에 없어요.": "없어요 บอกไม่อยู่",
+        "회사에 있어요.": "있어요 บอกว่าอยู่ซึ่งตรงข้ามข้อมูล",
+        "회사에 가요.": "가요 บอกไป ไม่ได้ตอบว่าไม่อยู่"
+      },
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "회사",
+          "th": "บริษัท"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.21",
+      "contextId": "ko.e.location.v2.checkpoint.understand.21",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เขียนคำช่วยกับสถานที่อย่างไร",
+      "sentence": "학교 + 에",
+      "accepted": [
+        "학교에"
+      ],
+      "choices": [
+        "학교에",
+        "학교 에",
+        "에학교"
+      ],
+      "explanation": "คำช่วยติดหลังคำนาม",
+      "choiceExplanations": {
+        "학교에": "คำช่วยติดหลังคำนาม",
+        "학교 에": "ไม่เว้นระหว่างคำนามกับคำช่วย",
+        "에학교": "에 ต้องอยู่หลัง 학교"
+      },
+      "objective": "spacing",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.22",
+      "contextId": "ko.e.location.v2.checkpoint.understand.22",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำถามนี้ถามอะไร",
+      "sentence": "어디에 있어요?",
+      "accepted": [
+        "อยู่ที่ไหน"
+      ],
+      "choices": [
+        "อยู่ที่ไหน",
+        "ไปเมื่อไร",
+        "กินอะไร"
+      ],
+      "explanation": "어디 ถามที่ไหน และ 있어요 บอกอยู่",
+      "choiceExplanations": {
+        "อยู่ที่ไหน": "어디 ถามที่ไหน และ 있어요 บอกอยู่",
+        "ไปเมื่อไร": "ไม่มีคำถามเวลาและไม่มี 가요",
+        "กินอะไร": "ไม่มีคำว่ากินในคำถาม"
+      },
+      "objective": "question",
+      "glossary": [
+        {
+          "ko": "어디",
+          "th": "ที่ไหน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.23",
+      "contextId": "ko.e.location.v2.checkpoint.understand.23",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดบอกตำแหน่ง ไม่ใช่กิจกรรม",
+      "sentence": "ห้องสมุด = 도서관",
+      "accepted": [
+        "도서관에 있어요."
+      ],
+      "choices": [
+        "도서관에 있어요.",
+        "도서관에서 공부해요.",
+        "도서관에 가요."
+      ],
+      "explanation": "에 있어요 บอกอยู่ห้องสมุด",
+      "choiceExplanations": {
+        "도서관에 있어요.": "에 있어요 บอกอยู่ห้องสมุด",
+        "도서관에서 공부해요.": "공부해요 บอกเรียนที่นั่น",
+        "도서관에 가요.": "가요 บอกการไป"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "도서관",
+          "th": "ห้องสมุด"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.24",
+      "contextId": "ko.e.location.v2.checkpoint.understand.24",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รู้ได้หรือไม่ว่าอยู่บ้านจากประโยคนี้",
+      "sentence": "학교에 없어요.",
+      "accepted": [
+        "ยังรู้ไม่ได้ รู้แค่ว่าไม่อยู่โรงเรียน"
+      ],
+      "choices": [
+        "ยังรู้ไม่ได้ รู้แค่ว่าไม่อยู่โรงเรียน",
+        "รู้ว่าอยู่บ้านแน่นอน",
+        "รู้ว่ากำลังไปโรงเรียน"
+      ],
+      "explanation": "การปฏิเสธหนึ่งสถานที่ไม่ระบุสถานที่ใหม่",
+      "choiceExplanations": {
+        "ยังรู้ไม่ได้ รู้แค่ว่าไม่อยู่โรงเรียน": "การปฏิเสธหนึ่งสถานที่ไม่ระบุสถานที่ใหม่",
+        "รู้ว่าอยู่บ้านแน่นอน": "ไม่มี 집 ที่แปลว่าบ้าน",
+        "รู้ว่ากำลังไปโรงเรียน": "없어요 ไม่ได้บอกการเดินทาง"
+      },
+      "objective": "inference",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "없다",
+          "th": "ไม่มี/ไม่อยู่"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.25",
+      "contextId": "ko.e.location.v2.checkpoint.understand.25",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ทำไมทั้งสองคำใช้ 에 เหมือนกัน",
+      "sentence": "집에 / 카페에",
+      "accepted": [
+        "에 ไม่เปลี่ยนตามตัวสะกดสถานที่"
+      ],
+      "choices": [
+        "에 ไม่เปลี่ยนตามตัวสะกดสถานที่",
+        "เพราะทั้งสองไม่มีตัวสะกด",
+        "ต้องเปลี่ยน 집에 เป็น 집을"
+      ],
+      "explanation": "คำช่วยสถานที่นี้ใช้รูปเดียว",
+      "choiceExplanations": {
+        "에 ไม่เปลี่ยนตามตัวสะกดสถานที่": "คำช่วยสถานที่นี้ใช้รูปเดียว",
+        "เพราะทั้งสองไม่มีตัวสะกด": "집 มีตัวสะกด ㅂ",
+        "ต้องเปลี่ยน 집에 เป็น 집을": "을 เป็นคำช่วยกรรม ไม่ตรงการอยู่"
+      },
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "카페",
+          "th": "คาเฟ่/ร้านกาแฟ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.26",
+      "contextId": "ko.e.location.v2.checkpoint.understand.26",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ควรตอบคำถามที่อยู่ด้วยข้อใด",
+      "sentence": "어디에 있어요? / 교실 = ห้องเรียน",
+      "accepted": [
+        "교실에 있어요."
+      ],
+      "choices": [
+        "교실에 있어요.",
+        "교실에 가요.",
+        "교실에서 공부해요."
+      ],
+      "explanation": "ตอบตำแหน่งว่าอยู่ห้องเรียน",
+      "choiceExplanations": {
+        "교실에 있어요.": "ตอบตำแหน่งว่าอยู่ห้องเรียน",
+        "교실에 가요.": "ตอบจุดหมายการไป ไม่ใช่ที่อยู่",
+        "교실에서 공부해요.": "ตอบกิจกรรม ไม่ใช่เพียงตำแหน่ง"
+      },
+      "objective": "question",
+      "glossary": [
+        {
+          "ko": "교실",
+          "th": "ห้องเรียน"
+        },
+        {
+          "ko": "어디",
+          "th": "ที่ไหน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.27",
+      "contextId": "ko.e.location.v2.checkpoint.understand.27",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "สองประโยคต่างกันอย่างไร",
+      "sentence": "공원에 있어요. / 공원에 없어요.",
+      "accepted": [
+        "อยู่สวน / ไม่อยู่สวน"
+      ],
+      "choices": [
+        "อยู่สวน / ไม่อยู่สวน",
+        "ไปสวน / มาสวน",
+        "เรียน / พัก"
+      ],
+      "explanation": "있어요 กับ 없어요 ตรงข้ามด้านการอยู่",
+      "choiceExplanations": {
+        "อยู่สวน / ไม่อยู่สวน": "있어요 กับ 없어요 ตรงข้ามด้านการอยู่",
+        "ไปสวน / มาสวน": "ไม่มี 가요 หรือ 와요",
+        "เรียน / พัก": "ไม่มีคำกริยาเรียนหรือพัก"
+      },
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "공원",
+          "th": "สวน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        },
+        {
+          "ko": "없다",
+          "th": "ไม่มี/ไม่อยู่"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.checkpoint.understand.28",
+      "contextId": "ko.e.location.v2.checkpoint.understand.28",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดแก้รูปบอกตำแหน่งที่กำหนด",
+      "sentence": "집에서 있어요.",
+      "accepted": [
+        "집에 있어요."
+      ],
+      "choices": [
+        "집에 있어요.",
+        "집을 있어요.",
+        "에집 있어요."
+      ],
+      "explanation": "โครงบอกตำแหน่งที่ฝึกใช้ 에 있어요",
+      "choiceExplanations": {
+        "집에 있어요.": "โครงบอกตำแหน่งที่ฝึกใช้ 에 있어요",
+        "집을 있어요.": "을 ชี้กรรมไม่ใช่ตำแหน่ง",
+        "에집 있어요.": "คำช่วยต้องติดหลัง 집"
+      },
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.e.location.v2.review.understand.29",
+      "contextId": "ko.e.location.v2.review.understand.29",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้หมายความว่าอะไร",
+      "sentence": "은행에 없어요.",
+      "accepted": [
+        "ไม่ได้อยู่ธนาคาร"
+      ],
+      "choices": [
+        "ไม่ได้อยู่ธนาคาร",
+        "ไม่ไปธนาคาร",
+        "ทำงานธนาคาร"
+      ],
+      "explanation": "없어요 บอกการไม่อยู่",
+      "choiceExplanations": {
+        "ไม่ได้อยู่ธนาคาร": "없어요 บอกการไม่อยู่",
+        "ไม่ไปธนาคาร": "ไม่ไปต้องมีกริยาปฏิเสธการไป",
+        "ทำงานธนาคาร": "ไม่มี 일해요 ที่แปลว่าทำงาน"
+      },
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "은행",
+          "th": "ธนาคาร"
+        },
+        {
+          "ko": "없다",
+          "th": "ไม่มี/ไม่อยู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.understand.30",
+      "contextId": "ko.e.location.v2.review.understand.30",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกประโยคบอกว่าอยู่ร้านอาหาร",
+      "sentence": "식당 = ร้านอาหาร",
+      "accepted": [
+        "식당에 있어요."
+      ],
+      "choices": [
+        "식당에 있어요.",
+        "식당에 없어요.",
+        "식당에 와요."
+      ],
+      "explanation": "있어요 บอกอยู่",
+      "choiceExplanations": {
+        "식당에 있어요.": "있어요 บอกอยู่",
+        "식당에 없어요.": "없어요 บอกไม่อยู่",
+        "식당에 와요.": "와요 บอกมา"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "식당",
+          "th": "ร้านอาหาร"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.understand.31",
+      "contextId": "ko.e.location.v2.review.understand.31",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำช่วยอยู่หลังคำใดในโครงนี้",
+      "sentence": "병원 ___ 있어요.",
+      "accepted": [
+        "หลัง 병원"
+      ],
+      "choices": [
+        "หลัง 병원",
+        "หลัง 있어요",
+        "ก่อน 병원"
+      ],
+      "explanation": "병원 เป็นสถานที่จึงเติม 에 หลังคำนี้",
+      "choiceExplanations": {
+        "หลัง 병원": "병원 เป็นสถานที่จึงเติม 에 หลังคำนี้",
+        "หลัง 있어요": "คำช่วยไม่ได้ตามหลังกริยา",
+        "ก่อน 병원": "คำช่วยต้องอยู่หลังคำนาม"
+      },
+      "objective": "position",
+      "glossary": [
+        {
+          "ko": "병원",
+          "th": "โรงพยาบาล"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.understand.32",
+      "contextId": "ko.e.location.v2.review.understand.32",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "อยู่ที่ไหน เทียบกับไปที่ไหน",
+      "sentence": "회사에 있어요. / 회사에 가요.",
+      "accepted": [
+        "อยู่บริษัท / ไปบริษัท"
+      ],
+      "choices": [
+        "อยู่บริษัท / ไปบริษัท",
+        "ไปบริษัททั้งสอง",
+        "อยู่บริษัททั้งสอง"
+      ],
+      "explanation": "กริยาทำให้หน้าที่ความหมายต่างกัน",
+      "choiceExplanations": {
+        "อยู่บริษัท / ไปบริษัท": "กริยาทำให้หน้าที่ความหมายต่างกัน",
+        "ไปบริษัททั้งสอง": "있어요 ไม่ได้บอกไป",
+        "อยู่บริษัททั้งสอง": "가요 ไม่ได้บอกว่าอยู่แล้ว"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "회사",
+          "th": "บริษัท"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.understand.33",
+      "contextId": "ko.e.location.v2.review.understand.33",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "สถานการณ์บอกว่ารู้ว่าพูดถึงใคร ตอบสั้นได้ไหม",
+      "sentence": "방에 있어요.",
+      "accepted": [
+        "ได้ หมายถึงอยู่ในห้องตามบริบท"
+      ],
+      "choices": [
+        "ได้ หมายถึงอยู่ในห้องตามบริบท",
+        "ไม่ได้ ต้องใส่ชื่อทุกครั้ง",
+        "แปลว่าไปห้องเท่านั้น"
+      ],
+      "explanation": "ภาษาเกาหลีละประธานที่รู้จากบริบทได้",
+      "choiceExplanations": {
+        "ได้ หมายถึงอยู่ในห้องตามบริบท": "ภาษาเกาหลีละประธานที่รู้จากบริบทได้",
+        "ไม่ได้ ต้องใส่ชื่อทุกครั้ง": "ไม่จำเป็นต้องพูดชื่อซ้ำเสมอ",
+        "แปลว่าไปห้องเท่านั้น": "있어요 บอกอยู่ ไม่ใช่ไป"
+      },
+      "objective": "omission",
+      "glossary": [
+        {
+          "ko": "방",
+          "th": "ห้อง"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.understand.34",
+      "contextId": "ko.e.location.v2.review.understand.34",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ถ้าต้องการบอกว่าไม่อยู่โรงแรม ใช้กริยาใด",
+      "sentence": "호텔에 ___",
+      "accepted": [
+        "없어요"
+      ],
+      "choices": [
+        "없어요",
+        "있어요",
+        "가요"
+      ],
+      "explanation": "없어요 ใช้บอกไม่อยู่ในโครงนี้",
+      "choiceExplanations": {
+        "없어요": "없어요 ใช้บอกไม่อยู่ในโครงนี้",
+        "있어요": "있어요 ตรงข้ามกับข้อมูล",
+        "가요": "가요 เป็นการไป"
+      },
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "호텔",
+          "th": "โรงแรม"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.understand.35",
+      "contextId": "ko.e.location.v2.review.understand.35",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "การเขียนใดถูกตามโครงที่เรียน",
+      "sentence": "사무실 = สำนักงาน",
+      "accepted": [
+        "사무실에 있어요."
+      ],
+      "choices": [
+        "사무실에 있어요.",
+        "사무실 에있어요.",
+        "에 사무실 있어요."
+      ],
+      "explanation": "에 ติดสถานที่ แล้วเว้นก่อนกริยา",
+      "choiceExplanations": {
+        "사무실에 있어요.": "에 ติดสถานที่ แล้วเว้นก่อนกริยา",
+        "사무실 에있어요.": "ช่องว่างอยู่ผิดที่",
+        "에 사무실 있어요.": "เอาคำช่วยไปไว้ก่อนสถานที่"
+      },
+      "objective": "spacing",
+      "glossary": [
+        {
+          "ko": "사무실",
+          "th": "สำนักงาน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.review.understand.36",
+      "contextId": "ko.e.location.v2.review.understand.36",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "อะไรเป็นข้อมูลที่บอกแน่จากประโยคนี้",
+      "sentence": "역에 있어요.",
+      "accepted": [
+        "อยู่ที่สถานี"
+      ],
+      "choices": [
+        "อยู่ที่สถานี",
+        "กำลังขึ้นรถไฟ",
+        "กำลังเดินไปสถานี"
+      ],
+      "explanation": "ประโยคระบุสถานที่อยู่",
+      "choiceExplanations": {
+        "อยู่ที่สถานี": "ประโยคระบุสถานที่อยู่",
+        "กำลังขึ้นรถไฟ": "ไม่ได้บอกกิจกรรมขึ้นรถไฟ",
+        "กำลังเดินไปสถานี": "ไม่มีการเดินทางในกริยา 있어요"
+      },
+      "objective": "inference",
+      "glossary": [
+        {
+          "ko": "역",
+          "th": "สถานี"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.e.location.v2.guided.use.37",
+      "contextId": "ko.e.location.v2.guided.use.37",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วย: อยู่บ้าน",
+      "sentence": "집___ 있어요.",
+      "accepted": [
+        "에"
+      ],
+      "choices": [],
+      "explanation": "ตำแหน่งบ้านใช้ 집에",
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "있어요",
+          "th": "อยู่"
+        }
+      ],
+      "hint": "วาง 에 หลังสถานที่",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.location.v2.guided.use.38",
+      "contextId": "ko.e.location.v2.guided.use.38",
+      "skill": "use",
+      "type": "type",
+      "prompt": "รวมสถานที่กับคำช่วย",
+      "sentence": "교실 + 에 → ___",
+      "accepted": [
+        "교실에"
+      ],
+      "choices": [],
+      "explanation": "เขียนติดกันเป็น 교실에",
+      "objective": "attach",
+      "glossary": [
+        {
+          "ko": "교실",
+          "th": "ห้องเรียน"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.location.v2.guided.understand.39",
+      "contextId": "ko.e.location.v2.guided.understand.39",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ตอนนี้ไม่ได้อยู่สวน เลือกให้ตรง",
+      "sentence": "공원 = สวน",
+      "accepted": [
+        "공원에 없어요."
+      ],
+      "choices": [
+        "공원에 없어요.",
+        "공원에 있어요.",
+        "공원에 가요."
+      ],
+      "explanation": "없어요 บอกไม่อยู่",
+      "choiceExplanations": {
+        "공원에 없어요.": "없어요 บอกไม่อยู่",
+        "공원에 있어요.": "있어요 บอกอยู่",
+        "공원에 가요.": "가요 บอกไป"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "공원",
+          "th": "สวน"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.location.v2.guided.use.40",
+      "contextId": "ko.e.location.v2.guided.use.40",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมกริยาว่าไม่อยู่ ตามรูปที่เรียน",
+      "sentence": "집에 ___",
+      "accepted": [
+        "없어요"
+      ],
+      "choices": [],
+      "explanation": "เปลี่ยน 있어요 เป็น 없어요 เพื่อปฏิเสธ",
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        }
+      ],
+      "hint": "รูปที่ตรงข้าม 있어요",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.location.v2.guided.use.41",
+      "contextId": "ko.e.location.v2.guided.use.41",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เรียงคำให้บอกว่าอยู่คาเฟ่",
+      "sentence": "카페에 / 있어요",
+      "accepted": [
+        "카페에 있어요"
+      ],
+      "choices": [],
+      "explanation": "สถานที่พร้อม 에 มาก่อน 있어요",
+      "objective": "sentence",
+      "glossary": [],
+      "wordBank": [
+        "있어요",
+        "카페에"
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.location.v2.guided.use.42",
+      "contextId": "ko.e.location.v2.guided.use.42",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้การเว้นวรรคแล้วพิมพ์ประโยค",
+      "sentence": "은행 에 있어요.",
+      "accepted": [
+        "은행에 있어요"
+      ],
+      "choices": [],
+      "explanation": "คำช่วยติดคำนาม ไม่ติดกริยา",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "은행",
+          "th": "ธนาคาร"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.location.v2.guided.understand.43",
+      "contextId": "ko.e.location.v2.guided.understand.43",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำไหนทำให้รู้ว่าไม่ได้บอกการไป",
+      "sentence": "시장에 있어요.",
+      "accepted": [
+        "있어요"
+      ],
+      "choices": [
+        "있어요",
+        "시장",
+        "에 อย่างเดียว"
+      ],
+      "explanation": "있어요 บอกอยู่",
+      "choiceExplanations": {
+        "있어요": "있어요 บอกอยู่",
+        "시장": "시장 บอกชื่อตลาด",
+        "에 อย่างเดียว": "에 ใช้ได้หลายหน้าที่ ต้องอ่านกริยาด้วย"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "시장",
+          "th": "ตลาด"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.e.location.v2.guided.use.44",
+      "contextId": "ko.e.location.v2.guided.use.44",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ลองเอง: บอกว่าไม่อยู่ในห้อง โดยใช้คำที่ให้",
+      "sentence": "방 / 없어요",
+      "accepted": [
+        "방에 없어요"
+      ],
+      "choices": [],
+      "explanation": "방에 เป็นตำแหน่ง และ 없어요 บอกไม่อยู่",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "방",
+          "th": "ห้อง"
+        }
+      ],
+      "pool": "guided"
     }
   ]
 }

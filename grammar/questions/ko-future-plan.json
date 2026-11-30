@@ -1,1014 +1,1213 @@
 {
   "schemaVersion": 1,
   "lessonId": "ko.future.plan",
-  "revision": 1,
+  "revision": 2,
   "questions": [
     {
-      "id": "ko.future.plan.q01",
-      "contextId": "ko.future.plan.context0",
-      "pool": "checkpoint",
+      "id": "ko.future.plan.v2.checkpoint.use.1",
+      "contextId": "ko.future.plan.v2.checkpoint.use.1",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะไปโรงเรียนพรุ่งนี้”",
-      "sentence": "저는 내일 학교에 ___ . (가다)",
+      "prompt": "เปลี่ยน 가다 เป็นรูปแผน -(으)ㄹ 거예요 ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "가다 → ___",
       "accepted": [
+        "갈 거예요"
+      ],
+      "choices": [],
+      "explanation": "가다 ใช้รูปแผน 갈 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "vowel-or-rieul",
+      "glossary": [
+        {
+          "ko": "가다",
+          "th": "ไป"
+        },
+        {
+          "ko": "내일",
+          "th": "พรุ่งนี้"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.use.2",
+      "contextId": "ko.future.plan.v2.checkpoint.use.2",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 빵을 ไว้หน้า แล้วผัน 먹다 เป็นรูปแผนของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 빵을 / 먹다",
+      "accepted": [
+        "빵을 먹을 거예요"
+      ],
+      "choices": [],
+      "explanation": "먹다 ใช้รูปแผน 먹을 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        },
+        {
+          "ko": "빵을",
+          "th": "ขนมปัง"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.use.3",
+      "contextId": "ko.future.plan.v2.checkpoint.use.3",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปแผนของตัวเอง",
+      "sentence": "내일 공부하을 거예요.",
+      "accepted": [
+        "내일 공부할 거예요"
+      ],
+      "choices": [],
+      "explanation": "공부하다 ใช้รูปแผน 공부할 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "공부하다",
+          "th": "เรียน"
+        },
+        {
+          "ko": "내일",
+          "th": "พรุ่งนี้"
+        }
+      ],
+      "knownMistakes": {
+        "내일 공부하을 거예요": "공부하다 ใช้รูปแผน 공부할 거예요 โดยเว้นวรรคก่อน 거예요"
+      },
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.use.4",
+      "contextId": "ko.future.plan.v2.checkpoint.use.4",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 만들다 เป็นรูปแผน -(으)ㄹ 거예요 ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "만들다 → ___",
+      "accepted": [
+        "만들 거예요"
+      ],
+      "choices": [],
+      "explanation": "만들다 ใช้รูปแผน 만들 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "vowel-or-rieul",
+      "glossary": [
+        {
+          "ko": "만들다",
+          "th": "ทำ/สร้าง"
+        },
+        {
+          "ko": "빵을",
+          "th": "ขนมปัง"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.use.5",
+      "contextId": "ko.future.plan.v2.checkpoint.use.5",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 영화를 ไว้หน้า แล้วผัน 보다 เป็นรูปแผนของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 영화를 / 보다",
+      "accepted": [
+        "영화를 볼 거예요"
+      ],
+      "choices": [],
+      "explanation": "보다 ใช้รูปแผน 볼 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "보다",
+          "th": "ดู"
+        },
+        {
+          "ko": "영화를",
+          "th": "หนัง"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.use.6",
+      "contextId": "ko.future.plan.v2.checkpoint.use.6",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปแผนของตัวเอง",
+      "sentence": "책을 읽 거예요.",
+      "accepted": [
+        "책을 읽을 거예요"
+      ],
+      "choices": [],
+      "explanation": "읽다 ใช้รูปแผน 읽을 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "읽다",
+          "th": "อ่าน"
+        },
+        {
+          "ko": "책을",
+          "th": "หนังสือ"
+        }
+      ],
+      "knownMistakes": {
+        "책을 읽 거예요": "읽다 ใช้รูปแผน 읽을 거예요 โดยเว้นวรรคก่อน 거예요"
+      },
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.use.7",
+      "contextId": "ko.future.plan.v2.checkpoint.use.7",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 오다 เป็นรูปแผน -(으)ㄹ 거예요 ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "오다 → ___",
+      "accepted": [
+        "올 거예요"
+      ],
+      "choices": [],
+      "explanation": "오다 ใช้รูปแผน 올 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "vowel-or-rieul",
+      "glossary": [
+        {
+          "ko": "오다",
+          "th": "มา"
+        },
+        {
+          "ko": "내일",
+          "th": "พรุ่งนี้"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.use.8",
+      "contextId": "ko.future.plan.v2.checkpoint.use.8",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 내일 ไว้หน้า แล้วผัน 운동하다 เป็นรูปแผนของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 내일 / 운동하다",
+      "accepted": [
+        "내일 운동할 거예요"
+      ],
+      "choices": [],
+      "explanation": "운동하다 ใช้รูปแผน 운동할 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "운동하다",
+          "th": "ออกกำลังกาย"
+        },
+        {
+          "ko": "내일",
+          "th": "พรุ่งนี้"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.use.9",
+      "contextId": "ko.future.plan.v2.checkpoint.use.9",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปแผนของตัวเอง",
+      "sentence": "내일 놀을 거예요.",
+      "accepted": [
+        "내일 놀 거예요"
+      ],
+      "choices": [],
+      "explanation": "놀다 ใช้รูปแผน 놀 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "놀다",
+          "th": "เล่น"
+        },
+        {
+          "ko": "내일",
+          "th": "พรุ่งนี้"
+        }
+      ],
+      "knownMistakes": {
+        "내일 놀을 거예요": "놀다 ใช้รูปแผน 놀 거예요 โดยเว้นวรรคก่อน 거예요"
+      },
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.use.10",
+      "contextId": "ko.future.plan.v2.checkpoint.use.10",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 받다 เป็นรูปแผน -(으)ㄹ 거예요 ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "받다 → ___",
+      "accepted": [
+        "받을 거예요"
+      ],
+      "choices": [],
+      "explanation": "받다 ใช้รูปแผน 받을 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "consonant",
+      "glossary": [
+        {
+          "ko": "받다",
+          "th": "รับ"
+        },
+        {
+          "ko": "선물을",
+          "th": "ของขวัญ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.review.use.11",
+      "contextId": "ko.future.plan.v2.review.use.11",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 차를 ไว้หน้า แล้วผัน 마시다 เป็นรูปแผนของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 차를 / 마시다",
+      "accepted": [
+        "차를 마실 거예요"
+      ],
+      "choices": [],
+      "explanation": "마시다 ใช้รูปแผน 마실 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        },
+        {
+          "ko": "차를",
+          "th": "ชา"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.use.12",
+      "contextId": "ko.future.plan.v2.review.use.12",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปแผนของตัวเอง",
+      "sentence": "여기에 앉 거예요.",
+      "accepted": [
+        "여기에 앉을 거예요"
+      ],
+      "choices": [],
+      "explanation": "앉다 ใช้รูปแผน 앉을 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "앉다",
+          "th": "นั่ง"
+        },
+        {
+          "ko": "여기에",
+          "th": "ที่นี่"
+        }
+      ],
+      "knownMistakes": {
+        "여기에 앉 거예요": "앉다 ใช้รูปแผน 앉을 거예요 โดยเว้นวรรคก่อน 거예요"
+      },
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.use.13",
+      "contextId": "ko.future.plan.v2.review.use.13",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 살다 เป็นรูปแผน -(으)ㄹ 거예요 ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "살다 → ___",
+      "accepted": [
+        "살 거예요"
+      ],
+      "choices": [],
+      "explanation": "살다 ใช้รูปแผน 살 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "vowel-or-rieul",
+      "glossary": [
+        {
+          "ko": "살다",
+          "th": "อาศัยอยู่"
+        },
+        {
+          "ko": "서울에",
+          "th": "โซล: สถานที่อยู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.use.14",
+      "contextId": "ko.future.plan.v2.review.use.14",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 한국어를 ไว้หน้า แล้วผัน 배우다 เป็นรูปแผนของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 한국어를 / 배우다",
+      "accepted": [
+        "한국어를 배울 거예요"
+      ],
+      "choices": [],
+      "explanation": "배우다 ใช้รูปแผน 배울 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "배우다",
+          "th": "เรียนรู้"
+        },
+        {
+          "ko": "한국어를",
+          "th": "ภาษาเกาหลี"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.use.15",
+      "contextId": "ko.future.plan.v2.review.use.15",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปแผนของตัวเอง",
+      "sentence": "내일 청소하을 거예요.",
+      "accepted": [
+        "내일 청소할 거예요"
+      ],
+      "choices": [],
+      "explanation": "청소하다 ใช้รูปแผน 청소할 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "청소하다",
+          "th": "ทำความสะอาด"
+        },
+        {
+          "ko": "내일",
+          "th": "พรุ่งนี้"
+        }
+      ],
+      "knownMistakes": {
+        "내일 청소하을 거예요": "청소하다 ใช้รูปแผน 청소할 거예요 โดยเว้นวรรคก่อน 거예요"
+      },
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.use.16",
+      "contextId": "ko.future.plan.v2.review.use.16",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 입다 เป็นรูปแผน -(으)ㄹ 거예요 ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "입다 → ___",
+      "accepted": [
+        "입을 거예요"
+      ],
+      "choices": [],
+      "explanation": "입다 ใช้รูปแผน 입을 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "consonant",
+      "glossary": [
+        {
+          "ko": "입다",
+          "th": "สวม"
+        },
+        {
+          "ko": "옷을",
+          "th": "เสื้อผ้า"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.use.17",
+      "contextId": "ko.future.plan.v2.review.use.17",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 친구를 ไว้หน้า แล้วผัน 기다리다 เป็นรูปแผนของตัวเอง เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 친구를 / 기다리다",
+      "accepted": [
+        "친구를 기다릴 거예요"
+      ],
+      "choices": [],
+      "explanation": "기다리다 ใช้รูปแผน 기다릴 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "기다리다",
+          "th": "รอ"
+        },
+        {
+          "ko": "친구를",
+          "th": "เพื่อน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.use.18",
+      "contextId": "ko.future.plan.v2.review.use.18",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นรูปแผนของตัวเอง",
+      "sentence": "책을 팔을 거예요.",
+      "accepted": [
+        "책을 팔 거예요"
+      ],
+      "choices": [],
+      "explanation": "팔다 ใช้รูปแผน 팔 거예요 โดยเว้นวรรคก่อน 거예요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "팔다",
+          "th": "ขาย"
+        },
+        {
+          "ko": "책을",
+          "th": "หนังสือ"
+        }
+      ],
+      "knownMistakes": {
+        "책을 팔을 거예요": "팔다 ใช้รูปแผน 팔 거예요 โดยเว้นวรรคก่อน 거예요"
+      },
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.understand.19",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.19",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้บอกอะไรตามบริบทผู้พูดเล่าแผน",
+      "sentence": "내일 갈 거예요.",
+      "accepted": [
+        "พรุ่งนี้จะไป"
+      ],
+      "choices": [
+        "พรุ่งนี้จะไป",
+        "ไปมาแล้วเมื่อวาน",
+        "ไม่อยากไป"
+      ],
+      "explanation": "내일 และรูปแผนบอกอนาคตในบริบทนี้",
+      "choiceExplanations": {
+        "พรุ่งนี้จะไป": "내일 และรูปแผนบอกอนาคตในบริบทนี้",
+        "ไปมาแล้วเมื่อวาน": "ไม่ได้ใช้รูปอดีต",
+        "ไม่อยากไป": "ไม่มีปฏิเสธหรือรูปความอยาก"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "내일",
+          "th": "พรุ่งนี้"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.checkpoint.understand.20",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.20",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ราก 가- ไม่มีตัวสะกด เลือกรูปใด",
+      "sentence": "가다",
+      "accepted": [
+        "갈 거예요"
+      ],
+      "choices": [
         "갈 거예요",
-        "갈거예요"
+        "가을 거예요",
+        "가 거예요"
       ],
-      "choices": [],
-      "explanation": "가다 → 갈 거예요 ใช้บอกแผนของผู้พูด",
+      "explanation": "เติม ㄹ ใต้ 가 แล้วแยก 거예요",
+      "choiceExplanations": {
+        "갈 거예요": "เติม ㄹ ใต้ 가 แล้วแยก 거예요",
+        "가을 거예요": "을 ใช้กับรากมีตัวสะกดทั่วไป",
+        "가 거예요": "ยังขาด ㄹ"
+      },
+      "objective": "vowel",
       "glossary": [
         {
-          "ko": "학교에 가다",
-          "th": "ไปโรงเรียน"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
+          "ko": "가다",
+          "th": "ไป"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.future.plan.q02",
-      "contextId": "ko.future.plan.context1",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะมาที่บ้านพรุ่งนี้”",
-      "sentence": "저는 내일 집에 ___ . (오다)",
+      "id": "ko.future.plan.v2.checkpoint.understand.21",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.21",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ทำไม 먹다 ใช้ 먹을 거예요",
+      "sentence": "먹-",
       "accepted": [
-        "올 거예요",
-        "올거예요"
+        "รากมีตัวสะกด ㄱ"
       ],
-      "choices": [],
-      "explanation": "오다 → 올 거예요 ใช้บอกแผนของผู้พูด",
+      "choices": [
+        "รากมีตัวสะกด ㄱ",
+        "เพราะสระคือ ㅓ จึงเลือก 을 เสมอ",
+        "เพราะ 다 มีสระ ㅏ"
+      ],
+      "explanation": "รูปนี้ดูตัวสะกด ไม่ใช่กฎ 아/어",
+      "choiceExplanations": {
+        "รากมีตัวสะกด ㄱ": "รูปนี้ดูตัวสะกด ไม่ใช่กฎ 아/어",
+        "เพราะสระคือ ㅓ จึงเลือก 을 เสมอ": "ไม่เลือก 을 จากสระ ㅓ โดยตรง",
+        "เพราะ 다 มีสระ ㅏ": "ต้องตัด 다 ก่อนดูราก"
+      },
+      "objective": "consonant",
       "glossary": [
         {
-          "ko": "집에 오다",
-          "th": "มาที่บ้าน"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
+          "ko": "먹다",
+          "th": "กิน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.future.plan.q03",
-      "contextId": "ko.future.plan.context2",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะดูหนังพรุ่งนี้”",
-      "sentence": "저는 내일 영화를 ___ . (보다)",
+      "id": "ko.future.plan.v2.checkpoint.understand.22",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.22",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รากลงท้าย ㄹ ควรทำอย่างไร",
+      "sentence": "만들다",
       "accepted": [
-        "볼 거예요",
-        "볼거예요"
+        "만들 거예요"
       ],
-      "choices": [],
-      "explanation": "보다 → 볼 거예요 ใช้บอกแผนของผู้พูด",
+      "choices": [
+        "만들 거예요",
+        "만들을 거예요",
+        "만드 거예요"
+      ],
+      "explanation": "มี ㄹ อยู่แล้ว ไม่เติมซ้ำ",
+      "choiceExplanations": {
+        "만들 거예요": "มี ㄹ อยู่แล้ว ไม่เติมซ้ำ",
+        "만들을 거예요": "ไม่เติม 을 หลังรากลงท้าย ㄹ ในรูปนี้",
+        "만드 거예요": "ไม่ตัด ㄹ ทิ้ง"
+      },
+      "objective": "rieul",
       "glossary": [
         {
-          "ko": "영화를 보다",
-          "th": "ดูหนัง"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
+          "ko": "만들다",
+          "th": "ทำ/สร้าง"
         }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q04",
-      "contextId": "ko.future.plan.context3",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะกินข้าวพรุ่งนี้”",
-      "sentence": "저는 내일 밥을 ___ . (먹다)",
-      "accepted": [
-        "먹을 거예요",
-        "먹을거예요"
       ],
-      "choices": [],
-      "explanation": "먹다 → 먹을 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "밥을 먹다",
-          "th": "กินข้าว"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.future.plan.q05",
-      "contextId": "ko.future.plan.context4",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะอ่านหนังสือพรุ่งนี้”",
-      "sentence": "저는 내일 책을 ___ . (읽다)",
+      "id": "ko.future.plan.v2.checkpoint.understand.23",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.23",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "แบบใดเว้นวรรคถูก",
+      "sentence": "จะอ่าน",
       "accepted": [
+        "읽을 거예요"
+      ],
+      "choices": [
         "읽을 거예요",
-        "읽을거예요"
+        "읽을거예요",
+        "읽 을 거예요"
       ],
-      "choices": [],
-      "explanation": "읽다 → 읽을 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "책을 읽다",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
+      "explanation": "을 ติดราก ส่วน 거예요 แยกคำ",
+      "choiceExplanations": {
+        "읽을 거예요": "을 ติดราก ส่วน 거예요 แยกคำ",
+        "읽을거예요": "ต้องเว้นก่อน 거예요",
+        "읽 을 거예요": "ไม่แยก 을 ออกจากราก"
+      },
+      "objective": "spacing",
+      "glossary": [],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.future.plan.q06",
-      "contextId": "ko.future.plan.context5",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะเขียนจดหมายพรุ่งนี้”",
-      "sentence": "저는 내일 편지를 ___ . (쓰다)",
+      "id": "ko.future.plan.v2.checkpoint.understand.24",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.24",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "แผนของ 공부하다 คือข้อใด",
+      "sentence": "공부하다 = เรียน",
       "accepted": [
-        "쓸 거예요",
-        "쓸거예요"
+        "공부할 거예요"
       ],
-      "choices": [],
-      "explanation": "쓰다 → 쓸 거예요 ใช้บอกแผนของผู้พูด",
+      "choices": [
+        "공부할 거예요",
+        "공부해요 거예요",
+        "공부하을 거예요"
+      ],
+      "explanation": "공부하- ไม่มีตัวสะกด เติม ㄹ",
+      "choiceExplanations": {
+        "공부할 거예요": "공부하- ไม่มีตัวสะกด เติม ㄹ",
+        "공부해요 거예요": "ต้องใช้ราก ไม่ใช้ 해요 ทั้งรูป",
+        "공부하을 거예요": "하 ไม่มีตัวสะกดจึงไม่เติม 을"
+      },
+      "objective": "hada",
       "glossary": [
         {
-          "ko": "편지를 쓰다",
-          "th": "เขียนจดหมาย"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
+          "ko": "공부하다",
+          "th": "เรียน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.future.plan.q07",
-      "contextId": "ko.future.plan.context6",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะดื่มน้ำพรุ่งนี้”",
-      "sentence": "저는 내일 물을 ___ . (마시다)",
+      "id": "ko.future.plan.v2.checkpoint.understand.25",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.25",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกข้อมูลที่ได้จากรูปนี้ตามบริบท",
+      "sentence": "영화를 볼 거예요.",
       "accepted": [
-        "마실 거예요",
-        "마실거예요"
+        "มีแผนจะดูหนัง"
       ],
-      "choices": [],
-      "explanation": "마시다 → 마실 거예요 ใช้บอกแผนของผู้พูด",
+      "choices": [
+        "มีแผนจะดูหนัง",
+        "ดูหนังจบแล้ว",
+        "ไม่ดูหนัง"
+      ],
+      "explanation": "บทนี้ใช้รูปนี้เล่าแผน",
+      "choiceExplanations": {
+        "มีแผนจะดูหนัง": "บทนี้ใช้รูปนี้เล่าแผน",
+        "ดูหนังจบแล้ว": "ไม่มีอดีตหรือข้อมูลจบแล้ว",
+        "ไม่ดูหนัง": "ไม่มีปฏิเสธ"
+      },
+      "objective": "meaning",
       "glossary": [
         {
-          "ko": "물을 마시다",
-          "th": "ดื่มน้ำ"
+          "ko": "영화",
+          "th": "หนัง"
         },
         {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
+          "ko": "보다",
+          "th": "ดู"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.future.plan.q08",
-      "contextId": "ko.future.plan.context7",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะเรียนภาษาเกาหลีพรุ่งนี้”",
-      "sentence": "저는 내일 한국어를 ___ . (배우다)",
+      "id": "ko.future.plan.v2.checkpoint.understand.26",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.26",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เพราะอะไร 놀다 ไม่เป็น 놀을 거예요",
+      "sentence": "놀-",
       "accepted": [
-        "배울 거예요",
-        "배울거예요"
+        "รากมี ㄹ แล้ว ใช้ 놀 거예요"
       ],
-      "choices": [],
-      "explanation": "배우다 → 배울 거예요 ใช้บอกแผนของผู้พูด",
+      "choices": [
+        "รากมี ㄹ แล้ว ใช้ 놀 거예요",
+        "ต้องลบ ㄹ ก่อนเสมอ",
+        "ทุกกริยาที่มีตัวสะกดต้องใช้ 을 ไม่มีข้อแยก"
+      ],
+      "explanation": "กรณี ㄹ ไม่เติม 을 ซ้ำ",
+      "choiceExplanations": {
+        "รากมี ㄹ แล้ว ใช้ 놀 거예요": "กรณี ㄹ ไม่เติม 을 ซ้ำ",
+        "ต้องลบ ㄹ ก่อนเสมอ": "กรณีนี้รักษา ㄹ ไว้",
+        "ทุกกริยาที่มีตัวสะกดต้องใช้ 을 ไม่มีข้อแยก": "มีข้อแยกสำหรับรากลงท้าย ㄹ"
+      },
+      "objective": "rieul",
       "glossary": [
         {
-          "ko": "한국어를 배우다",
-          "th": "เรียนภาษาเกาหลี"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
+          "ko": "놀다",
+          "th": "เล่น"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.future.plan.q09",
-      "contextId": "ko.future.plan.context8",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะพบเพื่อนพรุ่งนี้”",
-      "sentence": "저는 내일 친구를 ___ . (만나다)",
+      "id": "ko.future.plan.v2.checkpoint.understand.27",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.27",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รูปไหนสะกดคำท้ายถูกตามบท",
+      "sentence": "갈 …",
       "accepted": [
-        "만날 거예요",
-        "만날거예요"
+        "거예요"
       ],
-      "choices": [],
-      "explanation": "만나다 → 만날 거예요 ใช้บอกแผนของผู้พูด",
+      "choices": [
+        "거예요",
+        "거에요",
+        "꺼예요"
+      ],
+      "explanation": "รูปสะกดมาตรฐานที่ฝึกคือ 거예요",
+      "choiceExplanations": {
+        "거예요": "รูปสะกดมาตรฐานที่ฝึกคือ 거예요",
+        "거에요": "รูปนี้ใช้ 예요 ไม่ใช่ 에요",
+        "꺼예요": "อย่าเขียนตามเสียงเป็น 꺼예요"
+      },
+      "objective": "spelling",
       "glossary": [
         {
-          "ko": "친구를 만나다",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
+          "ko": "가다",
+          "th": "ไป"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.future.plan.q10",
-      "contextId": "ko.future.plan.context9",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะรอรถเมล์พรุ่งนี้”",
-      "sentence": "저는 내일 버스를 ___ . (기다리다)",
+      "id": "ko.future.plan.v2.checkpoint.understand.28",
+      "contextId": "ko.future.plan.v2.checkpoint.understand.28",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ความอยากกับแผนตรงกันเสมอไหม",
+      "sentence": "운동하고 싶어요. / 운동할 거예요.",
       "accepted": [
-        "기다릴 거예요",
+        "ไม่ ประโยคแรกบอกอยาก หลังเล่าแผน"
+      ],
+      "choices": [
+        "ไม่ ประโยคแรกบอกอยาก หลังเล่าแผน",
+        "เหมือนกันทุกบริบท",
+        "ประโยคแรกอดีต หลังปฏิเสธ"
+      ],
+      "explanation": "แยกความอยากจากแผนที่ตั้งใจบอก",
+      "choiceExplanations": {
+        "ไม่ ประโยคแรกบอกอยาก หลังเล่าแผน": "แยกความอยากจากแผนที่ตั้งใจบอก",
+        "เหมือนกันทุกบริบท": "ความอยากไม่ยืนยันว่ามีแผนลงมือ",
+        "ประโยคแรกอดีต หลังปฏิเสธ": "ไม่มีอดีตหรือปฏิเสธ"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "운동하다",
+          "th": "ออกกำลังกาย"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.future.plan.v2.review.understand.29",
+      "contextId": "ko.future.plan.v2.review.understand.29",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ราก 마시- จะเติมอะไร",
+      "sentence": "마시다 = ดื่ม",
+      "accepted": [
+        "ㄹ เป็น 마실 거예요"
+      ],
+      "choices": [
+        "ㄹ เป็น 마실 거예요",
+        "을 เป็น 마시을 거예요",
+        "ไม่เติมอะไรเป็น 마시 거예요"
+      ],
+      "explanation": "시 ไม่มีตัวสะกดจึงเติม ㄹ",
+      "choiceExplanations": {
+        "ㄹ เป็น 마실 거예요": "시 ไม่มีตัวสะกดจึงเติม ㄹ",
+        "을 เป็น 마시을 거예요": "ไม่ใช้ 을 กับรากนี้",
+        "ไม่เติมอะไรเป็น 마시 거예요": "ขาดส่วน ㄹ ของรูปเป้าหมาย"
+      },
+      "objective": "vowel",
+      "glossary": [
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.understand.30",
+      "contextId": "ko.future.plan.v2.review.understand.30",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รูปใดถูกสำหรับ 앉다",
+      "sentence": "앉다 = นั่ง",
+      "accepted": [
+        "앉을 거예요"
+      ],
+      "choices": [
+        "앉을 거예요",
+        "앉 거예요",
+        "아 거예요"
+      ],
+      "explanation": "รากมีตัวสะกด ㄵ จึงเติม 을",
+      "choiceExplanations": {
+        "앉을 거예요": "รากมีตัวสะกด ㄵ จึงเติม 을",
+        "앉 거예요": "ขาด 을",
+        "아 거예요": "ตัดส่วนรากทิ้ง"
+      },
+      "objective": "consonant",
+      "glossary": [
+        {
+          "ko": "앉다",
+          "th": "นั่ง"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.understand.31",
+      "contextId": "ko.future.plan.v2.review.understand.31",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "กำหนดคำตั้งต้น 살다 แปลว่าอาศัยอยู่ ควรตีความอย่างไร",
+      "sentence": "서울에 살 거예요.",
+      "accepted": [
+        "จะอาศัยอยู่ที่โซล"
+      ],
+      "choices": [
+        "จะอาศัยอยู่ที่โซล",
+        "จะซื้อโซล",
+        "เคยไปโซล"
+      ],
+      "explanation": "โจทย์กำหนด 살다 ว่าอาศัยอยู่",
+      "choiceExplanations": {
+        "จะอาศัยอยู่ที่โซล": "โจทย์กำหนด 살다 ว่าอาศัยอยู่",
+        "จะซื้อโซล": "แม้ 사다 ก็ได้ 살 แต่ไม่ใช่คำตั้งต้นข้อนี้",
+        "เคยไปโซล": "ไม่ใช่กริยาไปหรือรูปอดีต"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "서울",
+          "th": "โซล"
+        },
+        {
+          "ko": "살다",
+          "th": "อาศัยอยู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.understand.32",
+      "contextId": "ko.future.plan.v2.review.understand.32",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ใช้อะไรตัดสิน ㄹ/을 ในรูปนี้",
+      "sentence": "배우다 → 배울 거예요",
+      "accepted": [
+        "ตัวสะกดท้ายราก 배우-"
+      ],
+      "choices": [
+        "ตัวสะกดท้ายราก 배우-",
+        "สระใน 다 ที่ตัดแล้ว",
+        "ตัวสะกดของกรรม 한국어"
+      ],
+      "explanation": "배우- ไม่มีตัวสะกด เติม ㄹ",
+      "choiceExplanations": {
+        "ตัวสะกดท้ายราก 배우-": "배우- ไม่มีตัวสะกด เติม ㄹ",
+        "สระใน 다 ที่ตัดแล้ว": "ไม่ใช้ 다 ตัดสิน",
+        "ตัวสะกดของกรรม 한국어": "เลือกจากกริยา ไม่ใช่กรรม"
+      },
+      "objective": "stem",
+      "glossary": [
+        {
+          "ko": "배우다",
+          "th": "เรียนรู้"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.understand.33",
+      "contextId": "ko.future.plan.v2.review.understand.33",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รูปแผน 청소하다 ต้องเก็บส่วนไหน",
+      "sentence": "청소하다",
+      "accepted": [
+        "청소하- แล้วเติม ㄹ"
+      ],
+      "choices": [
+        "청소하- แล้วเติม ㄹ",
+        "แค่ 청소 แล้วเติม 을",
+        "แค่ 다 แล้วเติม ㄹ"
+      ],
+      "explanation": "하 เป็นส่วนของรากกริยา",
+      "choiceExplanations": {
+        "청소하- แล้วเติม ㄹ": "하 เป็นส่วนของรากกริยา",
+        "แค่ 청소 แล้วเติม 을": "ตัด 하 ทำให้ไม่ใช่รากของคำเดิม",
+        "แค่ 다 แล้วเติม ㄹ": "다 เป็นส่วนที่ต้องตัด"
+      },
+      "objective": "hada",
+      "glossary": [
+        {
+          "ko": "청소하다",
+          "th": "ทำความสะอาด"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.understand.34",
+      "contextId": "ko.future.plan.v2.review.understand.34",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกความหมายในบริบทบอกแผนตัวเอง",
+      "sentence": "옷을 입을 거예요.",
+      "accepted": [
+        "จะสวมเสื้อผ้า"
+      ],
+      "choices": [
+        "จะสวมเสื้อผ้า",
+        "อยากซื้อเสื้อผ้า",
+        "สวมเมื่อวานแล้ว"
+      ],
+      "explanation": "입다 คือสวมและรูปนี้เล่าแผน",
+      "choiceExplanations": {
+        "จะสวมเสื้อผ้า": "입다 คือสวมและรูปนี้เล่าแผน",
+        "อยากซื้อเสื้อผ้า": "ไม่มี 사다 หรือ 싶어요",
+        "สวมเมื่อวานแล้ว": "ไม่มีรูปอดีต"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "옷",
+          "th": "เสื้อผ้า"
+        },
+        {
+          "ko": "입다",
+          "th": "สวม"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.future.plan.v2.review.understand.35",
+      "contextId": "ko.future.plan.v2.review.understand.35",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "แบบใดไม่ถูกกฎการเว้นวรรคที่สอน",
+      "sentence": "기다릴 거예요",
+      "accepted": [
         "기다릴거예요"
       ],
-      "choices": [],
-      "explanation": "기다리다 → 기다릴 거예요 ใช้บอกแผนของผู้พูด",
+      "choices": [
+        "기다릴거예요",
+        "기다릴 거예요",
+        "เว้นก่อน 거예요"
+      ],
+      "explanation": "ตัวเลือกแรกติด 거예요 จึงผิด",
+      "choiceExplanations": {
+        "기다릴거예요": "ตัวเลือกแรกติด 거예요 จึงผิด",
+        "기다릴 거예요": "ตัวเลือกนี้เขียนถูก ไม่ใช่ข้อที่ถามว่าผิด",
+        "เว้นก่อน 거예요": "การเว้นก่อน 거예요 เป็นหลักที่ถูก"
+      },
+      "objective": "spacing",
       "glossary": [
         {
-          "ko": "버스를 기다리다",
-          "th": "รอรถเมล์"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
+          "ko": "기다리다",
+          "th": "รอ"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.future.plan.q11",
-      "contextId": "ko.future.plan.context10",
-      "pool": "checkpoint",
+      "id": "ko.future.plan.v2.review.understand.36",
+      "contextId": "ko.future.plan.v2.review.understand.36",
       "skill": "understand",
       "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 과일을 살 거예요.",
+      "prompt": "팔다 มีราก 팔- เลือกรูปแผนใด",
+      "sentence": "팔다 = ขาย",
       "accepted": [
-        "ฉันจะซื้อผลไม้พรุ่งนี้"
+        "팔 거예요"
       ],
       "choices": [
-        "ฉันซื้อผลไม้แล้วเมื่อวาน",
-        "ฉันไม่ซื้อผลไม้",
-        "ฉันจะซื้อผลไม้พรุ่งนี้"
-      ],
-      "explanation": "사다 → 살 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "과일을 사다",
-          "th": "ซื้อผลไม้"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q12",
-      "contextId": "ko.future.plan.context11",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 방에서 잘 거예요.",
-      "accepted": [
-        "ฉันจะนอนในห้องพรุ่งนี้"
-      ],
-      "choices": [
-        "ฉันไม่นอนในห้อง",
-        "ฉันจะนอนในห้องพรุ่งนี้",
-        "ฉันนอนในห้องแล้วเมื่อวาน"
-      ],
-      "explanation": "자다 → 잘 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "방에서 자다",
-          "th": "นอนในห้อง"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q13",
-      "contextId": "ko.future.plan.context12",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 집에서 쉴 거예요.",
-      "accepted": [
-        "ฉันจะพักที่บ้านพรุ่งนี้"
-      ],
-      "choices": [
-        "ฉันจะพักที่บ้านพรุ่งนี้",
-        "ฉันพักที่บ้านแล้วเมื่อวาน",
-        "ฉันไม่พักที่บ้าน"
-      ],
-      "explanation": "쉬다 → 쉴 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "집에서 쉬다",
-          "th": "พักที่บ้าน"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q14",
-      "contextId": "ko.future.plan.context13",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 회사에서 일할 거예요.",
-      "accepted": [
-        "ฉันจะทำงานที่บริษัทพรุ่งนี้"
-      ],
-      "choices": [
-        "ฉันทำงานที่บริษัทแล้วเมื่อวาน",
-        "ฉันไม่ทำงานที่บริษัท",
-        "ฉันจะทำงานที่บริษัทพรุ่งนี้"
-      ],
-      "explanation": "일하다 → 일할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "회사에서 일하다",
-          "th": "ทำงานที่บริษัท"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q15",
-      "contextId": "ko.future.plan.context14",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 도서관에서 공부할 거예요.",
-      "accepted": [
-        "ฉันจะเรียนที่ห้องสมุดพรุ่งนี้"
-      ],
-      "choices": [
-        "ฉันไม่เรียนที่ห้องสมุด",
-        "ฉันจะเรียนที่ห้องสมุดพรุ่งนี้",
-        "ฉันเรียนที่ห้องสมุดแล้วเมื่อวาน"
-      ],
-      "explanation": "공부하다 → 공부할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "도서관에서 공부하다",
-          "th": "เรียนที่ห้องสมุด"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q16",
-      "contextId": "ko.future.plan.context15",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 공원에서 운동할 거예요.",
-      "accepted": [
-        "ฉันจะออกกำลังกายที่สวนพรุ่งนี้"
-      ],
-      "choices": [
-        "ฉันจะออกกำลังกายที่สวนพรุ่งนี้",
-        "ฉันออกกำลังกายที่สวนแล้วเมื่อวาน",
-        "ฉันไม่ออกกำลังกายที่สวน"
-      ],
-      "explanation": "운동하다 → 운동할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "공원에서 운동하다",
-          "th": "ออกกำลังกายที่สวน"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q17",
-      "contextId": "ko.future.plan.context16",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 집에서 요리할 거예요.",
-      "accepted": [
-        "ฉันจะทำอาหารที่บ้านพรุ่งนี้"
-      ],
-      "choices": [
-        "ฉันทำอาหารที่บ้านแล้วเมื่อวาน",
-        "ฉันไม่ทำอาหารที่บ้าน",
-        "ฉันจะทำอาหารที่บ้านพรุ่งนี้"
-      ],
-      "explanation": "요리하다 → 요리할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "집에서 요리하다",
-          "th": "ทำอาหารที่บ้าน"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q18",
-      "contextId": "ko.future.plan.context17",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 친구에게 전화할 거예요.",
-      "accepted": [
-        "ฉันจะโทรหาเพื่อนพรุ่งนี้"
-      ],
-      "choices": [
-        "ฉันไม่โทรหาเพื่อน",
-        "ฉันจะโทรหาเพื่อนพรุ่งนี้",
-        "ฉันโทรหาเพื่อนแล้วเมื่อวาน"
-      ],
-      "explanation": "전화하다 → 전화할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "친구에게 전화하다",
-          "th": "โทรหาเพื่อน"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q19",
-      "contextId": "ko.future.plan.context18",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 방을 청소할 거예요.",
-      "accepted": [
-        "ฉันจะทำความสะอาดห้องพรุ่งนี้"
-      ],
-      "choices": [
-        "ฉันจะทำความสะอาดห้องพรุ่งนี้",
-        "ฉันทำความสะอาดห้องแล้วเมื่อวาน",
-        "ฉันไม่ทำความสะอาดห้อง"
-      ],
-      "explanation": "청소하다 → 청소할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "방을 청소하다",
-          "th": "ทำความสะอาดห้อง"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q20",
-      "contextId": "ko.future.plan.context19",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 내일 사진을 찍을 거예요.",
-      "accepted": [
-        "ฉันจะถ่ายรูปพรุ่งนี้"
-      ],
-      "choices": [
-        "ฉันถ่ายรูปแล้วเมื่อวาน",
-        "ฉันไม่ถ่ายรูป",
-        "ฉันจะถ่ายรูปพรุ่งนี้"
-      ],
-      "explanation": "찍다 → 찍을 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "사진을 찍다",
-          "th": "ถ่ายรูป"
-        },
-        {
-          "ko": "내일",
-          "th": "พรุ่งนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q21",
-      "contextId": "ko.future.plan.context20",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะสวมเสื้อผ้าสัปดาห์หน้า”",
-      "sentence": "저는 다음 주에 옷을 ___ . (입다)",
-      "accepted": [
-        "입을 거예요",
-        "입을거예요"
-      ],
-      "choices": [],
-      "explanation": "입다 → 입을 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "옷을 입다",
-          "th": "สวมเสื้อผ้า"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q22",
-      "contextId": "ko.future.plan.context21",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะหากระเป๋าสัปดาห์หน้า”",
-      "sentence": "저는 다음 주에 가방을 ___ . (찾다)",
-      "accepted": [
-        "찾을 거예요",
-        "찾을거예요"
-      ],
-      "choices": [],
-      "explanation": "찾다 → 찾을 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "가방을 찾다",
-          "th": "หากระเป๋า"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q23",
-      "contextId": "ko.future.plan.context22",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะปิดประตูสัปดาห์หน้า”",
-      "sentence": "저는 다음 주에 문을 ___ . (닫다)",
-      "accepted": [
-        "닫을 거예요",
-        "닫을거예요"
-      ],
-      "choices": [],
-      "explanation": "닫다 → 닫을 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "문을 닫다",
-          "th": "ปิดประตู"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q24",
-      "contextId": "ko.future.plan.context23",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะล้างมือสัปดาห์หน้า”",
-      "sentence": "저는 다음 주에 손을 ___ . (씻다)",
-      "accepted": [
-        "씻을 거예요",
-        "씻을거예요"
-      ],
-      "choices": [],
-      "explanation": "씻다 → 씻을 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "손을 씻다",
-          "th": "ล้างมือ"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q25",
-      "contextId": "ko.future.plan.context24",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะขายผลไม้สัปดาห์หน้า”",
-      "sentence": "저는 다음 주에 과일을 ___ . (팔다)",
-      "accepted": [
         "팔 거예요",
-        "팔거예요"
+        "팔을 거예요",
+        "파 거예요"
       ],
-      "choices": [],
-      "explanation": "팔다 → 팔 거예요 ใช้บอกแผนของผู้พูด",
+      "explanation": "ㄹ มีอยู่แล้ว คงไว้ไม่เติมซ้ำ",
+      "choiceExplanations": {
+        "팔 거예요": "ㄹ มีอยู่แล้ว คงไว้ไม่เติมซ้ำ",
+        "팔을 거예요": "ไม่เติม 을 ซ้ำหลัง ㄹ",
+        "파 거예요": "ตัด ㄹ ผิดในรูปนี้"
+      },
+      "objective": "rieul",
       "glossary": [
         {
-          "ko": "과일을 팔다",
-          "th": "ขายผลไม้"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
+          "ko": "팔다",
+          "th": "ขาย"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.future.plan.q26",
-      "contextId": "ko.future.plan.context25",
-      "pool": "review",
+      "id": "ko.future.plan.v2.guided.use.37",
+      "contextId": "ko.future.plan.v2.guided.use.37",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะทำอาหารสัปดาห์หน้า”",
-      "sentence": "저는 다음 주에 음식을 ___ . (만들다)",
+      "prompt": "สร้างรูปแผนจาก 자다",
+      "sentence": "자다 → ___",
       "accepted": [
+        "잘 거예요"
+      ],
+      "choices": [],
+      "explanation": "자- ไม่มีตัวสะกด เติม ㄹ",
+      "objective": "vowel",
+      "glossary": [
+        {
+          "ko": "자다",
+          "th": "นอน"
+        }
+      ],
+      "hint": "เติม ㄹ ใต้ 자",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.future.plan.v2.guided.use.38",
+      "contextId": "ko.future.plan.v2.guided.use.38",
+      "skill": "use",
+      "type": "type",
+      "prompt": "สร้างรูปแผนจาก 먹다",
+      "sentence": "먹다 → ___",
+      "accepted": [
+        "먹을 거예요"
+      ],
+      "choices": [],
+      "explanation": "먹 มีตัวสะกด ㄱ เติม 을",
+      "objective": "consonant",
+      "glossary": [
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.future.plan.v2.guided.understand.39",
+      "contextId": "ko.future.plan.v2.guided.understand.39",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ราก 만들- มี ㄹ แล้ว เลือกข้อใด",
+      "sentence": "만들다",
+      "accepted": [
+        "만들 거예요"
+      ],
+      "choices": [
         "만들 거예요",
-        "만들거예요"
+        "만들을 거예요",
+        "만드 거예요"
       ],
-      "choices": [],
-      "explanation": "만들다 → 만들 거예요 ใช้บอกแผนของผู้พูด",
+      "explanation": "คง ㄹ เดิม",
+      "choiceExplanations": {
+        "만들 거예요": "คง ㄹ เดิม",
+        "만들을 거예요": "ไม่เติม 을 ซ้ำ",
+        "만드 거예요": "ไม่ตัด ㄹ"
+      },
+      "objective": "rieul",
       "glossary": [
         {
-          "ko": "음식을 만들다",
+          "ko": "만들다",
+          "th": "ทำ/สร้าง"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.future.plan.v2.guided.use.40",
+      "contextId": "ko.future.plan.v2.guided.use.40",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เรียงแผนว่าจะพักพรุ่งนี้",
+      "sentence": "내일 / 쉴 / 거예요",
+      "accepted": [
+        "내일 쉴 거예요"
+      ],
+      "choices": [],
+      "explanation": "쉬- ไม่มีตัวสะกด เติม ㄹ เป็น 쉴",
+      "objective": "sentence",
+      "glossary": [],
+      "wordBank": [
+        "거예요",
+        "내일",
+        "쉴"
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.future.plan.v2.guided.use.41",
+      "contextId": "ko.future.plan.v2.guided.use.41",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปแผนแล้วพิมพ์ทั้งประโยค",
+      "sentence": "내일 공부하을 거예요.",
+      "accepted": [
+        "내일 공부할 거예요"
+      ],
+      "choices": [],
+      "explanation": "공부하- เติม ㄹ เป็น 공부할",
+      "objective": "repair",
+      "glossary": [],
+      "hint": "하 ไม่มีตัวสะกด",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.future.plan.v2.guided.understand.42",
+      "contextId": "ko.future.plan.v2.guided.understand.42",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคใดเป็นรูปความอยาก ต่างจากรูปแผนที่เรียน",
+      "sentence": "가다 = ไป",
+      "accepted": [
+        "가고 싶어요."
+      ],
+      "choices": [
+        "가고 싶어요.",
+        "갈 거예요.",
+        "내일 갈 거예요."
+      ],
+      "explanation": "고 싶어요 บอกความอยาก",
+      "choiceExplanations": {
+        "가고 싶어요.": "고 싶어요 บอกความอยาก",
+        "갈 거예요.": "รูปนี้เป็นแผนตามบริบท",
+        "내일 갈 거예요.": "รูปนี้เป็นแผนพรุ่งนี้ตามบริบท"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.future.plan.v2.guided.use.43",
+      "contextId": "ko.future.plan.v2.guided.use.43",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ลองรากมีตัวสะกดอื่น: สร้างแผนของ 닫다",
+      "sentence": "닫다 → ___",
+      "accepted": [
+        "닫을 거예요"
+      ],
+      "choices": [],
+      "explanation": "닫 มี ㄷ เติม 을",
+      "objective": "consonant",
+      "glossary": [
+        {
+          "ko": "닫다",
+          "th": "ปิด"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.future.plan.v2.guided.use.44",
+      "contextId": "ko.future.plan.v2.guided.use.44",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 내일 ไว้หน้าแล้วบอกแผนทำอาหาร",
+      "sentence": "내일 / 요리하다",
+      "accepted": [
+        "내일 요리할 거예요"
+      ],
+      "choices": [],
+      "explanation": "요리하- เติม ㄹ ก่อน 거예요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "내일",
+          "th": "พรุ่งนี้"
+        },
+        {
+          "ko": "요리하다",
           "th": "ทำอาหาร"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
         }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q27",
-      "contextId": "ko.future.plan.context26",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะยืมหนังสือสัปดาห์หน้า”",
-      "sentence": "저는 다음 주에 책을 ___ . (빌리다)",
-      "accepted": [
-        "빌릴 거예요",
-        "빌릴거예요"
       ],
-      "choices": [],
-      "explanation": "빌리다 → 빌릴 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "책을 빌리다",
-          "th": "ยืมหนังสือ"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q28",
-      "contextId": "ko.future.plan.context27",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะส่งจดหมายสัปดาห์หน้า”",
-      "sentence": "저는 다음 주에 편지를 ___ . (보내다)",
-      "accepted": [
-        "보낼 거예요",
-        "보낼거예요"
-      ],
-      "choices": [],
-      "explanation": "보내다 → 보낼 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "편지를 보내다",
-          "th": "ส่งจดหมาย"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q29",
-      "contextId": "ko.future.plan.context28",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 다음 주에 버스를 탈 거예요.",
-      "accepted": [
-        "ฉันจะขึ้นรถเมล์สัปดาห์หน้า"
-      ],
-      "choices": [
-        "ฉันขึ้นรถเมล์แล้วเมื่อวาน",
-        "ฉันไม่ขึ้นรถเมล์",
-        "ฉันจะขึ้นรถเมล์สัปดาห์หน้า"
-      ],
-      "explanation": "타다 → 탈 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "버스를 타다",
-          "th": "ขึ้นรถเมล์"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q30",
-      "contextId": "ko.future.plan.context29",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 다음 주에 버스에서 내릴 거예요.",
-      "accepted": [
-        "ฉันจะลงจากรถเมล์สัปดาห์หน้า"
-      ],
-      "choices": [
-        "ฉันไม่ลงจากรถเมล์",
-        "ฉันจะลงจากรถเมล์สัปดาห์หน้า",
-        "ฉันลงจากรถเมล์แล้วเมื่อวาน"
-      ],
-      "explanation": "내리다 → 내릴 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "버스에서 내리다",
-          "th": "ลงจากรถเมล์"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q31",
-      "contextId": "ko.future.plan.context30",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 다음 주에 창문을 열 거예요.",
-      "accepted": [
-        "ฉันจะเปิดหน้าต่างสัปดาห์หน้า"
-      ],
-      "choices": [
-        "ฉันจะเปิดหน้าต่างสัปดาห์หน้า",
-        "ฉันเปิดหน้าต่างแล้วเมื่อวาน",
-        "ฉันไม่เปิดหน้าต่าง"
-      ],
-      "explanation": "열다 → 열 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "창문을 열다",
-          "th": "เปิดหน้าต่าง"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q32",
-      "contextId": "ko.future.plan.context31",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 다음 주에 의자에 앉을 거예요.",
-      "accepted": [
-        "ฉันจะนั่งบนเก้าอี้สัปดาห์หน้า"
-      ],
-      "choices": [
-        "ฉันนั่งบนเก้าอี้แล้วเมื่อวาน",
-        "ฉันไม่นั่งบนเก้าอี้",
-        "ฉันจะนั่งบนเก้าอี้สัปดาห์หน้า"
-      ],
-      "explanation": "앉다 → 앉을 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "의자에 앉다",
-          "th": "นั่งบนเก้าอี้"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q33",
-      "contextId": "ko.future.plan.context32",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 다음 주에 여행을 준비할 거예요.",
-      "accepted": [
-        "ฉันจะเตรียมการเดินทางสัปดาห์หน้า"
-      ],
-      "choices": [
-        "ฉันไม่เตรียมการเดินทาง",
-        "ฉันจะเตรียมการเดินทางสัปดาห์หน้า",
-        "ฉันเตรียมการเดินทางแล้วเมื่อวาน"
-      ],
-      "explanation": "준비하다 → 준비할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "여행을 준비하다",
-          "th": "เตรียมการเดินทาง"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q34",
-      "contextId": "ko.future.plan.context33",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 다음 주에 한국어를 연습할 거예요.",
-      "accepted": [
-        "ฉันจะฝึกภาษาเกาหลีสัปดาห์หน้า"
-      ],
-      "choices": [
-        "ฉันจะฝึกภาษาเกาหลีสัปดาห์หน้า",
-        "ฉันฝึกภาษาเกาหลีแล้วเมื่อวาน",
-        "ฉันไม่ฝึกภาษาเกาหลี"
-      ],
-      "explanation": "연습하다 → 연습할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "한국어를 연습하다",
-          "th": "ฝึกภาษาเกาหลี"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q35",
-      "contextId": "ko.future.plan.context34",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 다음 주에 수영장에서 수영할 거예요.",
-      "accepted": [
-        "ฉันจะว่ายน้ำที่สระสัปดาห์หน้า"
-      ],
-      "choices": [
-        "ฉันว่ายน้ำที่สระแล้วเมื่อวาน",
-        "ฉันไม่ว่ายน้ำที่สระ",
-        "ฉันจะว่ายน้ำที่สระสัปดาห์หน้า"
-      ],
-      "explanation": "수영하다 → 수영할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "수영장에서 수영하다",
-          "th": "ว่ายน้ำที่สระ"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q36",
-      "contextId": "ko.future.plan.context35",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 다음 주에 공원에서 산책할 거예요.",
-      "accepted": [
-        "ฉันจะเดินเล่นในสวนสัปดาห์หน้า"
-      ],
-      "choices": [
-        "ฉันไม่เดินเล่นในสวน",
-        "ฉันจะเดินเล่นในสวนสัปดาห์หน้า",
-        "ฉันเดินเล่นในสวนแล้วเมื่อวาน"
-      ],
-      "explanation": "산책하다 → 산책할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "공원에서 산책하다",
-          "th": "เดินเล่นในสวน"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q37",
-      "contextId": "ko.future.plan.context36",
-      "pool": "guided",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ฉันจะจองโรงแรมสัปดาห์หน้า”",
-      "sentence": "저는 다음 주에 호텔을 ___ . (예약하다)",
-      "accepted": [
-        "예약할 거예요",
-        "예약할거예요"
-      ],
-      "choices": [],
-      "explanation": "예약하다 → 예약할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "호텔을 예약하다",
-          "th": "จองโรงแรม"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
-    },
-    {
-      "id": "ko.future.plan.q38",
-      "contextId": "ko.future.plan.context37",
-      "pool": "guided",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "저는 다음 주에 집에서 출발할 거예요.",
-      "accepted": [
-        "ฉันจะออกเดินทางจากบ้านสัปดาห์หน้า"
-      ],
-      "choices": [
-        "ฉันออกเดินทางจากบ้านแล้วเมื่อวาน",
-        "ฉันไม่ออกเดินทางจากบ้าน",
-        "ฉันจะออกเดินทางจากบ้านสัปดาห์หน้า"
-      ],
-      "explanation": "출발하다 → 출발할 거예요 ใช้บอกแผนของผู้พูด",
-      "glossary": [
-        {
-          "ko": "집에서 출발하다",
-          "th": "ออกเดินทางจากบ้าน"
-        },
-        {
-          "ko": "다음 주에",
-          "th": "สัปดาห์หน้า"
-        }
-      ]
+      "pool": "guided"
     }
   ]
 }

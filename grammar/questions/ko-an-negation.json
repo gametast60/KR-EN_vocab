@@ -1,995 +1,1224 @@
 {
   "schemaVersion": 1,
   "lessonId": "ko.an.negation",
-  "revision": 1,
+  "revision": 2,
   "questions": [
     {
-      "id": "ko.an.negation.q01",
-      "contextId": "ko.an.negation.context0",
-      "pool": "checkpoint",
+      "id": "ko.an.negation.v2.checkpoint.use.1",
+      "contextId": "ko.an.negation.v2.checkpoint.use.1",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่ไปโรงเรียน”",
-      "sentence": "오늘 학교에 ___ 가요.",
+      "prompt": "ใช้ 안 ปฏิเสธกริยาที่ให้ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "가요 → ___",
+      "accepted": [
+        "안 가요"
+      ],
+      "choices": [],
+      "explanation": "วาง 안 แยกคำหน้ากริยา 가요",
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "오늘",
+          "th": "วันนี้"
+        },
+        {
+          "ko": "가요",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.use.2",
+      "contextId": "ko.an.negation.v2.checkpoint.use.2",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียนประโยคปฏิเสธด้วย 안 เรียงตามลำดับ: 빵을 → 안 → 먹어요",
+      "sentence": "คำที่ให้: 빵을 / 먹어요",
+      "accepted": [
+        "빵을 안 먹어요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 빵을 ไว้หน้า แล้วใช้ 안 먹어요 เพื่อปฏิเสธกริยา",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "빵을",
+          "th": "ขนมปัง"
+        },
+        {
+          "ko": "먹어요",
+          "th": "กิน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.use.3",
+      "contextId": "ko.an.negation.v2.checkpoint.use.3",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่ง 안 แล้วพิมพ์ทั้งประโยคตามโครง กรรม/เวลา + 안 + กริยา",
+      "sentence": "영화를 봐요 안.",
+      "accepted": [
+        "영화를 안 봐요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 영화를 ไว้หน้า แล้วใช้ 안 봐요 เพื่อปฏิเสธกริยา",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "영화를",
+          "th": "หนัง"
+        },
+        {
+          "ko": "봐요",
+          "th": "ดู"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.use.4",
+      "contextId": "ko.an.negation.v2.checkpoint.use.4",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 안 ปฏิเสธกริยาที่ให้ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "읽어요 → ___",
+      "accepted": [
+        "안 읽어요"
+      ],
+      "choices": [],
+      "explanation": "วาง 안 แยกคำหน้ากริยา 읽어요",
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "책을",
+          "th": "หนังสือ"
+        },
+        {
+          "ko": "읽어요",
+          "th": "อ่าน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.use.5",
+      "contextId": "ko.an.negation.v2.checkpoint.use.5",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียนประโยคปฏิเสธด้วย 안 เรียงตามลำดับ: 커피를 → 안 → 마셔요",
+      "sentence": "คำที่ให้: 커피를 / 마셔요",
+      "accepted": [
+        "커피를 안 마셔요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 커피를 ไว้หน้า แล้วใช้ 안 마셔요 เพื่อปฏิเสธกริยา",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "커피를",
+          "th": "กาแฟ"
+        },
+        {
+          "ko": "마셔요",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.use.6",
+      "contextId": "ko.an.negation.v2.checkpoint.use.6",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่ง 안 แล้วพิมพ์ทั้งประโยคตามโครง กรรม/เวลา + 안 + กริยา",
+      "sentence": "옷을 사요 안.",
+      "accepted": [
+        "옷을 안 사요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 옷을 ไว้หน้า แล้วใช้ 안 사요 เพื่อปฏิเสธกริยา",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "옷을",
+          "th": "เสื้อผ้า"
+        },
+        {
+          "ko": "사요",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.use.7",
+      "contextId": "ko.an.negation.v2.checkpoint.use.7",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 안 ปฏิเสธกริยาที่ให้ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "와요 → ___",
+      "accepted": [
+        "안 와요"
+      ],
+      "choices": [],
+      "explanation": "วาง 안 แยกคำหน้ากริยา 와요",
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "오늘",
+          "th": "วันนี้"
+        },
+        {
+          "ko": "와요",
+          "th": "มา"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.use.8",
+      "contextId": "ko.an.negation.v2.checkpoint.use.8",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียนประโยคปฏิเสธด้วย 안 เรียงตามลำดับ: 지금 → 안 → 자요",
+      "sentence": "คำที่ให้: 지금 / 자요",
+      "accepted": [
+        "지금 안 자요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 지금 ไว้หน้า แล้วใช้ 안 자요 เพื่อปฏิเสธกริยา",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "지금",
+          "th": "ตอนนี้"
+        },
+        {
+          "ko": "자요",
+          "th": "นอน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.use.9",
+      "contextId": "ko.an.negation.v2.checkpoint.use.9",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่ง 안 แล้วพิมพ์ทั้งประโยคตามโครง กรรม/เวลา + 안 + กริยา",
+      "sentence": "오늘 쉬어요 안.",
+      "accepted": [
+        "오늘 안 쉬어요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 오늘 ไว้หน้า แล้วใช้ 안 쉬어요 เพื่อปฏิเสธกริยา",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "오늘",
+          "th": "วันนี้"
+        },
+        {
+          "ko": "쉬어요",
+          "th": "พัก"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.use.10",
+      "contextId": "ko.an.negation.v2.checkpoint.use.10",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 안 ปฏิเสธกริยาที่ให้ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "해요 → ___",
+      "accepted": [
+        "안 해요"
+      ],
+      "choices": [],
+      "explanation": "วาง 안 แยกคำหน้ากริยา 해요",
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "공부를",
+          "th": "การเรียน"
+        },
+        {
+          "ko": "해요",
+          "th": "ทำ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.review.use.11",
+      "contextId": "ko.an.negation.v2.review.use.11",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียนประโยคปฏิเสธด้วย 안 เรียงตามลำดับ: 문을 → 안 → 열어요",
+      "sentence": "คำที่ให้: 문을 / 열어요",
+      "accepted": [
+        "문을 안 열어요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 문을 ไว้หน้า แล้วใช้ 안 열어요 เพื่อปฏิเสธกริยา",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "문을",
+          "th": "ประตู"
+        },
+        {
+          "ko": "열어요",
+          "th": "เปิด"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.use.12",
+      "contextId": "ko.an.negation.v2.review.use.12",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่ง 안 แล้วพิมพ์ทั้งประโยคตามโครง กรรม/เวลา + 안 + กริยา",
+      "sentence": "음악을 들어요 안.",
+      "accepted": [
+        "음악을 안 들어요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 음악을 ไว้หน้า แล้วใช้ 안 들어요 เพื่อปฏิเสธกริยา",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "음악을",
+          "th": "เพลง"
+        },
+        {
+          "ko": "들어요",
+          "th": "ฟัง"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.use.13",
+      "contextId": "ko.an.negation.v2.review.use.13",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 안 ปฏิเสธกริยาที่ให้ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "써요 → ___",
+      "accepted": [
+        "안 써요"
+      ],
+      "choices": [],
+      "explanation": "วาง 안 แยกคำหน้ากริยา 써요",
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "편지를",
+          "th": "จดหมาย"
+        },
+        {
+          "ko": "써요",
+          "th": "เขียน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.use.14",
+      "contextId": "ko.an.negation.v2.review.use.14",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียนประโยคปฏิเสธด้วย 안 เรียงตามลำดับ: 친구를 → 안 → 만나요",
+      "sentence": "คำที่ให้: 친구를 / 만나요",
+      "accepted": [
+        "친구를 안 만나요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 친구를 ไว้หน้า แล้วใช้ 안 만나요 เพื่อปฏิเสธกริยา",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "친구를",
+          "th": "เพื่อน"
+        },
+        {
+          "ko": "만나요",
+          "th": "พบ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.use.15",
+      "contextId": "ko.an.negation.v2.review.use.15",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่ง 안 แล้วพิมพ์ทั้งประโยคตามโครง กรรม/เวลา + 안 + กริยา",
+      "sentence": "친구를 기다려요 안.",
+      "accepted": [
+        "친구를 안 기다려요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 친구를 ไว้หน้า แล้วใช้ 안 기다려요 เพื่อปฏิเสธกริยา",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "친구를",
+          "th": "เพื่อน"
+        },
+        {
+          "ko": "기다려요",
+          "th": "รอ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.use.16",
+      "contextId": "ko.an.negation.v2.review.use.16",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 안 ปฏิเสธกริยาที่ให้ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "해요 → ___",
+      "accepted": [
+        "안 해요"
+      ],
+      "choices": [],
+      "explanation": "วาง 안 แยกคำหน้ากริยา 해요",
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "운동을",
+          "th": "การออกกำลังกาย"
+        },
+        {
+          "ko": "해요",
+          "th": "ทำ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.use.17",
+      "contextId": "ko.an.negation.v2.review.use.17",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียนประโยคปฏิเสธด้วย 안 เรียงตามลำดับ: 청소를 → 안 → 해요",
+      "sentence": "คำที่ให้: 청소를 / 해요",
+      "accepted": [
+        "청소를 안 해요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 청소를 ไว้หน้า แล้วใช้ 안 해요 เพื่อปฏิเสธกริยา",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "청소를",
+          "th": "การทำความสะอาด"
+        },
+        {
+          "ko": "해요",
+          "th": "ทำ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.use.18",
+      "contextId": "ko.an.negation.v2.review.use.18",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้ตำแหน่ง 안 แล้วพิมพ์ทั้งประโยคตามโครง กรรม/เวลา + 안 + กริยา",
+      "sentence": "선물을 받아요 안.",
+      "accepted": [
+        "선물을 안 받아요"
+      ],
+      "choices": [],
+      "explanation": "เก็บ 선물을 ไว้หน้า แล้วใช้ 안 받아요 เพื่อปฏิเสธกริยา",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "선물을",
+          "th": "ของขวัญ"
+        },
+        {
+          "ko": "받아요",
+          "th": "รับ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.19",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.19",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้บอกอะไร",
+      "sentence": "안 가요.",
+      "accepted": [
+        "ไม่ไป"
+      ],
+      "choices": [
+        "ไม่ไป",
+        "ไปไม่ได้เพราะความสามารถแน่นอน",
+        "ห้ามไป"
+      ],
+      "explanation": "안 ปฏิเสธการไป",
+      "choiceExplanations": {
+        "ไม่ไป": "안 ปฏิเสธการไป",
+        "ไปไม่ได้เพราะความสามารถแน่นอน": "안 ไม่ได้ระบุเหตุผลเรื่องความสามารถแน่นอน",
+        "ห้ามไป": "รูปนี้ไม่ใช่คำสั่งห้าม"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.20",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.20",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกการเว้นวรรคที่ถูก",
+      "sentence": "ต้องการบอกว่าไม่กิน",
+      "accepted": [
+        "안 먹어요."
+      ],
+      "choices": [
+        "안 먹어요.",
+        "안먹어요.",
+        "먹어요안."
+      ],
+      "explanation": "안 เป็นอีกคำอยู่หน้ากริยา",
+      "choiceExplanations": {
+        "안 먹어요.": "안 เป็นอีกคำอยู่หน้ากริยา",
+        "안먹어요.": "อย่าเขียน 안 ติดกริยาในโครงนี้",
+        "먹어요안.": "วาง 안 ผิดตำแหน่งและไม่เว้นวรรค"
+      },
+      "objective": "spacing",
+      "glossary": [],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.21",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.21",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ถ้าต้องการปฏิเสธการอ่าน ควรวาง 안 ที่ไหน",
+      "sentence": "책을 읽어요.",
+      "accepted": [
+        "책을 안 읽어요."
+      ],
+      "choices": [
+        "책을 안 읽어요.",
+        "책을 읽어요 안.",
+        "책안 을 읽어요."
+      ],
+      "explanation": "안 อยู่หน้ากริยาอ่าน",
+      "choiceExplanations": {
+        "책을 안 읽어요.": "안 อยู่หน้ากริยาอ่าน",
+        "책을 읽어요 안.": "안 ไม่ได้วางหลังกริยาในโครงนี้",
+        "책안 을 읽어요.": "안 ไม่เป็นส่วนของคำนาม 책"
+      },
+      "objective": "position",
+      "glossary": [
+        {
+          "ko": "책",
+          "th": "หนังสือ"
+        },
+        {
+          "ko": "읽다",
+          "th": "อ่าน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.22",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.22",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้ระบุว่าไม่ทำอะไร",
+      "sentence": "커피를 안 마셔요.",
+      "accepted": [
+        "ไม่ดื่มกาแฟ"
+      ],
+      "choices": [
+        "ไม่ดื่มกาแฟ",
+        "ไม่ซื้อกาแฟ",
+        "ไม่อ่านหนังสือ"
+      ],
+      "explanation": "마셔요 คือดื่ม และ 커피 คือกาแฟ",
+      "choiceExplanations": {
+        "ไม่ดื่มกาแฟ": "마셔요 คือดื่ม และ 커피 คือกาแฟ",
+        "ไม่ซื้อกาแฟ": "ซื้อใช้ 사요 ไม่ใช่ 마셔요",
+        "ไม่อ่านหนังสือ": "ไม่มี 책 หรือ 읽어요"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "커피",
+          "th": "กาแฟ"
+        },
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.23",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.23",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกตามโครงกิจกรรม + คำช่วย + 안 해요",
+      "sentence": "공부하다 = เรียน",
+      "accepted": [
+        "공부를 안 해요."
+      ],
+      "choices": [
+        "공부를 안 해요.",
+        "공부를 해요 안.",
+        "공부를 안 요."
+      ],
+      "explanation": "แยกกิจกรรมแล้วใช้ 안 해요",
+      "choiceExplanations": {
+        "공부를 안 해요.": "แยกกิจกรรมแล้วใช้ 안 해요",
+        "공부를 해요 안.": "안 วางหลัง 해요 ผิดโครง",
+        "공부를 안 요.": "ขาดกริยา 해요"
+      },
+      "objective": "hada",
+      "glossary": [
+        {
+          "ko": "공부하다",
+          "th": "เรียน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.24",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.24",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ความต่างที่ตรงที่สุดคือข้อใด",
+      "sentence": "안 먹어요. / 못 먹어요.",
+      "accepted": [
+        "ไม่กิน / กินไม่ได้"
+      ],
+      "choices": [
+        "ไม่กิน / กินไม่ได้",
+        "กินทั้งคู่",
+        "ห้ามกิน / ต้องกิน"
+      ],
+      "explanation": "못 เน้นอุปสรรคหรือความสามารถ ส่วน 안 ปฏิเสธ",
+      "choiceExplanations": {
+        "ไม่กิน / กินไม่ได้": "못 เน้นอุปสรรคหรือความสามารถ ส่วน 안 ปฏิเสธ",
+        "กินทั้งคู่": "ทั้งสองเป็นรูปปฏิเสธ",
+        "ห้ามกิน / ต้องกิน": "ไม่ได้เป็นคำสั่งห้ามหรือบังคับ"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.25",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.25",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "บอกว่าไม่ดูหนัง ใช้ประโยคใด",
+      "sentence": "영화 = หนัง / 봐요 = ดู",
+      "accepted": [
+        "영화를 안 봐요."
+      ],
+      "choices": [
+        "영화를 안 봐요.",
+        "영화를 봐요.",
+        "영화를 안 사요."
+      ],
+      "explanation": "안 봐요 ปฏิเสธการดู",
+      "choiceExplanations": {
+        "영화를 안 봐요.": "안 봐요 ปฏิเสธการดู",
+        "영화를 봐요.": "ไม่มีคำปฏิเสธ",
+        "영화를 안 사요.": "사요 เปลี่ยนเป็นซื้อ"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "영화",
+          "th": "หนัง"
+        },
+        {
+          "ko": "보다",
+          "th": "ดู"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.26",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.26",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ส่วนใดยังต้องรักษาเมื่อเติม 안",
+      "sentence": "가요 → 안 가요",
+      "accepted": [
+        "คำลงท้ายสุภาพใน 가요"
+      ],
+      "choices": [
+        "คำลงท้ายสุภาพใน 가요",
+        "ต้องย้าย 요 ไปอยู่หลัง 안",
+        "ต้องลบกริยาออก"
+      ],
+      "explanation": "가요 ยังเป็นกริยาสุภาพ",
+      "choiceExplanations": {
+        "คำลงท้ายสุภาพใน 가요": "가요 ยังเป็นกริยาสุภาพ",
+        "ต้องย้าย 요 ไปอยู่หลัง 안": "안 ไม่รับ 요 แทนกริยาในโครงนี้",
+        "ต้องลบกริยาออก": "ต้องมีกริยาเพื่อบอกสิ่งที่ไม่ทำ"
+      },
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.27",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.27",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "안 บอกเหตุผลทั้งหมดหรือไม่",
+      "sentence": "오늘 안 와요.",
+      "accepted": [
+        "ไม่ บอกเพียงว่าวันนี้ไม่มา"
+      ],
+      "choices": [
+        "ไม่ บอกเพียงว่าวันนี้ไม่มา",
+        "บอกว่าไม่มีรถแน่นอน",
+        "บอกว่าป่วยแน่นอน"
+      ],
+      "explanation": "ต้องมีบริบทเพิ่มจึงรู้เหตุผล",
+      "choiceExplanations": {
+        "ไม่ บอกเพียงว่าวันนี้ไม่มา": "ต้องมีบริบทเพิ่มจึงรู้เหตุผล",
+        "บอกว่าไม่มีรถแน่นอน": "ประโยคไม่ได้พูดถึงรถ",
+        "บอกว่าป่วยแน่นอน": "ประโยคไม่ได้พูดถึงความป่วย"
+      },
+      "objective": "inference",
+      "glossary": [
+        {
+          "ko": "오늘",
+          "th": "วันนี้"
+        },
+        {
+          "ko": "오다",
+          "th": "มา"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.checkpoint.understand.28",
+      "contextId": "ko.an.negation.v2.checkpoint.understand.28",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกตามโครงที่บทนี้ให้ฝึก",
+      "sentence": "운동하다 = ออกกำลังกาย",
+      "accepted": [
+        "운동을 안 해요."
+      ],
+      "choices": [
+        "운동을 안 해요.",
+        "운동을 해요 안.",
+        "운동을 안 해요요."
+      ],
+      "explanation": "กิจกรรม 운동을 ตามด้วย 안 해요",
+      "choiceExplanations": {
+        "운동을 안 해요.": "กิจกรรม 운동을 ตามด้วย 안 해요",
+        "운동을 해요 안.": "안 อยู่ผิดด้านของกริยา",
+        "운동을 안 해요요.": "เติม 요 ซ้ำ"
+      },
+      "objective": "hada",
+      "glossary": [
+        {
+          "ko": "운동하다",
+          "th": "ออกกำลังกาย"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.an.negation.v2.review.understand.29",
+      "contextId": "ko.an.negation.v2.review.understand.29",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้ปฏิเสธอะไร",
+      "sentence": "문을 안 열어요.",
+      "accepted": [
+        "ไม่เปิดประตู"
+      ],
+      "choices": [
+        "ไม่เปิดประตู",
+        "ไม่ปิดประตู",
+        "ไม่มีประตู"
+      ],
+      "explanation": "열어요 คือเปิด",
+      "choiceExplanations": {
+        "ไม่เปิดประตู": "열어요 คือเปิด",
+        "ไม่ปิดประตู": "ปิดใช้ 닫아요",
+        "ไม่มีประตู": "ไม่มีใช้ 없어요 ไม่ใช่ 안 열어요"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "문",
+          "th": "ประตู"
+        },
+        {
+          "ko": "열다",
+          "th": "เปิด"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.understand.30",
+      "contextId": "ko.an.negation.v2.review.understand.30",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ตอบว่าไม่ฟังเพลง โดยใช้คำที่ให้",
+      "sentence": "음악을 / 들어요",
+      "accepted": [
+        "음악을 안 들어요."
+      ],
+      "choices": [
+        "음악을 안 들어요.",
+        "음악을 들어요.",
+        "음악을 안 읽어요."
+      ],
+      "explanation": "안 들어요 ปฏิเสธฟัง",
+      "choiceExplanations": {
+        "음악을 안 들어요.": "안 들어요 ปฏิเสธฟัง",
+        "음악을 들어요.": "ไม่มีคำปฏิเสธ",
+        "음악을 안 읽어요.": "읽어요 คืออ่าน ไม่ใช่ฟัง"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "음악",
+          "th": "เพลง"
+        },
+        {
+          "ko": "듣다",
+          "th": "ฟัง"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.understand.31",
+      "contextId": "ko.an.negation.v2.review.understand.31",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคใดตรงว่าไม่ได้พบเพื่อน",
+      "sentence": "친구 = เพื่อน / 만나요 = พบ",
+      "accepted": [
+        "친구를 안 만나요."
+      ],
+      "choices": [
+        "친구를 안 만나요.",
+        "친구를 만나요.",
+        "친구를 안 기다려요."
+      ],
+      "explanation": "안 만나요 ปฏิเสธพบ",
+      "choiceExplanations": {
+        "친구를 안 만나요.": "안 만나요 ปฏิเสธพบ",
+        "친구를 만나요.": "บอกว่าพบ ไม่ใช่ปฏิเสธ",
+        "친구를 안 기다려요.": "기다려요 คือรอ ไม่ใช่พบ"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "친구",
+          "th": "เพื่อน"
+        },
+        {
+          "ko": "만나다",
+          "th": "พบ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.understand.32",
+      "contextId": "ko.an.negation.v2.review.understand.32",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำว่า 안 ในรูปนี้ติดกริยาหรือไม่",
+      "sentence": "안 써요.",
+      "accepted": [
+        "ไม่ติด ต้องเว้นวรรค"
+      ],
+      "choices": [
+        "ไม่ติด ต้องเว้นวรรค",
+        "ติดเสมอ",
+        "ต้องอยู่หลังกริยา"
+      ],
+      "explanation": "안 เป็นคำแยกวางหน้ากริยา",
+      "choiceExplanations": {
+        "ไม่ติด ต้องเว้นวรรค": "안 เป็นคำแยกวางหน้ากริยา",
+        "ติดเสมอ": "การเขียนติดไม่ใช่แบบที่สอน",
+        "ต้องอยู่หลังกริยา": "ตำแหน่งหลังกริยาไม่ถูกโครงนี้"
+      },
+      "objective": "spacing",
+      "glossary": [
+        {
+          "ko": "쓰다",
+          "th": "เขียน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.understand.33",
+      "contextId": "ko.an.negation.v2.review.understand.33",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคใดบอกการไม่รอ",
+      "sentence": "기다려요 = รอ",
+      "accepted": [
+        "안 기다려요."
+      ],
+      "choices": [
+        "안 기다려요.",
+        "기다려요 안.",
+        "기다려요."
+      ],
+      "explanation": "안 อยู่หน้ากริยารอ",
+      "choiceExplanations": {
+        "안 기다려요.": "안 อยู่หน้ากริยารอ",
+        "기다려요 안.": "วางคำปฏิเสธผิดตำแหน่ง",
+        "기다려요.": "ไม่มีการปฏิเสธ"
+      },
+      "objective": "position",
+      "glossary": [
+        {
+          "ko": "기다리다",
+          "th": "รอ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.understand.34",
+      "contextId": "ko.an.negation.v2.review.understand.34",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ถ้าโจทย์ให้ใช้ 안 แทนด้วย 못 ได้ไหม",
+      "sentence": "안 사요. / 못 사요.",
+      "accepted": [
+        "ไม่ได้ในโจทย์นี้ เพราะเปลี่ยนเป็นซื้อไม่ได้"
+      ],
+      "choices": [
+        "ไม่ได้ในโจทย์นี้ เพราะเปลี่ยนเป็นซื้อไม่ได้",
+        "ได้เสมอ ความหมายเหมือนกันทุกบริบท",
+        "못 แปลว่าซื้อแล้ว"
+      ],
+      "explanation": "못 สื่ออุปสรรค/ความสามารถ ต่างจากรูปที่กำหนด",
+      "choiceExplanations": {
+        "ไม่ได้ในโจทย์นี้ เพราะเปลี่ยนเป็นซื้อไม่ได้": "못 สื่ออุปสรรค/ความสามารถ ต่างจากรูปที่กำหนด",
+        "ได้เสมอ ความหมายเหมือนกันทุกบริบท": "ไม่เหมือนกันทุกบริบท",
+        "못 แปลว่าซื้อแล้ว": "못 ไม่ใช่เครื่องหมายอดีต"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "사다",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.understand.35",
+      "contextId": "ko.an.negation.v2.review.understand.35",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกโครงปฏิเสธทำความสะอาดที่สอน",
+      "sentence": "청소하다",
+      "accepted": [
+        "청소를 안 해요."
+      ],
+      "choices": [
+        "청소를 안 해요.",
+        "청소를 해요.",
+        "청소를 해요 안."
+      ],
+      "explanation": "กิจกรรม 청소를 ตามด้วย 안 해요",
+      "choiceExplanations": {
+        "청소를 안 해요.": "กิจกรรม 청소를 ตามด้วย 안 해요",
+        "청소를 해요.": "ไม่มีคำปฏิเสธ",
+        "청소를 해요 안.": "안 ต้องอยู่ก่อน 해요"
+      },
+      "objective": "hada",
+      "glossary": [
+        {
+          "ko": "청소하다",
+          "th": "ทำความสะอาด"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.review.understand.36",
+      "contextId": "ko.an.negation.v2.review.understand.36",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อมูลใดสรุปได้จากประโยคนี้",
+      "sentence": "선물을 안 받아요.",
+      "accepted": [
+        "ไม่รับของขวัญ"
+      ],
+      "choices": [
+        "ไม่รับของขวัญ",
+        "ไม่มีของขวัญอยู่ในโลก",
+        "รับแล้วเมื่อวาน"
+      ],
+      "explanation": "안 받아요 ปฏิเสธรับ",
+      "choiceExplanations": {
+        "ไม่รับของขวัญ": "안 받아요 ปฏิเสธรับ",
+        "ไม่มีของขวัญอยู่ในโลก": "ไม่ได้บอกว่าไม่มีสิ่งของนั้นเลย",
+        "รับแล้วเมื่อวาน": "ไม่ได้ใช้รูปอดีตและยังมีคำปฏิเสธ"
+      },
+      "objective": "inference",
+      "glossary": [
+        {
+          "ko": "선물",
+          "th": "ของขวัญ"
+        },
+        {
+          "ko": "받다",
+          "th": "รับ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.an.negation.v2.guided.use.37",
+      "contextId": "ko.an.negation.v2.guided.use.37",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติม 안 หน้ากริยาที่ให้",
+      "sentence": "읽어요 → ___",
+      "accepted": [
+        "안 읽어요"
+      ],
+      "choices": [],
+      "explanation": "안 อยู่หน้ากริยา แยกคำ",
+      "objective": "negative",
+      "glossary": [
+        {
+          "ko": "읽어요",
+          "th": "อ่าน"
+        }
+      ],
+      "hint": "เว้นวรรคระหว่าง 안 กับ 읽어요",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.an.negation.v2.guided.use.38",
+      "contextId": "ko.an.negation.v2.guided.use.38",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำปฏิเสธในโครง",
+      "sentence": "물을 ___ 마셔요.",
       "accepted": [
         "안"
       ],
       "choices": [],
-      "explanation": "안 วางหน้ากริยา 가요 เพื่อปฏิเสธว่าไม่ทำ",
+      "explanation": "วาง 안 หน้ากริยาดื่ม",
+      "objective": "negative",
       "glossary": [
         {
-          "ko": "학교에 가다",
-          "th": "ไปโรงเรียน"
+          "ko": "물을",
+          "th": "น้ำ"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "마셔요",
+          "th": "ดื่ม"
         }
-      ]
+      ],
+      "pool": "guided"
     },
     {
-      "id": "ko.an.negation.q02",
-      "contextId": "ko.an.negation.context1",
-      "pool": "checkpoint",
+      "id": "ko.an.negation.v2.guided.understand.39",
+      "contextId": "ko.an.negation.v2.guided.understand.39",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคไหนปฏิเสธการซื้อ",
+      "sentence": "사요 = ซื้อ",
+      "accepted": [
+        "안 사요."
+      ],
+      "choices": [
+        "안 사요.",
+        "사요.",
+        "안 봐요."
+      ],
+      "explanation": "안 사요 คือไม่ซื้อ",
+      "choiceExplanations": {
+        "안 사요.": "안 사요 คือไม่ซื้อ",
+        "사요.": "사요 ไม่มีปฏิเสธ",
+        "안 봐요.": "봐요 คือดู ไม่ใช่ซื้อ"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "사다",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.an.negation.v2.guided.use.40",
+      "contextId": "ko.an.negation.v2.guided.use.40",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่มาที่บ้าน”",
-      "sentence": "오늘 집에 ___ 와요.",
+      "prompt": "เรียงคำให้บอกว่าไม่กินข้าว",
+      "sentence": "밥을 / 안 / 먹어요",
       "accepted": [
-        "안"
+        "밥을 안 먹어요"
       ],
       "choices": [],
-      "explanation": "안 วางหน้ากริยา 와요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "집에 오다",
-          "th": "มาที่บ้าน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
+      "explanation": "กรรมมาก่อน 안 และกริยา",
+      "objective": "sentence",
+      "glossary": [],
+      "wordBank": [
+        "먹어요",
+        "밥을",
+        "안"
+      ],
+      "pool": "guided"
     },
     {
-      "id": "ko.an.negation.q03",
-      "contextId": "ko.an.negation.context2",
-      "pool": "checkpoint",
+      "id": "ko.an.negation.v2.guided.use.41",
+      "contextId": "ko.an.negation.v2.guided.use.41",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่ดูหนัง”",
-      "sentence": "오늘 영화를 ___ 봐요.",
+      "prompt": "แก้ลำดับให้เป็น เวลา + 안 + กริยา",
+      "sentence": "지금 자요 안.",
       "accepted": [
-        "안"
+        "지금 안 자요"
       ],
       "choices": [],
-      "explanation": "안 วางหน้ากริยา 봐요 เพื่อปฏิเสธว่าไม่ทำ",
+      "explanation": "안 ต้องมาก่อน 자요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "영화를 보다",
-          "th": "ดูหนัง"
+          "ko": "지금",
+          "th": "ตอนนี้"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "자요",
+          "th": "นอน"
         }
-      ]
+      ],
+      "pool": "guided"
     },
     {
-      "id": "ko.an.negation.q04",
-      "contextId": "ko.an.negation.context3",
-      "pool": "checkpoint",
+      "id": "ko.an.negation.v2.guided.understand.42",
+      "contextId": "ko.an.negation.v2.guided.understand.42",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้บอกสาเหตุว่าไม่กินหรือยัง",
+      "sentence": "안 먹어요.",
+      "accepted": [
+        "ยัง ไม่ได้บอกสาเหตุทั้งหมด"
+      ],
+      "choices": [
+        "ยัง ไม่ได้บอกสาเหตุทั้งหมด",
+        "ใช่ ต้องเป็นเพราะป่วย",
+        "ใช่ ต้องเป็นเพราะไม่มีเงิน"
+      ],
+      "explanation": "ต้องดูบริบทเพิ่ม",
+      "choiceExplanations": {
+        "ยัง ไม่ได้บอกสาเหตุทั้งหมด": "ต้องดูบริบทเพิ่ม",
+        "ใช่ ต้องเป็นเพราะป่วย": "ไม่มีข้อมูลเรื่องป่วย",
+        "ใช่ ต้องเป็นเพราะไม่มีเงิน": "ไม่มีข้อมูลเรื่องเงิน"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.an.negation.v2.guided.use.43",
+      "contextId": "ko.an.negation.v2.guided.use.43",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่กินข้าว”",
-      "sentence": "오늘 밥을 ___ 먹어요.",
+      "prompt": "ฝึกโครงกิจกรรม + 안 해요 ให้ครบ",
+      "sentence": "운동을 / 안 / 해요",
       "accepted": [
-        "안"
+        "운동을 안 해요"
       ],
       "choices": [],
-      "explanation": "안 วางหน้ากริยา 먹어요 เพื่อปฏิเสธว่าไม่ทำ",
+      "explanation": "วาง 안 หน้า 해요 หลังคำกิจกรรม",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "밥을 먹다",
-          "th": "กินข้าว"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "운동을",
+          "th": "การออกกำลังกาย"
         }
-      ]
+      ],
+      "hint": "เก็บคำช่วย 을 ตามที่ให้",
+      "pool": "guided"
     },
     {
-      "id": "ko.an.negation.q05",
-      "contextId": "ko.an.negation.context4",
-      "pool": "checkpoint",
+      "id": "ko.an.negation.v2.guided.use.44",
+      "contextId": "ko.an.negation.v2.guided.use.44",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่อ่านหนังสือ”",
-      "sentence": "오늘 책을 ___ 읽어요.",
+      "prompt": "ลองเอง: ใช้ 안 ปฏิเสธประโยค เรียงเวลาไว้หน้า",
+      "sentence": "오늘 쉬어요.",
       "accepted": [
-        "안"
+        "오늘 안 쉬어요"
       ],
       "choices": [],
-      "explanation": "안 วางหน้ากริยา 읽어요 เพื่อปฏิเสธว่าไม่ทำ",
+      "explanation": "วันนี้ไม่พัก วาง 안 หน้า 쉬어요",
+      "objective": "sentence",
       "glossary": [
-        {
-          "ko": "책을 읽다",
-          "th": "อ่านหนังสือ"
-        },
         {
           "ko": "오늘",
           "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q06",
-      "contextId": "ko.an.negation.context5",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่เขียนจดหมาย”",
-      "sentence": "오늘 편지를 ___ 써요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 써요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "편지를 쓰다",
-          "th": "เขียนจดหมาย"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "쉬어요",
+          "th": "พัก"
         }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q07",
-      "contextId": "ko.an.negation.context6",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่ดื่มน้ำ”",
-      "sentence": "오늘 물을 ___ 마셔요.",
-      "accepted": [
-        "안"
       ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 마셔요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "물을 마시다",
-          "th": "ดื่มน้ำ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q08",
-      "contextId": "ko.an.negation.context7",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่เรียนภาษาเกาหลี”",
-      "sentence": "오늘 한국어를 ___ 배워요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 배워요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "한국어를 배우다",
-          "th": "เรียนภาษาเกาหลี"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q09",
-      "contextId": "ko.an.negation.context8",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่พบเพื่อน”",
-      "sentence": "오늘 친구를 ___ 만나요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 만나요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "친구를 만나다",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q10",
-      "contextId": "ko.an.negation.context9",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “วันนี้ไม่รอรถเมล์”",
-      "sentence": "오늘 버스를 ___ 기다려요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 기다려요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "버스를 기다리다",
-          "th": "รอรถเมล์"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q11",
-      "contextId": "ko.an.negation.context10",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 과일을 안 사요.",
-      "accepted": [
-        "วันนี้ไม่ซื้อผลไม้"
-      ],
-      "choices": [
-        "วันนี้อยากซื้อผลไม้",
-        "วันนี้กำลังซื้อผลไม้",
-        "วันนี้ไม่ซื้อผลไม้"
-      ],
-      "explanation": "안 วางหน้ากริยา 사요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "과일을 사다",
-          "th": "ซื้อผลไม้"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q12",
-      "contextId": "ko.an.negation.context11",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 방에서 안 자요.",
-      "accepted": [
-        "วันนี้ไม่นอนในห้อง"
-      ],
-      "choices": [
-        "วันนี้กำลังนอนในห้อง",
-        "วันนี้ไม่นอนในห้อง",
-        "วันนี้อยากนอนในห้อง"
-      ],
-      "explanation": "안 วางหน้ากริยา 자요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "방에서 자다",
-          "th": "นอนในห้อง"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q13",
-      "contextId": "ko.an.negation.context12",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 집에서 안 쉬어요.",
-      "accepted": [
-        "วันนี้ไม่พักที่บ้าน"
-      ],
-      "choices": [
-        "วันนี้ไม่พักที่บ้าน",
-        "วันนี้อยากพักที่บ้าน",
-        "วันนี้กำลังพักที่บ้าน"
-      ],
-      "explanation": "안 วางหน้ากริยา 쉬어요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "집에서 쉬다",
-          "th": "พักที่บ้าน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q14",
-      "contextId": "ko.an.negation.context13",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 사진을 안 찍어요.",
-      "accepted": [
-        "วันนี้ไม่ถ่ายรูป"
-      ],
-      "choices": [
-        "วันนี้อยากถ่ายรูป",
-        "วันนี้กำลังถ่ายรูป",
-        "วันนี้ไม่ถ่ายรูป"
-      ],
-      "explanation": "안 วางหน้ากริยา 찍어요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "사진을 찍다",
-          "th": "ถ่ายรูป"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q15",
-      "contextId": "ko.an.negation.context14",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 옷을 안 입어요.",
-      "accepted": [
-        "วันนี้ไม่สวมเสื้อผ้า"
-      ],
-      "choices": [
-        "วันนี้กำลังสวมเสื้อผ้า",
-        "วันนี้ไม่สวมเสื้อผ้า",
-        "วันนี้อยากสวมเสื้อผ้า"
-      ],
-      "explanation": "안 วางหน้ากริยา 입어요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "옷을 입다",
-          "th": "สวมเสื้อผ้า"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q16",
-      "contextId": "ko.an.negation.context15",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 가방을 안 찾아요.",
-      "accepted": [
-        "วันนี้ไม่หากระเป๋า"
-      ],
-      "choices": [
-        "วันนี้ไม่หากระเป๋า",
-        "วันนี้อยากหากระเป๋า",
-        "วันนี้กำลังหากระเป๋า"
-      ],
-      "explanation": "안 วางหน้ากริยา 찾아요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "가방을 찾다",
-          "th": "หากระเป๋า"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q17",
-      "contextId": "ko.an.negation.context16",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 문을 안 닫아요.",
-      "accepted": [
-        "วันนี้ไม่ปิดประตู"
-      ],
-      "choices": [
-        "วันนี้อยากปิดประตู",
-        "วันนี้กำลังปิดประตู",
-        "วันนี้ไม่ปิดประตู"
-      ],
-      "explanation": "안 วางหน้ากริยา 닫아요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "문을 닫다",
-          "th": "ปิดประตู"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q18",
-      "contextId": "ko.an.negation.context17",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 손을 안 씻어요.",
-      "accepted": [
-        "วันนี้ไม่ล้างมือ"
-      ],
-      "choices": [
-        "วันนี้กำลังล้างมือ",
-        "วันนี้ไม่ล้างมือ",
-        "วันนี้อยากล้างมือ"
-      ],
-      "explanation": "안 วางหน้ากริยา 씻어요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "손을 씻다",
-          "th": "ล้างมือ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q19",
-      "contextId": "ko.an.negation.context18",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 과일을 안 팔아요.",
-      "accepted": [
-        "วันนี้ไม่ขายผลไม้"
-      ],
-      "choices": [
-        "วันนี้ไม่ขายผลไม้",
-        "วันนี้อยากขายผลไม้",
-        "วันนี้กำลังขายผลไม้"
-      ],
-      "explanation": "안 วางหน้ากริยา 팔아요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "과일을 팔다",
-          "th": "ขายผลไม้"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q20",
-      "contextId": "ko.an.negation.context19",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 음식을 안 만들어요.",
-      "accepted": [
-        "วันนี้ไม่ทำอาหาร"
-      ],
-      "choices": [
-        "วันนี้อยากทำอาหาร",
-        "วันนี้กำลังทำอาหาร",
-        "วันนี้ไม่ทำอาหาร"
-      ],
-      "explanation": "안 วางหน้ากริยา 만들어요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "음식을 만들다",
-          "th": "ทำอาหาร"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q21",
-      "contextId": "ko.an.negation.context20",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไม่ยืมหนังสือ”",
-      "sentence": "주말에 책을 ___ 빌려요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 빌려요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "책을 빌리다",
-          "th": "ยืมหนังสือ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q22",
-      "contextId": "ko.an.negation.context21",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไม่ส่งจดหมาย”",
-      "sentence": "주말에 편지를 ___ 보내요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 보내요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "편지를 보내다",
-          "th": "ส่งจดหมาย"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q23",
-      "contextId": "ko.an.negation.context22",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไม่ขึ้นรถเมล์”",
-      "sentence": "주말에 버스를 ___ 타요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 타요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "버스를 타다",
-          "th": "ขึ้นรถเมล์"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q24",
-      "contextId": "ko.an.negation.context23",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไม่ลงจากรถเมล์”",
-      "sentence": "주말에 버스에서 ___ 내려요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 내려요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "버스에서 내리다",
-          "th": "ลงจากรถเมล์"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q25",
-      "contextId": "ko.an.negation.context24",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไม่เปิดหน้าต่าง”",
-      "sentence": "주말에 창문을 ___ 열어요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 열어요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "창문을 열다",
-          "th": "เปิดหน้าต่าง"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q26",
-      "contextId": "ko.an.negation.context25",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไม่นั่งบนเก้าอี้”",
-      "sentence": "주말에 의자에 ___ 앉아요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 앉아요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "의자에 앉다",
-          "th": "นั่งบนเก้าอี้"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q27",
-      "contextId": "ko.an.negation.context26",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไม่ไปโรงเรียน”",
-      "sentence": "주말에 학교에 ___ 가요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 가요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "학교에 가다",
-          "th": "ไปโรงเรียน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q28",
-      "contextId": "ko.an.negation.context27",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไม่มาที่บ้าน”",
-      "sentence": "주말에 집에 ___ 와요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 와요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "집에 오다",
-          "th": "มาที่บ้าน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q29",
-      "contextId": "ko.an.negation.context28",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 영화를 안 봐요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไม่ดูหนัง"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์อยากดูหนัง",
-        "ช่วงสุดสัปดาห์กำลังดูหนัง",
-        "ช่วงสุดสัปดาห์ไม่ดูหนัง"
-      ],
-      "explanation": "안 วางหน้ากริยา 봐요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "영화를 보다",
-          "th": "ดูหนัง"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q30",
-      "contextId": "ko.an.negation.context29",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 밥을 안 먹어요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไม่กินข้าว"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์กำลังกินข้าว",
-        "ช่วงสุดสัปดาห์ไม่กินข้าว",
-        "ช่วงสุดสัปดาห์อยากกินข้าว"
-      ],
-      "explanation": "안 วางหน้ากริยา 먹어요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "밥을 먹다",
-          "th": "กินข้าว"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q31",
-      "contextId": "ko.an.negation.context30",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 책을 안 읽어요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไม่อ่านหนังสือ"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ไม่อ่านหนังสือ",
-        "ช่วงสุดสัปดาห์อยากอ่านหนังสือ",
-        "ช่วงสุดสัปดาห์กำลังอ่านหนังสือ"
-      ],
-      "explanation": "안 วางหน้ากริยา 읽어요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "책을 읽다",
-          "th": "อ่านหนังสือ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q32",
-      "contextId": "ko.an.negation.context31",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 편지를 안 써요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไม่เขียนจดหมาย"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์อยากเขียนจดหมาย",
-        "ช่วงสุดสัปดาห์กำลังเขียนจดหมาย",
-        "ช่วงสุดสัปดาห์ไม่เขียนจดหมาย"
-      ],
-      "explanation": "안 วางหน้ากริยา 써요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "편지를 쓰다",
-          "th": "เขียนจดหมาย"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q33",
-      "contextId": "ko.an.negation.context32",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 물을 안 마셔요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไม่ดื่มน้ำ"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์กำลังดื่มน้ำ",
-        "ช่วงสุดสัปดาห์ไม่ดื่มน้ำ",
-        "ช่วงสุดสัปดาห์อยากดื่มน้ำ"
-      ],
-      "explanation": "안 วางหน้ากริยา 마셔요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "물을 마시다",
-          "th": "ดื่มน้ำ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q34",
-      "contextId": "ko.an.negation.context33",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 한국어를 안 배워요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไม่เรียนภาษาเกาหลี"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์ไม่เรียนภาษาเกาหลี",
-        "ช่วงสุดสัปดาห์อยากเรียนภาษาเกาหลี",
-        "ช่วงสุดสัปดาห์กำลังเรียนภาษาเกาหลี"
-      ],
-      "explanation": "안 วางหน้ากริยา 배워요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "한국어를 배우다",
-          "th": "เรียนภาษาเกาหลี"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q35",
-      "contextId": "ko.an.negation.context34",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 친구를 안 만나요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไม่พบเพื่อน"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์อยากพบเพื่อน",
-        "ช่วงสุดสัปดาห์กำลังพบเพื่อน",
-        "ช่วงสุดสัปดาห์ไม่พบเพื่อน"
-      ],
-      "explanation": "안 วางหน้ากริยา 만나요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "친구를 만나다",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q36",
-      "contextId": "ko.an.negation.context35",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 버스를 안 기다려요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไม่รอรถเมล์"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์กำลังรอรถเมล์",
-        "ช่วงสุดสัปดาห์ไม่รอรถเมล์",
-        "ช่วงสุดสัปดาห์อยากรอรถเมล์"
-      ],
-      "explanation": "안 วางหน้ากริยา 기다려요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "버스를 기다리다",
-          "th": "รอรถเมล์"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q37",
-      "contextId": "ko.an.negation.context36",
-      "pool": "guided",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “ช่วงสุดสัปดาห์ไม่ซื้อผลไม้”",
-      "sentence": "주말에 과일을 ___ 사요.",
-      "accepted": [
-        "안"
-      ],
-      "choices": [],
-      "explanation": "안 วางหน้ากริยา 사요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "과일을 사다",
-          "th": "ซื้อผลไม้"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.an.negation.q38",
-      "contextId": "ko.an.negation.context37",
-      "pool": "guided",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 방에서 안 자요.",
-      "accepted": [
-        "ช่วงสุดสัปดาห์ไม่นอนในห้อง"
-      ],
-      "choices": [
-        "ช่วงสุดสัปดาห์อยากนอนในห้อง",
-        "ช่วงสุดสัปดาห์กำลังนอนในห้อง",
-        "ช่วงสุดสัปดาห์ไม่นอนในห้อง"
-      ],
-      "explanation": "안 วางหน้ากริยา 자요 เพื่อปฏิเสธว่าไม่ทำ",
-      "glossary": [
-        {
-          "ko": "방에서 자다",
-          "th": "นอนในห้อง"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
+      "pool": "guided"
     }
   ]
 }

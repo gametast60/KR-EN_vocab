@@ -1,995 +1,1230 @@
 {
   "schemaVersion": 1,
   "lessonId": "ko.past.polite",
-  "revision": 1,
+  "revision": 2,
   "questions": [
     {
-      "id": "ko.past.polite.q01",
-      "contextId": "ko.past.polite.context0",
-      "pool": "checkpoint",
+      "id": "ko.past.polite.v2.checkpoint.use.1",
+      "contextId": "ko.past.polite.v2.checkpoint.use.1",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานไปโรงเรียนแล้ว”",
-      "sentence": "어제 학교에 ___ . (가다)",
-      "accepted": [
-        "갔어요"
-      ],
-      "choices": [],
-      "explanation": "가다 เปลี่ยนเป็นรูปอดีต 갔어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "학교에 가다",
-          "th": "ไปโรงเรียน"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q02",
-      "contextId": "ko.past.polite.context1",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานมาที่บ้านแล้ว”",
-      "sentence": "어제 집에 ___ . (오다)",
-      "accepted": [
-        "왔어요"
-      ],
-      "choices": [],
-      "explanation": "오다 เปลี่ยนเป็นรูปอดีต 왔어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "집에 오다",
-          "th": "มาที่บ้าน"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q03",
-      "contextId": "ko.past.polite.context2",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานดูหนังแล้ว”",
-      "sentence": "어제 영화를 ___ . (보다)",
-      "accepted": [
-        "봤어요"
-      ],
-      "choices": [],
-      "explanation": "보다 เปลี่ยนเป็นรูปอดีต 봤어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "영화를 보다",
-          "th": "ดูหนัง"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q04",
-      "contextId": "ko.past.polite.context3",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานกินข้าวแล้ว”",
-      "sentence": "어제 밥을 ___ . (먹다)",
+      "prompt": "เปลี่ยน 먹다 เป็นอดีตสุภาพ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "먹다 → ___",
       "accepted": [
         "먹었어요"
       ],
       "choices": [],
-      "explanation": "먹다 เปลี่ยนเป็นรูปอดีต 먹었어요 สอดคล้องกับ 어제",
+      "explanation": "먹다 ตัด 다 แล้วใช้รูปอดีต 먹었어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "밥을 먹다",
-          "th": "กินข้าว"
+          "ko": "먹다",
+          "th": "กิน"
         },
         {
           "ko": "어제",
           "th": "เมื่อวาน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.past.polite.q05",
-      "contextId": "ko.past.polite.context4",
-      "pool": "checkpoint",
+      "id": "ko.past.polite.v2.checkpoint.use.2",
+      "contextId": "ko.past.polite.v2.checkpoint.use.2",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานอ่านหนังสือแล้ว”",
-      "sentence": "어제 책을 ___ . (읽다)",
+      "prompt": "ใช้ 어제 ไว้หน้า แล้วผัน 가다 เป็นอดีตสุภาพ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 어제 / 가다",
+      "accepted": [
+        "어제 갔어요"
+      ],
+      "choices": [],
+      "explanation": "가다 ตัด 다 แล้วใช้รูปอดีต 갔어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "가다",
+          "th": "ไป"
+        },
+        {
+          "ko": "어제",
+          "th": "เมื่อวาน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.use.3",
+      "contextId": "ko.past.polite.v2.checkpoint.use.3",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นอดีตสุภาพ",
+      "sentence": "어제 공부하었어요.",
+      "accepted": [
+        "어제 공부했어요",
+        "어제 공부하였어요"
+      ],
+      "choices": [],
+      "explanation": "공부하다 ตัด 다 แล้วใช้รูปอดีต 공부했어요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "공부하다",
+          "th": "เรียน"
+        },
+        {
+          "ko": "어제",
+          "th": "เมื่อวาน"
+        }
+      ],
+      "knownMistakes": {
+        "어제 공부하었어요": "공부하다 ตัด 다 แล้วใช้รูปอดีต 공부했어요"
+      },
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.use.4",
+      "contextId": "ko.past.polite.v2.checkpoint.use.4",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 받다 เป็นอดีตสุภาพ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "받다 → ___",
+      "accepted": [
+        "받았어요"
+      ],
+      "choices": [],
+      "explanation": "받다 ตัด 다 แล้วใช้รูปอดีต 받았어요",
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "받다",
+          "th": "รับ"
+        },
+        {
+          "ko": "선물을",
+          "th": "ของขวัญ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.use.5",
+      "contextId": "ko.past.polite.v2.checkpoint.use.5",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 영화를 ไว้หน้า แล้วผัน 보다 เป็นอดีตสุภาพ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 영화를 / 보다",
+      "accepted": [
+        "영화를 봤어요",
+        "영화를 보았어요"
+      ],
+      "choices": [],
+      "explanation": "보다 ตัด 다 แล้วใช้รูปอดีต 봤어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "보다",
+          "th": "ดู"
+        },
+        {
+          "ko": "영화를",
+          "th": "หนัง"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.use.6",
+      "contextId": "ko.past.polite.v2.checkpoint.use.6",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นอดีตสุภาพ",
+      "sentence": "물을 마시았어요.",
+      "accepted": [
+        "물을 마셨어요",
+        "물을 마시었어요"
+      ],
+      "choices": [],
+      "explanation": "마시다 ตัด 다 แล้วใช้รูปอดีต 마셨어요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        },
+        {
+          "ko": "물을",
+          "th": "น้ำ"
+        }
+      ],
+      "knownMistakes": {
+        "물을 마시았어요": "마시다 ตัด 다 แล้วใช้รูปอดีต 마셨어요"
+      },
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.use.7",
+      "contextId": "ko.past.polite.v2.checkpoint.use.7",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 읽다 เป็นอดีตสุภาพ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "읽다 → ___",
       "accepted": [
         "읽었어요"
       ],
       "choices": [],
-      "explanation": "읽다 เปลี่ยนเป็นรูปอดีต 읽었어요 สอดคล้องกับ 어제",
+      "explanation": "읽다 ตัด 다 แล้วใช้รูปอดีต 읽었어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "책을 읽다",
-          "th": "อ่านหนังสือ"
+          "ko": "읽다",
+          "th": "อ่าน"
         },
         {
           "ko": "어제",
           "th": "เมื่อวาน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.past.polite.q06",
-      "contextId": "ko.past.polite.context5",
-      "pool": "checkpoint",
+      "id": "ko.past.polite.v2.checkpoint.use.8",
+      "contextId": "ko.past.polite.v2.checkpoint.use.8",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานเขียนจดหมายแล้ว”",
-      "sentence": "어제 편지를 ___ . (쓰다)",
+      "prompt": "ใช้ 아까 ไว้หน้า แล้วผัน 오다 เป็นอดีตสุภาพ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 아까 / 오다",
       "accepted": [
-        "썼어요"
+        "아까 왔어요",
+        "아까 오았어요"
       ],
       "choices": [],
-      "explanation": "쓰다 เปลี่ยนเป็นรูปอดีต 썼어요 สอดคล้องกับ 어제",
+      "explanation": "오다 ตัด 다 แล้วใช้รูปอดีต 왔어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "편지를 쓰다",
-          "th": "เขียนจดหมาย"
+          "ko": "오다",
+          "th": "มา"
         },
         {
-          "ko": "어제",
-          "th": "เมื่อวาน"
+          "ko": "아까",
+          "th": "เมื่อครู่"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.past.polite.q07",
-      "contextId": "ko.past.polite.context6",
-      "pool": "checkpoint",
+      "id": "ko.past.polite.v2.checkpoint.use.9",
+      "contextId": "ko.past.polite.v2.checkpoint.use.9",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานดื่มน้ำแล้ว”",
-      "sentence": "어제 물을 ___ . (마시다)",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นอดีตสุภาพ",
+      "sentence": "빵을 만드었어요.",
       "accepted": [
-        "마셨어요"
+        "빵을 만들었어요"
       ],
       "choices": [],
-      "explanation": "마시다 เปลี่ยนเป็นรูปอดีต 마셨어요 สอดคล้องกับ 어제",
+      "explanation": "만들다 ตัด 다 แล้วใช้รูปอดีต 만들었어요",
+      "objective": "repair",
       "glossary": [
         {
-          "ko": "물을 마시다",
-          "th": "ดื่มน้ำ"
+          "ko": "만들다",
+          "th": "ทำ/สร้าง"
+        },
+        {
+          "ko": "빵을",
+          "th": "ขนมปัง"
+        }
+      ],
+      "knownMistakes": {
+        "빵을 만드었어요": "만들다 ตัด 다 แล้วใช้รูปอดีต 만들었어요"
+      },
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.use.10",
+      "contextId": "ko.past.polite.v2.checkpoint.use.10",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 운동하다 เป็นอดีตสุภาพ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "운동하다 → ___",
+      "accepted": [
+        "운동했어요",
+        "운동하였어요"
+      ],
+      "choices": [],
+      "explanation": "운동하다 ตัด 다 แล้วใช้รูปอดีต 운동했어요",
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "운동하다",
+          "th": "ออกกำลังกาย"
         },
         {
           "ko": "어제",
           "th": "เมื่อวาน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.past.polite.q08",
-      "contextId": "ko.past.polite.context7",
-      "pool": "checkpoint",
+      "id": "ko.past.polite.v2.review.use.11",
+      "contextId": "ko.past.polite.v2.review.use.11",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานเรียนภาษาเกาหลีแล้ว”",
-      "sentence": "어제 한국어를 ___ . (배우다)",
+      "prompt": "ใช้ 어제 ไว้หน้า แล้วผัน 쉬다 เป็นอดีตสุภาพ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 어제 / 쉬다",
+      "accepted": [
+        "어제 쉬었어요"
+      ],
+      "choices": [],
+      "explanation": "쉬다 ตัด 다 แล้วใช้รูปอดีต 쉬었어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "쉬다",
+          "th": "พัก"
+        },
+        {
+          "ko": "어제",
+          "th": "เมื่อวาน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.use.12",
+      "contextId": "ko.past.polite.v2.review.use.12",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นอดีตสุภาพ",
+      "sentence": "한국어를 배우았어요.",
+      "accepted": [
+        "한국어를 배웠어요",
+        "한국어를 배우었어요"
+      ],
+      "choices": [],
+      "explanation": "배우다 ตัด 다 แล้วใช้รูปอดีต 배웠어요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "배우다",
+          "th": "เรียนรู้"
+        },
+        {
+          "ko": "한국어를",
+          "th": "ภาษาเกาหลี"
+        }
+      ],
+      "knownMistakes": {
+        "한국어를 배우았어요": "배우다 ตัด 다 แล้วใช้รูปอดีต 배웠어요"
+      },
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.use.13",
+      "contextId": "ko.past.polite.v2.review.use.13",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 사다 เป็นอดีตสุภาพ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "사다 → ___",
+      "accepted": [
+        "샀어요"
+      ],
+      "choices": [],
+      "explanation": "사다 ตัด 다 แล้วใช้รูปอดีต 샀어요",
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "사다",
+          "th": "ซื้อ"
+        },
+        {
+          "ko": "어제",
+          "th": "เมื่อวาน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.use.14",
+      "contextId": "ko.past.polite.v2.review.use.14",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 아까 ไว้หน้า แล้วผัน 전화하다 เป็นอดีตสุภาพ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 아까 / 전화하다",
+      "accepted": [
+        "아까 전화했어요",
+        "아까 전화하였어요"
+      ],
+      "choices": [],
+      "explanation": "전화하다 ตัด 다 แล้วใช้รูปอดีต 전화했어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "전화하다",
+          "th": "โทรศัพท์"
+        },
+        {
+          "ko": "아까",
+          "th": "เมื่อครู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.use.15",
+      "contextId": "ko.past.polite.v2.review.use.15",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นอดีตสุภาพ",
+      "sentence": "친구를 기다리았어요.",
+      "accepted": [
+        "친구를 기다렸어요",
+        "친구를 기다리었어요"
+      ],
+      "choices": [],
+      "explanation": "기다리다 ตัด 다 แล้วใช้รูปอดีต 기다렸어요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "기다리다",
+          "th": "รอ"
+        },
+        {
+          "ko": "친구를",
+          "th": "เพื่อน"
+        }
+      ],
+      "knownMistakes": {
+        "친구를 기다리았어요": "기다리다 ตัด 다 แล้วใช้รูปอดีต 기다렸어요"
+      },
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.use.16",
+      "contextId": "ko.past.polite.v2.review.use.16",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เปลี่ยน 앉다 เป็นอดีตสุภาพ ตอบเฉพาะกลุ่มกริยา",
+      "sentence": "앉다 → ___",
+      "accepted": [
+        "앉았어요"
+      ],
+      "choices": [],
+      "explanation": "앉다 ตัด 다 แล้วใช้รูปอดีต 앉았어요",
+      "objective": "form",
+      "glossary": [
+        {
+          "ko": "앉다",
+          "th": "นั่ง"
+        },
+        {
+          "ko": "아까",
+          "th": "เมื่อครู่"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.use.17",
+      "contextId": "ko.past.polite.v2.review.use.17",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 어제 ไว้หน้า แล้วผัน 청소하다 เป็นอดีตสุภาพ เขียนทั้งประโยค",
+      "sentence": "คำที่ให้: 어제 / 청소하다",
+      "accepted": [
+        "어제 청소했어요",
+        "어제 청소하였어요"
+      ],
+      "choices": [],
+      "explanation": "청소하다 ตัด 다 แล้วใช้รูปอดีต 청소했어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "청소하다",
+          "th": "ทำความสะอาด"
+        },
+        {
+          "ko": "어제",
+          "th": "เมื่อวาน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.use.18",
+      "contextId": "ko.past.polite.v2.review.use.18",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้รูปกริยาที่ผิด แล้วพิมพ์ทั้งประโยคเป็นอดีตสุภาพ",
+      "sentence": "옷을 입았어요.",
+      "accepted": [
+        "옷을 입었어요"
+      ],
+      "choices": [],
+      "explanation": "입다 ตัด 다 แล้วใช้รูปอดีต 입었어요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "입다",
+          "th": "สวม"
+        },
+        {
+          "ko": "옷을",
+          "th": "เสื้อผ้า"
+        }
+      ],
+      "knownMistakes": {
+        "옷을 입았어요": "입다 ตัด 다 แล้วใช้รูปอดีต 입었어요"
+      },
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.19",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.19",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้เล่าเวลาใด",
+      "sentence": "어제 먹었어요.",
+      "accepted": [
+        "เมื่อวาน กินแล้ว"
+      ],
+      "choices": [
+        "เมื่อวาน กินแล้ว",
+        "พรุ่งนี้จะกิน",
+        "ตอนนี้อยากกิน"
+      ],
+      "explanation": "어제 และ 먹었어요 บอกอดีต",
+      "choiceExplanations": {
+        "เมื่อวาน กินแล้ว": "어제 และ 먹었어요 บอกอดีต",
+        "พรุ่งนี้จะกิน": "ไม่มีรูปแผนอนาคต",
+        "ตอนนี้อยากกิน": "ไม่ได้ใช้ 고 싶어요"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "어제",
+          "th": "เมื่อวาน"
+        },
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.20",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.20",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกอดีตของ 가다",
+      "sentence": "가다 = ไป",
+      "accepted": [
+        "갔어요"
+      ],
+      "choices": [
+        "갔어요",
+        "가었어요",
+        "가요었어요"
+      ],
+      "explanation": "가 + 았어요 รวมเป็น 갔어요",
+      "choiceExplanations": {
+        "갔어요": "가 + 았어요 รวมเป็น 갔어요",
+        "가었어요": "가 มี ㅏ ไม่ใช้ 었어요 แบบนี้",
+        "가요었어요": "ต้องเริ่มจากราก ไม่ต่อท้ายรูปที่มี 요"
+      },
+      "objective": "contract",
+      "glossary": [
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.21",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.21",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ทำไม 받다 ใช้ 받았어요",
+      "sentence": "받- มีสระ ㅏ",
+      "accepted": [
+        "เลือก 았어요 จากสระราก"
+      ],
+      "choices": [
+        "เลือก 았어요 จากสระราก",
+        "เลือก 었어요 เพราะมีตัวสะกด",
+        "ดูสระใน 다 เท่านั้น"
+      ],
+      "explanation": "ราก 받 มี ㅏ จึงใช้ 았어요",
+      "choiceExplanations": {
+        "เลือก 았어요 จากสระราก": "ราก 받 มี ㅏ จึงใช้ 았어요",
+        "เลือก 었어요 เพราะมีตัวสะกด": "ตัวสะกดไม่ได้กำหนดให้ใช้ 었 เสมอ",
+        "ดูสระใน 다 เท่านั้น": "다 ถูกตัดแล้ว ดูสระราก"
+      },
+      "objective": "vowel",
+      "glossary": [
+        {
+          "ko": "받다",
+          "th": "รับ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.22",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.22",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดเป็นอดีตของเรียน",
+      "sentence": "공부하다",
+      "accepted": [
+        "공부했어요"
+      ],
+      "choices": [
+        "공부했어요",
+        "공부하었어요",
+        "공부해요었어요"
+      ],
+      "explanation": "하다 ใช้ 하였어요 ย่อ 했어요",
+      "choiceExplanations": {
+        "공부했어요": "하다 ใช้ 하였어요 ย่อ 했어요",
+        "공부하었어요": "ไม่ใช้ 하었어요",
+        "공부해요었어요": "ไม่ต่อ 었어요 หลังรูปสุภาพทั้งคำ"
+      },
+      "objective": "hada",
+      "glossary": [
+        {
+          "ko": "공부하다",
+          "th": "เรียน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.23",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.23",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "อดีตของ 보다 สองรูปนี้ใช้ได้ไหม",
+      "sentence": "봤어요 / 보았어요",
+      "accepted": [
+        "ได้ ทั้งคู่เป็นอดีตของ 보다"
+      ],
+      "choices": [
+        "ได้ ทั้งคู่เป็นอดีตของ 보다",
+        "ได้แค่ 보아요",
+        "ทั้งคู่แปลว่าอยากดู"
+      ],
+      "explanation": "봤어요 เป็นรูปย่อของ 보았어요",
+      "choiceExplanations": {
+        "ได้ ทั้งคู่เป็นอดีตของ 보다": "봤어요 เป็นรูปย่อของ 보았어요",
+        "ได้แค่ 보아요": "보아요 เป็นรูปปัจจุบัน ไม่ใช่คู่ที่ถาม",
+        "ทั้งคู่แปลว่าอยากดู": "ไม่มี 고 싶어요"
+      },
+      "objective": "contract",
+      "glossary": [
+        {
+          "ko": "보다",
+          "th": "ดู"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.24",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.24",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคนี้หมายถึงอะไร",
+      "sentence": "물을 마셨어요.",
+      "accepted": [
+        "ดื่มน้ำแล้ว"
+      ],
+      "choices": [
+        "ดื่มน้ำแล้ว",
+        "จะดื่มน้ำ",
+        "ไม่ดื่มน้ำ"
+      ],
+      "explanation": "마셨어요 เป็นอดีตของ 마시다",
+      "choiceExplanations": {
+        "ดื่มน้ำแล้ว": "마셨어요 เป็นอดีตของ 마시다",
+        "จะดื่มน้ำ": "ไม่มีรูปแผน",
+        "ไม่ดื่มน้ำ": "ไม่มีคำปฏิเสธ"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "물",
+          "th": "น้ำ"
+        },
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.25",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.25",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "อะไรผิดในรูปนี้",
+      "sentence": "먹어요었어요",
+      "accepted": [
+        "ต่ออดีตหลังรูปสุภาพ แทนที่จะใช้ราก 먹-"
+      ],
+      "choices": [
+        "ต่ออดีตหลังรูปสุภาพ แทนที่จะใช้ราก 먹-",
+        "ต้องเติม 요 อีกตัว",
+        "กินเป็นกริยาที่ใช้รูปอดีตไม่ได้"
+      ],
+      "explanation": "ต้องเป็น 먹었어요 เริ่มที่ราก",
+      "choiceExplanations": {
+        "ต่ออดีตหลังรูปสุภาพ แทนที่จะใช้ราก 먹-": "ต้องเป็น 먹었어요 เริ่มที่ราก",
+        "ต้องเติม 요 อีกตัว": "มีคำลงท้ายเกินอยู่แล้ว",
+        "กินเป็นกริยาที่ใช้รูปอดีตไม่ได้": "먹다 ใช้รูปอดีตได้"
+      },
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.26",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.26",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "สองประโยคต่างกันอย่างไร",
+      "sentence": "읽어요. / 읽었어요.",
+      "accepted": [
+        "อ่าน / อ่านแล้วในอดีต"
+      ],
+      "choices": [
+        "อ่าน / อ่านแล้วในอดีต",
+        "อ่าน / อยากอ่าน",
+        "กิน / ดื่ม"
+      ],
+      "explanation": "었어요 ทำให้เป็นอดีตในบริบทนี้",
+      "choiceExplanations": {
+        "อ่าน / อ่านแล้วในอดีต": "었어요 ทำให้เป็นอดีตในบริบทนี้",
+        "อ่าน / อยากอ่าน": "อยากอ่านใช้ 읽고 싶어요",
+        "กิน / ดื่ม": "ทั้งคู่มาจากกริยาอ่าน"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "읽다",
+          "th": "อ่าน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.27",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.27",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำว่า 어제 พอหรือยังถ้าโจทย์ให้รูปอดีต",
+      "sentence": "어제 + 가다",
+      "accepted": [
+        "ต้องผัน 가다 เป็น 갔어요 ด้วย"
+      ],
+      "choices": [
+        "ต้องผัน 가다 เป็น 갔어요 ด้วย",
+        "เก็บ 가다 ได้เลยเพราะมี 어제",
+        "เติม 어제 หลัง 가다 โดยไม่ผัน"
+      ],
+      "explanation": "โจทย์ให้ประโยคสุภาพอดีตจึงใช้ 갔어요",
+      "choiceExplanations": {
+        "ต้องผัน 가다 เป็น 갔어요 ด้วย": "โจทย์ให้ประโยคสุภาพอดีตจึงใช้ 갔어요",
+        "เก็บ 가다 ได้เลยเพราะมี 어제": "กริยายังไม่เป็นรูปสุภาพอดีต",
+        "เติม 어제 หลัง 가다 โดยไม่ผัน": "ลำดับเวลาไม่ได้แทนการผันตามโจทย์"
+      },
+      "objective": "time",
+      "glossary": [
+        {
+          "ko": "어제",
+          "th": "เมื่อวาน"
+        },
+        {
+          "ko": "가다",
+          "th": "ไป"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.checkpoint.understand.28",
+      "contextId": "ko.past.polite.v2.checkpoint.understand.28",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ราก 만들- เมื่อเติมอดีตควรเป็นอย่างไร",
+      "sentence": "만들다 = ทำ/สร้าง",
+      "accepted": [
+        "만들었어요"
+      ],
+      "choices": [
+        "만들었어요",
+        "만드었어요",
+        "만들았어요"
+      ],
+      "explanation": "เก็บ ㄹ แล้วเติม 었어요",
+      "choiceExplanations": {
+        "만들었어요": "เก็บ ㄹ แล้วเติม 었어요",
+        "만드었어요": "ตัด ㄹ ผิดจากรากในรูปนี้",
+        "만들았어요": "สระท้ายรากไม่ใช่ ㅏ/ㅗ"
+      },
+      "objective": "rieul",
+      "glossary": [
+        {
+          "ko": "만들다",
+          "th": "ทำ/สร้าง"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.past.polite.v2.review.understand.29",
+      "contextId": "ko.past.polite.v2.review.understand.29",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคใดบอกพักเมื่อวาน",
+      "sentence": "쉬다 = พัก",
+      "accepted": [
+        "어제 쉬었어요."
+      ],
+      "choices": [
+        "어제 쉬었어요.",
+        "내일 쉬어요.",
+        "어제 쉬고 싶어요."
+      ],
+      "explanation": "쉬었어요 เล่าอดีต",
+      "choiceExplanations": {
+        "어제 쉬었어요.": "쉬었어요 เล่าอดีต",
+        "내일 쉬어요.": "내일 แปลว่าพรุ่งนี้",
+        "어제 쉬고 싶어요.": "고 싶어요 บอกความอยาก ไม่ใช่การพักที่เกิดแล้ว"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "쉬다",
+          "th": "พัก"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.understand.30",
+      "contextId": "ko.past.polite.v2.review.understand.30",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "รูปย่อของ 배우었어요 คืออะไร",
+      "sentence": "배우다 = เรียนรู้",
       "accepted": [
         "배웠어요"
       ],
-      "choices": [],
-      "explanation": "배우다 เปลี่ยนเป็นรูปอดีต 배웠어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "한국어를 배우다",
-          "th": "เรียนภาษาเกาหลี"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q09",
-      "contextId": "ko.past.polite.context8",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานพบเพื่อนแล้ว”",
-      "sentence": "어제 친구를 ___ . (만나다)",
-      "accepted": [
-        "만났어요"
+      "choices": [
+        "배웠어요",
+        "배와요",
+        "배우았어요"
       ],
-      "choices": [],
-      "explanation": "만나다 เปลี่ยนเป็นรูปอดีต 만났어요 สอดคล้องกับ 어제",
+      "explanation": "우 กับ 었 รวมเป็น 웠",
+      "choiceExplanations": {
+        "배웠어요": "우 กับ 었 รวมเป็น 웠",
+        "배와요": "ไม่ใช่รูปอดีตของ 배우다",
+        "배우았어요": "우 ไม่เลือก 았 ในกฎนี้"
+      },
+      "objective": "contract",
       "glossary": [
         {
-          "ko": "친구를 만나다",
-          "th": "พบเพื่อน"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
+          "ko": "배우다",
+          "th": "เรียนรู้"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.past.polite.q10",
-      "contextId": "ko.past.polite.context9",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “เมื่อวานรอรถเมล์แล้ว”",
-      "sentence": "어제 버스를 ___ . (기다리다)",
+      "id": "ko.past.polite.v2.review.understand.31",
+      "contextId": "ko.past.polite.v2.review.understand.31",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดเป็นอดีตของซื้อ",
+      "sentence": "사다",
+      "accepted": [
+        "샀어요"
+      ],
+      "choices": [
+        "샀어요",
+        "사었어요",
+        "사다요"
+      ],
+      "explanation": "사 + 았어요 รวมเป็น 샀어요",
+      "choiceExplanations": {
+        "샀어요": "사 + 았어요 รวมเป็น 샀어요",
+        "사었어요": "ใช้สระผิดและไม่รวมรูปตามที่เรียน",
+        "사다요": "ยังเก็บ 다 ไม่ได้ผันอดีต"
+      },
+      "objective": "contract",
+      "glossary": [
+        {
+          "ko": "사다",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.understand.32",
+      "contextId": "ko.past.polite.v2.review.understand.32",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกสิ่งที่สรุปได้จากประโยค",
+      "sentence": "아까 전화했어요.",
+      "accepted": [
+        "โทรศัพท์เมื่อครู่"
+      ],
+      "choices": [
+        "โทรศัพท์เมื่อครู่",
+        "กำลังจะโทรพรุ่งนี้",
+        "อยากได้โทรศัพท์ใหม่"
+      ],
+      "explanation": "아까 คือเมื่อครู่และ 했어요 เป็นอดีต",
+      "choiceExplanations": {
+        "โทรศัพท์เมื่อครู่": "아까 คือเมื่อครู่และ 했어요 เป็นอดีต",
+        "กำลังจะโทรพรุ่งนี้": "ไม่ใช่แผนอนาคต",
+        "อยากได้โทรศัพท์ใหม่": "ประโยคบอกกิจกรรมโทร ไม่ได้บอกอยากได้สิ่งของ"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "아까",
+          "th": "เมื่อครู่"
+        },
+        {
+          "ko": "전화하다",
+          "th": "โทรศัพท์"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.past.polite.v2.review.understand.33",
+      "contextId": "ko.past.polite.v2.review.understand.33",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "기다리었어요 มีรูปย่อใด",
+      "sentence": "기다리다 = รอ",
       "accepted": [
         "기다렸어요"
       ],
-      "choices": [],
-      "explanation": "기다리다 เปลี่ยนเป็นรูปอดีต 기다렸어요 สอดคล้องกับ 어제",
+      "choices": [
+        "기다렸어요",
+        "기다리았어요",
+        "기다려요었어요"
+      ],
+      "explanation": "리 กับ 었 รวมเป็น 렸",
+      "choiceExplanations": {
+        "기다렸어요": "리 กับ 었 รวมเป็น 렸",
+        "기다리았어요": "สระ ㅣ ไม่ใช้ 았 แบบนี้",
+        "기다려요었어요": "อย่าต่ออดีตจากรูปที่มี 요"
+      },
+      "objective": "contract",
       "glossary": [
         {
-          "ko": "버스를 기다리다",
-          "th": "รอรถเมล์"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
+          "ko": "기다리다",
+          "th": "รอ"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.past.polite.q11",
-      "contextId": "ko.past.polite.context10",
-      "pool": "checkpoint",
+      "id": "ko.past.polite.v2.review.understand.34",
+      "contextId": "ko.past.polite.v2.review.understand.34",
       "skill": "understand",
       "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 과일을 샀어요.",
+      "prompt": "ต้องดูพยางค์ใดเลือก 았 ใน 앉았어요",
+      "sentence": "앉다 = นั่ง",
       "accepted": [
-        "เมื่อวานซื้อผลไม้แล้ว"
+        "앉 ซึ่งเป็นราก"
       ],
       "choices": [
-        "ตอนนี้กำลังซื้อผลไม้",
-        "พรุ่งนี้จะซื้อผลไม้",
-        "เมื่อวานซื้อผลไม้แล้ว"
+        "앉 ซึ่งเป็นราก",
+        "다 ซึ่งถูกตัด",
+        "요 ที่ท้ายคำตอบ"
       ],
-      "explanation": "사다 เปลี่ยนเป็นรูปอดีต 샀어요 สอดคล้องกับ 어제",
+      "explanation": "앉 มีสระ ㅏ",
+      "choiceExplanations": {
+        "앉 ซึ่งเป็นราก": "앉 มีสระ ㅏ",
+        "다 ซึ่งถูกตัด": "다 ไม่ใช่รากที่ใช้เลือก",
+        "요 ที่ท้ายคำตอบ": "요 ไม่ได้กำหนดสระอดีต"
+      },
+      "objective": "vowel",
       "glossary": [
         {
-          "ko": "과일을 사다",
-          "th": "ซื้อผลไม้"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
+          "ko": "앉다",
+          "th": "นั่ง"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.past.polite.q12",
-      "contextId": "ko.past.polite.context11",
-      "pool": "checkpoint",
+      "id": "ko.past.polite.v2.review.understand.35",
+      "contextId": "ko.past.polite.v2.review.understand.35",
       "skill": "understand",
       "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 방에서 잤어요.",
+      "prompt": "สองรูปนี้ต่างกันหรือไม่ในแง่อดีต",
+      "sentence": "청소했어요 / 청소하였어요",
       "accepted": [
-        "เมื่อวานนอนในห้องแล้ว"
+        "ทั้งสองเล่าการทำความสะอาดในอดีต"
       ],
       "choices": [
-        "พรุ่งนี้จะนอนในห้อง",
-        "เมื่อวานนอนในห้องแล้ว",
-        "ตอนนี้กำลังนอนในห้อง"
+        "ทั้งสองเล่าการทำความสะอาดในอดีต",
+        "รูปแรกปัจจุบัน รูปหลังอนาคต",
+        "ทั้งสองแปลว่าห้ามทำความสะอาด"
       ],
-      "explanation": "자다 เปลี่ยนเป็นรูปอดีต 잤어요 สอดคล้องกับ 어제",
+      "explanation": "했어요 ย่อจาก 하였어요",
+      "choiceExplanations": {
+        "ทั้งสองเล่าการทำความสะอาดในอดีต": "했어요 ย่อจาก 하였어요",
+        "รูปแรกปัจจุบัน รูปหลังอนาคต": "ทั้งสองเป็นอดีตในบริบทนี้",
+        "ทั้งสองแปลว่าห้ามทำความสะอาด": "ไม่มีรูปห้าม"
+      },
+      "objective": "hada",
       "glossary": [
         {
-          "ko": "방에서 자다",
-          "th": "นอนในห้อง"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
+          "ko": "청소하다",
+          "th": "ทำความสะอาด"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.past.polite.q13",
-      "contextId": "ko.past.polite.context12",
-      "pool": "checkpoint",
+      "id": "ko.past.polite.v2.review.understand.36",
+      "contextId": "ko.past.polite.v2.review.understand.36",
       "skill": "understand",
       "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 집에서 쉬었어요.",
+      "prompt": "เหตุใด 입다 ใช้ 입었어요",
+      "sentence": "입- มีสระ ㅣ",
       "accepted": [
-        "เมื่อวานพักที่บ้านแล้ว"
+        "เติม 었어요 ตามสระราก"
       ],
       "choices": [
-        "เมื่อวานพักที่บ้านแล้ว",
-        "ตอนนี้กำลังพักที่บ้าน",
-        "พรุ่งนี้จะพักที่บ้าน"
+        "เติม 었어요 ตามสระราก",
+        "มีตัวสะกดทุกคำต้องใช้ 았",
+        "เพราะ 옷 มีตัวสะกด"
       ],
-      "explanation": "쉬다 เปลี่ยนเป็นรูปอดีต 쉬었어요 สอดคล้องกับ 어제",
+      "explanation": "ㅣ อยู่กลุ่มใช้ 었어요",
+      "choiceExplanations": {
+        "เติม 었어요 ตามสระราก": "ㅣ อยู่กลุ่มใช้ 었어요",
+        "มีตัวสะกดทุกคำต้องใช้ 았": "ต้องดูสระ ไม่ใช่เหมารวมตัวสะกด",
+        "เพราะ 옷 มีตัวสะกด": "กรรม 옷 ไม่ใช่ตัวกำหนดรูปอดีต"
+      },
+      "objective": "vowel",
       "glossary": [
         {
-          "ko": "집에서 쉬다",
-          "th": "พักที่บ้าน"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
+          "ko": "입다",
+          "th": "สวม"
         }
-      ]
+      ],
+      "pool": "review"
     },
     {
-      "id": "ko.past.polite.q14",
-      "contextId": "ko.past.polite.context13",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 회사에서 일했어요.",
-      "accepted": [
-        "เมื่อวานทำงานที่บริษัทแล้ว"
-      ],
-      "choices": [
-        "ตอนนี้กำลังทำงานที่บริษัท",
-        "พรุ่งนี้จะทำงานที่บริษัท",
-        "เมื่อวานทำงานที่บริษัทแล้ว"
-      ],
-      "explanation": "일하다 เปลี่ยนเป็นรูปอดีต 일했어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "회사에서 일하다",
-          "th": "ทำงานที่บริษัท"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q15",
-      "contextId": "ko.past.polite.context14",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 도서관에서 공부했어요.",
-      "accepted": [
-        "เมื่อวานเรียนที่ห้องสมุดแล้ว"
-      ],
-      "choices": [
-        "พรุ่งนี้จะเรียนที่ห้องสมุด",
-        "เมื่อวานเรียนที่ห้องสมุดแล้ว",
-        "ตอนนี้กำลังเรียนที่ห้องสมุด"
-      ],
-      "explanation": "공부하다 เปลี่ยนเป็นรูปอดีต 공부했어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "도서관에서 공부하다",
-          "th": "เรียนที่ห้องสมุด"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q16",
-      "contextId": "ko.past.polite.context15",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 공원에서 운동했어요.",
-      "accepted": [
-        "เมื่อวานออกกำลังกายที่สวนแล้ว"
-      ],
-      "choices": [
-        "เมื่อวานออกกำลังกายที่สวนแล้ว",
-        "ตอนนี้กำลังออกกำลังกายที่สวน",
-        "พรุ่งนี้จะออกกำลังกายที่สวน"
-      ],
-      "explanation": "운동하다 เปลี่ยนเป็นรูปอดีต 운동했어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "공원에서 운동하다",
-          "th": "ออกกำลังกายที่สวน"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q17",
-      "contextId": "ko.past.polite.context16",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 집에서 요리했어요.",
-      "accepted": [
-        "เมื่อวานทำอาหารที่บ้านแล้ว"
-      ],
-      "choices": [
-        "ตอนนี้กำลังทำอาหารที่บ้าน",
-        "พรุ่งนี้จะทำอาหารที่บ้าน",
-        "เมื่อวานทำอาหารที่บ้านแล้ว"
-      ],
-      "explanation": "요리하다 เปลี่ยนเป็นรูปอดีต 요리했어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "집에서 요리하다",
-          "th": "ทำอาหารที่บ้าน"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q18",
-      "contextId": "ko.past.polite.context17",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 친구에게 전화했어요.",
-      "accepted": [
-        "เมื่อวานโทรหาเพื่อนแล้ว"
-      ],
-      "choices": [
-        "พรุ่งนี้จะโทรหาเพื่อน",
-        "เมื่อวานโทรหาเพื่อนแล้ว",
-        "ตอนนี้กำลังโทรหาเพื่อน"
-      ],
-      "explanation": "전화하다 เปลี่ยนเป็นรูปอดีต 전화했어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "친구에게 전화하다",
-          "th": "โทรหาเพื่อน"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q19",
-      "contextId": "ko.past.polite.context18",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 방을 청소했어요.",
-      "accepted": [
-        "เมื่อวานทำความสะอาดห้องแล้ว"
-      ],
-      "choices": [
-        "เมื่อวานทำความสะอาดห้องแล้ว",
-        "ตอนนี้กำลังทำความสะอาดห้อง",
-        "พรุ่งนี้จะทำความสะอาดห้อง"
-      ],
-      "explanation": "청소하다 เปลี่ยนเป็นรูปอดีต 청소했어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "방을 청소하다",
-          "th": "ทำความสะอาดห้อง"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q20",
-      "contextId": "ko.past.polite.context19",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "어제 사진을 찍었어요.",
-      "accepted": [
-        "เมื่อวานถ่ายรูปแล้ว"
-      ],
-      "choices": [
-        "ตอนนี้กำลังถ่ายรูป",
-        "พรุ่งนี้จะถ่ายรูป",
-        "เมื่อวานถ่ายรูปแล้ว"
-      ],
-      "explanation": "찍다 เปลี่ยนเป็นรูปอดีต 찍었어요 สอดคล้องกับ 어제",
-      "glossary": [
-        {
-          "ko": "사진을 찍다",
-          "th": "ถ่ายรูป"
-        },
-        {
-          "ko": "어제",
-          "th": "เมื่อวาน"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q21",
-      "contextId": "ko.past.polite.context20",
-      "pool": "review",
+      "id": "ko.past.polite.v2.guided.use.37",
+      "contextId": "ko.past.polite.v2.guided.use.37",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “สัปดาห์ที่แล้วสวมเสื้อผ้าแล้ว”",
-      "sentence": "지난주에 옷을 ___ . (입다)",
+      "prompt": "ลองผันอดีตสุภาพ",
+      "sentence": "자다 → ___",
       "accepted": [
-        "입었어요"
+        "잤어요"
       ],
       "choices": [],
-      "explanation": "입다 เปลี่ยนเป็นรูปอดีต 입었어요 สอดคล้องกับ 지난주에",
+      "explanation": "자 + 았어요 รวมเป็น 잤어요",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "옷을 입다",
-          "th": "สวมเสื้อผ้า"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
+          "ko": "자다",
+          "th": "นอน"
         }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q22",
-      "contextId": "ko.past.polite.context21",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “สัปดาห์ที่แล้วหากระเป๋าแล้ว”",
-      "sentence": "지난주에 가방을 ___ . (찾다)",
-      "accepted": [
-        "찾았어요"
       ],
-      "choices": [],
-      "explanation": "찾다 เปลี่ยนเป็นรูปอดีต 찾았어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "가방을 찾다",
-          "th": "หากระเป๋า"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
+      "hint": "자 มีสระ ㅏ รวมกับ 았어요",
+      "pool": "guided"
     },
     {
-      "id": "ko.past.polite.q23",
-      "contextId": "ko.past.polite.context22",
-      "pool": "review",
+      "id": "ko.past.polite.v2.guided.use.38",
+      "contextId": "ko.past.polite.v2.guided.use.38",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “สัปดาห์ที่แล้วปิดประตูแล้ว”",
-      "sentence": "지난주에 문을 ___ . (닫다)",
+      "prompt": "ผันอดีตโดยเก็บตัวสะกด",
+      "sentence": "닫다 → ___",
       "accepted": [
         "닫았어요"
       ],
       "choices": [],
-      "explanation": "닫다 เปลี่ยนเป็นรูปอดีต 닫았어요 สอดคล้องกับ 지난주에",
+      "explanation": "닫 มีสระ ㅏ และเก็บ ㄷ",
+      "objective": "form",
       "glossary": [
         {
-          "ko": "문을 닫다",
-          "th": "ปิดประตู"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
+          "ko": "닫다",
+          "th": "ปิด"
         }
-      ]
+      ],
+      "pool": "guided"
     },
     {
-      "id": "ko.past.polite.q24",
-      "contextId": "ko.past.polite.context23",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “สัปดาห์ที่แล้วล้างมือแล้ว”",
-      "sentence": "지난주에 손을 ___ . (씻다)",
+      "id": "ko.past.polite.v2.guided.understand.39",
+      "contextId": "ko.past.polite.v2.guided.understand.39",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกอดีตที่มาจาก 하다",
+      "sentence": "하다 = ทำ",
       "accepted": [
-        "씻었어요"
+        "했어요"
       ],
-      "choices": [],
-      "explanation": "씻다 เปลี่ยนเป็นรูปอดีต 씻었어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "손을 씻다",
-          "th": "ล้างมือ"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
+      "choices": [
+        "했어요",
+        "하었어요",
+        "해요었어요"
+      ],
+      "explanation": "하였어요 ย่อ 했어요",
+      "choiceExplanations": {
+        "했어요": "하였어요 ย่อ 했어요",
+        "하었어요": "ไม่ใช้ 하었어요",
+        "해요었어요": "ไม่ต่ออดีตหลังรูปที่มี 요"
+      },
+      "objective": "hada",
+      "glossary": [],
+      "pool": "guided"
     },
     {
-      "id": "ko.past.polite.q25",
-      "contextId": "ko.past.polite.context24",
-      "pool": "review",
+      "id": "ko.past.polite.v2.guided.use.40",
+      "contextId": "ko.past.polite.v2.guided.use.40",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “สัปดาห์ที่แล้วขายผลไม้แล้ว”",
-      "sentence": "지난주에 과일을 ___ . (팔다)",
+      "prompt": "เรียงประโยคว่าพักเมื่อครู่",
+      "sentence": "아까 / 쉬었어요",
       "accepted": [
-        "팔았어요"
+        "아까 쉬었어요"
       ],
       "choices": [],
-      "explanation": "팔다 เปลี่ยนเป็นรูปอดีต 팔았어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "과일을 팔다",
-          "th": "ขายผลไม้"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
+      "explanation": "เวลาไว้หน้ากริยาอดีต",
+      "objective": "sentence",
+      "glossary": [],
+      "wordBank": [
+        "쉬었어요",
+        "아까"
+      ],
+      "pool": "guided"
     },
     {
-      "id": "ko.past.polite.q26",
-      "contextId": "ko.past.polite.context25",
-      "pool": "review",
+      "id": "ko.past.polite.v2.guided.use.41",
+      "contextId": "ko.past.polite.v2.guided.use.41",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “สัปดาห์ที่แล้วทำอาหารแล้ว”",
-      "sentence": "지난주에 음식을 ___ . (만들다)",
+      "prompt": "แก้เป็นอดีตแล้วพิมพ์ทั้งประโยค",
+      "sentence": "어제 가었어요.",
       "accepted": [
-        "만들었어요"
+        "어제 갔어요"
       ],
       "choices": [],
-      "explanation": "만들다 เปลี่ยนเป็นรูปอดีต 만들었어요 สอดคล้องกับ 지난주에",
+      "explanation": "가 รวมกับ 았어요 เป็น 갔어요",
+      "objective": "repair",
+      "glossary": [],
+      "hint": "กริยาไปในอดีตใช้ 갔어요",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.past.polite.v2.guided.understand.42",
+      "contextId": "ko.past.polite.v2.guided.understand.42",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เกิดการกระทำแล้วหรือยังตามบริบทนี้",
+      "sentence": "어제 운동했어요.",
+      "accepted": [
+        "เล่าว่าออกกำลังกายเมื่อวาน"
+      ],
+      "choices": [
+        "เล่าว่าออกกำลังกายเมื่อวาน",
+        "แค่คิดว่าอยากออกกำลังกาย",
+        "วางแผนออกกำลังกายพรุ่งนี้"
+      ],
+      "explanation": "어제 และ 했어요 บอกอดีต",
+      "choiceExplanations": {
+        "เล่าว่าออกกำลังกายเมื่อวาน": "어제 และ 했어요 บอกอดีต",
+        "แค่คิดว่าอยากออกกำลังกาย": "ไม่มีรูปความอยาก",
+        "วางแผนออกกำลังกายพรุ่งนี้": "ไม่มี 내일 หรือรูปแผน"
+      },
+      "objective": "meaning",
       "glossary": [
         {
-          "ko": "음식을 만들다",
+          "ko": "어제",
+          "th": "เมื่อวาน"
+        },
+        {
+          "ko": "운동하다",
+          "th": "ออกกำลังกาย"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.past.polite.v2.guided.use.43",
+      "contextId": "ko.past.polite.v2.guided.use.43",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้ 아까 ไว้หน้าแล้วผัน 만나다 เป็นอดีต",
+      "sentence": "아까 / 만나다",
+      "accepted": [
+        "아까 만났어요"
+      ],
+      "choices": [],
+      "explanation": "만나 + 았어요 รวมเป็น 만났어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "아까",
+          "th": "เมื่อครู่"
+        },
+        {
+          "ko": "만나다",
+          "th": "พบ"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.past.polite.v2.guided.use.44",
+      "contextId": "ko.past.polite.v2.guided.use.44",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้คำที่ให้เล่าว่าเมื่อวานทำอาหาร",
+      "sentence": "어제 / 요리하다",
+      "accepted": [
+        "어제 요리했어요",
+        "어제 요리하였어요"
+      ],
+      "choices": [],
+      "explanation": "하다 เปลี่ยนเป็น 했어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "어제",
+          "th": "เมื่อวาน"
+        },
+        {
+          "ko": "요리하다",
           "th": "ทำอาหาร"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
         }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q27",
-      "contextId": "ko.past.polite.context26",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “สัปดาห์ที่แล้วยืมหนังสือแล้ว”",
-      "sentence": "지난주에 책을 ___ . (빌리다)",
-      "accepted": [
-        "빌렸어요"
       ],
-      "choices": [],
-      "explanation": "빌리다 เปลี่ยนเป็นรูปอดีต 빌렸어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "책을 빌리다",
-          "th": "ยืมหนังสือ"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q28",
-      "contextId": "ko.past.polite.context27",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “สัปดาห์ที่แล้วส่งจดหมายแล้ว”",
-      "sentence": "지난주에 편지를 ___ . (보내다)",
-      "accepted": [
-        "보냈어요"
-      ],
-      "choices": [],
-      "explanation": "보내다 เปลี่ยนเป็นรูปอดีต 보냈어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "편지를 보내다",
-          "th": "ส่งจดหมาย"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q29",
-      "contextId": "ko.past.polite.context28",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지난주에 버스를 탔어요.",
-      "accepted": [
-        "สัปดาห์ที่แล้วขึ้นรถเมล์แล้ว"
-      ],
-      "choices": [
-        "ตอนนี้กำลังขึ้นรถเมล์",
-        "พรุ่งนี้จะขึ้นรถเมล์",
-        "สัปดาห์ที่แล้วขึ้นรถเมล์แล้ว"
-      ],
-      "explanation": "타다 เปลี่ยนเป็นรูปอดีต 탔어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "버스를 타다",
-          "th": "ขึ้นรถเมล์"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q30",
-      "contextId": "ko.past.polite.context29",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지난주에 버스에서 내렸어요.",
-      "accepted": [
-        "สัปดาห์ที่แล้วลงจากรถเมล์แล้ว"
-      ],
-      "choices": [
-        "พรุ่งนี้จะลงจากรถเมล์",
-        "สัปดาห์ที่แล้วลงจากรถเมล์แล้ว",
-        "ตอนนี้กำลังลงจากรถเมล์"
-      ],
-      "explanation": "내리다 เปลี่ยนเป็นรูปอดีต 내렸어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "버스에서 내리다",
-          "th": "ลงจากรถเมล์"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q31",
-      "contextId": "ko.past.polite.context30",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지난주에 창문을 열었어요.",
-      "accepted": [
-        "สัปดาห์ที่แล้วเปิดหน้าต่างแล้ว"
-      ],
-      "choices": [
-        "สัปดาห์ที่แล้วเปิดหน้าต่างแล้ว",
-        "ตอนนี้กำลังเปิดหน้าต่าง",
-        "พรุ่งนี้จะเปิดหน้าต่าง"
-      ],
-      "explanation": "열다 เปลี่ยนเป็นรูปอดีต 열었어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "창문을 열다",
-          "th": "เปิดหน้าต่าง"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q32",
-      "contextId": "ko.past.polite.context31",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지난주에 의자에 앉았어요.",
-      "accepted": [
-        "สัปดาห์ที่แล้วนั่งบนเก้าอี้แล้ว"
-      ],
-      "choices": [
-        "ตอนนี้กำลังนั่งบนเก้าอี้",
-        "พรุ่งนี้จะนั่งบนเก้าอี้",
-        "สัปดาห์ที่แล้วนั่งบนเก้าอี้แล้ว"
-      ],
-      "explanation": "앉다 เปลี่ยนเป็นรูปอดีต 앉았어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "의자에 앉다",
-          "th": "นั่งบนเก้าอี้"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q33",
-      "contextId": "ko.past.polite.context32",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지난주에 여행을 준비했어요.",
-      "accepted": [
-        "สัปดาห์ที่แล้วเตรียมการเดินทางแล้ว"
-      ],
-      "choices": [
-        "พรุ่งนี้จะเตรียมการเดินทาง",
-        "สัปดาห์ที่แล้วเตรียมการเดินทางแล้ว",
-        "ตอนนี้กำลังเตรียมการเดินทาง"
-      ],
-      "explanation": "준비하다 เปลี่ยนเป็นรูปอดีต 준비했어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "여행을 준비하다",
-          "th": "เตรียมการเดินทาง"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q34",
-      "contextId": "ko.past.polite.context33",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지난주에 한국어를 연습했어요.",
-      "accepted": [
-        "สัปดาห์ที่แล้วฝึกภาษาเกาหลีแล้ว"
-      ],
-      "choices": [
-        "สัปดาห์ที่แล้วฝึกภาษาเกาหลีแล้ว",
-        "ตอนนี้กำลังฝึกภาษาเกาหลี",
-        "พรุ่งนี้จะฝึกภาษาเกาหลี"
-      ],
-      "explanation": "연습하다 เปลี่ยนเป็นรูปอดีต 연습했어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "한국어를 연습하다",
-          "th": "ฝึกภาษาเกาหลี"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q35",
-      "contextId": "ko.past.polite.context34",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지난주에 수영장에서 수영했어요.",
-      "accepted": [
-        "สัปดาห์ที่แล้วว่ายน้ำที่สระแล้ว"
-      ],
-      "choices": [
-        "ตอนนี้กำลังว่ายน้ำที่สระ",
-        "พรุ่งนี้จะว่ายน้ำที่สระ",
-        "สัปดาห์ที่แล้วว่ายน้ำที่สระแล้ว"
-      ],
-      "explanation": "수영하다 เปลี่ยนเป็นรูปอดีต 수영했어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "수영장에서 수영하다",
-          "th": "ว่ายน้ำที่สระ"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q36",
-      "contextId": "ko.past.polite.context35",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지난주에 공원에서 산책했어요.",
-      "accepted": [
-        "สัปดาห์ที่แล้วเดินเล่นในสวนแล้ว"
-      ],
-      "choices": [
-        "พรุ่งนี้จะเดินเล่นในสวน",
-        "สัปดาห์ที่แล้วเดินเล่นในสวนแล้ว",
-        "ตอนนี้กำลังเดินเล่นในสวน"
-      ],
-      "explanation": "산책하다 เปลี่ยนเป็นรูปอดีต 산책했어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "공원에서 산책하다",
-          "th": "เดินเล่นในสวน"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q37",
-      "contextId": "ko.past.polite.context36",
-      "pool": "guided",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมเฉพาะช่องว่างให้สื่อว่า “สัปดาห์ที่แล้วจองโรงแรมแล้ว”",
-      "sentence": "지난주에 호텔을 ___ . (예약하다)",
-      "accepted": [
-        "예약했어요"
-      ],
-      "choices": [],
-      "explanation": "예약하다 เปลี่ยนเป็นรูปอดีต 예약했어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "호텔을 예약하다",
-          "th": "จองโรงแรม"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
-    },
-    {
-      "id": "ko.past.polite.q38",
-      "contextId": "ko.past.polite.context37",
-      "pool": "guided",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "지난주에 집에서 출발했어요.",
-      "accepted": [
-        "สัปดาห์ที่แล้วออกเดินทางจากบ้านแล้ว"
-      ],
-      "choices": [
-        "ตอนนี้กำลังออกเดินทางจากบ้าน",
-        "พรุ่งนี้จะออกเดินทางจากบ้าน",
-        "สัปดาห์ที่แล้วออกเดินทางจากบ้านแล้ว"
-      ],
-      "explanation": "출발하다 เปลี่ยนเป็นรูปอดีต 출발했어요 สอดคล้องกับ 지난주에",
-      "glossary": [
-        {
-          "ko": "집에서 출발하다",
-          "th": "ออกเดินทางจากบ้าน"
-        },
-        {
-          "ko": "지난주에",
-          "th": "สัปดาห์ที่แล้ว"
-        }
-      ]
+      "pool": "guided"
     }
   ]
 }

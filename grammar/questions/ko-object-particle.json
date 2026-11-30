@@ -1,995 +1,1296 @@
 {
   "schemaVersion": 1,
   "lessonId": "ko.object.particle",
-  "revision": 1,
+  "revision": 2,
   "questions": [
     {
-      "id": "ko.object.particle.q01",
-      "contextId": "ko.object.particle.context0",
-      "pool": "checkpoint",
+      "id": "ko.object.particle.v2.checkpoint.use.1",
+      "contextId": "ko.object.particle.v2.checkpoint.use.1",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 책___ 읽어요.",
+      "prompt": "เติมเฉพาะคำช่วยกรรม: อ่านหนังสือ",
+      "sentence": "책___ 읽어요.",
       "accepted": [
         "을"
       ],
       "choices": [],
-      "explanation": "책을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
+      "explanation": "책 พยางค์ท้ายมีตัวสะกด จึงใช้ 을 แล้วตามด้วย 읽어요",
+      "objective": "particle",
       "glossary": [
         {
           "ko": "책",
           "th": "หนังสือ"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "읽어요",
+          "th": "อ่าน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.object.particle.q02",
-      "contextId": "ko.object.particle.context1",
-      "pool": "checkpoint",
+      "id": "ko.object.particle.v2.checkpoint.use.2",
+      "contextId": "ko.object.particle.v2.checkpoint.use.2",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 커피___ 마셔요.",
+      "prompt": "เขียน “กินแอปเปิล” ใช้คำที่ให้และใส่คำช่วยกรรมครบ",
+      "sentence": "คำที่ให้: 사과 / 먹어요",
       "accepted": [
-        "를"
+        "사과를 먹어요"
       ],
       "choices": [],
-      "explanation": "커피를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
+      "explanation": "사과 พยางค์ท้ายไม่มีตัวสะกด จึงใช้ 를 แล้วตามด้วย 먹어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "커피",
-          "th": "กาแฟ"
+          "ko": "사과",
+          "th": "แอปเปิล"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "먹어요",
+          "th": "กิน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.object.particle.q03",
-      "contextId": "ko.object.particle.context2",
-      "pool": "checkpoint",
+      "id": "ko.object.particle.v2.checkpoint.use.3",
+      "contextId": "ko.object.particle.v2.checkpoint.use.3",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 물___ 마셔요.",
+      "prompt": "แก้คำช่วยกรรมแล้วพิมพ์ทั้งประโยค",
+      "sentence": "물를 마셔요.",
       "accepted": [
-        "을"
+        "물을 마셔요"
       ],
       "choices": [],
-      "explanation": "물을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
+      "explanation": "물 พยางค์ท้ายมีตัวสะกด จึงใช้ 을 แล้วตามด้วย 마셔요",
+      "objective": "repair",
       "glossary": [
         {
           "ko": "물",
           "th": "น้ำ"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "마셔요",
+          "th": "ดื่ม"
         }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q04",
-      "contextId": "ko.object.particle.context3",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 밥___ 먹어요.",
-      "accepted": [
-        "을"
       ],
-      "choices": [],
-      "explanation": "밥을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "밥",
-          "th": "ข้าว"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.object.particle.q05",
-      "contextId": "ko.object.particle.context4",
-      "pool": "checkpoint",
+      "id": "ko.object.particle.v2.checkpoint.use.4",
+      "contextId": "ko.object.particle.v2.checkpoint.use.4",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 한국어___ 배워요.",
+      "prompt": "เติมเฉพาะคำช่วยกรรม: ดูหนัง",
+      "sentence": "영화___ 봐요.",
       "accepted": [
         "를"
       ],
       "choices": [],
-      "explanation": "한국어를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "한국어",
-          "th": "ภาษาเกาหลี"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q06",
-      "contextId": "ko.object.particle.context5",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 영화___ 봐요.",
-      "accepted": [
-        "를"
-      ],
-      "choices": [],
-      "explanation": "영화를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
+      "explanation": "영화 พยางค์ท้ายไม่มีตัวสะกด จึงใช้ 를 แล้วตามด้วย 봐요",
+      "objective": "particle",
       "glossary": [
         {
           "ko": "영화",
           "th": "หนัง"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "봐요",
+          "th": "ดู"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.object.particle.q07",
-      "contextId": "ko.object.particle.context6",
-      "pool": "checkpoint",
+      "id": "ko.object.particle.v2.checkpoint.use.5",
+      "contextId": "ko.object.particle.v2.checkpoint.use.5",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 편지___ 써요.",
+      "prompt": "เขียน “กินข้าว” ใช้คำที่ให้และใส่คำช่วยกรรมครบ",
+      "sentence": "คำที่ให้: 밥 / 먹어요",
       "accepted": [
-        "를"
+        "밥을 먹어요"
       ],
       "choices": [],
-      "explanation": "편지를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
+      "explanation": "밥 พยางค์ท้ายมีตัวสะกด จึงใช้ 을 แล้วตามด้วย 먹어요",
+      "objective": "sentence",
       "glossary": [
         {
-          "ko": "편지",
-          "th": "จดหมาย"
+          "ko": "밥",
+          "th": "ข้าว"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "먹어요",
+          "th": "กิน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.object.particle.q08",
-      "contextId": "ko.object.particle.context7",
-      "pool": "checkpoint",
+      "id": "ko.object.particle.v2.checkpoint.use.6",
+      "contextId": "ko.object.particle.v2.checkpoint.use.6",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 사진___ 찍어요.",
+      "prompt": "แก้คำช่วยกรรมแล้วพิมพ์ทั้งประโยค",
+      "sentence": "커피을 사요.",
+      "accepted": [
+        "커피를 사요"
+      ],
+      "choices": [],
+      "explanation": "커피 พยางค์ท้ายไม่มีตัวสะกด จึงใช้ 를 แล้วตามด้วย 사요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "커피",
+          "th": "กาแฟ"
+        },
+        {
+          "ko": "사요",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.use.7",
+      "contextId": "ko.object.particle.v2.checkpoint.use.7",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำช่วยกรรม: อ่านหนังสือพิมพ์",
+      "sentence": "신문___ 읽어요.",
       "accepted": [
         "을"
       ],
       "choices": [],
-      "explanation": "사진을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "사진",
-          "th": "รูปถ่าย"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q09",
-      "contextId": "ko.object.particle.context8",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 과일___ 사요.",
-      "accepted": [
-        "을"
-      ],
-      "choices": [],
-      "explanation": "과일을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "과일",
-          "th": "ผลไม้"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q10",
-      "contextId": "ko.object.particle.context9",
-      "pool": "checkpoint",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "오늘 친구___ 만나요.",
-      "accepted": [
-        "를"
-      ],
-      "choices": [],
-      "explanation": "친구를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q11",
-      "contextId": "ko.object.particle.context10",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 버스를 기다려요.",
-      "accepted": [
-        "버스 เป็นกรรมของ 기다려요"
-      ],
-      "choices": [
-        "버스 เป็นสถานที่ทำกิจกรรม",
-        "버스 เป็นจุดหมายที่เดินทางไป",
-        "버스 เป็นกรรมของ 기다려요"
-      ],
-      "explanation": "버스를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "버스",
-          "th": "รถเมล์"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q12",
-      "contextId": "ko.object.particle.context11",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 옷을 입어요.",
-      "accepted": [
-        "옷 เป็นกรรมของ 입어요"
-      ],
-      "choices": [
-        "옷 เป็นจุดหมายที่เดินทางไป",
-        "옷 เป็นกรรมของ 입어요",
-        "옷 เป็นสถานที่ทำกิจกรรม"
-      ],
-      "explanation": "옷을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "옷",
-          "th": "เสื้อผ้า"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q13",
-      "contextId": "ko.object.particle.context12",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 문을 닫아요.",
-      "accepted": [
-        "문 เป็นกรรมของ 닫아요"
-      ],
-      "choices": [
-        "문 เป็นกรรมของ 닫아요",
-        "문 เป็นสถานที่ทำกิจกรรม",
-        "문 เป็นจุดหมายที่เดินทางไป"
-      ],
-      "explanation": "문을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "문",
-          "th": "ประตู"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q14",
-      "contextId": "ko.object.particle.context13",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 손을 씻어요.",
-      "accepted": [
-        "손 เป็นกรรมของ 씻어요"
-      ],
-      "choices": [
-        "손 เป็นสถานที่ทำกิจกรรม",
-        "손 เป็นจุดหมายที่เดินทางไป",
-        "손 เป็นกรรมของ 씻어요"
-      ],
-      "explanation": "손을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "손",
-          "th": "มือ"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q15",
-      "contextId": "ko.object.particle.context14",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 창문을 열어요.",
-      "accepted": [
-        "창문 เป็นกรรมของ 열어요"
-      ],
-      "choices": [
-        "창문 เป็นจุดหมายที่เดินทางไป",
-        "창문 เป็นกรรมของ 열어요",
-        "창문 เป็นสถานที่ทำกิจกรรม"
-      ],
-      "explanation": "창문을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "창문",
-          "th": "หน้าต่าง"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q16",
-      "contextId": "ko.object.particle.context15",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 가방을 찾아요.",
-      "accepted": [
-        "가방 เป็นกรรมของ 찾아요"
-      ],
-      "choices": [
-        "가방 เป็นกรรมของ 찾아요",
-        "가방 เป็นสถานที่ทำกิจกรรม",
-        "가방 เป็นจุดหมายที่เดินทางไป"
-      ],
-      "explanation": "가방을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "가방",
-          "th": "กระเป๋า"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q17",
-      "contextId": "ko.object.particle.context16",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 주스를 마셔요.",
-      "accepted": [
-        "주스 เป็นกรรมของ 마셔요"
-      ],
-      "choices": [
-        "주스 เป็นสถานที่ทำกิจกรรม",
-        "주스 เป็นจุดหมายที่เดินทางไป",
-        "주스 เป็นกรรมของ 마셔요"
-      ],
-      "explanation": "주스를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "주스",
-          "th": "น้ำผลไม้"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q18",
-      "contextId": "ko.object.particle.context17",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 빵을 먹어요.",
-      "accepted": [
-        "빵 เป็นกรรมของ 먹어요"
-      ],
-      "choices": [
-        "빵 เป็นจุดหมายที่เดินทางไป",
-        "빵 เป็นกรรมของ 먹어요",
-        "빵 เป็นสถานที่ทำกิจกรรม"
-      ],
-      "explanation": "빵을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "빵",
-          "th": "ขนมปัง"
-        },
-        {
-          "ko": "오늘",
-          "th": "วันนี้"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q19",
-      "contextId": "ko.object.particle.context18",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 신문을 읽어요.",
-      "accepted": [
-        "신문 เป็นกรรมของ 읽어요"
-      ],
-      "choices": [
-        "신문 เป็นกรรมของ 읽어요",
-        "신문 เป็นสถานที่ทำกิจกรรม",
-        "신문 เป็นจุดหมายที่เดินทางไป"
-      ],
-      "explanation": "신문을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
+      "explanation": "신문 พยางค์ท้ายมีตัวสะกด จึงใช้ 을 แล้วตามด้วย 읽어요",
+      "objective": "particle",
       "glossary": [
         {
           "ko": "신문",
           "th": "หนังสือพิมพ์"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "읽어요",
+          "th": "อ่าน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.object.particle.q20",
-      "contextId": "ko.object.particle.context19",
-      "pool": "checkpoint",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "오늘 우유를 마셔요.",
+      "id": "ko.object.particle.v2.checkpoint.use.8",
+      "contextId": "ko.object.particle.v2.checkpoint.use.8",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “ดื่มนม” ใช้คำที่ให้และใส่คำช่วยกรรมครบ",
+      "sentence": "คำที่ให้: 우유 / 마셔요",
       "accepted": [
-        "우유 เป็นกรรมของ 마셔요"
+        "우유를 마셔요"
       ],
-      "choices": [
-        "우유 เป็นสถานที่ทำกิจกรรม",
-        "우유 เป็นจุดหมายที่เดินทางไป",
-        "우유 เป็นกรรมของ 마셔요"
-      ],
-      "explanation": "우유를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
+      "choices": [],
+      "explanation": "우유 พยางค์ท้ายไม่มีตัวสะกด จึงใช้ 를 แล้วตามด้วย 마셔요",
+      "objective": "sentence",
       "glossary": [
         {
           "ko": "우유",
           "th": "นม"
         },
         {
-          "ko": "오늘",
-          "th": "วันนี้"
+          "ko": "마셔요",
+          "th": "ดื่ม"
         }
-      ]
+      ],
+      "pool": "checkpoint"
     },
     {
-      "id": "ko.object.particle.q21",
-      "contextId": "ko.object.particle.context20",
-      "pool": "review",
+      "id": "ko.object.particle.v2.checkpoint.use.9",
+      "contextId": "ko.object.particle.v2.checkpoint.use.9",
       "skill": "use",
       "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "주말에 책___ 읽어요.",
+      "prompt": "แก้คำช่วยกรรมแล้วพิมพ์ทั้งประโยค",
+      "sentence": "빵를 먹어요.",
       "accepted": [
-        "을"
+        "빵을 먹어요"
       ],
       "choices": [],
-      "explanation": "책을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "책",
-          "th": "หนังสือ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q22",
-      "contextId": "ko.object.particle.context21",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "주말에 커피___ 마셔요.",
-      "accepted": [
-        "를"
-      ],
-      "choices": [],
-      "explanation": "커피를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "커피",
-          "th": "กาแฟ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q23",
-      "contextId": "ko.object.particle.context22",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "주말에 물___ 마셔요.",
-      "accepted": [
-        "을"
-      ],
-      "choices": [],
-      "explanation": "물을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "물",
-          "th": "น้ำ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q24",
-      "contextId": "ko.object.particle.context23",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "주말에 밥___ 먹어요.",
-      "accepted": [
-        "을"
-      ],
-      "choices": [],
-      "explanation": "밥을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "밥",
-          "th": "ข้าว"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q25",
-      "contextId": "ko.object.particle.context24",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "주말에 한국어___ 배워요.",
-      "accepted": [
-        "를"
-      ],
-      "choices": [],
-      "explanation": "한국어를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "한국어",
-          "th": "ภาษาเกาหลี"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q26",
-      "contextId": "ko.object.particle.context25",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "주말에 영화___ 봐요.",
-      "accepted": [
-        "를"
-      ],
-      "choices": [],
-      "explanation": "영화를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "영화",
-          "th": "หนัง"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q27",
-      "contextId": "ko.object.particle.context26",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "주말에 편지___ 써요.",
-      "accepted": [
-        "를"
-      ],
-      "choices": [],
-      "explanation": "편지를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "편지",
-          "th": "จดหมาย"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q28",
-      "contextId": "ko.object.particle.context27",
-      "pool": "review",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "주말에 사진___ 찍어요.",
-      "accepted": [
-        "을"
-      ],
-      "choices": [],
-      "explanation": "사진을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "사진",
-          "th": "รูปถ่าย"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q29",
-      "contextId": "ko.object.particle.context28",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 과일을 사요.",
-      "accepted": [
-        "과일 เป็นกรรมของ 사요"
-      ],
-      "choices": [
-        "과일 เป็นสถานที่ทำกิจกรรม",
-        "과일 เป็นจุดหมายที่เดินทางไป",
-        "과일 เป็นกรรมของ 사요"
-      ],
-      "explanation": "과일을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "과일",
-          "th": "ผลไม้"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q30",
-      "contextId": "ko.object.particle.context29",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 친구를 만나요.",
-      "accepted": [
-        "친구 เป็นกรรมของ 만나요"
-      ],
-      "choices": [
-        "친구 เป็นจุดหมายที่เดินทางไป",
-        "친구 เป็นกรรมของ 만나요",
-        "친구 เป็นสถานที่ทำกิจกรรม"
-      ],
-      "explanation": "친구를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "친구",
-          "th": "เพื่อน"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q31",
-      "contextId": "ko.object.particle.context30",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 버스를 기다려요.",
-      "accepted": [
-        "버스 เป็นกรรมของ 기다려요"
-      ],
-      "choices": [
-        "버스 เป็นกรรมของ 기다려요",
-        "버스 เป็นสถานที่ทำกิจกรรม",
-        "버스 เป็นจุดหมายที่เดินทางไป"
-      ],
-      "explanation": "버스를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "버스",
-          "th": "รถเมล์"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q32",
-      "contextId": "ko.object.particle.context31",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 옷을 입어요.",
-      "accepted": [
-        "옷 เป็นกรรมของ 입어요"
-      ],
-      "choices": [
-        "옷 เป็นสถานที่ทำกิจกรรม",
-        "옷 เป็นจุดหมายที่เดินทางไป",
-        "옷 เป็นกรรมของ 입어요"
-      ],
-      "explanation": "옷을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "옷",
-          "th": "เสื้อผ้า"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q33",
-      "contextId": "ko.object.particle.context32",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 문을 닫아요.",
-      "accepted": [
-        "문 เป็นกรรมของ 닫아요"
-      ],
-      "choices": [
-        "문 เป็นจุดหมายที่เดินทางไป",
-        "문 เป็นกรรมของ 닫아요",
-        "문 เป็นสถานที่ทำกิจกรรม"
-      ],
-      "explanation": "문을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "문",
-          "th": "ประตู"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q34",
-      "contextId": "ko.object.particle.context33",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 손을 씻어요.",
-      "accepted": [
-        "손 เป็นกรรมของ 씻어요"
-      ],
-      "choices": [
-        "손 เป็นกรรมของ 씻어요",
-        "손 เป็นสถานที่ทำกิจกรรม",
-        "손 เป็นจุดหมายที่เดินทางไป"
-      ],
-      "explanation": "손을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "손",
-          "th": "มือ"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q35",
-      "contextId": "ko.object.particle.context34",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 창문을 열어요.",
-      "accepted": [
-        "창문 เป็นกรรมของ 열어요"
-      ],
-      "choices": [
-        "창문 เป็นสถานที่ทำกิจกรรม",
-        "창문 เป็นจุดหมายที่เดินทางไป",
-        "창문 เป็นกรรมของ 열어요"
-      ],
-      "explanation": "창문을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "창문",
-          "th": "หน้าต่าง"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q36",
-      "contextId": "ko.object.particle.context35",
-      "pool": "review",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 가방을 찾아요.",
-      "accepted": [
-        "가방 เป็นกรรมของ 찾아요"
-      ],
-      "choices": [
-        "가방 เป็นจุดหมายที่เดินทางไป",
-        "가방 เป็นกรรมของ 찾아요",
-        "가방 เป็นสถานที่ทำกิจกรรม"
-      ],
-      "explanation": "가방을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
-      "glossary": [
-        {
-          "ko": "가방",
-          "th": "กระเป๋า"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q37",
-      "contextId": "ko.object.particle.context36",
-      "pool": "guided",
-      "skill": "use",
-      "type": "type",
-      "prompt": "เติมคำช่วยกรรมให้เหมาะกับคำนามและกริยา",
-      "sentence": "주말에 주스___ 마셔요.",
-      "accepted": [
-        "를"
-      ],
-      "choices": [],
-      "explanation": "주스를 เป็นกรรม คำนามไม่มีตัวสะกดจึงใช้ 를",
-      "glossary": [
-        {
-          "ko": "주스",
-          "th": "น้ำผลไม้"
-        },
-        {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
-        }
-      ]
-    },
-    {
-      "id": "ko.object.particle.q38",
-      "contextId": "ko.object.particle.context37",
-      "pool": "guided",
-      "skill": "understand",
-      "type": "choice",
-      "prompt": "เลือกคำอธิบายที่ตรงกับประโยค",
-      "sentence": "주말에 빵을 먹어요.",
-      "accepted": [
-        "빵 เป็นกรรมของ 먹어요"
-      ],
-      "choices": [
-        "빵 เป็นสถานที่ทำกิจกรรม",
-        "빵 เป็นจุดหมายที่เดินทางไป",
-        "빵 เป็นกรรมของ 먹어요"
-      ],
-      "explanation": "빵을 เป็นกรรม คำนามมีตัวสะกดจึงใช้ 을",
+      "explanation": "빵 พยางค์ท้ายมีตัวสะกด จึงใช้ 을 แล้วตามด้วย 먹어요",
+      "objective": "repair",
       "glossary": [
         {
           "ko": "빵",
           "th": "ขนมปัง"
         },
         {
-          "ko": "주말에",
-          "th": "ช่วงสุดสัปดาห์"
+          "ko": "먹어요",
+          "th": "กิน"
         }
-      ]
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.use.10",
+      "contextId": "ko.object.particle.v2.checkpoint.use.10",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำช่วยกรรม: เรียนภาษาเกาหลี",
+      "sentence": "한국어___ 공부해요.",
+      "accepted": [
+        "를"
+      ],
+      "choices": [],
+      "explanation": "한국어 พยางค์ท้ายไม่มีตัวสะกด จึงใช้ 를 แล้วตามด้วย 공부해요",
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "한국어",
+          "th": "ภาษาเกาหลี"
+        },
+        {
+          "ko": "공부해요",
+          "th": "เรียน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.review.use.11",
+      "contextId": "ko.object.particle.v2.review.use.11",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “ซื้อเสื้อผ้า” ใช้คำที่ให้และใส่คำช่วยกรรมครบ",
+      "sentence": "คำที่ให้: 옷 / 사요",
+      "accepted": [
+        "옷을 사요"
+      ],
+      "choices": [],
+      "explanation": "옷 พยางค์ท้ายมีตัวสะกด จึงใช้ 을 แล้วตามด้วย 사요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "옷",
+          "th": "เสื้อผ้า"
+        },
+        {
+          "ko": "사요",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.use.12",
+      "contextId": "ko.object.particle.v2.review.use.12",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้คำช่วยกรรมแล้วพิมพ์ทั้งประโยค",
+      "sentence": "차을 마셔요.",
+      "accepted": [
+        "차를 마셔요"
+      ],
+      "choices": [],
+      "explanation": "차 พยางค์ท้ายไม่มีตัวสะกด จึงใช้ 를 แล้วตามด้วย 마셔요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "차",
+          "th": "ชา"
+        },
+        {
+          "ko": "마셔요",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.use.13",
+      "contextId": "ko.object.particle.v2.review.use.13",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำช่วยกรรม: ฟังเพลง",
+      "sentence": "음악___ 들어요.",
+      "accepted": [
+        "을"
+      ],
+      "choices": [],
+      "explanation": "음악 พยางค์ท้ายมีตัวสะกด จึงใช้ 을 แล้วตามด้วย 들어요",
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "음악",
+          "th": "เพลง"
+        },
+        {
+          "ko": "들어요",
+          "th": "ฟัง"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.use.14",
+      "contextId": "ko.object.particle.v2.review.use.14",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “กินกล้วย” ใช้คำที่ให้และใส่คำช่วยกรรมครบ",
+      "sentence": "คำที่ให้: 바나나 / 먹어요",
+      "accepted": [
+        "바나나를 먹어요"
+      ],
+      "choices": [],
+      "explanation": "바나나 พยางค์ท้ายไม่มีตัวสะกด จึงใช้ 를 แล้วตามด้วย 먹어요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "바나나",
+          "th": "กล้วย"
+        },
+        {
+          "ko": "먹어요",
+          "th": "กิน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.use.15",
+      "contextId": "ko.object.particle.v2.review.use.15",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้คำช่วยกรรมแล้วพิมพ์ทั้งประโยค",
+      "sentence": "문를 열어요.",
+      "accepted": [
+        "문을 열어요"
+      ],
+      "choices": [],
+      "explanation": "문 พยางค์ท้ายมีตัวสะกด จึงใช้ 을 แล้วตามด้วย 열어요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "문",
+          "th": "ประตู"
+        },
+        {
+          "ko": "열어요",
+          "th": "เปิด"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.use.16",
+      "contextId": "ko.object.particle.v2.review.use.16",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมเฉพาะคำช่วยกรรม: เขียนจดหมาย",
+      "sentence": "편지___ 써요.",
+      "accepted": [
+        "를"
+      ],
+      "choices": [],
+      "explanation": "편지 พยางค์ท้ายไม่มีตัวสะกด จึงใช้ 를 แล้วตามด้วย 써요",
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "편지",
+          "th": "จดหมาย"
+        },
+        {
+          "ko": "써요",
+          "th": "เขียน"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.use.17",
+      "contextId": "ko.object.particle.v2.review.use.17",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เขียน “ดูรูปถ่าย” ใช้คำที่ให้และใส่คำช่วยกรรมครบ",
+      "sentence": "คำที่ให้: 사진 / 봐요",
+      "accepted": [
+        "사진을 봐요"
+      ],
+      "choices": [],
+      "explanation": "사진 พยางค์ท้ายมีตัวสะกด จึงใช้ 을 แล้วตามด้วย 봐요",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "사진",
+          "th": "รูปถ่าย"
+        },
+        {
+          "ko": "봐요",
+          "th": "ดู"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.use.18",
+      "contextId": "ko.object.particle.v2.review.use.18",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้คำช่วยกรรมแล้วพิมพ์ทั้งประโยค",
+      "sentence": "주스을 마셔요.",
+      "accepted": [
+        "주스를 마셔요"
+      ],
+      "choices": [],
+      "explanation": "주스 พยางค์ท้ายไม่มีตัวสะกด จึงใช้ 를 แล้วตามด้วย 마셔요",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "주스",
+          "th": "น้ำผลไม้"
+        },
+        {
+          "ko": "마셔요",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.19",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.19",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำช่วยชี้สิ่งใดว่าเป็นสิ่งที่อ่าน",
+      "sentence": "책을 읽어요.",
+      "accepted": [
+        "책"
+      ],
+      "choices": [
+        "책",
+        "읽어요",
+        "어요"
+      ],
+      "explanation": "책 คือหนังสือและมี 을 ชี้กรรม",
+      "choiceExplanations": {
+        "책": "책 คือหนังสือและมี 을 ชี้กรรม",
+        "읽어요": "읽어요 เป็นกริยาอ่าน",
+        "어요": "어요 เป็นคำลงท้าย ไม่ใช่สิ่งที่อ่าน"
+      },
+      "objective": "role",
+      "glossary": [
+        {
+          "ko": "책",
+          "th": "หนังสือ"
+        },
+        {
+          "ko": "읽다",
+          "th": "อ่าน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.20",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.20",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เพราะอะไร 물 จึงใช้ 을",
+      "sentence": "물을 마셔요.",
+      "accepted": [
+        "물 มีตัวสะกด ㄹ"
+      ],
+      "choices": [
+        "물 มีตัวสะกด ㄹ",
+        "เพราะ 마셔요 มีหลายพยางค์",
+        "เพราะเครื่องดื่มทุกคำใช้ 을"
+      ],
+      "explanation": "เลือกจากท้ายคำนาม 물",
+      "choiceExplanations": {
+        "물 มีตัวสะกด ㄹ": "เลือกจากท้ายคำนาม 물",
+        "เพราะ 마셔요 มีหลายพยางค์": "ไม่เลือกจากความยาวกริยา",
+        "เพราะเครื่องดื่มทุกคำใช้ 을": "우유를 ก็เป็นเครื่องดื่มแต่ใช้ 를"
+      },
+      "objective": "batchim",
+      "glossary": [
+        {
+          "ko": "물",
+          "th": "น้ำ"
+        },
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.21",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.21",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกคำช่วยให้ถูก",
+      "sentence": "사과___ 먹어요.",
+      "accepted": [
+        "를"
+      ],
+      "choices": [
+        "를",
+        "을",
+        "에"
+      ],
+      "explanation": "과 ไม่มีตัวสะกดใช้ 를",
+      "choiceExplanations": {
+        "를": "과 ไม่มีตัวสะกดใช้ 를",
+        "을": "을 ใช้หลังนามมีตัวสะกด",
+        "에": "에 ไม่ใช่คำช่วยกรรมที่ถาม"
+      },
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "사과",
+          "th": "แอปเปิล"
+        },
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.22",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.22",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เรียงเป็น “อ่านหนังสือ” ตามโครงพื้นฐานที่เรียน",
+      "sentence": "책 / 읽어요",
+      "accepted": [
+        "책을 읽어요."
+      ],
+      "choices": [
+        "책을 읽어요.",
+        "읽어요 책을.",
+        "책에 읽어요."
+      ],
+      "explanation": "กรรมพร้อมคำช่วยมาก่อนกริยาตามโครงที่กำหนด",
+      "choiceExplanations": {
+        "책을 읽어요.": "กรรมพร้อมคำช่วยมาก่อนกริยาตามโครงที่กำหนด",
+        "읽어요 책을.": "ไม่ใช่ลำดับพื้นฐานที่โจทย์กำหนด แม้อาจพบการย้ายคำในบทสนทนา",
+        "책에 읽어요.": "에 บอกหน้าที่อื่น ไม่ใช่กรรมของอ่านในโจทย์"
+      },
+      "objective": "order",
+      "glossary": [
+        {
+          "ko": "책",
+          "th": "หนังสือ"
+        },
+        {
+          "ko": "읽다",
+          "th": "อ่าน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.23",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.23",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดบอกซื้อกาแฟ",
+      "sentence": "커피 = กาแฟ / 사요 = ซื้อ",
+      "accepted": [
+        "커피를 사요."
+      ],
+      "choices": [
+        "커피를 사요.",
+        "커피를 마셔요.",
+        "커피에 있어요."
+      ],
+      "explanation": "커피 ไม่มีตัวสะกดและ 사요 คือซื้อ",
+      "choiceExplanations": {
+        "커피를 사요.": "커피 ไม่มีตัวสะกดและ 사요 คือซื้อ",
+        "커피를 마셔요.": "마셔요 เปลี่ยนเป็นดื่ม",
+        "커피에 있어요.": "있어요 เปลี่ยนหน้าที่และกริยา"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "커피",
+          "th": "กาแฟ"
+        },
+        {
+          "ko": "사다",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.24",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.24",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำช่วยควรติดส่วนไหน",
+      "sentence": "신문 + 을 + 읽어요",
+      "accepted": [
+        "신문을 อ่านเป็นกลุ่มคำนามกับคำช่วย"
+      ],
+      "choices": [
+        "신문을 อ่านเป็นกลุ่มคำนามกับคำช่วย",
+        "을읽어요 ติดกับกริยา",
+        "을신문 วางก่อนคำนาม"
+      ],
+      "explanation": "คำช่วยติดคำนามที่ชี้กรรม",
+      "choiceExplanations": {
+        "신문을 อ่านเป็นกลุ่มคำนามกับคำช่วย": "คำช่วยติดคำนามที่ชี้กรรม",
+        "을읽어요 ติดกับกริยา": "ไม่เอาคำช่วยไปติดกริยา",
+        "을신문 วางก่อนคำนาม": "คำช่วยวางหลังคำนาม"
+      },
+      "objective": "spacing",
+      "glossary": [
+        {
+          "ko": "신문",
+          "th": "หนังสือพิมพ์"
+        },
+        {
+          "ko": "읽다",
+          "th": "อ่าน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.25",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.25",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "บอกกรรมกับสถานที่แยกกันอย่างไร",
+      "sentence": "학교에서 책을 읽어요.",
+      "accepted": [
+        "학교에서 คือสถานที่ / 책을 คือสิ่งที่อ่าน"
+      ],
+      "choices": [
+        "학교에서 คือสถานที่ / 책을 คือสิ่งที่อ่าน",
+        "학교 คือสิ่งที่อ่าน",
+        "책 คือสถานที่"
+      ],
+      "explanation": "에서 ชี้สถานที่กิจกรรม ส่วน 을 ชี้กรรม",
+      "choiceExplanations": {
+        "학교에서 คือสถานที่ / 책을 คือสิ่งที่อ่าน": "에서 ชี้สถานที่กิจกรรม ส่วน 을 ชี้กรรม",
+        "학교 คือสิ่งที่อ่าน": "โรงเรียนไม่ได้เป็นกรรมของอ่านในประโยคนี้",
+        "책 คือสถานที่": "책 คือหนังสือ ไม่ใช่สถานที่ในประโยคนี้"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "학교",
+          "th": "โรงเรียน"
+        },
+        {
+          "ko": "책",
+          "th": "หนังสือ"
+        },
+        {
+          "ko": "읽다",
+          "th": "อ่าน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.26",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.26",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ใช้กริยากินเหมือนกัน ทำไมคำช่วยต่างกัน",
+      "sentence": "밥을 먹어요. / 사과를 먹어요.",
+      "accepted": [
+        "ตัวสะกดของคำนามต่างกัน"
+      ],
+      "choices": [
+        "ตัวสะกดของคำนามต่างกัน",
+        "กริยากินต้องสลับคำช่วยทุกประโยค",
+        "ขึ้นกับผู้พูดชายหรือหญิง"
+      ],
+      "explanation": "밥 มีตัวสะกด ส่วน 사과 ไม่มี",
+      "choiceExplanations": {
+        "ตัวสะกดของคำนามต่างกัน": "밥 มีตัวสะกด ส่วน 사과 ไม่มี",
+        "กริยากินต้องสลับคำช่วยทุกประโยค": "กริยาไม่ได้กำหนดการสลับแบบนั้น",
+        "ขึ้นกับผู้พูดชายหรือหญิง": "เพศผู้พูดไม่กำหนด 을/를"
+      },
+      "objective": "batchim",
+      "glossary": [
+        {
+          "ko": "사과",
+          "th": "แอปเปิล"
+        },
+        {
+          "ko": "밥",
+          "th": "ข้าว"
+        },
+        {
+          "ko": "먹다",
+          "th": "กิน"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.27",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.27",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "แก้การเว้นวรรคให้ถูก",
+      "sentence": "우유 를 마셔요.",
+      "accepted": [
+        "우유를 마셔요."
+      ],
+      "choices": [
+        "우유를 마셔요.",
+        "우유 를마셔요.",
+        "를우유 마셔요."
+      ],
+      "explanation": "คำช่วยติดกับ 우유",
+      "choiceExplanations": {
+        "우유를 마셔요.": "คำช่วยติดกับ 우유",
+        "우유 를마셔요.": "คำช่วยไปติดกริยาผิดที่",
+        "를우유 마셔요.": "คำช่วยไม่วางหน้าคำนาม"
+      },
+      "objective": "spacing",
+      "glossary": [
+        {
+          "ko": "우유",
+          "th": "นม"
+        },
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.checkpoint.understand.28",
+      "contextId": "ko.object.particle.v2.checkpoint.understand.28",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ประโยคไหนใช้คำช่วยตามท้ายคำนามถูก",
+      "sentence": "영화 = หนัง / 봐요 = ดู",
+      "accepted": [
+        "영화를 봐요."
+      ],
+      "choices": [
+        "영화를 봐요.",
+        "영화을 봐요.",
+        "영화에 봐요."
+      ],
+      "explanation": "화 ไม่มีตัวสะกดจึงใช้ 를",
+      "choiceExplanations": {
+        "영화를 봐요.": "화 ไม่มีตัวสะกดจึงใช้ 를",
+        "영화을 봐요.": "을 ไม่ตรงกับท้าย 화",
+        "영화에 봐요.": "에 ไม่ใช่รูปกรรมที่กำหนด"
+      },
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "영화",
+          "th": "หนัง"
+        },
+        {
+          "ko": "보다",
+          "th": "ดู"
+        }
+      ],
+      "pool": "checkpoint"
+    },
+    {
+      "id": "ko.object.particle.v2.review.understand.29",
+      "contextId": "ko.object.particle.v2.review.understand.29",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "คำใดเป็นสิ่งที่ดื่ม",
+      "sentence": "차를 마셔요.",
+      "accepted": [
+        "차"
+      ],
+      "choices": [
+        "차",
+        "마셔요",
+        "요"
+      ],
+      "explanation": "차 คือชาและเป็นกรรม",
+      "choiceExplanations": {
+        "차": "차 คือชาและเป็นกรรม",
+        "마셔요": "마셔요 คือดื่ม",
+        "요": "요 เป็นส่วนคำลงท้าย"
+      },
+      "objective": "role",
+      "glossary": [
+        {
+          "ko": "차",
+          "th": "ชา"
+        },
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.understand.30",
+      "contextId": "ko.object.particle.v2.review.understand.30",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ทำไม 옷 ใช้ 을",
+      "sentence": "옷을 사요.",
+      "accepted": [
+        "옷 มีตัวสะกด ㅅ"
+      ],
+      "choices": [
+        "옷 มีตัวสะกด ㅅ",
+        "เพราะเสื้อผ้ามีราคา",
+        "เพราะ 사요 ลงท้าย 요"
+      ],
+      "explanation": "ดูตัวสะกดนาม 옷",
+      "choiceExplanations": {
+        "옷 มีตัวสะกด ㅅ": "ดูตัวสะกดนาม 옷",
+        "เพราะเสื้อผ้ามีราคา": "ราคาไม่กำหนดคำช่วย",
+        "เพราะ 사요 ลงท้าย 요": "ไม่ได้เลือกตามคำลงท้ายกริยา"
+      },
+      "objective": "batchim",
+      "glossary": [
+        {
+          "ko": "옷",
+          "th": "เสื้อผ้า"
+        },
+        {
+          "ko": "사다",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.understand.31",
+      "contextId": "ko.object.particle.v2.review.understand.31",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ต้องการบอกฟังเพลง โดยให้รูป 들어요 แล้ว",
+      "sentence": "음악 = เพลง / 들어요 = ฟัง",
+      "accepted": [
+        "음악을 들어요."
+      ],
+      "choices": [
+        "음악을 들어요.",
+        "음악를 들어요.",
+        "음악에 들어요."
+      ],
+      "explanation": "악 มีตัวสะกด ㄱ จึงใช้ 을",
+      "choiceExplanations": {
+        "음악을 들어요.": "악 มีตัวสะกด ㄱ จึงใช้ 을",
+        "음악를 들어요.": "를 ใช้หลังนามไม่มีตัวสะกด",
+        "음악에 들어요.": "에 ไม่ใช่คำช่วยกรรมที่โจทย์ให้ฝึก"
+      },
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "음악",
+          "th": "เพลง"
+        },
+        {
+          "ko": "듣다",
+          "th": "ฟัง"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.understand.32",
+      "contextId": "ko.object.particle.v2.review.understand.32",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "กรณีใดใช้ 를",
+      "sentence": "바나나 = กล้วย / 빵 = ขนมปัง",
+      "accepted": [
+        "바나나를"
+      ],
+      "choices": [
+        "바나나를",
+        "빵를",
+        "ทั้งสองใช้ 를"
+      ],
+      "explanation": "나 ไม่มีตัวสะกดจึงใช้ 를",
+      "choiceExplanations": {
+        "바나나를": "나 ไม่มีตัวสะกดจึงใช้ 를",
+        "빵를": "빵 มี ㅇ ต้องใช้ 을",
+        "ทั้งสองใช้ 를": "빵 ไม่เข้าเงื่อนไขไม่มีตัวสะกด"
+      },
+      "objective": "batchim",
+      "glossary": [
+        {
+          "ko": "빵",
+          "th": "ขนมปัง"
+        },
+        {
+          "ko": "바나나",
+          "th": "กล้วย"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.understand.33",
+      "contextId": "ko.object.particle.v2.review.understand.33",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกประโยคตามความหมายเปิดประตู",
+      "sentence": "문 = ประตู / 열어요 = เปิด",
+      "accepted": [
+        "문을 열어요."
+      ],
+      "choices": [
+        "문을 열어요.",
+        "문을 먹어요.",
+        "문에 있어요."
+      ],
+      "explanation": "문 เป็นกรรมของ 열어요",
+      "choiceExplanations": {
+        "문을 열어요.": "문 เป็นกรรมของ 열어요",
+        "문을 먹어요.": "먹어요 แปลว่ากิน ไม่ใช่เปิด",
+        "문에 있어요.": "있어요 บอกอยู่ ไม่ตรงกิจกรรม"
+      },
+      "objective": "meaning",
+      "glossary": [
+        {
+          "ko": "문",
+          "th": "ประตู"
+        },
+        {
+          "ko": "열다",
+          "th": "เปิด"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.understand.34",
+      "contextId": "ko.object.particle.v2.review.understand.34",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ควรดูอะไรเพื่อเลือก 을/를 ของ 편지",
+      "sentence": "편지 = จดหมาย",
+      "accepted": [
+        "พยางค์ท้าย 지 ไม่มีตัวสะกด"
+      ],
+      "choices": [
+        "พยางค์ท้าย 지 ไม่มีตัวสะกด",
+        "พยางค์แรก 편 มีตัวสะกด",
+        "จำนวนคนเขียนจดหมาย"
+      ],
+      "explanation": "ดูท้ายคำนามจึงเป็น 편지를",
+      "choiceExplanations": {
+        "พยางค์ท้าย 지 ไม่มีตัวสะกด": "ดูท้ายคำนามจึงเป็น 편지를",
+        "พยางค์แรก 편 มีตัวสะกด": "พยางค์แรกไม่กำหนดคำช่วย",
+        "จำนวนคนเขียนจดหมาย": "จำนวนคนไม่เกี่ยวกับรูปคำช่วย"
+      },
+      "objective": "batchim",
+      "glossary": [
+        {
+          "ko": "편지",
+          "th": "จดหมาย"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.understand.35",
+      "contextId": "ko.object.particle.v2.review.understand.35",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "โจทย์ให้ใส่คำช่วยกรรมครบ เลือกข้อใด",
+      "sentence": "사진 = รูปถ่าย / 봐요 = ดู",
+      "accepted": [
+        "사진을 봐요."
+      ],
+      "choices": [
+        "사진을 봐요.",
+        "사진 봐요.",
+        "사진를 봐요."
+      ],
+      "explanation": "진 มีตัวสะกดจึงใช้ 을",
+      "choiceExplanations": {
+        "사진을 봐요.": "진 มีตัวสะกดจึงใช้ 을",
+        "사진 봐요.": "ภาษาพูดอาจละได้ แต่ข้อนี้กำหนดให้ใส่ครบ",
+        "사진를 봐요.": "를 ไม่ตรงกับ 진 ที่มีตัวสะกด"
+      },
+      "objective": "scope",
+      "glossary": [
+        {
+          "ko": "사진",
+          "th": "รูปถ่าย"
+        },
+        {
+          "ko": "보다",
+          "th": "ดู"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.review.understand.36",
+      "contextId": "ko.object.particle.v2.review.understand.36",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "ข้อใดแยกหน้าที่ของ 에 และ 를 ถูก",
+      "sentence": "집에 있어요. / 주스를 마셔요.",
+      "accepted": [
+        "เอ บอกตำแหน่ง / 를 ชี้สิ่งที่ดื่ม"
+      ],
+      "choices": [
+        "เอ บอกตำแหน่ง / 를 ชี้สิ่งที่ดื่ม",
+        "ทั้งสองชี้กรรม",
+        "ทั้งสองบอกจุดหมาย"
+      ],
+      "explanation": "집에 เป็นตำแหน่ง ส่วน 주스를 เป็นกรรม",
+      "choiceExplanations": {
+        "เอ บอกตำแหน่ง / 를 ชี้สิ่งที่ดื่ม": "집에 เป็นตำแหน่ง ส่วน 주스를 เป็นกรรม",
+        "ทั้งสองชี้กรรม": "집 ไม่ใช่กรรมของ 있어요",
+        "ทั้งสองบอกจุดหมาย": "주스 เป็นสิ่งที่ดื่ม ไม่ใช่จุดหมาย"
+      },
+      "objective": "contrast",
+      "glossary": [
+        {
+          "ko": "집",
+          "th": "บ้าน"
+        },
+        {
+          "ko": "주스",
+          "th": "น้ำผลไม้"
+        },
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        },
+        {
+          "ko": "있다",
+          "th": "มี/อยู่ (ความหมายพื้นฐาน)"
+        }
+      ],
+      "pool": "review"
+    },
+    {
+      "id": "ko.object.particle.v2.guided.use.37",
+      "contextId": "ko.object.particle.v2.guided.use.37",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยกรรมหลังขนมปัง",
+      "sentence": "빵___ 사요.",
+      "accepted": [
+        "을"
+      ],
+      "choices": [],
+      "explanation": "빵 มีตัวสะกด ㅇ จึงใช้ 을",
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "빵",
+          "th": "ขนมปัง"
+        },
+        {
+          "ko": "사요",
+          "th": "ซื้อ"
+        }
+      ],
+      "hint": "ดูตัวสะกดท้าย 빵",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.object.particle.v2.guided.use.38",
+      "contextId": "ko.object.particle.v2.guided.use.38",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เติมคำช่วยกรรมหลังชา",
+      "sentence": "차___ 마셔요.",
+      "accepted": [
+        "를"
+      ],
+      "choices": [],
+      "explanation": "차 ไม่มีตัวสะกด จึงใช้ 를",
+      "objective": "particle",
+      "glossary": [
+        {
+          "ko": "차",
+          "th": "ชา"
+        },
+        {
+          "ko": "마셔요",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.object.particle.v2.guided.understand.39",
+      "contextId": "ko.object.particle.v2.guided.understand.39",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "เลือกหลักที่ใช้ตัดสินคำช่วย",
+      "sentence": "책을 / 커피를",
+      "accepted": [
+        "ดูตัวสะกดท้ายคำนาม"
+      ],
+      "choices": [
+        "ดูตัวสะกดท้ายคำนาม",
+        "ดูตัวสะกดท้ายกริยา",
+        "เลือกตามเพศผู้พูด"
+      ],
+      "explanation": "책 มีตัวสะกด แต่ 커피 ไม่มี",
+      "choiceExplanations": {
+        "ดูตัวสะกดท้ายคำนาม": "책 มีตัวสะกด แต่ 커피 ไม่มี",
+        "ดูตัวสะกดท้ายกริยา": "หน้าที่นี้เลือกจากคำนาม",
+        "เลือกตามเพศผู้พูด": "เพศผู้พูดไม่กำหนดคำช่วย"
+      },
+      "objective": "rule",
+      "glossary": [
+        {
+          "ko": "책",
+          "th": "หนังสือ"
+        },
+        {
+          "ko": "커피",
+          "th": "กาแฟ"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.object.particle.v2.guided.use.40",
+      "contextId": "ko.object.particle.v2.guided.use.40",
+      "skill": "use",
+      "type": "type",
+      "prompt": "เรียง “ดูหนัง” ตามคำที่ให้",
+      "sentence": "영화를 / 봐요",
+      "accepted": [
+        "영화를 봐요"
+      ],
+      "choices": [],
+      "explanation": "กรรมมาก่อนกริยา",
+      "objective": "sentence",
+      "glossary": [],
+      "wordBank": [
+        "봐요",
+        "영화를"
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.object.particle.v2.guided.use.41",
+      "contextId": "ko.object.particle.v2.guided.use.41",
+      "skill": "use",
+      "type": "type",
+      "prompt": "แก้คำช่วยแล้วเขียนทั้งประโยค",
+      "sentence": "물를 사요.",
+      "accepted": [
+        "물을 사요"
+      ],
+      "choices": [],
+      "explanation": "물 มี ㄹ จึงใช้ 을",
+      "objective": "repair",
+      "glossary": [
+        {
+          "ko": "물",
+          "th": "น้ำ"
+        },
+        {
+          "ko": "사요",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.object.particle.v2.guided.understand.42",
+      "contextId": "ko.object.particle.v2.guided.understand.42",
+      "skill": "understand",
+      "type": "choice",
+      "prompt": "อะไรเป็นกรรมของดื่ม",
+      "sentence": "우유를 마셔요.",
+      "accepted": [
+        "우유"
+      ],
+      "choices": [
+        "우유",
+        "마셔요",
+        "요"
+      ],
+      "explanation": "우유 คือนมที่ดื่ม",
+      "choiceExplanations": {
+        "우유": "우유 คือนมที่ดื่ม",
+        "마셔요": "마셔요 เป็นกริยา",
+        "요": "요 เป็นคำลงท้าย"
+      },
+      "objective": "role",
+      "glossary": [
+        {
+          "ko": "우유",
+          "th": "นม"
+        },
+        {
+          "ko": "마시다",
+          "th": "ดื่ม"
+        }
+      ],
+      "pool": "guided"
+    },
+    {
+      "id": "ko.object.particle.v2.guided.use.43",
+      "contextId": "ko.object.particle.v2.guided.use.43",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ใช้คำที่ให้เขียน “อ่านจดหมาย” ใส่คำช่วยครบ",
+      "sentence": "편지 / 읽어요",
+      "accepted": [
+        "편지를 읽어요"
+      ],
+      "choices": [],
+      "explanation": "지 ไม่มีตัวสะกด ใช้ 를",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "편지",
+          "th": "จดหมาย"
+        },
+        {
+          "ko": "읽어요",
+          "th": "อ่าน"
+        }
+      ],
+      "hint": "เลือกตาม 지",
+      "pool": "guided"
+    },
+    {
+      "id": "ko.object.particle.v2.guided.use.44",
+      "contextId": "ko.object.particle.v2.guided.use.44",
+      "skill": "use",
+      "type": "type",
+      "prompt": "ลองเอง: เขียน “ซื้อหนังสือ” ใส่คำช่วยครบ",
+      "sentence": "책 / 사요",
+      "accepted": [
+        "책을 사요"
+      ],
+      "choices": [],
+      "explanation": "책 มีตัวสะกด ㄱ ใช้ 을",
+      "objective": "sentence",
+      "glossary": [
+        {
+          "ko": "책",
+          "th": "หนังสือ"
+        },
+        {
+          "ko": "사요",
+          "th": "ซื้อ"
+        }
+      ],
+      "pool": "guided"
     }
   ]
 }

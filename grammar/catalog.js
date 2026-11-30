@@ -26,7 +26,7 @@
         if(q.wordBank&&(q.pool!=='guided'||!Array.isArray(q.wordBank)||!q.wordBank.every(x=>typeof x==='string'&&x.trim())))throw Error('ชุดคำช่วยใช้ได้เฉพาะตอนฝึก');
         questionIds.add(q.id);
       }
-      if(l.learningPath&&l.questions.filter(q=>q.pool==='guided').length<6)throw Error('บทต้นแบบต้องมีการฝึกพร้อมคำอธิบายอย่างน้อย 6 ข้อ');
+      if(l.learningPath&&l.questions.filter(q=>q.pool==='guided').length<6)throw Error('บทเรียนต้องมีการฝึกพร้อมคำอธิบายอย่างน้อย 6 ข้อ');
       for(const skill of ['use','understand'])for(const [pool,n]of [['checkpoint',10],['review',8]])if(l.questions.filter(q=>q.skill===skill&&q.pool===pool).length<n)throw Error('คลังโจทย์ไม่พอ: '+l.id+' '+pool+' '+skill);
     }
     const visit=(id,stack=new Set())=>{if(stack.has(id))throw Error('บทพื้นฐานวนซ้ำ');const l=data.lessons.find(l=>l.id===id);if(!l)throw Error('ไม่พบบทพื้นฐาน '+id);for(const p of l.prerequisites)visit(p,new Set([...stack,id]));};for(const id of ids)visit(id);
