@@ -6,9 +6,24 @@
   const labels={topik1:'TOPIK 1',topik2:'TOPIK 2',english_a1:'English A1',english_a2:'English A2',english_b1:'English B1',english_b2:'English B2'};
   const original=Object.fromEntries(Object.entries(VocabularyCatalog.levels).map(([level,key])=>[level,JSON.parse(JSON.stringify(window[key]))]));
   const main=$('main'), dialog=$('dialog');
-  let store,data,grammarUI,catalog=[],rowsById=new Map(),issues=[],page='today',timer=null,toastTimer=null,speechBusy=false,restorePayload=null,updateRequested=false;
+  let store,data,grammarUI,catalog=[],rowsById=new Map(),issues=[],page='today',timer=null,toastTimer=null,speechBusy=false,restorePayload=null,updateBusy=false;
   let library={query:'',box:'all',status:'all',language:'current',limit:60},selected=new Set(),setupSelection=null,editing=null,exported=[];
   let exposureObserver=null,exposureTimer=null;const exposureBuffer=new Set();
+  const speechLockedControls=new Set();
+  Audio.onBusyChange(busy=>{
+    speechBusy=busy;
+    if(busy){
+      document.querySelectorAll('button:not(:disabled),select:not(:disabled)').forEach(el=>{speechLockedControls.add(el);el.disabled=true;});
+    }else{
+      for(const el of speechLockedControls)el.disabled=false;
+      speechLockedControls.clear();
+    }
+    const status=$('audio-status');
+    if(status){status.textContent=busy?'กำลังอ่านออกเสียง · ปุ่มจะใช้ได้เมื่ออ่านจบ':'';}
+  });
+  // Capture also blocks keyboard submission and synthetic clicks on locked actions.
+  document.addEventListener('click',event=>{if(speechBusy&&event.target.closest('button,a,select')){event.preventDefault();event.stopImmediatePropagation();}},true);
+  document.addEventListener('submit',event=>{if(speechBusy){event.preventDefault();event.stopImmediatePropagation();}},true);
   const button=(text,action,extra='',kind='')=>`<button type="button" data-action="${action}" ${extra} class="${kind}">${text}</button>`;
   const item=id=>data.items[id]||S.blank(), levelCards=()=>catalog.filter(c=>c.levelId===data.settings.level);
   const today=()=>S.date(Date.now()), current=()=>{const s=data.session,t=s?.tasks[s.cursor];return {s,t,c:s?.cards.find(c=>c.id===t?.cardId)};};
@@ -146,7 +161,7 @@
     else if(t.stage===5)texts=[c.exercise.targetAnswer,c.exercise.sentence].map(text=>({text,lang}));
     else if(t.stage===2)texts=[{text:s.recognition?c.meaning:c.displayWord,lang:s.recognition?'th-TH':lang}];
     else texts=[{text:c.displayWord,lang},...(t.stage===6?[]:[{text:c.meaning,lang:'th-TH'}])];
-    speechBusy=true;Audio.play(texts,()=>{speechBusy=false;done();},()=>{if($('audio-status'))$('audio-status').textContent='ยังเล่นเสียงไม่ได้ คุณเรียนต่อได้หรือกดฟังอีกครั้ง';});
+    let failed=false;Audio.play(texts,()=>{if(failed&&$('audio-status'))$('audio-status').textContent='ยังเล่นเสียงไม่ได้ คุณเรียนต่อได้หรือกดฟังอีกครั้ง';done();},()=>{failed=true;});
   }
   function submit(status,answer=''){stop();save(d=>Session.complete(d,status,answer,Date.now()));renderStudy();}
   function advance(){stop();save(d=>{d.session.recognition=false;Session.next(d);});renderStudy();window.scrollTo(0,0);}
@@ -251,31 +266,22 @@
     'clear-exported':()=>confirmAction('ล้างสถานะรอส่งออก?', 'คำที่แก้ไขยังใช้งานในเครื่องตามเดิม กรุณาตรวจว่าได้รับไฟล์แล้ว',()=>{save(d=>exported.forEach(id=>delete d.pending[id]));exported=[];pending();}),
     sync:()=>{rebuild();const missing=Object.keys(data.items).filter(id=>!catalog.some(c=>c.id===id));showDialog('ผลตรวจคลังคำศัพท์',`<p>พร้อมเรียน ${catalog.length.toLocaleString()} คำ</p><p>คำที่ยังไม่มีภาพเรียนได้ตามปกติ</p><p class="muted small">ประวัติที่ไม่มีคำตรงในคลัง ${missing.length} รายการ ยังคงเก็บไว้ในข้อมูลสำรอง</p><details><summary>ข้อมูลที่ต้องตรวจ ${issues.length} รายการ</summary>${issues.map(i=>`<p class="small">${esc(labels[i.levelId])}: ${esc(i.word)} · ${esc(i.reason)}</p>`).join('')}</details>${button('ส่งออกรายงาน','export-issues','','wide quiet')}${button('จัดการประวัติที่ไม่พบคำ','orphans','','wide quiet')}`);},
     'export-issues':()=>download(`vocab-check-${today()}.json`,issues),
-    update:async()=>{
-      if(data.session&&data.session.phase!=='summary')save(d=>d.session.suspended=true);
-      if(!('serviceWorker'in navigator))throw Error('เบราว์เซอร์นี้ไม่รองรับการอัปเดตออฟไลน์');
-      const reg=await navigator.serviceWorker.getRegistration();
-      if(!reg)throw Error('เปิดแอปผ่าน HTTPS หรือ localhost ก่อน');
-      notify('กำลังตรวจสอบและดาวน์โหลดอัปเดต…');
-      await reg.update();
-      if(reg.installing){
-        const worker=reg.installing;
-        await new Promise((resolve,reject)=>{
-          const check=()=>{
-            if(worker.state==='redundant'){worker.removeEventListener('statechange',check);reject(Error('ดาวน์โหลดอัปเดตไม่สำเร็จ กรุณาลองอีกครั้ง'));}
-            else if(['installed','activating','activated'].includes(worker.state)){worker.removeEventListener('statechange',check);resolve();}
-          };
-          worker.addEventListener('statechange',check);check();
-        });
-      }
-      if(reg.waiting){updateRequested=true;reg.waiting.postMessage({type:'ACTIVATE_UPDATE'});notify('กำลังติดตั้งอัปเดต เมื่อเสร็จจะกลับหน้าแรก');}
-      else {go('today');notify('ตรวจสอบเรียบร้อย แอปเป็นเวอร์ชันล่าสุดแล้ว');}
-    },
+    update:()=>updater.run(),
     'reset-boxes':resetBoxes,
     'confirm-reset-boxes':()=>{const boxes=[...dialog.querySelectorAll('[name=reset-box]:checked')].map(x=>Number(x.value)),ids=levelCards().filter(c=>boxes.includes(item(c.id).box)).map(c=>c.id);if(!ids.length)throw Error('เลือกกล่องที่มีคำก่อน');confirmAction(`รีเซ็ต ${ids.length} คำ?`,'ล้างความคืบหน้าของคำที่เลือก คำศัพท์และการแก้ไขยังคงอยู่',()=>{save(d=>{for(const id of ids)d.items[id]=S.blank();d.session=null;});go('progress');});},
     'clear-needs':()=>confirmAction('ล้างรายการยังต้องฝึก?', 'ล้างป้ายรายการของระดับนี้ กล่องและวันทวนยังอยู่',()=>{save(d=>{for(const c of levelCards())if(d.items[c.id]){d.items[c.id].needsWord=false;d.items[c.id].needsContext=false;}});render();}),
     'reset-all':()=>confirmAction('คืนค่าความคืบหน้าทั้งหมด?', 'ล้างกล่อง ประวัติ และรอบค้างของคำศัพท์และไวยากรณ์ทุกภาษา คำศัพท์ที่เพิ่มและแก้ไขยังอยู่ ควรสำรองก่อนทำ',()=>{save(d=>{d.items={};d.session=null;d.grammar=GrammarScheduler.defaults();});go('today');})
   };
+  function updateState(state,detail={}){
+    updateBusy=['checking','downloading','activating'].includes(state);
+    const titles={checking:'กำลังตรวจสอบเวอร์ชันใหม่…',downloading:'พบเวอร์ชันใหม่ กำลังดาวน์โหลด…',activating:'กำลังเปิดแอปเวอร์ชันใหม่…',current:'แอปเป็นเวอร์ชันล่าสุดแล้ว',success:'อัปเดตเรียบร้อยแล้ว',error:'อัปเดตไม่สำเร็จ'};
+    if(!dialog.open||!$('update-status'))showDialog('อัปเดตแอป','<div id="update-status" role="status" aria-live="polite"></div>');
+    $('update-status').innerHTML='<p>'+titles[state]+'</p>'+(updateBusy?'<progress aria-label="ความคืบหน้าการอัปเดต" '+(state==='downloading'&&detail.total?'max="'+detail.total+'" value="'+detail.completed+'"':'')+'></progress>':'')+(state==='downloading'&&detail.total?'<p class="small muted">ตรวจไฟล์แล้ว '+detail.completed+' จาก '+detail.total+' ไฟล์'+(detail.failed?' · โหลดไม่ได้ '+detail.failed+' ไฟล์':'')+'</p>':'')+(state==='error'?'<p class="small muted">'+esc(detail.message)+'</p>':'')+(state==='activating'?'<p class="small muted">แอปจะเปิดใหม่อัตโนมัติ กรุณารอสักครู่</p>':'')+(!updateBusy?'<div class="actions">'+(state==='error'?button('ลองอีกครั้ง','update','','primary'):'')+button('ปิด','close-dialog')+'</div>':'');
+    dialog.querySelector('.dialog-heading button').disabled=updateBusy;
+    document.querySelectorAll('[data-action="update"]').forEach(el=>el.disabled=updateBusy);
+  }
+  const updater=FiveStageUpdater.create({serviceWorker:navigator.serviceWorker,storage:sessionStorage,onState:updateState,flush:async()=>{flushDraft();flushExposures();await store.flush();},reload:()=>location.reload()});
+  dialog.addEventListener('cancel',event=>{if(updateBusy)event.preventDefault();});
   function handleError(error){console.error(error);stop();notify(error.message||'ทำรายการไม่สำเร็จ');}
   document.addEventListener('click',async event=>{const b=event.target.closest('[data-action]');if(!b||b.disabled)return;try{flushExposures();await actions[b.dataset.action]?.(b);}catch(error){handleError(error);}});
   document.addEventListener('submit',event=>{
@@ -309,7 +315,7 @@
   window.addEventListener('storage',event=>{if([Store.KEY,FiveStageDatabase.HEAD].includes(event.key)){stop();notify('ข้อมูลเปลี่ยนจากอีกหน้าต่าง กรุณาโหลดหน้าใหม่เพื่อใช้ข้อมูลล่าสุด');}});
   dialog.addEventListener('cancel',()=>Audio.stop());
   dialog.addEventListener('close',()=>{if(page==='study'&&current().t?.invalidated)renderStudy();});
-  try{store=await FiveStageDatabase.open(localStorage,{onError:handleError});data=store.read();restoreDraft();grammarUI=GrammarUI.create({read:()=>data,save,go,notify,main,showDialog,closeDialog,exposeWords});rebuild();const updated=location.hash==='#update-complete';if(updated)history.replaceState(null,'','#today');render(location.hash.slice(1)||'today');if(updated)notify('อัปเดตแอปเรียบร้อยแล้ว');}
+  try{store=await FiveStageDatabase.open(localStorage,{onError:handleError});data=store.read();restoreDraft();grammarUI=GrammarUI.create({read:()=>data,save,go,notify,main,showDialog,closeDialog,exposeWords});rebuild();render(location.hash.slice(1)||'today');updater.verify().then(updated=>{if(updated)updateState('success');}).catch(()=>updateState('error',{message:'ยังยืนยันเวอร์ชันใหม่ไม่ได้ กรุณาตรวจสอบอัปเดตอีกครั้ง'}));}
   catch(error){$('level').disabled=true;$('nav').hidden=true;main.innerHTML=`<div class="empty"><h1>เปิดข้อมูลไม่ได้</h1><p>${esc(error.message)}</p><div class="stack">${button('สำรองข้อมูลดิบ','raw-backup')}${button('กู้คืนจากไฟล์สำรอง','restore','','primary')}</div><p class="small">ข้อมูลเดิมยังไม่ถูกลบ ลองเปิดผ่านเบราว์เซอร์ปกติ หรือกู้คืนจากไฟล์สำรองหลังเก็บข้อมูลดิบแล้ว</p></div>`;}
-  if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>notify('ยังติดตั้งออฟไลน์ไม่ได้ การเรียนยังใช้งานได้'));let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updateRequested&&!reloading&&navigator.serviceWorker.controller){reloading=true;history.replaceState(null,'','#update-complete');location.reload();}});}
+  if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>notify('ยังติดตั้งออฟไลน์ไม่ได้ การเรียนยังใช้งานได้'));}
 })();

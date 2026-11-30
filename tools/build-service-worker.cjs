@@ -1,7 +1,7 @@
 // Generate before deployment; --check fails when shipped assets changed.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const CORE = [
-  "index.html","five-stage/app.css","five-stage/app.js",
+  "index.html","five-stage/app.css","five-stage/app.js","five-stage/updater.js",
   "five-stage/scheduler.js","five-stage/store.js","five-stage/database.js","five-stage/session.js","five-stage/audio.js",
   "grammar/generated/content.js","grammar/catalog.js","grammar/scheduler.js","grammar/session.js","grammar/learning.js","grammar/integration.js","grammar/ui.js",
   "sentence-engine.js","vocabulary-catalog.js",

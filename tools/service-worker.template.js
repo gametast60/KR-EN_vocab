@@ -1,11 +1,22 @@
+let updateStatus={type:'UPDATE_PROGRESS',revision:CACHE,phase:'downloading',completed:0,total:FILES.length,failed:0};
+async function report(){const clients=await self.clients.matchAll({includeUncontrolled:true});clients.forEach(client=>client.postMessage(updateStatus));}
 self.addEventListener("install", e => {
   // Broken optional images must not prevent the vocabulary/app from working offline.
   e.waitUntil(caches.open(CACHE).then(async cache => {
-    await cache.addAll(FILES.filter(file => !file.startsWith('visual/images/')).map(file => new Request(file, {cache:'reload'})));
-    await Promise.allSettled(FILES.filter(file => file.startsWith('visual/images/')).map(file => cache.add(new Request(file, {cache:'reload'}))));
+    async function fetchFile(file){try{await cache.add(new Request(file,{cache:'reload'}));}catch(error){updateStatus.failed++;if(!file.startsWith('visual/images/'))throw error;}finally{updateStatus.completed++;await report();}}
+    // Bound concurrency so large image libraries do not flood mobile connections.
+    for(const files of [FILES.filter(file=>!file.startsWith('visual/images/')),FILES.filter(file=>file.startsWith('visual/images/'))]){
+      let cursor=0;await Promise.all(Array.from({length:6},async()=>{while(cursor<files.length)await fetchFile(files[cursor++]);}));
+    }
+    updateStatus.phase='ready';await report();
+  }).catch(async error=>{
+    updateStatus.phase='failed';await report();throw error;
   }));
 });
-self.addEventListener('message', e => { if(e.data?.type === 'ACTIVATE_UPDATE') self.skipWaiting(); });
+self.addEventListener('message', e => {
+  if(e.data?.type === 'ACTIVATE_UPDATE')self.skipWaiting();
+  if(e.data?.type === 'UPDATE_STATUS')(e.ports?.[0]||e.source)?.postMessage(updateStatus);
+});
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys =>
     Promise.all(keys.filter(k => k.startsWith('vocab-') && k !== CACHE).map(k => caches.delete(k)))

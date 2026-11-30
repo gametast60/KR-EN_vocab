@@ -93,3 +93,5 @@ button:disabled{box-shadow:none;opacity:.45}
 .g-word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.g-word-bank button{font-size:18px}
 body.studying:has(.g-reading) .app-header{display:none}
 @media(max-width:600px){.g-reading{padding:16px;gap:14px}.g-reading h1{font-size:22px}.g-reading .g-korean{font-size:22px}.g-reading .g-example{padding:12px}.g-table th,.g-table td{padding:8px 5px}.g-reading-nav button{padding:10px 8px;font-size:15px}}
+
+#update-status progress{display:block;width:100%;height:12px;margin:20px 0;accent-color:var(--purple)}

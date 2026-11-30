@@ -5,6 +5,25 @@ test('replaying cancels old audio callbacks and does not advance a stale questio
 test('audio errors and unsupported voices keep the UI able to continue',()=>{for(const supported of [true,false]){const a=setup(supported);let done=0,error=0;a.audio.play([{text:'bank',lang:'en-US'}],()=>done++,()=>error++);if(supported)a.spoken[0].onerror();assert.equal(done,1);assert.equal(error,1);}});
 test('stopping a paused session prevents any pending completion',()=>{const a=setup();let done=0;a.audio.play([{text:'bank',lang:'en-US'}],()=>done++);a.audio.stop();a.spoken[0].onend();a.spoken[0].onerror();assert.equal(done,0);});
 
+test('busy spans all parts and clears on cancellation without stale completion',()=>{
+  const a=setup(),states=[];a.audio.onBusyChange(value=>states.push(value));
+  a.audio.play([{text:'one'},{text:'two'}]);a.spoken[0].onend();
+  assert.deepEqual(states,[false,true]);a.spoken[1].onend();
+  assert.deepEqual(states,[false,true,false]);
+  a.audio.play([{text:'three'}]);a.audio.stop();a.spoken[2].onend();
+  assert.deepEqual(states,[false,true,false,true,false]);
+});
+
+test('stalled speech is cancelled and releases controls once',()=>{
+  let timeout,done=0,failed=0,cancels=0;const states=[],spoken=[];
+  const window={setTimeout:fn=>(timeout=fn,1),clearTimeout:()=>{},SpeechSynthesisUtterance:function(text){this.text=text;},speechSynthesis:{speak:u=>spoken.push(u),cancel:()=>cancels++}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../five-stage/audio.js'),'utf8'),{window});
+  window.FiveStageAudio.onBusyChange(value=>states.push(value));
+  window.FiveStageAudio.play([{text:'stalled'}],()=>done++,()=>failed++);
+  timeout();spoken[0].onend();spoken[0].onerror();
+  assert.deepEqual(states,[false,true,false]);assert.equal(done,1);assert.equal(failed,1);assert.equal(cancels,2);
+});
+
 test('deferred dialog close does not cancel the first study card audio',()=>{
   const source=fs.readFileSync(path.join(__dirname,'../five-stage/app.js'),'utf8');
   const a=setup(),listeners={},queued=[];

@@ -24,6 +24,51 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today'}
   return {w,errors,click,input,submit,factory,async close(){await w.testStore?.flush();w.testStore?.close();w.close();}};
 }
 const snapshot=storage=>Object.fromEntries(Array.from({length:storage.length},(_,n)=>storage.key(n)).map(k=>[k,storage.getItem(k)]));
+test('update errors stay visible with retry and close actions in settings',async()=>{
+  const a=await boot();try{
+    await a.click('[data-page=settings]');await a.click('[data-action=update]');
+    const doc=a.w.document;
+    assert.equal(doc.querySelector('#dialog').open,true);
+    assert.match(doc.querySelector('#update-status').textContent,/อัปเดตไม่สำเร็จ/);
+    assert.equal(doc.querySelector('#update-status [data-action=update]').disabled,false);
+    await a.click('#update-status [data-action=update]');
+    assert.match(doc.querySelector('#update-status').textContent,/ไม่รองรับ/);
+    await a.click('#update-status [data-action=close-dialog]');
+    assert.equal(doc.querySelector('#dialog').open,false);
+    assert.equal(a.w.location.hash,'#settings');assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+});
+test('speech locks study controls and Enter until all parts finish, and releases after failure or stop',async()=>{
+  const a=await boot();try{
+    const spoken=[];
+    a.w.SpeechSynthesisUtterance=function(text){this.text=text;};
+    a.w.speechSynthesis={speak:u=>spoken.push(u),cancel:()=>{}};
+    await startPractice(a);
+    const doc=a.w.document,revision=a.w.testStore.read().revision;
+    for(const action of ['speak','skip','reveal','pause','study-menu'])assert.equal(doc.querySelector('[data-action='+action+']').disabled,true,action);
+    a.input('#answer','bank');await a.submit('#answer-form');
+    doc.querySelector('[data-action=skip]').dispatchEvent(new a.w.MouseEvent('click',{bubbles:true}));
+    assert.equal(a.w.testStore.read().revision,revision);
+    spoken.at(-1).onend();
+    assert.equal(doc.querySelector('[data-action=skip]').disabled,false);
+    await a.submit('#answer-form');
+    assert.ok(doc.querySelector('.feedback.correct'));
+    const first=spoken.at(-1);
+    assert.equal(doc.querySelector('[data-action=next]').disabled,true);
+    first.onend();
+    assert.equal(doc.querySelector('[data-action=next]').disabled,true,'Thai part still playing');
+    spoken.at(-1).onend();
+    assert.equal(doc.querySelector('[data-action=next]').disabled,false);
+    await a.click('[data-action=speak]');
+    spoken.at(-1).onerror();spoken.at(-1).onerror();
+    assert.equal(doc.querySelector('[data-action=next]').disabled,false);
+    assert.match(doc.querySelector('#audio-status').textContent,/ยังเล่นเสียงไม่ได้/);
+    await a.click('[data-action=speak]');const stale=spoken.at(-1);
+    a.w.FiveStageAudio.stop();stale.onend();
+    assert.equal(doc.querySelector('[data-action=next]').disabled,false);
+    assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+});
 async function startPractice(a){
   await a.click('[data-page=library]');a.input('#search','bank (money)');
   const checkbox=a.w.document.querySelector('[data-select]');checkbox.checked=true;checkbox.dispatchEvent(new a.w.Event('change',{bubbles:true}));
