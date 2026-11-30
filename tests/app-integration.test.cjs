@@ -231,3 +231,30 @@ test('reviewed alternative answers render neutral feedback, and unreviewed dispu
     await a.click('[data-action=resolve-answer-report]');assert.match(a.w.document.querySelector('#dialog-body').textContent,/ไม่มีคำตอบรอตรวจ/);assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
 });
+
+test('home prioritizes ready reviews and offers one new-word entry when none are ready',async()=>{
+  for(const state of ['ready','waiting','fresh']){
+    let a=await boot();try{
+      const w=a.w,S=w.FiveStageScheduler;
+      const cards=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap);
+      if(state!=='fresh')w.testStore.transact(d=>{d.items[cards[0].id]={...S.blank(),box:1,nextReview:'2000-01-01',...(state==='waiting'?{lastExposure:Date.now(),contextExposure:Date.now()}: {})};});
+      await w.testStore.flush();const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);
+      const doc=a.w.document,newButtons=doc.querySelectorAll('#main [data-action=setup][data-mode=new]');
+      assert.equal(newButtons.length,1);
+      if(state==='ready'){
+        assert.equal(newButtons[0].disabled,true);
+        assert.match(newButtons[0].textContent,/ทวนคำที่ถึงกำหนดให้ครบก่อน/);
+        newButtons[0].click();assert.equal(doc.querySelector('#dialog').open,false);
+        await a.click('.hero [data-mode=due]');
+        assert.equal(doc.querySelector('#setup-form').elements.mode.value,'due');
+      }else{
+        assert.equal(newButtons[0].disabled,false);
+        assert.ok(doc.querySelector('.hero [data-mode=new]'));
+        if(state==='waiting')assert.match(doc.querySelector('#main').textContent,/24 ชั่วโมง/);
+        await a.click('.hero [data-mode=new]');
+        assert.equal(doc.querySelector('#setup-form').elements.mode.value,'new');
+      }
+      assert.deepEqual(a.errors,[]);
+    }finally{await a.close();}
+  }
+});
