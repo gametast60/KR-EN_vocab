@@ -100,3 +100,5 @@ body.studying:has(.g-reading) .app-header{display:none}
 .speaking-card{text-align:center;margin-top:16px;overflow-wrap:anywhere}
 .speaking-card mark{background:#53442b;color:var(--gold);border-radius:4px;padding:0 3px}
 .speaking-progress{display:block;width:100%;height:10px;accent-color:var(--purple)}
+
+.hero .home-mode-note,.shortcut .home-mode-note{margin-top:10px;line-height:1.6}
