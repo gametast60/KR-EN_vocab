@@ -446,11 +446,9 @@ test('home prioritizes ready reviews and offers one new-word entry when none are
       if(state!=='fresh')w.testStore.transact(d=>{d.items[cards[0].id]={...S.blank(),box:1,nextReview:'2000-01-01',...(state==='waiting'?{lastExposure:Date.now(),contextExposure:Date.now()}: {})};});
       await w.testStore.flush();const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);
       const doc=a.w.document,newButtons=doc.querySelectorAll('#main [data-action=setup][data-mode=new]');
-      assert.equal(newButtons.length,1);
+      assert.equal(newButtons.length,state==='ready'?0:1);
+      assert.equal(doc.querySelectorAll('#main [data-action=setup]:not([data-mode=practice])').length,1);
       if(state==='ready'){
-        assert.equal(newButtons[0].disabled,true);
-        assert.match(newButtons[0].textContent,/ทวนคำที่ถึงกำหนดให้ครบก่อน/);
-        newButtons[0].click();assert.equal(doc.querySelector('#dialog').open,false);
         await a.click('.hero [data-mode=due]');
         assert.equal(doc.querySelector('#setup-form').elements.mode.value,'due');
       }else{
