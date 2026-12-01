@@ -258,7 +258,7 @@
       t.stage !== 5 ||
       t.inlineSpoken ||
       t.invalidated ||
-      !s.events.some((e) => e.id === taskId && e.status === 'correct')
+      !s.events.some((e) => e.id === taskId && ['correct', 'incorrect'].includes(e.status))
     )
       return;
     state.speaking ||= defaults();

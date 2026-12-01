@@ -66,6 +66,40 @@ test('ordering resumes tiles, requires all words, records exposure and offers in
   } finally {await a.close();}
 });
 
+test('incorrect ordering offers the correct sentence for speaking and preserves failure and repair queue',async()=>{
+  let a=await boot();try {
+    const w=a.w,built=w.VocabularyCatalog.build(w),card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],built.images,built.exercises).find(c=>c.exercise.status==='ready');
+    w.testStore.transact(d=>{
+      d.settings.autoAudio=false;d.settings.autoNext=true;
+      d.items[card.id]={...w.FiveStageScheduler.blank(),box:3,nextReview:'2099-01-01',contextDue:'2000-01-01'};
+      d.session=w.FiveStageSession.create([card],d.items,{level:'english_a1',mode:'due',format:'sentence'},Date.now());
+      w.FiveStageSpeaking.sync(d.speaking,[card]);w.FiveStageSpeaking.begin(d.speaking,[card],'lesson','english_a1');
+    });
+    const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#study'};await a.close();a=await boot(args);
+    const order=Array.from(a.w.testStore.read().session.tasks[0].ordering.order);
+    for(const id of order)await a.click('[data-action=order-add][data-token="'+id+'"]');
+    await a.click('[data-action=order-check]');
+    const before=a.w.testStore.read(),history=JSON.stringify(before.items[card.id].history),queue=JSON.stringify(before.speaking.session);
+    assert.equal(before.session.events[0].status,'incorrect');
+    assert.equal(before.session.tasks[1].stage,4);
+    assert.notEqual(before.session.events[0].answer,card.exercise.tokens.join(' '));
+    const spoken=installSpeakingSpeech(a),mic=installSpeakingMic(a);
+    await a.click('[data-action=inline-open]');await a.click('[data-action=inline-sample]');
+    assert.equal(spoken.length,1);assert.equal(spoken[0].text,card.exercise.sentence);
+    a.w.FiveStageAudio.stop();
+    await a.click('[data-action=inline-record]');await a.click('[data-action=inline-stop]');await a.click('[data-action=inline-save]');
+    const after=a.w.testStore.read();
+    assert.equal(after.speaking.records[card.id].sentenceCount,1);
+    assert.equal(after.speaking.records[card.id].wordCount,0);
+    assert.equal(JSON.stringify(after.speaking.session),queue);
+    assert.equal(JSON.stringify(after.items[card.id].history),history);
+    for(const key of ['box','nextReview','contextDue','needsContext'])assert.equal(after.items[card.id][key],before.items[card.id][key]);
+    assert.equal(after.session.tasks[after.session.cursor].stage,4);
+    assert.equal(after.session.events[0].status,'incorrect');
+    assert.equal(mic.stopped,1);assert.equal(mic.revoked,1);assert.deepEqual(a.errors,[]);
+  } finally {await a.close();}
+});
+
 test('legacy cloze session upgrades without losing history and microphone failure can be skipped',async()=>{
   let a=await boot();try {
     const w=a.w,built=w.VocabularyCatalog.build(w),card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],built.images,built.exercises).find(c=>c.exercise.status==='ready');

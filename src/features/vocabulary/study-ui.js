@@ -92,7 +92,10 @@
         }
         return true;
       }
-      if (s.phase !== 'feedback' || !s.events.some((e) => e.id === t.id && e.status === 'correct'))
+      if (
+        s.phase !== 'feedback' ||
+        !s.events.some((e) => e.id === t.id && ['correct', 'incorrect'].includes(e.status))
+      )
         return true;
       if (name === 'inline-open') {
         stop();
@@ -204,7 +207,7 @@
         }[status];
         main.insertAdjacentHTML(
           'beforeend',
-          `<section class="feedback ${status}" role="status"><h3 class="${status === 'correct' ? 'success' : status === 'incorrect' ? 'error' : ''}">${title}</h3>${['skipped', 'invalidated'].includes(status) ? '<p class="muted">ไม่เปลี่ยนกล่องจากข้อนี้</p>' : `<p class="answer" lang="${c.language}">${esc(t.stage >= 4 && t.stage !== 6 ? c.exercise.sentence : c.displayWord)}</p><p>${esc(c.meaning)}</p>${event?.answer && status === 'incorrect' ? `<p class="muted small">คุณตอบ: ${esc(event.answer)}</p>` : ''}<p class="small">${status === 'alternative' ? 'ไม่เพิ่มหรือลดกล่อง · ฝึกคำเป้าหมายต่อ' : event?.rated && t.skill === 'word' ? `กล่อง ${event.from} → ${event.to} · ทวน ${esc(i.nextReview)}` : t.skill === 'context' ? `ฝึกประโยคอีกครั้ง ${esc(i.contextDue || '—')}` : event?.enrolled ? 'เริ่มกล่อง 1 · ทวนพรุ่งนี้' : 'บันทึกการฝึกแล้ว'}</p>${scoreExplanation(event || {})}`}</section><div class="study-footer">${button('ฟังคำตอบ', 'speak', '', 'quiet')}${button(status === 'correct' ? 'คำถัดไป' : 'ฝึกต่อ', 'next', '', 'primary')}</div>${status === 'correct' && t.stage === 5 ? button('ฝึกพูดประโยคนี้', 'inline-open', '', 'primary wide section-title') + '<section id="inline-speaking" class="section-title"></section>' : ''}${status === 'incorrect' && t.stage === 3 ? button('คำตอบนี้ใช้ได้ · ขอทบทวนผล', 'report-answer', '', 'quiet wide section-title') : ''}`,
+          `<section class="feedback ${status}" role="status"><h3 class="${status === 'correct' ? 'success' : status === 'incorrect' ? 'error' : ''}">${title}</h3>${['skipped', 'invalidated'].includes(status) ? '<p class="muted">ไม่เปลี่ยนกล่องจากข้อนี้</p>' : `<p class="answer" lang="${c.language}">${esc(t.stage >= 4 && t.stage !== 6 ? c.exercise.sentence : c.displayWord)}</p><p>${esc(c.meaning)}</p>${event?.answer && status === 'incorrect' ? `<p class="muted small">คุณตอบ: ${esc(event.answer)}</p>` : ''}<p class="small">${status === 'alternative' ? 'ไม่เพิ่มหรือลดกล่อง · ฝึกคำเป้าหมายต่อ' : event?.rated && t.skill === 'word' ? `กล่อง ${event.from} → ${event.to} · ทวน ${esc(i.nextReview)}` : t.skill === 'context' ? `ฝึกประโยคอีกครั้ง ${esc(i.contextDue || '—')}` : event?.enrolled ? 'เริ่มกล่อง 1 · ทวนพรุ่งนี้' : 'บันทึกการฝึกแล้ว'}</p>${scoreExplanation(event || {})}`}</section><div class="study-footer">${button('ฟังคำตอบ', 'speak', '', 'quiet')}${button(status === 'correct' ? 'คำถัดไป' : 'ฝึกต่อ', 'next', '', 'primary')}</div>${['correct', 'incorrect'].includes(status) && t.stage === 5 ? button('ฝึกพูดประโยคนี้', 'inline-open', '', 'primary wide section-title') + '<section id="inline-speaking" class="section-title"></section>' : ''}${status === 'incorrect' && t.stage === 3 ? button('คำตอบนี้ใช้ได้ · ขอทบทวนผล', 'report-answer', '', 'quiet wide section-title') : ''}`,
         );
         if (!['skipped', 'invalidated'].includes(status) && data.settings.autoAudio)
           speakCurrent(() => autoNext(event));
