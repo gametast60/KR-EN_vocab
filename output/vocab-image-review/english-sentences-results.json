@@ -1,0 +1,1785 @@
+{
+  "summary": {
+    "records": 252,
+    "uniqueDrafts": 225,
+    "queueBefore": 517,
+    "queueAfter": 265,
+    "changedFiles": [
+      "flashcard_en_a1.js",
+      "flashcard_en_a2.js",
+      "flashcard_en_b1.js",
+      "flashcard_en_b2.js",
+      "VocabularyStudio/data/review_queue.json"
+    ],
+    "validation": "Validated: 495 images, 3102 exercises; no new catalog issues.",
+    "applied": true,
+    "backup": "e1744cb89a2445a294d8a7ba7845ff1b",
+    "verification": "Only sentence/translate changed for the 252 selected English records; other records, fields and remaining queue items preserved."
+  },
+  "entries": [
+    {
+      "key": "english_a1:cold",
+      "imageId": "0034",
+      "meaning": "หนาว, เย็น, เป็นหวัด",
+      "sentence": "I have a cold and need some rest.",
+      "translate": "ฉันเป็นหวัดและต้องพักผ่อนสักหน่อย"
+    },
+    {
+      "key": "english_a1:potato",
+      "imageId": "0043",
+      "meaning": "มันฝรั่ง",
+      "sentence": "This potato is ready to cook.",
+      "translate": "มันฝรั่งหัวนี้พร้อมนำไปทำอาหารแล้ว"
+    },
+    {
+      "key": "english_a1:river",
+      "imageId": "0047",
+      "meaning": "แม่น้ำ",
+      "sentence": "The river flows through the green valley.",
+      "translate": "แม่น้ำไหลผ่านหุบเขาที่เขียวชอุ่ม"
+    },
+    {
+      "key": "english_a1:same",
+      "imageId": "0051",
+      "meaning": "เหมือนกัน",
+      "sentence": "These two apples are the same size.",
+      "translate": "แอปเปิ้ลสองลูกนี้มีขนาดเท่ากัน"
+    },
+    {
+      "key": "english_a1:together",
+      "imageId": "0052",
+      "meaning": "ด้วยกัน",
+      "sentence": "The two friends walk home together.",
+      "translate": "เพื่อนสองคนเดินกลับบ้านด้วยกัน"
+    },
+    {
+      "key": "english_a1:there",
+      "imageId": "0056",
+      "meaning": "ที่นั่น",
+      "sentence": "The house is over there.",
+      "translate": "บ้านอยู่ตรงโน้น"
+    },
+    {
+      "key": "english_a1:street",
+      "imageId": "0057",
+      "meaning": "ถนน",
+      "sentence": "There are trees on both sides of the street.",
+      "translate": "มีต้นไม้อยู่ทั้งสองฝั่งของถนน"
+    },
+    {
+      "key": "english_a2:mirror",
+      "imageId": "0059",
+      "meaning": "กระจก",
+      "sentence": "She looks at herself in the mirror.",
+      "translate": "เธอมองตัวเองในกระจก"
+    },
+    {
+      "key": "english_b1:lie2 (tell a lie)",
+      "imageId": "0061",
+      "meaning": "โกหก",
+      "sentence": "You should not lie to your friends.",
+      "translate": "คุณไม่ควรโกหกเพื่อน"
+    },
+    {
+      "key": "english_a2:worry",
+      "imageId": "0062",
+      "meaning": "กังวล, ความกังวล",
+      "sentence": "I worry about my family when they are far away.",
+      "translate": "ฉันเป็นห่วงครอบครัวเมื่อพวกเขาอยู่ไกล"
+    },
+    {
+      "key": "english_b1:worry",
+      "imageId": "0062",
+      "meaning": "กังวล",
+      "sentence": "I worry about my family when they are far away.",
+      "translate": "ฉันเป็นห่วงครอบครัวเมื่อพวกเขาอยู่ไกล"
+    },
+    {
+      "key": "english_b2:concern",
+      "imageId": "0062",
+      "meaning": "ความกังวล, เกี่ยวข้อง",
+      "sentence": "She expressed concern about her son's safety.",
+      "translate": "เธอแสดงความกังวลเกี่ยวกับความปลอดภัยของลูกชาย"
+    },
+    {
+      "key": "english_a2:worried",
+      "imageId": "0063",
+      "meaning": "กังวล",
+      "sentence": "He looks worried about the exam.",
+      "translate": "เขาดูกังวลเกี่ยวกับการสอบ"
+    },
+    {
+      "key": "english_b2:anxious",
+      "imageId": "0063",
+      "meaning": "กังวล",
+      "sentence": "He feels anxious while waiting for the results.",
+      "translate": "เขารู้สึกกังวลระหว่างรอผล"
+    },
+    {
+      "key": "english_a1:health",
+      "imageId": "0064",
+      "meaning": "สุขภาพ",
+      "sentence": "Good food and exercise are important for your health.",
+      "translate": "อาหารที่ดีและการออกกำลังกายสำคัญต่อสุขภาพของคุณ"
+    },
+    {
+      "key": "english_a1:healthy",
+      "imageId": "0065",
+      "meaning": "สุขภาพดี",
+      "sentence": "She exercises every day to stay healthy.",
+      "translate": "เธอออกกำลังกายทุกวันเพื่อให้สุขภาพแข็งแรง"
+    },
+    {
+      "key": "english_a2:cross",
+      "imageId": "0067",
+      "meaning": "ข้าม, กากบาท",
+      "sentence": "Look both ways before you cross the road.",
+      "translate": "มองทั้งสองทางก่อนข้ามถนน"
+    },
+    {
+      "key": "english_a1:opposite",
+      "imageId": "0068",
+      "meaning": "ตรงกันข้าม",
+      "sentence": "The bank is opposite the shop.",
+      "translate": "ธนาคารอยู่ฝั่งตรงข้ามร้านค้า"
+    },
+    {
+      "key": "english_a1:building",
+      "imageId": "0069",
+      "meaning": "ตึก, อาคาร",
+      "sentence": "That tall building has many windows.",
+      "translate": "อาคารสูงหลังนั้นมีหน้าต่างหลายบาน"
+    },
+    {
+      "key": "english_a1:walk",
+      "imageId": "0071",
+      "meaning": "เดิน",
+      "sentence": "I walk in the park every morning.",
+      "translate": "ฉันเดินในสวนสาธารณะทุกเช้า"
+    },
+    {
+      "key": "english_a1:black",
+      "imageId": "0076",
+      "meaning": "สีดำ",
+      "sentence": "He uses black paint for the picture.",
+      "translate": "เขาใช้สีดำระบายภาพ"
+    },
+    {
+      "key": "english_a1:thing",
+      "imageId": "0077",
+      "meaning": "สิ่งของ, เรื่อง",
+      "sentence": "What is that small thing on the table?",
+      "translate": "สิ่งเล็ก ๆ บนโต๊ะนั้นคืออะไร"
+    },
+    {
+      "key": "english_a1:game",
+      "imageId": "0078",
+      "meaning": "เกม",
+      "sentence": "The children are playing a game together.",
+      "translate": "เด็ก ๆ กำลังเล่นเกมด้วยกัน"
+    },
+    {
+      "key": "english_a1:winter",
+      "imageId": "0079",
+      "meaning": "ฤดูหนาว",
+      "sentence": "It often snows here in winter.",
+      "translate": "ที่นี่หิมะตกบ่อยในฤดูหนาว"
+    },
+    {
+      "key": "english_a2:decision",
+      "imageId": "0082",
+      "meaning": "การตัดสินใจ",
+      "sentence": "We must make a decision about which road to take.",
+      "translate": "เราต้องตัดสินใจว่าจะไปทางไหน"
+    },
+    {
+      "key": "english_a1:decide",
+      "imageId": "0083",
+      "meaning": "ตัดสินใจ",
+      "sentence": "I need to decide which folder to open.",
+      "translate": "ฉันต้องตัดสินใจว่าจะเปิดแฟ้มไหน"
+    },
+    {
+      "key": "english_b1:marriage",
+      "imageId": "0084",
+      "meaning": "การแต่งงาน",
+      "sentence": "Their marriage began with a small ceremony.",
+      "translate": "ชีวิตแต่งงานของพวกเขาเริ่มต้นด้วยพิธีเล็ก ๆ"
+    },
+    {
+      "key": "english_a2:wedding",
+      "imageId": "0085",
+      "meaning": "งานแต่งงาน",
+      "sentence": "They decorated the garden for the wedding.",
+      "translate": "พวกเขาตกแต่งสวนสำหรับงานแต่งงาน"
+    },
+    {
+      "key": "english_a2:marry",
+      "imageId": "0086",
+      "meaning": "แต่งงาน",
+      "sentence": "They plan to marry next spring.",
+      "translate": "พวกเขาวางแผนจะแต่งงานกันในฤดูใบไม้ผลิหน้า"
+    },
+    {
+      "key": "english_a1:match (contest/correspond)",
+      "imageId": "0087",
+      "meaning": "การแข่งขัน, จับคู่",
+      "sentence": "We are watching a football match.",
+      "translate": "พวกเรากำลังดูการแข่งขันฟุตบอล"
+    },
+    {
+      "key": "english_a2:competition",
+      "imageId": "0087",
+      "meaning": "การแข่งขัน",
+      "sentence": "Our team won the football competition.",
+      "translate": "ทีมของเราชนะการแข่งขันฟุตบอล"
+    },
+    {
+      "key": "english_b1:stadium",
+      "imageId": "0088",
+      "meaning": "สนามกีฬา",
+      "sentence": "The football stadium is full of fans.",
+      "translate": "สนามฟุตบอลเต็มไปด้วยแฟนบอล"
+    },
+    {
+      "key": "english_a1:police",
+      "imageId": "0091",
+      "meaning": "ตำรวจ",
+      "sentence": "The police arrived in a patrol car.",
+      "translate": "ตำรวจมาถึงด้วยรถสายตรวจ"
+    },
+    {
+      "key": "english_a2:view",
+      "imageId": "0094",
+      "meaning": "มุมมอง, วิว",
+      "sentence": "The view of the mountains is beautiful.",
+      "translate": "ทิวทัศน์ของภูเขาสวยงาม"
+    },
+    {
+      "key": "english_b1:view",
+      "imageId": "0094",
+      "meaning": "วิว, มุมมอง",
+      "sentence": "The view of the mountains is beautiful.",
+      "translate": "ทิวทัศน์ของภูเขาสวยงาม"
+    },
+    {
+      "key": "english_a2:stair",
+      "imageId": "0096",
+      "meaning": "ขั้นบันได",
+      "sentence": "Be careful on the bottom stair.",
+      "translate": "ระวังตอนเหยียบบันไดขั้นล่างสุด"
+    },
+    {
+      "key": "english_a1:egg",
+      "imageId": "0097",
+      "meaning": "ไข่",
+      "sentence": "I ate an egg for breakfast.",
+      "translate": "ฉันกินไข่หนึ่งฟองเป็นอาหารเช้า"
+    },
+    {
+      "key": "english_a2:season",
+      "imageId": "0101",
+      "meaning": "ฤดูกาล",
+      "sentence": "Winter is my favorite season.",
+      "translate": "ฤดูหนาวเป็นฤดูกาลที่ฉันชอบที่สุด"
+    },
+    {
+      "key": "english_a1:plan",
+      "imageId": "0102",
+      "meaning": "แผนการ, วางแผน",
+      "sentence": "We made a plan for the week.",
+      "translate": "เราวางแผนสำหรับสัปดาห์นี้"
+    },
+    {
+      "key": "english_a1:meat",
+      "imageId": "0104",
+      "meaning": "เนื้อสัตว์",
+      "sentence": "The shop sells fresh meat.",
+      "translate": "ร้านนี้ขายเนื้อสัตว์สด"
+    },
+    {
+      "key": "english_a1:choose",
+      "imageId": "0107",
+      "meaning": "เลือก",
+      "sentence": "You can choose a shirt from this rack.",
+      "translate": "คุณเลือกเสื้อจากราวนี้ได้"
+    },
+    {
+      "key": "english_b2:select",
+      "imageId": "0107",
+      "meaning": "เลือก",
+      "sentence": "Please select the shirt you want to buy.",
+      "translate": "กรุณาเลือกเสื้อตัวที่คุณต้องการซื้อ"
+    },
+    {
+      "key": "english_a1:cat",
+      "imageId": "0114",
+      "meaning": "แมว",
+      "sentence": "The cat is sitting quietly.",
+      "translate": "แมวกำลังนั่งอย่างเงียบ ๆ"
+    },
+    {
+      "key": "english_a2:broken",
+      "imageId": "0115",
+      "meaning": "แตก, ชำรุด",
+      "sentence": "The toaster is broken and needs repair.",
+      "translate": "เครื่องปิ้งขนมปังเสียและต้องซ่อม"
+    },
+    {
+      "key": "english_a1:pepper",
+      "imageId": "0116",
+      "meaning": "พริกไทย, พริก",
+      "sentence": "This red pepper is very hot.",
+      "translate": "พริกสีแดงเม็ดนี้เผ็ดมาก"
+    },
+    {
+      "key": "english_a2:fix",
+      "imageId": "0118",
+      "meaning": "ซ่อม, แก้ไข",
+      "sentence": "He is trying to fix the chair.",
+      "translate": "เขากำลังพยายามซ่อมเก้าอี้"
+    },
+    {
+      "key": "english_a2:repair",
+      "imageId": "0118",
+      "meaning": "ซ่อม",
+      "sentence": "He uses his tools to repair the chair.",
+      "translate": "เขาใช้เครื่องมือซ่อมเก้าอี้"
+    },
+    {
+      "key": "english_b1:repair",
+      "imageId": "0118",
+      "meaning": "ซ่อมแซม",
+      "sentence": "He uses his tools to repair the chair.",
+      "translate": "เขาใช้เครื่องมือซ่อมเก้าอี้"
+    },
+    {
+      "key": "english_b2:fix",
+      "imageId": "0118",
+      "meaning": "ซ่อม, แก้ไข",
+      "sentence": "He is trying to fix the chair.",
+      "translate": "เขากำลังพยายามซ่อมเก้าอี้"
+    },
+    {
+      "key": "english_a1:hungry",
+      "imageId": "0119",
+      "meaning": "หิว",
+      "sentence": "I am hungry and want some soup.",
+      "translate": "ฉันหิวและอยากกินซุป"
+    },
+    {
+      "key": "english_a2:golf",
+      "imageId": "0123",
+      "meaning": "กอล์ฟ",
+      "sentence": "He plays golf on weekends.",
+      "translate": "เขาเล่นกอล์ฟในวันหยุดสุดสัปดาห์"
+    },
+    {
+      "key": "english_a1:ball",
+      "imageId": "0126",
+      "meaning": "ลูกบอล",
+      "sentence": "The children play with a ball.",
+      "translate": "เด็ก ๆ เล่นลูกบอล"
+    },
+    {
+      "key": "english_a1:space",
+      "imageId": "0127",
+      "meaning": "พื้นที่, อวกาศ",
+      "sentence": "There is a lot of space in this room.",
+      "translate": "ห้องนี้มีพื้นที่ว่างมาก"
+    },
+    {
+      "key": "english_a1:air",
+      "imageId": "0128",
+      "meaning": "อากาศ",
+      "sentence": "The air feels fresh outside.",
+      "translate": "อากาศข้างนอกสดชื่น"
+    },
+    {
+      "key": "english_a1:study",
+      "imageId": "0131",
+      "meaning": "เรียน, ศึกษา",
+      "sentence": "I study at my desk after school.",
+      "translate": "ฉันนั่งเรียนที่โต๊ะหลังเลิกเรียน"
+    },
+    {
+      "key": "english_b1:performance",
+      "imageId": "0132",
+      "meaning": "การแสดง, ประสิทธิภาพ",
+      "sentence": "The actors gave a wonderful performance.",
+      "translate": "นักแสดงแสดงได้อย่างยอดเยี่ยม"
+    },
+    {
+      "key": "english_a1:park",
+      "imageId": "0133",
+      "meaning": "สวนสาธารณะ, จอดรถ",
+      "sentence": "We took a walk in the park.",
+      "translate": "เราไปเดินเล่นในสวนสาธารณะ"
+    },
+    {
+      "key": "english_a1:airport",
+      "imageId": "0137",
+      "meaning": "สนามบิน",
+      "sentence": "The plane is waiting at the airport.",
+      "translate": "เครื่องบินจอดรออยู่ที่สนามบิน"
+    },
+    {
+      "key": "english_a1:past",
+      "imageId": "0140",
+      "meaning": "อดีต, ผ่านมา",
+      "sentence": "This old photograph reminds me of the past.",
+      "translate": "ภาพถ่ายเก่านี้ทำให้ฉันนึกถึงอดีต"
+    },
+    {
+      "key": "english_a2:past",
+      "imageId": "0140",
+      "meaning": "อดีต",
+      "sentence": "This old photograph reminds me of the past.",
+      "translate": "ภาพถ่ายเก่านี้ทำให้ฉันนึกถึงอดีต"
+    },
+    {
+      "key": "english_a1:fruit",
+      "imageId": "0141",
+      "meaning": "ผลไม้",
+      "sentence": "There is fresh fruit in the basket.",
+      "translate": "มีผลไม้สดอยู่ในตะกร้า"
+    },
+    {
+      "key": "english_a1:science",
+      "imageId": "0143",
+      "meaning": "วิทยาศาสตร์",
+      "sentence": "We use a microscope in science class.",
+      "translate": "เราใช้กล้องจุลทรรศน์ในชั้นเรียนวิทยาศาสตร์"
+    },
+    {
+      "key": "english_a2:tour",
+      "imageId": "0145",
+      "meaning": "ท่องเที่ยว, ทัวร์",
+      "sentence": "We took a tour of the old castle.",
+      "translate": "เราไปเที่ยวชมปราสาทเก่า"
+    },
+    {
+      "key": "english_b1:tour",
+      "imageId": "0145",
+      "meaning": "เที่ยว, ทัวร์",
+      "sentence": "We took a tour of the old castle.",
+      "translate": "เราไปเที่ยวชมปราสาทเก่า"
+    },
+    {
+      "key": "english_a2:advertisement",
+      "imageId": "0147",
+      "meaning": "โฆษณา",
+      "sentence": "The advertisement shows a burger and a drink.",
+      "translate": "โฆษณานี้แสดงภาพเบอร์เกอร์กับเครื่องดื่ม"
+    },
+    {
+      "key": "english_b1:ad",
+      "imageId": "0147",
+      "meaning": "โฆษณา",
+      "sentence": "I saw an ad for a new restaurant.",
+      "translate": "ฉันเห็นโฆษณาร้านอาหารแห่งใหม่"
+    },
+    {
+      "key": "english_a2:all right",
+      "imageId": "0148",
+      "meaning": "โอเค, ถูกต้อง",
+      "sentence": "It is all right if you spill a little water.",
+      "translate": "ไม่เป็นไรถ้าคุณทำน้ำหกนิดหน่อย"
+    },
+    {
+      "key": "english_a2:professor",
+      "imageId": "0151",
+      "meaning": "ศาสตราจารย์",
+      "sentence": "The professor is giving a lecture.",
+      "translate": "ศาสตราจารย์กำลังบรรยาย"
+    },
+    {
+      "key": "english_a1:classroom",
+      "imageId": "0152",
+      "meaning": "ห้องเรียน",
+      "sentence": "The students are in the classroom.",
+      "translate": "นักเรียนอยู่ในห้องเรียน"
+    },
+    {
+      "key": "english_a1:traffic",
+      "imageId": "0154",
+      "meaning": "การจราจร",
+      "sentence": "There is a lot of traffic this morning.",
+      "translate": "เช้านี้การจราจรหนาแน่น"
+    },
+    {
+      "key": "english_a2:accident",
+      "imageId": "0155",
+      "meaning": "อุบัติเหตุ",
+      "sentence": "Two cars were involved in an accident.",
+      "translate": "รถสองคันประสบอุบัติเหตุ"
+    },
+    {
+      "key": "english_a2:church",
+      "imageId": "0156",
+      "meaning": "โบสถ์",
+      "sentence": "The church has a tall tower.",
+      "translate": "โบสถ์มีหอคอยสูง"
+    },
+    {
+      "key": "english_a1:nine",
+      "imageId": "0157",
+      "meaning": "เก้า",
+      "sentence": "There are nine apples on the tray.",
+      "translate": "มีแอปเปิ้ลเก้าลูกอยู่บนถาด"
+    },
+    {
+      "key": "english_a2:cloud",
+      "imageId": "0160",
+      "meaning": "เมฆ",
+      "sentence": "A white cloud floats across the sky.",
+      "translate": "เมฆสีขาวก้อนหนึ่งลอยผ่านท้องฟ้า"
+    },
+    {
+      "key": "english_a1:soup",
+      "imageId": "0164",
+      "meaning": "ซุป, น้ำแกง",
+      "sentence": "This soup is hot and delicious.",
+      "translate": "ซุปนี้ร้อนและอร่อย"
+    },
+    {
+      "key": "english_a2:international",
+      "imageId": "0170",
+      "meaning": "ระหว่างประเทศ",
+      "sentence": "People from many countries attend this international meeting.",
+      "translate": "ผู้คนจากหลายประเทศเข้าร่วมการประชุมระหว่างประเทศครั้งนี้"
+    },
+    {
+      "key": "english_a2:soldier",
+      "imageId": "0171",
+      "meaning": "ทหาร",
+      "sentence": "The soldier is wearing a green uniform.",
+      "translate": "ทหารสวมเครื่องแบบสีเขียว"
+    },
+    {
+      "key": "english_a1:ear",
+      "imageId": "0174",
+      "meaning": "หู",
+      "sentence": "I can hear a sound in my left ear.",
+      "translate": "ฉันได้ยินเสียงในหูข้างซ้าย"
+    },
+    {
+      "key": "english_a1:rule",
+      "imageId": "0176",
+      "meaning": "กฎเกณฑ์, ข้อบังคับ",
+      "sentence": "Every player must follow this rule.",
+      "translate": "ผู้เล่นทุกคนต้องปฏิบัติตามกฎข้อนี้"
+    },
+    {
+      "key": "english_b1:rule",
+      "imageId": "0176",
+      "meaning": "กฎ, กฎเกณฑ์",
+      "sentence": "Every player must follow this rule.",
+      "translate": "ผู้เล่นทุกคนต้องปฏิบัติตามกฎข้อนี้"
+    },
+    {
+      "key": "english_a1:they",
+      "imageId": "0185",
+      "meaning": "พวกเขา",
+      "sentence": "They are talking together.",
+      "translate": "พวกเขากำลังคุยกัน"
+    },
+    {
+      "key": "english_a1:yeah",
+      "imageId": "0187",
+      "meaning": "ใช่",
+      "sentence": "Yeah, that sounds like a good idea.",
+      "translate": "ใช่ ฟังดูเป็นความคิดที่ดีเลย"
+    },
+    {
+      "key": "english_a1:yes",
+      "imageId": "0187",
+      "meaning": "ใช่",
+      "sentence": "Yes, I agree with you.",
+      "translate": "ใช่ ฉันเห็นด้วยกับคุณ"
+    },
+    {
+      "key": "english_b1:therefore",
+      "imageId": "0188",
+      "meaning": "ดังนั้น",
+      "sentence": "It is raining; therefore, I need an umbrella.",
+      "translate": "ฝนกำลังตก ดังนั้นฉันจึงต้องใช้ร่ม"
+    },
+    {
+      "key": "english_a1:and",
+      "imageId": "0202",
+      "meaning": "และ",
+      "sentence": "I like apples and bananas.",
+      "translate": "ฉันชอบแอปเปิ้ลและกล้วย"
+    },
+    {
+      "key": "english_a1:draw",
+      "imageId": "0203",
+      "meaning": "วาด, ลาก, เสมอ",
+      "sentence": "I want to draw a tree.",
+      "translate": "ฉันอยากวาดต้นไม้"
+    },
+    {
+      "key": "english_a1:painting",
+      "imageId": "0204",
+      "meaning": "ภาพวาด, การทาสี",
+      "sentence": "There is a painting of a mountain on the wall.",
+      "translate": "มีภาพวาดภูเขาอยู่บนผนัง"
+    },
+    {
+      "key": "english_a2:among",
+      "imageId": "0208",
+      "meaning": "ท่ามกลาง, ในหมู่",
+      "sentence": "There is a green apple among the red ones.",
+      "translate": "มีแอปเปิ้ลสีเขียวอยู่ท่ามกลางแอปเปิ้ลสีแดง"
+    },
+    {
+      "key": "english_b1:hurry",
+      "imageId": "0220",
+      "meaning": "รีบ",
+      "sentence": "We need to hurry or we will miss the bus.",
+      "translate": "เราต้องรีบ ไม่อย่างนั้นจะตกรถบัส"
+    },
+    {
+      "key": "english_a1:period",
+      "imageId": "0221",
+      "meaning": "ช่วงเวลา, ระยะเวลา",
+      "sentence": "We stayed there for a short period.",
+      "translate": "เราพักอยู่ที่นั่นเป็นระยะเวลาสั้น ๆ"
+    },
+    {
+      "key": "english_a1:wait",
+      "imageId": "0222",
+      "meaning": "รอ",
+      "sentence": "I wait for the bus at this stop.",
+      "translate": "ฉันรอรถบัสที่ป้ายนี้"
+    },
+    {
+      "key": "english_a2:wait",
+      "imageId": "0222",
+      "meaning": "รอ",
+      "sentence": "I wait for the bus at this stop.",
+      "translate": "ฉันรอรถบัสที่ป้ายนี้"
+    },
+    {
+      "key": "english_a2:oil",
+      "imageId": "0224",
+      "meaning": "น้ำมัน",
+      "sentence": "Add a little oil to the pan.",
+      "translate": "เติมน้ำมันลงในกระทะเล็กน้อย"
+    },
+    {
+      "key": "english_b1:mood",
+      "imageId": "0225",
+      "meaning": "อารมณ์",
+      "sentence": "Her mood changes when she hears good news.",
+      "translate": "อารมณ์ของเธอเปลี่ยนไปเมื่อได้ยินข่าวดี"
+    },
+    {
+      "key": "english_a1:happy",
+      "imageId": "0227",
+      "meaning": "มีความสุข",
+      "sentence": "She feels happy when she receives flowers.",
+      "translate": "เธอรู้สึกมีความสุขเมื่อได้รับดอกไม้"
+    },
+    {
+      "key": "english_a1:remember",
+      "imageId": "0230",
+      "meaning": "จำได้",
+      "sentence": "I remember where I left my keys.",
+      "translate": "ฉันจำได้ว่าวางกุญแจไว้ที่ไหน"
+    },
+    {
+      "key": "english_a2:temperature",
+      "imageId": "0231",
+      "meaning": "อุณหภูมิ, ความร้อน",
+      "sentence": "The temperature is high today.",
+      "translate": "วันนี้อุณหภูมิสูง"
+    },
+    {
+      "key": "english_a2:reporter",
+      "imageId": "0232",
+      "meaning": "นักข่าว",
+      "sentence": "The reporter is speaking to the camera.",
+      "translate": "นักข่าวกำลังพูดกับกล้อง"
+    },
+    {
+      "key": "english_a1:train",
+      "imageId": "0233",
+      "meaning": "รถไฟ, ฝึกฝน",
+      "sentence": "The train is moving through the countryside.",
+      "translate": "รถไฟกำลังแล่นผ่านชนบท"
+    },
+    {
+      "key": "english_a2:train",
+      "imageId": "0233",
+      "meaning": "รถไฟ, ฝึก",
+      "sentence": "The train is moving through the countryside.",
+      "translate": "รถไฟกำลังแล่นผ่านชนบท"
+    },
+    {
+      "key": "english_a2:nervous",
+      "imageId": "0236",
+      "meaning": "ประหม่า, วิตกกังวล",
+      "sentence": "He feels nervous before going on stage.",
+      "translate": "เขารู้สึกประหม่าก่อนขึ้นเวที"
+    },
+    {
+      "key": "english_a1:long1",
+      "imageId": "0238",
+      "meaning": "ยาว, นาน",
+      "sentence": "This scarf is very long.",
+      "translate": "ผ้าพันคอผืนนี้ยาวมาก"
+    },
+    {
+      "key": "english_a2:surprised",
+      "imageId": "0247",
+      "meaning": "ประหลาดใจ, ตกใจ",
+      "sentence": "He looks surprised by the sudden noise.",
+      "translate": "เขาดูตกใจกับเสียงที่ดังขึ้นอย่างกะทันหัน"
+    },
+    {
+      "key": "english_a1:clean",
+      "imageId": "0248",
+      "meaning": "สะอาด, ทำความสะอาด",
+      "sentence": "The floor is clean now.",
+      "translate": "ตอนนี้พื้นสะอาดแล้ว"
+    },
+    {
+      "key": "english_a1:wake",
+      "imageId": "0249",
+      "meaning": "ตื่นนอน",
+      "sentence": "I wake up early every morning.",
+      "translate": "ฉันตื่นนอนแต่เช้าทุกวัน"
+    },
+    {
+      "key": "english_a1:break",
+      "imageId": "0250",
+      "meaning": "แตก, หัก, พัก",
+      "sentence": "The cup will break if you drop it.",
+      "translate": "ถ้าคุณทำถ้วยตก ถ้วยจะแตก"
+    },
+    {
+      "key": "english_a1:flower",
+      "imageId": "0254",
+      "meaning": "ดอกไม้",
+      "sentence": "A pink flower grows in the garden.",
+      "translate": "ดอกไม้สีชมพูดอกหนึ่งเติบโตอยู่ในสวน"
+    },
+    {
+      "key": "english_a2:dream",
+      "imageId": "0256",
+      "meaning": "ฝัน, ความฝัน",
+      "sentence": "I had a strange dream last night.",
+      "translate": "เมื่อคืนฉันฝันแปลก ๆ"
+    },
+    {
+      "key": "english_a2:boil",
+      "imageId": "0259",
+      "meaning": "ต้ม, เดือด",
+      "sentence": "We need to boil the water first.",
+      "translate": "เราต้องต้มน้ำก่อน"
+    },
+    {
+      "key": "english_a1:end",
+      "imageId": "0260",
+      "meaning": "จบ, ตอนจบ",
+      "sentence": "The runners are near the end of the race.",
+      "translate": "นักวิ่งอยู่ใกล้จุดสิ้นสุดของการแข่งขัน"
+    },
+    {
+      "key": "english_a1:finish",
+      "imageId": "0262",
+      "meaning": "เสร็จ, จบ",
+      "sentence": "I want to finish this puzzle today.",
+      "translate": "ฉันอยากต่อจิ๊กซอว์นี้ให้เสร็จวันนี้"
+    },
+    {
+      "key": "english_a2:finish",
+      "imageId": "0262",
+      "meaning": "เสร็จ, จบ",
+      "sentence": "I want to finish this puzzle today.",
+      "translate": "ฉันอยากต่อจิ๊กซอว์นี้ให้เสร็จวันนี้"
+    },
+    {
+      "key": "english_a1:I",
+      "imageId": "0264",
+      "meaning": "ฉัน, ผม",
+      "sentence": "I am a student.",
+      "translate": "ฉันเป็นนักเรียน"
+    },
+    {
+      "key": "english_a1:share",
+      "imageId": "0266",
+      "meaning": "แบ่งปัน",
+      "sentence": "We share the pizza with our friends.",
+      "translate": "เราแบ่งพิซซ่ากินกับเพื่อน ๆ"
+    },
+    {
+      "key": "english_b1:share",
+      "imageId": "0266",
+      "meaning": "แบ่งปัน, หุ้น",
+      "sentence": "We share the pizza with our friends.",
+      "translate": "เราแบ่งพิซซ่ากินกับเพื่อน ๆ"
+    },
+    {
+      "key": "english_a1:tree",
+      "imageId": "0269",
+      "meaning": "ต้นไม้",
+      "sentence": "A large tree grows in the garden.",
+      "translate": "ต้นไม้ใหญ่ต้นหนึ่งเติบโตอยู่ในสวน"
+    },
+    {
+      "key": "english_a1:bad",
+      "imageId": "0271",
+      "meaning": "เลว, แย่",
+      "sentence": "This apple has gone bad.",
+      "translate": "แอปเปิ้ลลูกนี้เสียแล้ว"
+    },
+    {
+      "key": "english_a1:age",
+      "imageId": "0273",
+      "meaning": "อายุ, ยุคสมัย",
+      "sentence": "Children of every age enjoy birthday parties.",
+      "translate": "เด็กทุกวัยชอบงานเลี้ยงวันเกิด"
+    },
+    {
+      "key": "english_b1:age",
+      "imageId": "0273",
+      "meaning": "อายุ",
+      "sentence": "Children of every age enjoy birthday parties.",
+      "translate": "เด็กทุกวัยชอบงานเลี้ยงวันเกิด"
+    },
+    {
+      "key": "english_a2:appear",
+      "imageId": "0275",
+      "meaning": "ปรากฏ, ดูเหมือน",
+      "sentence": "A rabbit will appear when the magician lifts his hat.",
+      "translate": "กระต่ายจะปรากฏตัวเมื่อนักมายากลยกหมวกขึ้น"
+    },
+    {
+      "key": "english_a2:fishing",
+      "imageId": "0277",
+      "meaning": "การตกปลา",
+      "sentence": "He enjoys fishing by the lake.",
+      "translate": "เขาชอบตกปลาริมทะเลสาบ"
+    },
+    {
+      "key": "english_a1:day",
+      "imageId": "0278",
+      "meaning": "วัน, กลางวัน",
+      "sentence": "It is a bright and sunny day.",
+      "translate": "วันนี้เป็นวันที่สดใสและมีแดด"
+    },
+    {
+      "key": "english_a1:weather",
+      "imageId": "0279",
+      "meaning": "สภาพอากาศ",
+      "sentence": "The weather can change quickly.",
+      "translate": "สภาพอากาศเปลี่ยนแปลงได้อย่างรวดเร็ว"
+    },
+    {
+      "key": "english_a1:date",
+      "imageId": "0280",
+      "meaning": "วันที่, นัดพบ",
+      "sentence": "Please mark the date on your calendar.",
+      "translate": "กรุณาทำเครื่องหมายวันที่บนปฏิทินของคุณ"
+    },
+    {
+      "key": "english_b2:date",
+      "imageId": "0280",
+      "meaning": "วันที่",
+      "sentence": "Please mark the date on your calendar.",
+      "translate": "กรุณาทำเครื่องหมายวันที่บนปฏิทินของคุณ"
+    },
+    {
+      "key": "english_a1:brother",
+      "imageId": "0285",
+      "meaning": "พี่ชาย, น้องชาย",
+      "sentence": "My younger brother is standing beside me.",
+      "translate": "น้องชายของฉันยืนอยู่ข้างฉัน"
+    },
+    {
+      "key": "english_a1:man",
+      "imageId": "0288",
+      "meaning": "ผู้ชาย",
+      "sentence": "The man is smiling.",
+      "translate": "ผู้ชายกำลังยิ้ม"
+    },
+    {
+      "key": "english_a2:guy",
+      "imageId": "0288",
+      "meaning": "ผู้ชาย, คน",
+      "sentence": "That guy looks friendly.",
+      "translate": "ผู้ชายคนนั้นดูเป็นมิตร"
+    },
+    {
+      "key": "english_a1:husband",
+      "imageId": "0290",
+      "meaning": "สามี",
+      "sentence": "She is standing beside her husband.",
+      "translate": "เธอยืนอยู่ข้างสามี"
+    },
+    {
+      "key": "english_a1:my",
+      "imageId": "0294",
+      "meaning": "ของฉัน",
+      "sentence": "This is my teddy bear.",
+      "translate": "นี่คือตุ๊กตาหมีของฉัน"
+    },
+    {
+      "key": "english_a2:mine (belongs to me)",
+      "imageId": "0294",
+      "meaning": "ของฉัน",
+      "sentence": "This teddy bear is mine.",
+      "translate": "ตุ๊กตาหมีตัวนี้เป็นของฉัน"
+    },
+    {
+      "key": "english_a1:pay",
+      "imageId": "0298",
+      "meaning": "จ่าย",
+      "sentence": "I need to pay for the food.",
+      "translate": "ฉันต้องจ่ายค่าอาหาร"
+    },
+    {
+      "key": "english_a2:pay",
+      "imageId": "0298",
+      "meaning": "จ่าย, ชำระ",
+      "sentence": "I need to pay for the food.",
+      "translate": "ฉันต้องจ่ายค่าอาหาร"
+    },
+    {
+      "key": "english_b1:pot",
+      "imageId": "0304",
+      "meaning": "หม้อ",
+      "sentence": "The pot is on the stove.",
+      "translate": "หม้ออยู่บนเตา"
+    },
+    {
+      "key": "english_a2:smell",
+      "imageId": "0305",
+      "meaning": "กลิ่น, ดม",
+      "sentence": "The smell of the soup makes me hungry.",
+      "translate": "กลิ่นซุปทำให้ฉันหิว"
+    },
+    {
+      "key": "english_a2:fridge",
+      "imageId": "0307",
+      "meaning": "ตู้เย็น",
+      "sentence": "Put the milk in the fridge.",
+      "translate": "เอานมใส่ตู้เย็น"
+    },
+    {
+      "key": "english_a1:you",
+      "imageId": "0308",
+      "meaning": "คุณ",
+      "sentence": "Are you ready to go?",
+      "translate": "คุณพร้อมจะไปหรือยัง"
+    },
+    {
+      "key": "english_a2:wide",
+      "imageId": "0310",
+      "meaning": "กว้าง",
+      "sentence": "The field is wide and open.",
+      "translate": "ทุ่งนี้กว้างและโล่ง"
+    },
+    {
+      "key": "english_b2:broad",
+      "imageId": "0310",
+      "meaning": "กว้าง",
+      "sentence": "A broad field stretches toward the hills.",
+      "translate": "ทุ่งกว้างทอดยาวไปทางเนินเขา"
+    },
+    {
+      "key": "english_a1:put",
+      "imageId": "0313",
+      "meaning": "วาง, ใส่",
+      "sentence": "Please put the apple in the lunch box.",
+      "translate": "กรุณาใส่แอปเปิ้ลลงในกล่องอาหารกลางวัน"
+    },
+    {
+      "key": "english_a2:tie",
+      "imageId": "0315",
+      "meaning": "เนคไท, ผูก, เสมอกัน",
+      "sentence": "He wears a tie with his shirt.",
+      "translate": "เขาสวมเนคไทกับเสื้อเชิ้ต"
+    },
+    {
+      "key": "english_a1:four",
+      "imageId": "0316",
+      "meaning": "สี่",
+      "sentence": "There are four apples on the table.",
+      "translate": "มีแอปเปิ้ลสี่ลูกอยู่บนโต๊ะ"
+    },
+    {
+      "key": "english_a1:yellow",
+      "imageId": "0319",
+      "meaning": "สีเหลือง",
+      "sentence": "She uses yellow paint for the sun.",
+      "translate": "เธอใช้สีเหลืองระบายดวงอาทิตย์"
+    },
+    {
+      "key": "english_a1:sing",
+      "imageId": "0323",
+      "meaning": "ร้องเพลง",
+      "sentence": "He likes to sing into a microphone.",
+      "translate": "เขาชอบร้องเพลงใส่ไมโครโฟน"
+    },
+    {
+      "key": "english_a2:singing",
+      "imageId": "0323",
+      "meaning": "ร้องเพลง",
+      "sentence": "The boy is singing into a microphone.",
+      "translate": "เด็กชายกำลังร้องเพลงใส่ไมโครโฟน"
+    },
+    {
+      "key": "english_a1:try",
+      "imageId": "0324",
+      "meaning": "พยายาม, ลอง",
+      "sentence": "I will try to reach the top of the hill.",
+      "translate": "ฉันจะพยายามขึ้นไปให้ถึงยอดเนินเขา"
+    },
+    {
+      "key": "english_b2:attempt",
+      "imageId": "0324",
+      "meaning": "พยายาม",
+      "sentence": "He made an attempt to climb the steep hill.",
+      "translate": "เขาพยายามปีนขึ้นเนินเขาที่ชัน"
+    },
+    {
+      "key": "english_b2:try",
+      "imageId": "0324",
+      "meaning": "พยายาม",
+      "sentence": "I will try to reach the top of the hill.",
+      "translate": "ฉันจะพยายามขึ้นไปให้ถึงยอดเนินเขา"
+    },
+    {
+      "key": "english_a1:green",
+      "imageId": "0326",
+      "meaning": "สีเขียว",
+      "sentence": "The leaf is green.",
+      "translate": "ใบไม้มีสีเขียว"
+    },
+    {
+      "key": "english_a1:play",
+      "imageId": "0328",
+      "meaning": "เล่น, บทละคร",
+      "sentence": "The children play with their toys.",
+      "translate": "เด็ก ๆ เล่นของเล่นของพวกเขา"
+    },
+    {
+      "key": "english_a2:basketball",
+      "imageId": "0330",
+      "meaning": "บาสเกตบอล",
+      "sentence": "We play basketball after school.",
+      "translate": "เราเล่นบาสเกตบอลหลังเลิกเรียน"
+    },
+    {
+      "key": "english_a1:high",
+      "imageId": "0331",
+      "meaning": "สูง",
+      "sentence": "The top of the building is very high.",
+      "translate": "ยอดอาคารอยู่สูงมาก"
+    },
+    {
+      "key": "english_a1:tall",
+      "imageId": "0331",
+      "meaning": "สูง",
+      "sentence": "That building is very tall.",
+      "translate": "อาคารหลังนั้นสูงมาก"
+    },
+    {
+      "key": "english_a2:high",
+      "imageId": "0331",
+      "meaning": "สูง",
+      "sentence": "The top of the building is very high.",
+      "translate": "ยอดอาคารอยู่สูงมาก"
+    },
+    {
+      "key": "english_b2:high",
+      "imageId": "0331",
+      "meaning": "สูง",
+      "sentence": "The top of the building is very high.",
+      "translate": "ยอดอาคารอยู่สูงมาก"
+    },
+    {
+      "key": "english_a1:who",
+      "imageId": "0334",
+      "meaning": "ใคร",
+      "sentence": "Who is that person over there?",
+      "translate": "คนที่อยู่ตรงโน้นคือใคร"
+    },
+    {
+      "key": "english_a1:sister",
+      "imageId": "0335",
+      "meaning": "พี่สาว, น้องสาว",
+      "sentence": "My older sister is standing beside me.",
+      "translate": "พี่สาวของฉันยืนอยู่ข้างฉัน"
+    },
+    {
+      "key": "english_b1:press",
+      "imageId": "0336",
+      "meaning": "กด, สื่อมวลชน",
+      "sentence": "Please press the red button.",
+      "translate": "กรุณากดปุ่มสีแดง"
+    },
+    {
+      "key": "english_b2:tear1",
+      "imageId": "0338",
+      "meaning": "น้ำตา",
+      "sentence": "A tear rolled down her cheek.",
+      "translate": "น้ำตาหยดหนึ่งไหลลงมาตามแก้มของเธอ"
+    },
+    {
+      "key": "english_a1:lie1",
+      "imageId": "0341",
+      "meaning": "โกหก, นอนราบ",
+      "sentence": "I want to lie down on the sofa.",
+      "translate": "ฉันอยากนอนเอนตัวบนโซฟา"
+    },
+    {
+      "key": "english_a1:news",
+      "imageId": "0342",
+      "meaning": "ข่าว",
+      "sentence": "She watches the news on television.",
+      "translate": "เธอดูข่าวทางโทรทัศน์"
+    },
+    {
+      "key": "english_a1:slow",
+      "imageId": "0346",
+      "meaning": "ช้า",
+      "sentence": "The snail is very slow.",
+      "translate": "หอยทากเคลื่อนที่ช้ามาก"
+    },
+    {
+      "key": "english_b1:slow",
+      "imageId": "0346",
+      "meaning": "ช้า",
+      "sentence": "The snail is very slow.",
+      "translate": "หอยทากเคลื่อนที่ช้ามาก"
+    },
+    {
+      "key": "english_a2:rise",
+      "imageId": "0348",
+      "meaning": "ขึ้น, เพิ่มขึ้น",
+      "sentence": "The chart shows a rise in sales.",
+      "translate": "แผนภูมิแสดงยอดขายที่เพิ่มขึ้น"
+    },
+    {
+      "key": "english_b1:rise",
+      "imageId": "0348",
+      "meaning": "ขึ้น, เพิ่มขึ้น",
+      "sentence": "The chart shows a rise in sales.",
+      "translate": "แผนภูมิแสดงยอดขายที่เพิ่มขึ้น"
+    },
+    {
+      "key": "english_a2:ability",
+      "imageId": "0349",
+      "meaning": "ความสามารถ",
+      "sentence": "He has the ability to solve difficult problems.",
+      "translate": "เขามีความสามารถในการแก้ปัญหาที่ยาก"
+    },
+    {
+      "key": "english_a1:late",
+      "imageId": "0350",
+      "meaning": "สาย, ดึก",
+      "sentence": "I am late for school.",
+      "translate": "ฉันไปโรงเรียนสาย"
+    },
+    {
+      "key": "english_a1:different",
+      "imageId": "0356",
+      "meaning": "แตกต่าง",
+      "sentence": "An apple and a banana are different fruits.",
+      "translate": "แอปเปิ้ลกับกล้วยเป็นผลไม้ต่างชนิดกัน"
+    },
+    {
+      "key": "english_a1:five",
+      "imageId": "0359",
+      "meaning": "ห้า",
+      "sentence": "There are five apples in the group.",
+      "translate": "มีแอปเปิ้ลอยู่ห้าลูกในกลุ่มนี้"
+    },
+    {
+      "key": "english_a1:again",
+      "imageId": "0360",
+      "meaning": "อีกครั้ง",
+      "sentence": "Please do the exercise again.",
+      "translate": "กรุณาทำแบบฝึกหัดอีกครั้ง"
+    },
+    {
+      "key": "english_a1:next",
+      "imageId": "0361",
+      "meaning": "ถัดไป, ต่อไป",
+      "sentence": "Step onto the next stone carefully.",
+      "translate": "ก้าวขึ้นไปบนหินก้อนถัดไปอย่างระมัดระวัง"
+    },
+    {
+      "key": "english_b1:next",
+      "imageId": "0361",
+      "meaning": "ถัดไป",
+      "sentence": "Step onto the next stone carefully.",
+      "translate": "ก้าวขึ้นไปบนหินก้อนถัดไปอย่างระมัดระวัง"
+    },
+    {
+      "key": "english_a1:diet",
+      "imageId": "0365",
+      "meaning": "อาหาร, ควบคุมอาหาร",
+      "sentence": "She changed her diet to lose weight.",
+      "translate": "เธอปรับการกินอาหารเพื่อลดน้ำหนัก"
+    },
+    {
+      "key": "english_b1:injured",
+      "imageId": "0366",
+      "meaning": "บาดเจ็บ",
+      "sentence": "He put a bandage on his injured knee.",
+      "translate": "เขาพันผ้าพันแผลที่เข่าซึ่งได้รับบาดเจ็บ"
+    },
+    {
+      "key": "english_a1:word",
+      "imageId": "0368",
+      "meaning": "คำศัพท์",
+      "sentence": "I look up each new word in the dictionary.",
+      "translate": "ฉันค้นคำศัพท์ใหม่แต่ละคำในพจนานุกรม"
+    },
+    {
+      "key": "english_a1:close1",
+      "imageId": "0370",
+      "meaning": "ปิด, ใกล้ชิด",
+      "sentence": "Please close the door.",
+      "translate": "กรุณาปิดประตู"
+    },
+    {
+      "key": "english_a2:close2",
+      "imageId": "0370",
+      "meaning": "ปิด",
+      "sentence": "Please close the door quietly.",
+      "translate": "กรุณาปิดประตูเบา ๆ"
+    },
+    {
+      "key": "english_a2:shut",
+      "imageId": "0370",
+      "meaning": "ปิด",
+      "sentence": "Please shut the door behind you.",
+      "translate": "กรุณาปิดประตูหลังจากเข้ามา"
+    },
+    {
+      "key": "english_a2:moon",
+      "imageId": "0372",
+      "meaning": "ดวงจันทร์",
+      "sentence": "The moon shines in the night sky.",
+      "translate": "ดวงจันทร์ส่องแสงอยู่บนท้องฟ้ายามค่ำคืน"
+    },
+    {
+      "key": "english_a2:sweet",
+      "imageId": "0374",
+      "meaning": "หวาน, น่ารัก",
+      "sentence": "This ice cream is very sweet.",
+      "translate": "ไอศกรีมนี้หวานมาก"
+    },
+    {
+      "key": "english_a1:run",
+      "imageId": "0377",
+      "meaning": "วิ่ง",
+      "sentence": "I run in the park every morning.",
+      "translate": "ฉันวิ่งในสวนสาธารณะทุกเช้า"
+    },
+    {
+      "key": "english_a2:run",
+      "imageId": "0377",
+      "meaning": "วิ่ง, ดำเนิน",
+      "sentence": "I run in the park every morning.",
+      "translate": "ฉันวิ่งในสวนสาธารณะทุกเช้า"
+    },
+    {
+      "key": "english_a1:chicken",
+      "imageId": "0379",
+      "meaning": "ไก่, เนื้อไก่",
+      "sentence": "We are having roast chicken for dinner.",
+      "translate": "เราจะกินไก่อบเป็นอาหารเย็น"
+    },
+    {
+      "key": "english_a1:like (similar)",
+      "imageId": "0380",
+      "meaning": "เหมือน, คล้าย",
+      "sentence": "He looks like his father.",
+      "translate": "เขาหน้าตาคล้ายพ่อ"
+    },
+    {
+      "key": "english_a2:cigarette",
+      "imageId": "0382",
+      "meaning": "บุหรี่",
+      "sentence": "He decided to stop smoking after his last cigarette.",
+      "translate": "เขาตัดสินใจเลิกสูบบุหรี่หลังจากสูบมวนสุดท้าย"
+    },
+    {
+      "key": "english_a2:reply",
+      "imageId": "0383",
+      "meaning": "ตอบ, ตอบกลับ",
+      "sentence": "I sent a reply to her letter.",
+      "translate": "ฉันส่งจดหมายตอบกลับไปหาเธอ"
+    },
+    {
+      "key": "english_a1:carrot",
+      "imageId": "0384",
+      "meaning": "แครอท",
+      "sentence": "Cut the carrot into small pieces.",
+      "translate": "หั่นแครอทเป็นชิ้นเล็ก ๆ"
+    },
+    {
+      "key": "english_a1:answer",
+      "imageId": "0387",
+      "meaning": "ตอบ, คำตอบ",
+      "sentence": "Her answer to the question was correct.",
+      "translate": "คำตอบของเธอสำหรับคำถามนั้นถูกต้อง"
+    },
+    {
+      "key": "english_a2:response",
+      "imageId": "0387",
+      "meaning": "การตอบสนอง, คำตอบ",
+      "sentence": "I am waiting for a response to my question.",
+      "translate": "ฉันกำลังรอคำตอบสำหรับคำถามของฉัน"
+    },
+    {
+      "key": "english_a2:respond",
+      "imageId": "0388",
+      "meaning": "ตอบ, ตอบสนอง",
+      "sentence": "Please respond to the teacher's question.",
+      "translate": "กรุณาตอบคำถามของครู"
+    },
+    {
+      "key": "english_a2:mostly",
+      "imageId": "0389",
+      "meaning": "ส่วนใหญ่",
+      "sentence": "The class is mostly made up of local students.",
+      "translate": "นักเรียนในชั้นนี้ส่วนใหญ่เป็นคนในพื้นที่"
+    },
+    {
+      "key": "english_b1:mainly",
+      "imageId": "0389",
+      "meaning": "ส่วนใหญ่",
+      "sentence": "The audience is mainly made up of students.",
+      "translate": "ผู้ชมส่วนใหญ่เป็นนักเรียนและนักศึกษา"
+    },
+    {
+      "key": "english_b2:largely",
+      "imageId": "0389",
+      "meaning": "ส่วนใหญ่",
+      "sentence": "The work is largely complete, with only a few tasks left.",
+      "translate": "งานส่วนใหญ่เสร็จแล้ว เหลืองานเพียงไม่กี่อย่าง"
+    },
+    {
+      "key": "english_a1:university",
+      "imageId": "0391",
+      "meaning": "มหาวิทยาลัย",
+      "sentence": "She studies at a university near her home.",
+      "translate": "เธอเรียนที่มหาวิทยาลัยใกล้บ้าน"
+    },
+    {
+      "key": "english_a1:conversation",
+      "imageId": "0397",
+      "meaning": "การสนทนา",
+      "sentence": "We had a friendly conversation over coffee.",
+      "translate": "เราคุยกันอย่างเป็นกันเองระหว่างดื่มกาแฟ"
+    },
+    {
+      "key": "english_a2:discussion",
+      "imageId": "0397",
+      "meaning": "การสนทนา, การอภิปราย",
+      "sentence": "We had a discussion about our plans.",
+      "translate": "เราพูดคุยกันเกี่ยวกับแผนของเรา"
+    },
+    {
+      "key": "english_b2:contest",
+      "imageId": "0398",
+      "meaning": "การแข่งขัน",
+      "sentence": "She won first prize in the singing contest.",
+      "translate": "เธอได้รับรางวัลที่หนึ่งในการประกวดร้องเพลง"
+    },
+    {
+      "key": "english_a1:more",
+      "imageId": "0400",
+      "meaning": "มากกว่า, อีก",
+      "sentence": "This plate has more pancakes than that one.",
+      "translate": "จานนี้มีแพนเค้กมากกว่าจานนั้น"
+    },
+    {
+      "key": "english_a1:dirty",
+      "imageId": "0401",
+      "meaning": "สกปรก",
+      "sentence": "My shoes are dirty after walking in the mud.",
+      "translate": "รองเท้าของฉันสกปรกหลังจากเดินลุยโคลน"
+    },
+    {
+      "key": "english_a1:hot",
+      "imageId": "0404",
+      "meaning": "ร้อน, เผ็ด",
+      "sentence": "It is very hot outside today.",
+      "translate": "วันนี้อากาศข้างนอกร้อนมาก"
+    },
+    {
+      "key": "english_a2:cover",
+      "imageId": "0405",
+      "meaning": "คลุม, ปกปิด",
+      "sentence": "She uses a blanket to cover the sleeping child.",
+      "translate": "เธอใช้ผ้าห่มคลุมเด็กที่กำลังนอนหลับ"
+    },
+    {
+      "key": "english_b1:cover",
+      "imageId": "0405",
+      "meaning": "ปกคลุม, ปก",
+      "sentence": "She uses a blanket to cover the sleeping child.",
+      "translate": "เธอใช้ผ้าห่มคลุมเด็กที่กำลังนอนหลับ"
+    },
+    {
+      "key": "english_a1:road",
+      "imageId": "0408",
+      "meaning": "ถนน",
+      "sentence": "The road curves through the countryside.",
+      "translate": "ถนนโค้งผ่านชนบท"
+    },
+    {
+      "key": "english_a1:library",
+      "imageId": "0409",
+      "meaning": "ห้องสมุด",
+      "sentence": "I borrow books from the library.",
+      "translate": "ฉันยืมหนังสือจากห้องสมุด"
+    },
+    {
+      "key": "english_a1:city",
+      "imageId": "0410",
+      "meaning": "เมือง, นคร",
+      "sentence": "The city has many tall buildings.",
+      "translate": "เมืองนี้มีอาคารสูงมากมาย"
+    },
+    {
+      "key": "english_a1:town",
+      "imageId": "0410",
+      "meaning": "เมือง",
+      "sentence": "The town has a busy main street.",
+      "translate": "เมืองนี้มีถนนสายหลักที่คึกคัก"
+    },
+    {
+      "key": "english_a1:help",
+      "imageId": "0411",
+      "meaning": "ช่วย, ความช่วยเหลือ",
+      "sentence": "I will help you pick up the books.",
+      "translate": "ฉันจะช่วยคุณเก็บหนังสือที่ตกอยู่"
+    },
+    {
+      "key": "english_b1:assist",
+      "imageId": "0411",
+      "meaning": "ช่วยเหลือ",
+      "sentence": "He offered to assist the boy with his books.",
+      "translate": "เขาเสนอที่จะช่วยเด็กชายจัดการหนังสือ"
+    },
+    {
+      "key": "english_b1:arrival",
+      "imageId": "0413",
+      "meaning": "การมาถึง",
+      "sentence": "We are waiting for the arrival of the train.",
+      "translate": "เรากำลังรอรถไฟมาถึง"
+    },
+    {
+      "key": "english_a1:arrive",
+      "imageId": "0414",
+      "meaning": "มาถึง",
+      "sentence": "We will arrive at the airport at noon.",
+      "translate": "เราจะมาถึงสนามบินตอนเที่ยง"
+    },
+    {
+      "key": "english_a1:reading",
+      "imageId": "0416",
+      "meaning": "การอ่าน",
+      "sentence": "Reading is my favorite hobby.",
+      "translate": "การอ่านเป็นงานอดิเรกที่ฉันชอบที่สุด"
+    },
+    {
+      "key": "english_a1:read",
+      "imageId": "0418",
+      "meaning": "อ่าน",
+      "sentence": "I like to read a book on the sofa.",
+      "translate": "ฉันชอบอ่านหนังสือบนโซฟา"
+    },
+    {
+      "key": "english_a1:money",
+      "imageId": "0420",
+      "meaning": "เงิน",
+      "sentence": "I need some money to buy lunch.",
+      "translate": "ฉันต้องใช้เงินซื้ออาหารกลางวัน"
+    },
+    {
+      "key": "english_a1:return",
+      "imageId": "0422",
+      "meaning": "กลับคืน",
+      "sentence": "I will return home before dinner.",
+      "translate": "ฉันจะกลับบ้านก่อนอาหารเย็น"
+    },
+    {
+      "key": "english_b1:neighbourhood",
+      "imageId": "0424",
+      "meaning": "ย่าน, ละแวกบ้าน",
+      "sentence": "Our neighbourhood has quiet streets and many trees.",
+      "translate": "ละแวกบ้านของเรามีถนนที่เงียบสงบและต้นไม้มากมาย"
+    },
+    {
+      "key": "english_a1:animal",
+      "imageId": "0426",
+      "meaning": "สัตว์",
+      "sentence": "A rabbit is a small animal.",
+      "translate": "กระต่ายเป็นสัตว์ขนาดเล็ก"
+    },
+    {
+      "key": "english_a1:club",
+      "imageId": "0428",
+      "meaning": "สโมสร, คลับ",
+      "sentence": "We meet at the school club every week.",
+      "translate": "เราพบกันที่ชมรมของโรงเรียนทุกสัปดาห์"
+    },
+    {
+      "key": "english_b1:coin",
+      "imageId": "0431",
+      "meaning": "เหรียญ",
+      "sentence": "I found a coin on the ground.",
+      "translate": "ฉันเจอเหรียญหนึ่งเหรียญบนพื้น"
+    },
+    {
+      "key": "english_a1:pig",
+      "imageId": "0433",
+      "meaning": "หมู",
+      "sentence": "The pig lives on a farm.",
+      "translate": "หมูตัวนี้อยู่ในฟาร์ม"
+    },
+    {
+      "key": "english_a1:become",
+      "imageId": "0435",
+      "meaning": "กลายเป็น",
+      "sentence": "A caterpillar will become a butterfly.",
+      "translate": "หนอนผีเสื้อจะกลายเป็นผีเสื้อ"
+    },
+    {
+      "key": "english_a1:two",
+      "imageId": "0439",
+      "meaning": "สอง",
+      "sentence": "There are two apples here.",
+      "translate": "ตรงนี้มีแอปเปิ้ลสองลูก"
+    },
+    {
+      "key": "english_a2:thick",
+      "imageId": "0440",
+      "meaning": "หนา, หนาทึบ",
+      "sentence": "This book is thick and heavy.",
+      "translate": "หนังสือเล่มนี้หนาและหนัก"
+    },
+    {
+      "key": "english_b1:set (put)",
+      "imageId": "0441",
+      "meaning": "วาง, ตั้งค่า",
+      "sentence": "Please set the bowl on the table.",
+      "translate": "กรุณาวางชามบนโต๊ะ"
+    },
+    {
+      "key": "english_a1:behind",
+      "imageId": "0446",
+      "meaning": "ข้างหลัง, ข้างท้าย",
+      "sentence": "The cat is hiding behind the box.",
+      "translate": "แมวกำลังซ่อนอยู่หลังกล่อง"
+    },
+    {
+      "key": "english_a2:drama",
+      "imageId": "0448",
+      "meaning": "ละคร, ดราม่า",
+      "sentence": "We watch a television drama every evening.",
+      "translate": "เราดูละครโทรทัศน์ทุกเย็น"
+    },
+    {
+      "key": "english_a1:give",
+      "imageId": "0449",
+      "meaning": "ให้",
+      "sentence": "I want to give my teacher a present.",
+      "translate": "ฉันอยากให้ของขวัญครู"
+    },
+    {
+      "key": "english_a1:eat",
+      "imageId": "0450",
+      "meaning": "กิน",
+      "sentence": "He likes to eat soup for lunch.",
+      "translate": "เขาชอบกินซุปเป็นอาหารกลางวัน"
+    },
+    {
+      "key": "english_a1:listen",
+      "imageId": "0452",
+      "meaning": "ฟัง",
+      "sentence": "I listen to music through my headphones.",
+      "translate": "ฉันฟังเพลงผ่านหูฟัง"
+    },
+    {
+      "key": "english_a1:carry",
+      "imageId": "0454",
+      "meaning": "ถือ, แบก, หิ้ว",
+      "sentence": "Can you carry this box for me?",
+      "translate": "คุณช่วยถือกล่องนี้ให้ฉันได้ไหม"
+    },
+    {
+      "key": "english_a2:hold",
+      "imageId": "0454",
+      "meaning": "ถือ, จับ",
+      "sentence": "Please hold the box with both hands.",
+      "translate": "กรุณาถือกล่องด้วยมือทั้งสองข้าง"
+    },
+    {
+      "key": "english_b2:hold",
+      "imageId": "0454",
+      "meaning": "ถือ, จัดขึ้น",
+      "sentence": "Please hold the box with both hands.",
+      "translate": "กรุณาถือกล่องด้วยมือทั้งสองข้าง"
+    },
+    {
+      "key": "english_a2:enter",
+      "imageId": "0455",
+      "meaning": "เข้า, เข้ามา",
+      "sentence": "Please knock before you enter the room.",
+      "translate": "กรุณาเคาะประตูก่อนเข้าห้อง"
+    },
+    {
+      "key": "english_a1:DVD",
+      "imageId": "0461",
+      "meaning": "ดีวีดี",
+      "sentence": "We watched a film on DVD.",
+      "translate": "เราดูภาพยนตร์จากแผ่นดีวีดี"
+    },
+    {
+      "key": "english_a1:design",
+      "imageId": "0462",
+      "meaning": "ออกแบบ",
+      "sentence": "She wants to design a new dress.",
+      "translate": "เธออยากออกแบบชุดกระโปรงตัวใหม่"
+    },
+    {
+      "key": "english_a1:warm",
+      "imageId": "0463",
+      "meaning": "อบอุ่น",
+      "sentence": "This scarf keeps me warm.",
+      "translate": "ผ้าพันคอผืนนี้ช่วยให้ฉันอบอุ่น"
+    },
+    {
+      "key": "english_b1:warm",
+      "imageId": "0463",
+      "meaning": "อบอุ่น",
+      "sentence": "This scarf keeps me warm.",
+      "translate": "ผ้าพันคอผืนนี้ช่วยให้ฉันอบอุ่น"
+    },
+    {
+      "key": "english_a2:separate",
+      "imageId": "0466",
+      "meaning": "แยก, แยกออก",
+      "sentence": "Please separate the two kinds of food.",
+      "translate": "กรุณาแยกอาหารสองชนิดนี้ออกจากกัน"
+    },
+    {
+      "key": "english_b1:separate",
+      "imageId": "0466",
+      "meaning": "แยก",
+      "sentence": "Please separate the two kinds of food.",
+      "translate": "กรุณาแยกอาหารสองชนิดนี้ออกจากกัน"
+    },
+    {
+      "key": "english_a1:follow",
+      "imageId": "0467",
+      "meaning": "ตาม, ติดตาม",
+      "sentence": "The ducklings follow their mother.",
+      "translate": "ลูกเป็ดเดินตามแม่"
+    },
+    {
+      "key": "english_a1:daughter",
+      "imageId": "0468",
+      "meaning": "ลูกสาว",
+      "sentence": "She is hugging her young daughter.",
+      "translate": "เธอกำลังกอดลูกสาวตัวน้อย"
+    },
+    {
+      "key": "english_a1:time",
+      "imageId": "0471",
+      "meaning": "เวลา, ครั้ง",
+      "sentence": "What time do you wake up?",
+      "translate": "คุณตื่นนอนกี่โมง"
+    },
+    {
+      "key": "english_b2:time",
+      "imageId": "0471",
+      "meaning": "เวลา",
+      "sentence": "What time do you wake up?",
+      "translate": "คุณตื่นนอนกี่โมง"
+    },
+    {
+      "key": "english_a1:because",
+      "imageId": "0472",
+      "meaning": "เพราะว่า",
+      "sentence": "I need an umbrella because it is raining.",
+      "translate": "ฉันต้องใช้ร่มเพราะฝนกำลังตก"
+    },
+    {
+      "key": "english_a1:leave",
+      "imageId": "0473",
+      "meaning": "ออกจาก, ทิ้งไว้",
+      "sentence": "We will leave for the airport soon.",
+      "translate": "เราจะออกเดินทางไปสนามบินในไม่ช้า"
+    },
+    {
+      "key": "english_b2:leave",
+      "imageId": "0473",
+      "meaning": "ออกจาก, ทิ้งไว้",
+      "sentence": "We will leave for the airport soon.",
+      "translate": "เราจะออกเดินทางไปสนามบินในไม่ช้า"
+    },
+    {
+      "key": "english_a2:fall",
+      "imageId": "0478",
+      "meaning": "ตก, ร่วง",
+      "sentence": "Leaves fall from the tree in autumn.",
+      "translate": "ใบไม้ร่วงจากต้นไม้ในฤดูใบไม้ร่วง"
+    },
+    {
+      "key": "english_b1:drop",
+      "imageId": "0478",
+      "meaning": "ตก, หล่น, หยอด",
+      "sentence": "The leaves drop to the ground.",
+      "translate": "ใบไม้ร่วงลงสู่พื้น"
+    },
+    {
+      "key": "english_a1:or",
+      "imageId": "0480",
+      "meaning": "หรือ",
+      "sentence": "You can use a fork or chopsticks.",
+      "translate": "คุณจะใช้ส้อมหรือตะเกียบก็ได้"
+    },
+    {
+      "key": "english_a2:straight",
+      "imageId": "0482",
+      "meaning": "ตรง, ซื่อตรง",
+      "sentence": "Stand up straight with your shoulders back.",
+      "translate": "ยืนตัวตรงและผายไหล่ไปด้านหลัง"
+    },
+    {
+      "key": "english_a1:radio",
+      "imageId": "0487",
+      "meaning": "วิทยุ",
+      "sentence": "I listen to the radio in the morning.",
+      "translate": "ฉันฟังวิทยุในตอนเช้า"
+    },
+    {
+      "key": "english_a2:dry",
+      "imageId": "0492",
+      "meaning": "แห้ง, ทำให้แห้ง",
+      "sentence": "The clothes will dry in the sun.",
+      "translate": "เสื้อผ้าจะแห้งเมื่อโดนแดด"
+    },
+    {
+      "key": "english_a1:drink",
+      "imageId": "0494",
+      "meaning": "ดื่ม, เครื่องดื่ม",
+      "sentence": "I drink a glass of water after lunch.",
+      "translate": "ฉันดื่มน้ำหนึ่งแก้วหลังอาหารกลางวัน"
+    }
+  ]
+}
