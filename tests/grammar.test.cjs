@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const base=path.resolve(__dirname,'..'),window={},ctx=vm.createContext({window,Date,crypto:require('node:crypto').webcrypto});
-for(const file of ['five-stage/scheduler.js','grammar/scheduler.js','five-stage/store.js','five-stage/session.js','grammar/generated/content.js','grammar/catalog.js','grammar/session.js','grammar/learning.js','grammar/integration.js'])vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),ctx);
+for(const file of ['src/features/vocabulary/scheduler.js','src/features/grammar/scheduler.js','src/storage/store.js','src/features/vocabulary/session.js','grammar/generated/content.js','src/features/grammar/catalog.js','src/features/grammar/session.js','src/features/grammar/learning.js','src/features/grammar/integration.js'])vm.runInContext(fs.readFileSync(path.join(base,file),'utf8'),ctx);
 const S=window.GrammarScheduler,Q=window.GrammarSession,Store=window.FiveStageStore,C=window.GrammarContent,copy=x=>JSON.parse(JSON.stringify(x));
 const t=Date.parse('2026-11-27T12:00:00+09:00'),day=n=>t+n*S.DAY;
 const event=(id,n,extra={})=>({id,at:day(n),startedAt:day(n),mode:'review',status:'completed',use:2,understand:2,perSkill:2,...extra});

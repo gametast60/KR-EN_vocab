@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const S=require('../five-stage/scheduler.js'),P=require('../five-stage/speaking.js');
-const Store=require('../five-stage/store.js');
+const S=require('../src/features/vocabulary/scheduler.js'),P=require('../src/features/speaking/session.js');
+const Store=require('../src/storage/store.js');
 const now=new Date('2026-11-30T12:00:00').getTime();
 function fixture(n=25){
   const state=Store.defaults();state.speaking=P.defaults();

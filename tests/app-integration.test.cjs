@@ -11,7 +11,7 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today'}
   for(const [k,v] of Object.entries(local))w.localStorage.setItem(k,v);for(const [k,v] of Object.entries(session))w.sessionStorage.setItem(k,v);
   for(const script of w.document.querySelectorAll('script[src]')){
     const file=script.getAttribute('src');
-    if(file==='five-stage/app.js'){
+    if(file==='src/app/app.js'){
       const open=w.FiveStageDatabase.open;w.FiveStageDatabase.open=async(...args)=>{w.testStore=await open(...args);return w.testStore;};
     }
     await w.eval(fs.readFileSync(path.join(root,file),'utf8'));
@@ -147,6 +147,29 @@ async function startPractice(a,query='bank (money)'){
   const checkbox=a.w.document.querySelector('[data-select]');checkbox.checked=true;checkbox.dispatchEvent(new a.w.Event('change',{bubbles:true}));
   await a.click('[data-action=selected-practice]');await a.submit('#setup-form');assert.ok(a.w.document.querySelector('#answer'));
 }
+
+test('deferred dialog close keeps the first study audio alive; cancelling a dialog stops audio',async()=>{
+  const a=await boot();try{
+    const spoken=[],closed=[];let cancels=0;
+    a.w.SpeechSynthesisUtterance=function(text){this.text=text;};
+    a.w.speechSynthesis={speak:u=>spoken.push(u),cancel:()=>cancels++};
+    a.w.HTMLDialogElement.prototype.close=function(){this.open=false;closed.push(()=>this.dispatchEvent(new a.w.Event('close')));};
+    await startPractice(a);
+    const before=cancels;
+    assert.ok(closed.length>0);
+    closed.splice(0).forEach(close=>close());
+    assert.equal(cancels,before,'deferred close cannot cancel new-card speech');
+    assert.equal(a.w.document.querySelector('[data-action=skip]').disabled,true);
+    spoken.at(-1).onend();
+    assert.equal(a.w.document.querySelector('[data-action=skip]').disabled,false);
+    await a.click('[data-action=pause]');
+    a.w.FiveStageAudio.play([{text:'dialog audio',lang:'en-US'}]);
+    const beforeCancel=cancels;
+    a.w.document.querySelector('#dialog').dispatchEvent(new a.w.Event('cancel',{cancelable:true}));
+    assert.equal(cancels,beforeCancel+1);
+    assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+});
 
 const courseIds=JSON.parse(fs.readFileSync(path.join(root,'grammar/manifest.json'))).lessons.map(entry=>JSON.parse(fs.readFileSync(path.join(root,'grammar',entry.lesson))).id);
 test('upgraded legacy guided work returns to the route without inventing exposure or erasing a pass',async()=>{

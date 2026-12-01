@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-function environment(){const w={};const ctx=vm.createContext({window:w});for(const f of ['sentence-engine.js','visual/visual-engine.js','five-stage/scheduler.js','five-stage/store.js','five-stage/session.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx);return w;}
+function environment(){const w={};const ctx=vm.createContext({window:w});for(const f of ['src/features/vocabulary/sentence-engine.js','src/features/vocabulary/card-engine.js','src/features/vocabulary/scheduler.js','src/storage/store.js','src/features/vocabulary/session.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),ctx);return w;}
 const w=environment(),S=w.FiveStageScheduler,Store=w.FiveStageStore,Session=w.FiveStageSession;
 const at=day=>new Date(`2026-11-${String(day).padStart(2,'0')}T12:00:00`).getTime();
 const event=(id,day,extra={})=>({id,at:at(day),skill:'word',status:'correct',assess:true,...extra});

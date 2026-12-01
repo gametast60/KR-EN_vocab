@@ -5,7 +5,7 @@ const files = ['flashcard1.js','flashcard2.js','flashcard_en_a1.js','flashcard_e
 function readCatalog(folder) {
   const context = {window:{}};
   for (const file of files) vm.runInNewContext(fs.readFileSync(path.join(folder,file),'utf8'),context,{filename:file,timeout:3000});
-  vm.runInNewContext(fs.readFileSync(path.join(root,'vocabulary-catalog.js'),'utf8'),context,{timeout:3000});
+  vm.runInNewContext(fs.readFileSync(path.join(root,'src/features/vocabulary/catalog.js'),'utf8'),context,{timeout:3000});
   return context.window.VocabularyCatalog.refresh();
 }
 try {

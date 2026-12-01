@@ -8,7 +8,7 @@ function setup({installing=false,waiting=false,offline=false,timeout=1000}={}){
   class Channel{constructor(){this.port1={close(){}};this.port2={postMessage:data=>queueMicrotask(()=>this.port1.onmessage({data}))};}}
   worker.postMessage=(message,ports)=>{if(message.type==='UPDATE_STATUS')ports?.[0].postMessage({revision:'vocab-new',phase:'ready'});else if(message.type==='ACTIVATE_UPDATE'){sw.controller=worker;sw.emit('controllerchange');}};
   const window={navigator:{onLine:!offline},MessageChannel:Channel};
-  vm.runInNewContext(fs.readFileSync('five-stage/updater.js','utf8'),{window,setTimeout,clearTimeout});
+  vm.runInNewContext(fs.readFileSync('src/platform/updater.js','utf8'),{window,setTimeout,clearTimeout});
   const updater=window.FiveStageUpdater.create({serviceWorker:sw,storage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)},onState:(state,detail)=>states.push({state,detail}),flush:async()=>{flushes++;},reload:()=>reloads++,timeout});
   return {updater,sw,reg,worker,states,saved,get updates(){return updates;},get flushes(){return flushes;},get reloads(){return reloads;}};
 }

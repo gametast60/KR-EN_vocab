@@ -37,7 +37,7 @@ fs.mkdirSync(output,{recursive:true});
   // A new custom Korean word, full five-stage repair path, IME, and pause/resume.
   await page.goto(url+'/#library');await page.getByRole('button',{name:'＋ เพิ่มคำ',exact:true}).click();
   await page.locator('[name=level]').selectOption('topik1');await page.locator('[name=word]').fill('테스트단어');await page.locator('[name=meaning]').fill('คำสำหรับทดสอบ');
-  await page.locator('#edit-form summary').click();await page.locator('[name=sentence]').fill('테스트단어를 씁니다.');await page.locator('[name=translate]').fill('เขียนคำทดสอบ');await page.locator('[name=sentenceAnswer]').fill('테스트단어를');
+  await page.locator('#edit-form summary').filter({hasText:'ภาพและประโยค'}).click();await page.locator('[name=sentence]').fill('테스트단어를 씁니다.');await page.locator('[name=translate]').fill('เขียนคำทดสอบ');await page.locator('[name=sentenceAnswer]').fill('테스트단어를');
   await page.getByRole('button',{name:'ดูตัวอย่างโจทย์',exact:true}).click();assert.ok((await page.locator('#editor-preview').innerText()).includes('_____'));
   await page.getByRole('button',{name:'บันทึกในเครื่อง',exact:true}).click();await page.selectOption('#level','topik1');await page.locator('#search').fill('테스트단어');
   await page.locator('[data-select]').first().check();await page.getByRole('button',{name:'ฝึกคำที่เลือก'}).click();await page.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();await page.locator('#answer').waitFor();

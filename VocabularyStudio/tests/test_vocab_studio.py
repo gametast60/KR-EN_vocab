@@ -16,7 +16,8 @@ class StudioTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory()
         self.root=Path(self.temp.name)
-        for name in [*FILES.values(),'vocabulary-catalog.js']:
+        for name in [*FILES.values(),'src/features/vocabulary/catalog.js']:
+            (self.root/name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT/name,self.root/name)
         # Freeze the pilot inputs independently of the user's later imports/edits.
         from vocab_studio_data import objects, properties

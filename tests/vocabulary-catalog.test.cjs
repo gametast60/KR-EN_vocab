@@ -2,7 +2,7 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const context = { window: {} };
-vm.runInNewContext(fs.readFileSync(path.join(root, 'vocabulary-catalog.js'), 'utf8'), context);
+vm.runInNewContext(fs.readFileSync(path.join(root, 'src/features/vocabulary/catalog.js'), 'utf8'), context);
 const build = context.window.VocabularyCatalog.build;
 
 test('one entry supplies images and sentences without offsets or separate manifests', () => {
@@ -47,7 +47,7 @@ test('service worker revision covers code, data, icons and its own implementatio
   const read=file=>fs.readFileSync(path.join(root,file));
   const before=build(root);
   assert.equal(before,build(root),'build is deterministic');
-  for(const changed of ['five-stage/app.js','five-stage/app.css','five-stage/scheduler.js','grammar/generated/content.js','manifest.json','icon-192.png','tools/service-worker.template.js']){
+  for(const changed of ['src/app/app.js','src/styles/app.css','src/features/vocabulary/scheduler.js','grammar/generated/content.js','manifest.json','icon-192.png','tools/service-worker.template.js']){
     const after=build(root,file=>file===changed?Buffer.concat([read(file),Buffer.from(' ')]):read(file));
     assert.notEqual(before.match(/const CACHE = (.*);/)[1],after.match(/const CACHE = (.*);/)[1],changed+' must invalidate cache');
   }
@@ -57,4 +57,13 @@ test('service worker revision covers code, data, icons and its own implementatio
   assert.ok(!before.includes('visual/images/9999.png'));
   assert.ok(!before.includes('importScripts('),'no vocabulary parsing on the phone');
   assert.equal(fs.readFileSync(path.join(root,'sw.js'),'utf8'),before,'generated worker must be current');
+});
+
+test('new entry-page modules are required offline assets without a second path list', () => {
+  const {build}=require('../tools/build-service-worker.cjs');
+  const read=file=>fs.readFileSync(path.join(root,file));
+  const modulePath='src/app/test-only-module.js';
+  const output=build(root,file=>file===modulePath?Buffer.from('window.testOnly=true;'):file==='index.html'?Buffer.from(read(file).toString().replace('</body>',`<script src="${modulePath}"></script></body>`)):read(file));
+  assert.ok(output.includes(JSON.stringify(modulePath)));
+  assert.throws(()=>build(root,file=>file==='index.html'?Buffer.from(read(file).toString().replace('</body>',`<script src="${modulePath}"></script></body>`)):read(file)),/ENOENT/,'missing required modules must fail the build');
 });

@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {IDBFactory}=require('fake-indexeddb');
-function env(){const window={},ctx=vm.createContext({window});for(const f of ['scheduler','store','database'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../five-stage',f+'.js'),'utf8'),ctx);return window;}
+function env(){const window={},ctx=vm.createContext({window});for(const f of ['src/features/vocabulary/scheduler.js','src/storage/store.js','src/storage/database.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',f),'utf8'),ctx);return window;}
 function memory(seed={}){const map=new Map(Object.entries(seed));return {get length(){return map.size;},key:n=>[...map.keys()][n],getItem:k=>map.get(k)??null,setItem(k,v){map.set(k,String(v));}};}
 const json=x=>JSON.parse(JSON.stringify(x));
 test('migration preserves original bytes, all history, edits, and settings; reopen reads IndexedDB',async()=>{

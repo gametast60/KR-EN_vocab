@@ -1,6 +1,6 @@
 # 5 Stage MVP 6.1
 
-Grammar MVP is available from the subject switch. See [the grammar content guide](../grammar/README.md) for the 12 pilot objectives, separate lesson/question JSON files, source inventory, SRS policy, game adapter, and update workflow. Grammar progress is stored and backed up alongside vocabulary under a separately versioned `grammar` field. Run `node tools/build-grammar.cjs --check` when verifying source changes.
+Grammar MVP is available from the subject switch. See [the grammar content guide](grammar/README.md) for the 12 pilot objectives, separate lesson/question JSON files, source inventory, SRS policy, game adapter, and update workflow. Grammar progress is stored and backed up alongside vocabulary under a separately versioned `grammar` field. Run `node tools/build-grammar.cjs --check` when verifying source changes.
 
 Mobile-first static application for Korean and English vocabulary. The four tabs are Today, Library, Progress and Settings. The original six vocabulary files and VocabularyStudio remain the source content; images are optional.
 
@@ -10,6 +10,8 @@ Serve the project over HTTP rather than opening `index.html` as a file:
 
 ```sh
 npm ci
+npm run lint
+npm run check:format
 node tools/serve.cjs
 node --test tests/*.test.cjs
 node tools/check-vocabulary.cjs
@@ -26,6 +28,8 @@ installed clients no longer parse the vocabulary merely to calculate a revision.
 Required assets must finish caching before activation. Optional vocabulary images
 may fail without preventing installation. The maskable SVG icon keeps its mark
 within the central safe area; the original PNG remains available as a fallback.
+The builder reads runtime scripts and stylesheets from `index.html`; there is no
+second runtime asset list to maintain. Keep those local paths explicit in the entry page.
 
 Local preview: `http://127.0.0.1:8787`. For an installed mobile app, deploy the static files to the existing HTTPS origin so its browser storage is retained. This change does not publish a site or add a backend. Offline operation becomes available after the service worker finishes its first installation; speech availability depends on installed device voices.
 
@@ -33,19 +37,52 @@ Browser integration tests use Playwright and Microsoft Edge with an isolated tem
 
 ```sh
 node tests/mobile-browser.cjs
+node tests/grammar-browser.cjs
 ```
 
 Install/provide Playwright outside the application or put its package directory on `NODE_PATH`. Set `BROWSER_CHANNEL=chrome` to use Chrome. Test screenshots/backups go to the system temporary `five-stage-mobile-qa` directory (override with `FIVE_STAGE_TEST_OUTPUT`). No browser testing dependency ships to users.
 
 ## Structure
 
-- `scheduler.js`: pure lexical scoring, context scheduling and subsequent-recall statistics.
-- `store.js`: shared validation, legacy formats and backup compatibility.
-- `database.js`: IndexedDB records, atomic migration/restore and durable pending writes.
-- `session.js`: resumable task queue, conditional repair, assessment invalidation.
-- `audio.js`: cancellable sequential native speech.
-- `app.js` and `app.css`: mobile-first UI, catalog overlays and application workflows.
-- `../visual/visual-engine.js`: vocabulary-first card construction and parenthesis-insensitive answer checking.
+- `src/app/`: boot, routing, application workflows, and resumable input drafts.
+- `src/features/vocabulary/`: catalog, card/sentence engines, SRS, queue, and vocabulary views.
+- `src/features/grammar/`: grammar catalog validation, SRS, sessions, learning, and UI.
+- `src/features/speaking/`: speaking queue and UI.
+- `src/storage/`: validation, legacy backup compatibility, IndexedDB, and durable pending writes.
+- `src/platform/`: native speech, microphone recording, and PWA update lifecycle.
+- `src/shared/`: shared HTML escaping; `src/styles/`: application CSS.
+- `grammar/`: original JSON sources, manifest, and generated browser content.
+- `flashcard*.js`, `visual/images/`, `VocabularyStudio/`: stable content and authoring/recovery paths.
+- `tools/`, `tests/`, `docs/`: build/check tools, regression tests, and documentation.
+
+See [the refactoring record](docs/refactoring.md) for every moved file, extracted
+module, deletion, and verification result. Browser globals and classic script load
+order are retained; this project does not require a frontend framework or bundler.
+JavaScript runtime files use kebab-case; existing Python files retain snake_case.
+
+Run `npm run format` to format runtime code and build tools, then regenerate and
+check the service worker. Vocabulary data and generated files are outside the
+formatter command. Lint rejects unused local bindings, undefined names, debugger
+statements, and debug logs in `src/`; operational warnings/errors remain allowed.
+Development tooling requires Node 20.19+, 22.13+, or 24+ (tested with Node 24).
+
+VocabularyStudio tests use Python with Pillow and Tkinter:
+
+```sh
+python -m unittest discover -s VocabularyStudio/tests -v
+```
+
+The folder-migration regression also tests an actual installed old service worker:
+
+```sh
+node tests/runtime-upgrade-browser.cjs
+```
+
+It requires Git history containing baseline `887dc4fb006ec6d268fc6bf8d5b0fe45c526b827`
+and the same Playwright setup as the browser tests. `RUNTIME_BASELINE_REF` can select
+another baseline deliberately. This historical test expects unchanged vocabulary
+image files; revisit the baseline when content changes. It uses an isolated browser
+profile and a loopback server, never a personal browser profile.
 
 ## MVP review policy
 

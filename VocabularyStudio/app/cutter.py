@@ -56,7 +56,7 @@ class Cutter:
         except (OSError,ValueError,KeyError,TypeError):pass
         # Locate the app root even if the Cutter folder is moved within the project.
         for parent in Path(__file__).resolve().parents:
-            if (parent/'vocabulary-catalog.js').is_file():
+            if (parent/'src/features/vocabulary/catalog.js').is_file():
                 images=parent/'visual'/'images'
                 if images.is_dir():
                     for path in images.iterdir():

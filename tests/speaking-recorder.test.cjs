@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {create}=require('../five-stage/recorder.js');
+const {create}=require('../src/platform/recorder.js');
 function mock(){
   let stops=0,revokes=0,resolve;const urls=[];const updates=[];const timeouts=new Map();let id=0;
   const stream={getTracks:()=>[{stop:()=>stops++}]};

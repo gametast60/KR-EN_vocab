@@ -7,8 +7,8 @@ const root = path.resolve(__dirname, '..');
 const context = vm.createContext({ window: {} });
 for (const file of ['flashcard1.js', 'flashcard2.js', 'flashcard_en_a1.js',
   'flashcard_en_a2.js', 'flashcard_en_b1.js', 'flashcard_en_b2.js',
-  'vocabulary-catalog.js', 'sentence-engine.js']) {
-  if(file === 'vocabulary-catalog.js') Object.assign(context.window, JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/vocabulary.json'),'utf8')));
+  'src/features/vocabulary/catalog.js', 'src/features/vocabulary/sentence-engine.js']) {
+  if(file === 'src/features/vocabulary/catalog.js') Object.assign(context.window, JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/vocabulary.json'),'utf8')));
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context);
 }
 const { SentenceEngine: engine, sentenceExercises: records, flashVocabData1: vocab } = context.window;
@@ -58,7 +58,7 @@ test('sentence alias and explicit repeated-word span (test fixture only)', () =>
 
 test('real catalog skips missing sentences and validates all ready exercises', () => {
   const context = vm.createContext({window:{}});
-  for(const file of ['flashcard1.js','flashcard2.js','flashcard_en_a1.js','flashcard_en_a2.js','flashcard_en_b1.js','flashcard_en_b2.js','vocabulary-catalog.js','sentence-engine.js']) vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'), context);
+  for(const file of ['flashcard1.js','flashcard2.js','flashcard_en_a1.js','flashcard_en_a2.js','flashcard_en_b1.js','flashcard_en_b2.js','src/features/vocabulary/catalog.js','src/features/vocabulary/sentence-engine.js']) vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'), context);
   const engine=context.window.SentenceEngine, records=context.window.sentenceExercises;
   const levels = { topik1: 'flashVocabData1', topik2: 'flashVocabData2',
     english_a1: 'flashVocabDataEnA1', english_a2: 'flashVocabDataEnA2',
@@ -79,7 +79,7 @@ test('real catalog skips missing sentences and validates all ready exercises', (
 test('browser scripts and offline cache include both new modules', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  for (const file of ['sentence-engine.js', 'vocabulary-catalog.js']) {
+  for (const file of ['src/features/vocabulary/sentence-engine.js', 'src/features/vocabulary/catalog.js']) {
     assert.ok(html.includes('src="' + file + '"'));
     assert.ok(sw.includes('"' + file + '"'));
   }
