@@ -42,7 +42,7 @@ class ReviewCards(ttk.Frame):
             except (OSError,ValueError):picture.configure(text='ไม่พบภาพ')
             cols=('id','level','word','meaning','answer','state')
             tree=ttk.Treeview(frame,columns=cols,show='headings',height=2,selectmode='browse',style='Review.Treeview')
-            for col,title,width in zip(cols,('ID','ระดับ','คำศัพท์','ความหมาย','คำตอบ','สถานะ'),(60,90,130,220,140,220)):
+            for col,title,width in zip(cols,('ID','ระดับ','คำศัพท์','ความหมาย','ประโยค','สถานะ'),(60,90,130,220,140,220)):
                 tree.heading(col,text=title);tree.column(col,width=width,minwidth=45,stretch=True)
             for tag,bg,fg in [('missing','#ffe0e0','#9b1c1c'),('waiting','#fff0bf','#775500'),('ready','#dcf4e3','#17633b')]:tree.tag_configure(tag,background=bg,foreground=fg)
             tree.pack(side='left',fill='both',expand=True)

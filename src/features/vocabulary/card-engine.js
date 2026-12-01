@@ -57,12 +57,7 @@
     return { status: 'incorrect' };
   }
   function checkSentence(exercise, answer) {
-    if (!exercise || exercise.status !== 'ready')
-      return root.SentenceEngine.checkAnswer(exercise, answer);
-    return root.SentenceEngine.checkAnswer(
-      { ...exercise, acceptedAnswers: exercise.acceptedAnswers.map(withoutNotes) },
-      withoutNotes(answer),
-    );
+    return root.SentenceEngine.checkAnswer(exercise, answer);
   }
   root.VisualEngine = Object.freeze({ getCards, checkWord, checkSentence });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -8,6 +8,18 @@ function fixture(n=25){
   cards.forEach((c,i)=>state.items[c.id]={...S.blank(),box:i%5+1,nextReview:'2026-12-01'});
   P.sync(state.speaking,cards,()=>.4);return {state,cards};
 }
+test('removing cloze metadata preserves completed speaking history and pending task versions',()=>{
+  const {state,cards}=fixture(1),c=cards[0],p=state.speaking;
+  P.begin(p,cards,'lesson','topik1');
+  const old=JSON.stringify([c.exercise.sentence,c.exercise.translation,c.exercise.targetAnswer]);
+  p.records[c.id].sentenceVersion=old;p.records[c.id].sentence=true;p.records[c.id].sentenceCount=4;
+  p.session.tasks.find(t=>t.kind==='sentence').version=old;
+  delete c.exercise.targetAnswer;P.sync(p,cards);
+  assert.equal(p.records[c.id].sentence,true);assert.equal(p.records[c.id].sentenceCount,4);
+  assert.equal(p.session.tasks.find(t=>t.kind==='sentence').version,P.versions(c).sentence);
+  P.validate(p);
+});
+
 test('durable balanced queue covers every word and sentence before repeating, without touching SRS',()=>{
   let {state,cards}=fixture();const before=JSON.stringify(state.items),seen=new Set();
   for(let batch=0;batch<3;batch++){

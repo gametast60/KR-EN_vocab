@@ -143,6 +143,7 @@
   }
   function stop() {
     speakingUI?.suspend();
+    leaveStudy();
     clearTimeout(timer);
     timer = null;
     Audio.stop();
@@ -256,6 +257,7 @@
     window.scrollTo(0, 0);
   }
   function render(target = page) {
+    if (page === 'study' && target !== 'study') leaveStudy();
     if (page === 'speaking' && target !== 'speaking') speakingUI?.leave();
     const grammar = target.startsWith('grammar-');
     page = grammar
@@ -335,7 +337,7 @@
     due,
     observeExposures,
   });
-  const { renderStudy } = VocabularyStudyUI.create({
+  const { renderStudy, studyAction, leaveStudy } = VocabularyStudyUI.create({
     read: () => data,
     cards: () => catalog,
     main,
@@ -346,6 +348,8 @@
     item,
     autoNext,
     speakCurrent,
+    submit,
+    advance,
   });
   function syncStudyViewport() {
     const viewport = window.visualViewport;
@@ -358,7 +362,7 @@
   window.visualViewport?.addEventListener('scroll', syncStudyViewport);
   window.addEventListener('resize', syncStudyViewport);
   function autoNext(e) {
-    if (e?.status === 'correct' && data.settings.autoNext) {
+    if (e?.status === 'correct' && e.stage !== 5 && data.settings.autoNext) {
       const id = e.id;
       timer = setTimeout(() => {
         if (
@@ -382,12 +386,11 @@
     let texts;
     if (s.phase === 'question' && t.stage === 3) texts = [{ text: c.meaning, lang: 'th-TH' }];
     else if (t.stage === 4)
-      texts = [c.displayWord, c.exercise.targetAnswer, c.exercise.sentence].map((text) => ({
+      texts = [c.displayWord, c.exercise.sentence].map((text) => ({
         text,
         lang,
       }));
-    else if (t.stage === 5)
-      texts = [c.exercise.targetAnswer, c.exercise.sentence].map((text) => ({ text, lang }));
+    else if (t.stage === 5) texts = [c.exercise.sentence].map((text) => ({ text, lang }));
     else if (t.stage === 2)
       texts = [
         { text: s.recognition ? c.meaning : c.displayWord, lang: s.recognition ? 'th-TH' : lang },
@@ -500,7 +503,7 @@
       sentence = c.exercise.status === 'ready';
     showDialog(
       c.displayWord,
-      `<p class="eyebrow">${esc(labels[c.levelId])}</p><p style="font-size:20px;margin-top:10px">${esc(c.meaning)}</p><div class="row section-title">${button('ฟังคำศัพท์', 'detail-speak', `data-id="${esc(id)}"`)}${button('แก้ไข', 'edit', `data-id="${esc(id)}"`)}${button('ฝึกคำนี้', 'practice-one', `data-id="${esc(id)}"`, 'primary')}</div>${c.file ? `<img src="${esc(c.file)}" alt="ภาพประกอบคำศัพท์" width="160" style="max-width:100%;border-radius:12px;margin-top:16px">` : ''}<h3 class="section-title">ประโยค</h3>${sentence ? `<p lang="${c.language}">${esc(c.exercise.sentence)}</p><p class="muted">${esc(c.exercise.translation)}</p><p class="gold">รูปคำ: ${esc(c.exercise.targetAnswer)}</p>${button('ฟังประโยค', 'sentence-speak', `data-id="${esc(id)}"`, 'quiet')}` : '<p class="muted">ยังไม่มีโจทย์ประโยคพร้อมใช้ · เรียนคำได้ตามปกติ</p>'}<h3 class="section-title">ความคืบหน้า</h3><p>${i.box ? 'กล่อง ' + i.box : 'คำใหม่'} · ทวน ${esc(i.nextReview || 'ยังไม่นัด')}</p><p class="small muted">ประโยค: ${esc(i.contextDue || 'ยังไม่นัด')}</p><details><summary>ประวัติ ${i.history.length} รายการ</summary>${
+      `<p class="eyebrow">${esc(labels[c.levelId])}</p><p style="font-size:20px;margin-top:10px">${esc(c.meaning)}</p><div class="row section-title">${button('ฟังคำศัพท์', 'detail-speak', `data-id="${esc(id)}"`)}${button('แก้ไข', 'edit', `data-id="${esc(id)}"`)}${button('ฝึกคำนี้', 'practice-one', `data-id="${esc(id)}"`, 'primary')}</div>${c.file ? `<img src="${esc(c.file)}" alt="ภาพประกอบคำศัพท์" width="160" style="max-width:100%;border-radius:12px;margin-top:16px">` : ''}<h3 class="section-title">ประโยค</h3>${sentence ? `<p lang="${c.language}">${esc(c.exercise.sentence)}</p><p class="muted">${esc(c.exercise.translation)}</p>${button('ฟังประโยค', 'sentence-speak', `data-id="${esc(id)}"`, 'quiet')}` : '<p class="muted">ยังไม่มีโจทย์ประโยคพร้อมใช้ · เรียนคำได้ตามปกติ</p>'}<h3 class="section-title">ความคืบหน้า</h3><p>${i.box ? 'กล่อง ' + i.box : 'คำใหม่'} · ทวน ${esc(i.nextReview || 'ยังไม่นัด')}</p><p class="small muted">ประโยค: ${esc(i.contextDue || 'ยังไม่นัด')}</p><details><summary>ประวัติ ${i.history.length} รายการ</summary>${
         i.history
           .slice(-30)
           .reverse()
@@ -529,7 +532,7 @@
               )
               .join('')}</select></label>`
           : `<p class="muted small">${esc(labels[level])} · รักษาประวัติคำเดิม</p>`
-      }${field('word', 'คำศัพท์', row?.word || library.query)}${field('meaning', 'ความหมาย', row?.meaning)}${field('displayWord', 'คำแสดง / คำที่ให้อ่าน (ไม่บังคับ)', row?.displayWord)}<details><summary>คำตอบทางเลือกที่ตรวจรับรอง</summary><p class="small muted">กรอกเฉพาะคำที่ตรวจแล้ว ไม่จับคู่จากคำแปลไทยอัตโนมัติ</p><label class="field">รูปเขียนอื่นของคำเป้าหมาย (นับถูก)<textarea name="wordAcceptedAnswers">${esc((row?.wordAcceptedAnswers || []).join('\n'))}</textarea></label><label class="field">คำอื่นที่ความหมายใช้ได้ (ไม่เพิ่มหรือลดกล่อง)<textarea name="wordAlternatives">${esc((row?.wordAlternatives || []).join('\n'))}</textarea></label><p class="small muted">หนึ่งคำต่อบรรทัด</p></details><details><summary>ภาพและประโยค</summary>${field('imageId', 'รหัสภาพในคลัง เช่น 0001', row?.imageId)}<label class="field">ชนิดภาพ<select name="imageExtension"><option value="webp">webp</option><option value="png" ${row?.imageExtension === 'png' ? 'selected' : ''}>png</option></select></label><label class="field">ประโยค<textarea name="sentence">${esc(row?.sentense || row?.sentence)}</textarea></label>${field('translate', 'คำแปลประโยค', row?.translate)}${field('sentenceAnswer', 'รูปคำที่จะเว้นช่องในประโยค', row?.sentenceAnswer)}${field('sentenceOccurrence', 'ตำแหน่งเมื่อคำตอบซ้ำ (เริ่มจาก 1)', row?.sentenceOccurrence || '', 'number')}<label class="field">คำตอบอื่นที่ยอมรับ (หนึ่งคำตอบต่อบรรทัด)<textarea name="accepted">${esc((row?.sentenceAcceptedAnswers || []).join('\n'))}</textarea></label></details><div id="editor-preview" class="editor-preview" hidden></div><div class="actions">${button('ดูตัวอย่างโจทย์', 'preview-edit')}<button type="submit" class="primary">บันทึกในเครื่อง</button></div></form>`,
+      }${field('word', 'คำศัพท์', row?.word || library.query)}${field('meaning', 'ความหมาย', row?.meaning)}${field('displayWord', 'คำแสดง / คำที่ให้อ่าน (ไม่บังคับ)', row?.displayWord)}<details><summary>คำตอบทางเลือกที่ตรวจรับรอง</summary><p class="small muted">กรอกเฉพาะคำที่ตรวจแล้ว ไม่จับคู่จากคำแปลไทยอัตโนมัติ</p><label class="field">รูปเขียนอื่นของคำเป้าหมาย (นับถูก)<textarea name="wordAcceptedAnswers">${esc((row?.wordAcceptedAnswers || []).join('\n'))}</textarea></label><label class="field">คำอื่นที่ความหมายใช้ได้ (ไม่เพิ่มหรือลดกล่อง)<textarea name="wordAlternatives">${esc((row?.wordAlternatives || []).join('\n'))}</textarea></label><p class="small muted">หนึ่งคำต่อบรรทัด</p></details><details><summary>ภาพและประโยค</summary>${field('imageId', 'รหัสภาพในคลัง เช่น 0001', row?.imageId)}<label class="field">ชนิดภาพ<select name="imageExtension"><option value="webp">webp</option><option value="png" ${row?.imageExtension === 'png' ? 'selected' : ''}>png</option></select></label><label class="field">ประโยค<textarea name="sentence">${esc(row?.sentense || row?.sentence)}</textarea></label>${field('translate', 'คำแปลประโยค', row?.translate)}</details><div id="editor-preview" class="editor-preview" hidden></div><div class="actions">${button('ดูตัวอย่างโจทย์', 'preview-edit')}<button type="submit" class="primary">บันทึกในเครื่อง</button></div></form>`,
     );
     if (id)
       save((d) => {
@@ -567,13 +570,12 @@
     row.word = String(f.get('word')).trim();
     row.meaning = String(f.get('meaning')).trim();
     if (!row.word || !row.meaning) throw Error('กรอกคำศัพท์และความหมายก่อน');
-    for (const key of ['displayWord', 'imageId', 'sentence', 'translate', 'sentenceAnswer'])
+    for (const key of ['displayWord', 'imageId', 'sentence', 'translate'])
       if (String(f.get(key) || '').trim()) row[key] = String(f.get(key)).trim();
     if (row.imageId) {
       if (!/^\d{4,}$/.test(row.imageId)) throw Error('รหัสภาพต้องเป็นตัวเลขอย่างน้อย 4 หลัก');
       row.imageExtension = f.get('imageExtension');
     }
-    if (f.get('sentenceOccurrence')) row.sentenceOccurrence = Number(f.get('sentenceOccurrence'));
     for (const name of ['wordAcceptedAnswers', 'wordAlternatives'])
       if (f.get(name)?.trim())
         row[name] = [
@@ -585,12 +587,6 @@
               .filter(Boolean),
           ),
         ];
-    if (f.get('accepted')?.trim())
-      row.sentenceAcceptedAnswers = f
-        .get('accepted')
-        .split('\n')
-        .map((x) => x.trim())
-        .filter(Boolean);
     if (
       catalog.some(
         (c) =>
@@ -879,7 +875,10 @@
       $('editor-preview').hidden = false;
       const exercise = built.exercises[0];
       $('editor-preview').textContent = exercise
-        ? row.sentence.slice(0, exercise.start) + ' _____ ' + row.sentence.slice(exercise.end)
+        ? 'เรียงประโยค: ' +
+          SentenceEngine.makeOrder({ tokens: SentenceEngine.tokens(exercise.sourceSentence) })
+            .order.map((id) => SentenceEngine.tokens(exercise.sourceSentence)[id])
+            .join(' · ')
         : `${row.displayWord || row.word} — ${row.meaning} · เรียนคำได้ ยังไม่มีโจทย์ประโยค`;
     },
     'save-settings': () => {
@@ -1101,6 +1100,7 @@
     if (!b || b.disabled) return;
     try {
       flushExposures();
+      if (await studyAction(b)) return;
       await actions[b.dataset.action]?.(b);
     } catch (error) {
       handleError(error);
@@ -1113,12 +1113,9 @@
       if (event.target.id === 'setup-form') startFromForm(event.target);
       if (event.target.id === 'answer-form') {
         const { t, c, s } = current();
-        if (s.phase !== 'question') return;
+        if (s.phase !== 'question' || t.stage === 5) return;
         const answer = $('answer').value;
-        const result =
-          t.stage === 5
-            ? VisualEngine.checkSentence(c.exercise, answer)
-            : VisualEngine.checkWord(c, answer);
+        const result = VisualEngine.checkWord(c, answer);
         if (result.status === 'empty') {
           $('answer-error').textContent = 'พิมพ์คำตอบ หรือเลือกดูเฉลย';
           return;

@@ -141,9 +141,7 @@
       }
       const word = t.kind === 'word',
         ex = c.exercise;
-      const text = word
-        ? esc(c.displayWord)
-        : `${esc(ex.before)}<mark>${esc(ex.targetAnswer)}</mark>${esc(ex.after)}`;
+      const text = word ? esc(c.displayWord) : esc(ex.sentence);
       main.innerHTML = `<div class="row between"><p class="eyebrow">${s.source === 'lesson' ? 'ชุดจากบทเรียน' : 'คิวสุ่มถาวร'}</p>${button('พัก / กลับหน้าหลัก', 'home')}</div><h1>${word ? 'ช่วงที่ 1 · พูดคำศัพท์' : 'ช่วงที่ 2 · พูดประโยค'}</h1><p class="muted small">กิจกรรม ${s.cursor + 1}/${s.tasks.length} · ชุดนี้ ${s.ids.length} คำ / ${s.tasks.filter((t) => t.kind === 'sentence').length} ประโยค</p><progress class="speaking-progress" max="${s.tasks.length}" value="${s.cursor}" aria-label="ความคืบหน้าฝึกพูด"></progress><section class="panel speaking-card"><p class="${word ? 'word' : 'sentence'}" lang="${esc(c.language)}">${text}</p><p>${esc(word ? c.meaning : ex.translation)}</p></section><p class="muted small">อัดได้ไม่เกิน ${word ? 10 : 20} วินาที · ไม่ตรวจถูกผิด · เปลี่ยนข้อแล้วเสียงจะถูกทิ้ง</p><div id="speaking-controls"></div>`;
       controls();
       if (newExercise) playSample(t, c);

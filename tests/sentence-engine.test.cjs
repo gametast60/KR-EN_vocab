@@ -14,46 +14,39 @@ for (const file of ['flashcard1.js', 'flashcard2.js', 'flashcard_en_a1.js',
 const { SentenceEngine: engine, sentenceExercises: records, flashVocabData1: vocab } = context.window;
 const create = (word, items = vocab, data = records) => engine.createExercise('topik1', word, items, data);
 
-test('all pilot targets reconstruct their original sentence without mutating source data', () => {
-  const before = JSON.stringify({ vocab, records });
-  assert.equal(records.filter(row => row.levelId === 'topik1').length, 20);
-  for (const record of records.filter(row => row.levelId === 'topik1')) {
-    const exercise = create(record.word);
-    assert.equal(exercise.status, 'ready');
-    assert.equal(exercise.before + exercise.targetAnswer + exercise.after, record.sourceSentence);
-    assert.equal(engine.checkAnswer(exercise, record.targetAnswer).status, 'correct');
+test('sentences generate ordering exercises without cloze answers or separate records', () => {
+  const before=JSON.stringify(vocab);
+  for (const row of vocab) {
+    const ex=create(row.word, vocab, []);
+    assert.equal(ex.status,'ready');
+    assert.equal(ex.sentence,engine.readSentence(row));
+    assert.equal(engine.checkAnswer(ex,ex.tokens).status,'correct');
+    assert.equal(ex.targetAnswer,undefined);
   }
-  assert.equal(JSON.stringify({ vocab, records }), before);
+  assert.equal(JSON.stringify(vocab),before);
 });
-
-test('conjugation, whitespace, Unicode and punctuation', () => {
-  const exercise = create('가깝다');
-  assert.equal(exercise.blankedSentence, '우리 집은 역에서 _____.');
-  assert.equal(engine.checkAnswer(exercise, '가깝다').status, 'incorrect');
-  assert.equal(engine.checkAnswer(exercise, ' 가까워요 '.normalize('NFD')).status, 'correct');
-  assert.equal(engine.checkAnswer(exercise, '가까워요.').status, 'incorrect');
-  assert.equal(engine.checkAnswer(exercise, '  ').status, 'empty');
+test('both sentence spellings, Unicode, repeated words and punctuation work',()=>{
+  const ex=engine.createExercise('topik1','가다',[{word:'가다',sentense:' ',sentence:'저는 학교에 갈 거예요.'}]);
+  assert.deepEqual(Array.from(ex.tokens),['저는','학교에','갈','거예요']);
+  assert.equal(engine.checkAnswer(ex,ex.tokens.map(x=>x.normalize('NFD'))).status,'correct');
+  assert.equal(engine.checkAnswer(ex,['학교에','저는','갈','거예요']).status,'incorrect');
+  assert.equal(engine.checkAnswer(ex,[]).status,'empty');
+  assert.equal(create('missing').reason,'missing_word');
+  assert.equal(create('x',[{word:'x'}]).reason,'missing_sentence');
+  assert.equal(create('x',[{word:'x',sentence:'x'}]).reason,'too_few_words');
+  assert.equal(create('x',[{word:'x'},{word:'x'}]).reason,'ambiguous_word');
 });
-
-test('missing, unreviewed, duplicate and changed data cannot become playable', () => {
-  assert.equal(create('missing').reason, 'missing_word');
-  assert.equal(create('가게', [{ word: '가게' }]).reason, 'missing_sentence');
-  assert.equal(create('가게', vocab, []).reason, 'needs_review');
-  assert.equal(create('가게', [...vocab, vocab[0]]).reason, 'ambiguous_word');
-  assert.equal(create('가게', vocab, [...records, records[0]]).reason, 'ambiguous_exercise');
-  assert.equal(create('가게', [{ ...vocab[0], sentense: 'changed' }]).reason, 'stale_source');
-  assert.equal(create('가게', [{ ...vocab[0], meaning: 'changed' }]).reason, 'stale_source');
-  assert.equal(create('가게', vocab, [{ ...records[0], start: -1 }]).reason, 'invalid_target');
-  assert.equal(engine.checkAnswer(create('missing'), 'anything').status, 'unavailable');
-});
-
-test('sentence alias and explicit repeated-word span (test fixture only)', () => {
-  const items = [{ word: 'go', meaning: 'ไป', sentense: ' ', sentence: 'Go, then go.' }];
-  const data = [{ levelId: 'english_a1', word: 'go', sourceMeaning: 'ไป',
-    sourceSentence: 'Go, then go.', start: 9, end: 11, targetAnswer: 'go', status: 'verified' }];
-  const exercise = engine.createExercise('english_a1', 'go', items, data);
-  assert.equal(exercise.blankedSentence, 'Go, then _____.');
-  assert.equal(engine.checkAnswer(exercise, ' GO ').status, 'correct');
+test('shuffling retains every tile, avoids a solved bank and supports duplicate words',()=>{
+  const ex={tokens:['go','go','home']};
+  const seen=new Set();
+  for(let n=0;n<100;n++) {
+    const o=engine.makeOrder(ex);seen.add(o.order.join(','));
+    assert.deepEqual(Array.from(o.order).sort(),[0,1,2]);
+    assert.notDeepEqual(Array.from(o.order,id=>ex.tokens[id]),ex.tokens);
+  }
+  assert.ok(seen.size>1);
+  assert.equal(engine.checkAnswer({status:'ready',tokens:ex.tokens},['go','go','home']).status,'correct');
+  assert.notDeepEqual(Array.from(engine.makeOrder(ex,()=>0.999).order,id=>ex.tokens[id]),ex.tokens);
 });
 
 test('real catalog skips missing sentences and validates all ready exercises', () => {

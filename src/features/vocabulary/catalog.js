@@ -57,56 +57,17 @@
             }
           }
         }
-        if (row.sentenceAnswer === undefined) continue;
         const sentence = [row.sentense, row.sentence].find(
           (value) => typeof value === 'string' && value.trim(),
         );
-        const answer = row.sentenceAnswer;
-        if (!sentence) {
-          issue('missing_sentence');
-          continue;
-        }
-        if (typeof answer !== 'string' || !answer.trim()) {
-          issue('invalid_answer');
-          continue;
-        }
-        const positions = [];
-        for (
-          let pos = sentence.indexOf(answer);
-          pos !== -1;
-          pos = sentence.indexOf(answer, pos + 1)
-        )
-          positions.push(pos);
-        const occurrence = row.sentenceOccurrence;
-        if (occurrence === undefined && positions.length !== 1) {
-          issue(positions.length ? 'ambiguous_target' : 'missing_target');
-          continue;
-        }
-        const selected = occurrence === undefined ? 1 : occurrence;
-        if (!Number.isInteger(selected) || selected < 1 || selected > positions.length) {
-          issue('invalid_occurrence');
-          continue;
-        }
-        const acceptedAnswers = row.sentenceAcceptedAnswers || [];
-        if (
-          !Array.isArray(acceptedAnswers) ||
-          acceptedAnswers.some((value) => typeof value !== 'string' || !value.trim())
-        ) {
-          issue('invalid_answers');
-          continue;
-        }
-        const start = positions[selected - 1];
-        exercises.push({
-          levelId,
-          word: row.word,
-          sourceMeaning: row.meaning,
-          sourceSentence: sentence,
-          start,
-          end: start + answer.length,
-          targetAnswer: answer,
-          acceptedAnswers,
-          status: 'verified',
-        });
+        if (sentence && sentence.trim().split(/\s+/).length >= 2)
+          exercises.push({
+            levelId,
+            word: row.word,
+            sourceMeaning: row.meaning,
+            sourceSentence: sentence,
+            status: 'verified',
+          });
       }
     }
     return { images: [...images.values()], exercises, issues };

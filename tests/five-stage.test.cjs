@@ -20,6 +20,15 @@ function step(state,status) {
   Session.next(state);
   return [t.cardId,t.stage];
 }
+test('ordering cannot rate recall even when an old saved task requests assessment',()=>{
+  const c=card('bank','english_a1',true),state=Store.defaults();
+  state.items[c.id]={...S.blank(),box:3,nextReview:'2026-12-01',contextDue:'2026-11-01',contextStep:2};
+  state.session=Session.create([c],state.items,{level:'english_a1',mode:'due',format:'sentence'},at(1));
+  Session.complete(state,'correct','Two banks',at(1));
+  assert.equal(state.session.events[0].rated,false);assert.equal(state.session.events[0].score,null);
+  assert.equal(state.items[c.id].box,3);assert.equal(state.items[c.id].nextReview,'2026-12-01');
+});
+
 test('three-word round spaces context questions and preserves append order',()=>{
   const state=spacedRound(3),order=[];
   while(state.session.phase!=='summary') { assert.ok(order.length<20);order.push(step(state)); }
@@ -157,7 +166,7 @@ test('context failure does not demote vocabulary; independent context review adv
 test('after-lesson context success is practice, never a second independent assessment',()=>{let old=S.assess(S.blank(),event('a',1));old=S.assess(old,event('b',1,{skill:'context',assess:false}));assert.equal(old.box,1);assert.equal(old.contextDue,'2026-11-02');assert.equal(old.history.at(-1).rated,false);});
 
 test('all image-free vocabulary can form cards, preserving senses and language identities',()=>{const vocab=[{word:'bank (money)',meaning:'ธนาคาร'},{word:'bank (river)',meaning:'ฝั่ง'},{word:'x',meaning:'x',imageId:'0001'},{word:'bad',meaning:''}];const cards=w.VisualEngine.getCards('english_a1',vocab,[],[]);assert.equal(cards.length,3);assert.ok(cards.every(c=>!c.file));assert.notEqual(cards[0].id,cards[1].id);assert.notEqual(cards[0].id,w.VisualEngine.getCards('english_a2',vocab,[],[])[0].id);});
-test('word matching ignores notes and Unicode differences in Korean and English; forms stay strict',()=>{for(const [c,answers,bad]of [[card('bank (money)'),['bank',' BANK ','bank (money)'],'banks'],[card('은행 (금융 기관)','topik1'),['은행','은행'.normalize('NFD'),'은행 (설명)'],'은행에']]){for(const a of answers)assert.equal(w.VisualEngine.checkWord(c,a).status,'correct');assert.equal(w.VisualEngine.checkWord(c,bad).status,'incorrect');assert.equal(w.VisualEngine.checkWord(c,'(note)').status,'empty');}const c=card('bank','english_a1',true);assert.equal(w.VisualEngine.checkSentence(c.exercise,'bank').status,'incorrect');assert.equal(w.VisualEngine.checkSentence(c.exercise,'banks (plural)').status,'correct');assert.equal(w.SentenceEngine.checkAnswer(c.exercise,'banks (plural)').status,'incorrect');});
+test('word matching ignores notes and Unicode differences in Korean and English; forms stay strict',()=>{for(const [c,answers,bad]of [[card('bank (money)'),['bank',' BANK ','bank (money)'],'banks'],[card('은행 (금융 기관)','topik1'),['은행','은행'.normalize('NFD'),'은행 (설명)'],'은행에']]){for(const a of answers)assert.equal(w.VisualEngine.checkWord(c,a).status,'correct');assert.equal(w.VisualEngine.checkWord(c,bad).status,'incorrect');assert.equal(w.VisualEngine.checkWord(c,'(note)').status,'empty');}const c=card('bank','english_a1',true);assert.equal(w.VisualEngine.checkSentence(c.exercise,'bank').status,'incorrect');assert.equal(w.VisualEngine.checkSentence(c.exercise,'Two banks.').status,'correct');assert.equal(w.VisualEngine.checkSentence(c.exercise,'banks (plural)').status,'incorrect');assert.equal(w.SentenceEngine.checkAnswer(c.exercise,'banks (plural)').status,'incorrect');});
 test('duplicate vocabulary fails closed instead of merging histories',()=>{assert.equal(w.VisualEngine.getCards('topik1',[{word:'눈',meaning:'ตา'},{word:'눈',meaning:'หิมะ'}],[],[]).length,0);});
 
 test('legacy migration preserves all levels and dates but invents no recall history',()=>{const legacy={};for(const level of Store.levels){legacy[`topik_srs_${level}_v1`]=JSON.stringify({'bank (money)':{box:5,nextReview:'2026-12-10',borrowedFor:'2026-11-01'}});legacy[`topik_wrongbox_${level}`]=JSON.stringify({date:'2020-01-01',words:[{word:'bank (money)'}]});}const migrated=Store.migrate(legacy,at(1));assert.equal(Object.keys(migrated.items).length,6);for(const i of Object.values(migrated.items)){assert.equal(i.box,5);assert.equal(i.nextReview,'2026-12-10');assert.equal(i.lastCold,undefined);assert.equal(i.borrowedFor,undefined);assert.equal(i.needsWord,true);}});

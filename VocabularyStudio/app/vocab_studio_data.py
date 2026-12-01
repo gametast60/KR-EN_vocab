@@ -207,14 +207,9 @@ class Repository:
                 entry = dict(row, level=level, word=word)
                 data = self.unique(level, word)['data']
                 sentence = data.get('sentense') or data.get('sentence') or ''
-                answer = data.get('sentenceAnswer', '')
-                confirmed = bool(answer and sentence and data.get('translate'))
-                if not answer:
-                    proposal = data.get('displayWord') or word
-                    if len(positions(sentence, proposal, level.startswith('english'))) == 1:
-                        answer = proposal
-                entry.update(original_word=word, meaning=data['meaning'], sentence=sentence, translate=data.get('translate', ''), answer=answer, occurrence=data.get('sentenceOccurrence', 1),
-                             confirmed=confirmed, sense_confirmed=False)
+                entry.update(original_word=word, meaning=data['meaning'], sentence=sentence,
+                             translate=data.get('translate', ''),
+                             confirmed=bool(sentence and data.get('translate')), sense_confirmed=False)
                 prepared.append(entry)
         return prepared
 
@@ -298,7 +293,6 @@ class Repository:
             original_sentence = data.get('sentense') or data.get('sentence') or ''
             sentence = entry.get('sentence', original_sentence).strip()
             translation = entry.get('translate', data.get('translate', '')).strip()
-            language_changed = sentence != original_sentence or translation != data.get('translate', '')
             if sentence != original_sentence:
                 if 'sentense' in data and 'sentence' in data:
                     update['sentense'] = sentence
@@ -307,31 +301,17 @@ class Repository:
                     update['sentense' if 'sentense' in data else 'sentence'] = sentence
             if translation != data.get('translate', ''):
                 update['translate'] = translation
-            if language_changed:
-                for field in ('sentenceAnswer', 'sentenceOccurrence', 'sentenceAcceptedAnswers'):
-                    update[field] = REMOVE
-            answer = entry.get('answer', '').strip()
+            for field in ('sentenceAnswer', 'sentenceOccurrence', 'sentenceAcceptedAnswers'):
+                update[field] = REMOVE
             if not sentence:
                 reasons.append('missing_sentence')
             if not translation:
                 reasons.append('missing_translation')
             if entry.get('confirmed'):
-                if not sentence or not translation or not answer:
-                    raise ValueError(f'{word}: ยืนยันคำตอบได้เมื่อประโยค คำแปล และคำตอบครบ')
-                places = positions(sentence, answer, level.startswith('english'))
-                occurrence = int(entry.get('occurrence') or 1)
-                if occurrence < 1 or occurrence > len(places):
-                    raise ValueError(f'{word}: คำตอบ/ตำแหน่งไม่ตรงประโยค')
-                # Catalog occurrence counts raw substrings, including embedded matches.
-                raw_places = positions(sentence, answer)
-                actual_occurrence = raw_places.index(places[occurrence - 1]) + 1
-                update['sentenceAnswer'] = answer
-                if len(raw_places) > 1 or 'sentenceOccurrence' in data:
-                    update['sentenceOccurrence'] = actual_occurrence
-                if data.get('sentenceAnswer') != answer:
-                    update['sentenceAcceptedAnswers'] = REMOVE
+                if len(sentence.split()) < 2 or not translation:
+                    raise ValueError(f'{word}: ยืนยันได้เมื่อมีประโยคอย่างน้อยสองคำและคำแปล')
             else:
-                reasons.append('review_sentence_answer')
+                reasons.append('review_sentence')
             opposite = 'english_' if level.startswith('topik') else 'topik'
             if not any(e['image_id'] == image_id and e['level'].startswith(opposite)
                        and e.get('sense_confirmed') for e in entries):
@@ -343,7 +323,7 @@ class Repository:
             if reasons:
                 queue[key] = dict(key=key, level=level, word=word, imageId=image_id, imageExtension=extension,
                                   meaning=meaning, reasons=reasons, sentence=sentence,
-                                  translate=translation, proposedAnswer=answer)
+                                        translate=translation)
             else:
                 queue.pop(key, None)
             raw = patch_object(record['raw'], update)

@@ -13,7 +13,7 @@
     word: JSON.stringify([c.displayWord, c.meaning, c.language]),
     sentence:
       c.exercise?.status === 'ready'
-        ? JSON.stringify([c.exercise.sentence, c.exercise.translation, c.exercise.targetAnswer])
+        ? JSON.stringify([c.exercise.sentence, c.exercise.translation])
         : null,
   });
   function validate(p) {
@@ -117,8 +117,24 @@
         r.word = false;
       }
       if (r.sentenceVersion !== v.sentence) {
+        // Removing the old cloze target does not invalidate speaking history or a saved queue.
+        let sameSentence = false;
+        try {
+          const old = JSON.parse(r.sentenceVersion);
+          sameSentence =
+            Array.isArray(old) &&
+            old.length === 3 &&
+            JSON.stringify(old.slice(0, 2)) === v.sentence;
+        } catch (_) {
+          /* A genuinely different version is refreshed below. */
+        }
+        if (sameSentence) {
+          for (const task of p.session?.tasks || [])
+            if (task.id === c.id && task.kind === 'sentence' && task.version === r.sentenceVersion)
+              task.version = v.sentence;
+        }
         r.sentenceVersion = v.sentence;
-        r.sentence = false;
+        if (!sameSentence) r.sentence = false;
       }
     }
     p.order.push(...shuffle(fresh, random));
@@ -233,6 +249,28 @@
     }
     s.cursor++;
   }
+  function finishInline(state, card, taskId, now) {
+    const s = state.session,
+      t = s?.tasks[s.cursor];
+    if (
+      s?.phase !== 'feedback' ||
+      t?.id !== taskId ||
+      t.stage !== 5 ||
+      t.inlineSpoken ||
+      t.invalidated ||
+      !s.events.some((e) => e.id === taskId && e.status === 'correct')
+    )
+      return;
+    state.speaking ||= defaults();
+    sync(state.speaking, [card]);
+    const record = state.speaking.records[card.id];
+    record.sentence = true;
+    record.sentenceCount++;
+    t.inlineSpoken = true;
+    state.items[card.id] ||= root.FiveStageScheduler.blank();
+    state.items[card.id].lastExposure = now;
+    state.items[card.id].contextExposure = now;
+  }
   function nextRound(state, cards, level, boxes, random = Math.random) {
     const all = scope(state, cards, level, boxes),
       p = state.speaking;
@@ -257,6 +295,7 @@
     select,
     begin,
     finish,
+    finishInline,
     nextRound,
     trackLesson,
   };

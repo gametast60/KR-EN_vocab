@@ -2,13 +2,14 @@
 import json
 import re
 import uuid
-from vocab_studio_data import FILES, digest, positions
+from vocab_studio_data import FILES, digest
 
 REASONS = {
     'review_image_sense': 'ผู้ใช้ยังไม่ยืนยันความหมายภาพ (อย่ายืนยันภาพแทนผู้ใช้)',
     'missing_sentence': 'ต้องแต่งประโยค',
     'missing_translation': 'ต้องแปลประโยคเป็นไทย',
-    'review_sentence_answer': 'ตรวจรูปคำที่ใช้เป็นคำตอบในประโยค',
+    'review_sentence': 'ตรวจประโยคและคำแปล',
+    'review_sentence_answer': 'ตรวจประโยคและคำแปล',
     'review_cross_language_match_or_new_word': 'หาคำคู่ต่างภาษา หรือเสนอคำใหม่พร้อมระดับ',
 }
 
@@ -48,22 +49,22 @@ def build_request(repo, limit=25, selected_matches=None, selected_keys=None, all
             if tl.startswith('topik')==level.startswith('topik'):raise ValueError('เลือกคำคู่ต่างภาษาเท่านั้น')
             if target.get('imageId') and target['imageId']!=task['imageId']:raise ValueError(f'{target_key} มีภาพอื่นแล้ว ไม่ย้ายภาพอัตโนมัติ')
             allowed[key].append(target_key)
-            chosen.append(dict(level=tl,word=tw,meaning=target['meaning'],sentence=target.get('sentense') or target.get('sentence') or '',translate=target.get('translate',''),sentenceAnswer=target.get('sentenceAnswer','')))
-        payload.append(dict(key=key,imageId=task['imageId'],meaning=task['meaning'],sentence=data.get('sentense') or data.get('sentence') or '',translate=data.get('translate',''),sentenceAnswer=data.get('sentenceAnswer',''),selectedWords=chosen))
+            chosen.append(dict(level=tl,word=tw,meaning=target['meaning'],sentence=target.get('sentense') or target.get('sentence') or '',translate=target.get('translate','')))
+        payload.append(dict(key=key,imageId=task['imageId'],meaning=task['meaning'],sentence=data.get('sentense') or data.get('sentence') or '',translate=data.get('translate',''),selectedWords=chosen))
     request=dict(version=2,requestId=uuid.uuid4().hex,hashes={k:digest(v) for k,v in repo.original.items()},queueHash=digest(repo.queue_bytes or b'[]'),tasks=tasks,allowedMatches=allowed,allowNew=allow_new,sharingOnly=selected_matches is not None)
     example={'requestId':request['requestId'],'results':[{'key':keys[0],'matches':[]}]}
     if payload[0]['selectedWords']:
         target=payload[0]['selectedWords'][0]
-        example['results'][0]['matches']=[dict(level=target['level'],word=target['word'],meaning=target['meaning'],sentence='ประโยคของคำที่เลือก',translate='คำแปลไทย',sentenceAnswer='คำตอบจริงในประโยค',sentenceOccurrence=1)]
-    if selected_matches is None:example['results'][0].update(sentence='ประโยคต้นทาง',translate='คำแปลไทย',sentenceAnswer='คำตอบจริงในประโยค',sentenceOccurrence=1)
+        example['results'][0]['matches']=[dict(level=target['level'],word=target['word'],meaning=target['meaning'],sentence='ประโยคของคำที่เลือก',translate='คำแปลไทย')]
+    if selected_matches is None:example['results'][0].update(sentence='ประโยคต้นทาง',translate='คำแปลไทย')
     prompt='''ช่วยจัดข้อมูลภาษาสำหรับรายการที่ผู้ใช้เลือก ไม่ต้องค้นคลัง อ่านไฟล์ หรือวิเคราะห์ภาพ
 ตอบเฉพาะ JSON ตามตัวอย่าง รักษา requestId, key, level, word ตามรายการที่เลือก
 งานภาพร่วม: ทำเฉพาะ selectedWords ที่ส่งให้ ห้ามค้นเพิ่มคำพ้องอื่น และไม่แก้ประโยคต้นทาง ใช้ matches สำหรับคำคู่ที่เลือก
 ใช้ประโยคเดิมของคำคู่ถ้าเหมาะกับ meaning หากขาดหรือคนละความหมายให้แต่งประโยคสั้นที่ใช้จริงพร้อมคำแปลไทย
-sentenceAnswer ต้องอยู่ในประโยคจริงและเป็นรูปคำที่ต้องการสอนครบ ไม่เลือกเพียงบางตัวอักษรของกริยา sentenceOccurrence เริ่มจาก 1
+ใช้ประโยคเต็มสำหรับเกมเรียงคำ ไม่ต้องส่งคำตอบช่องว่าง
 ไม่มั่นใจให้ใส่ note และละ field นั้น ไม่ส่ง imageId, path, ฟิลด์ยืนยัน หรือ JavaScript
 '''
-    if selected_matches is None:prompt+='งานประโยค: แต่งหรือตรวจ sentence, translate, sentenceAnswer ของ key ที่เลือก\n'
+    if selected_matches is None:prompt+='งานประโยค: แต่งหรือตรวจ sentence, translate ของ key ที่เลือก\n'
     prompt+=('ผู้ใช้เปิดให้เสนอคำใหม่ที่จำเป็น 1 คำต่อรายการใน matches ระดับ topik1/topik2/english_a1/english_a2/english_b1/english_b2 พร้อม note เหตุผลสั้น ๆ\n' if allow_new else 'ห้ามเสนอคำใหม่หรือคำคู่ที่ไม่ได้เลือก หากไม่มี selectedWords ให้ใช้ matches: []\n')
     prompt+='รูปแบบ (แทนข้อความตัวอย่างด้วยคำตอบจริง):\n'+json.dumps(example,ensure_ascii=False,indent=2)+'\nรายการที่เลือก:\n'+json.dumps(payload,ensure_ascii=False,indent=2)
     return request,prompt
@@ -99,26 +100,16 @@ def parse_response(text, repo, request):
     language_fields = {'sentence', 'translate', 'sentenceAnswer', 'sentenceOccurrence'}
 
     def apply_language(entry, result):
-        for field in ('sentence', 'translate', 'sentenceAnswer', 'note'):
+        # Old response fields are accepted but never persisted into the new format.
+        for field in ('sentence', 'translate', 'note'):
             if field in result and (not isinstance(result[field], str) or len(result[field]) > 5000):
                 raise ValueError(f'{field} ต้องเป็นข้อความไม่เกิน 5000 ตัวอักษร')
-        for source, target in [('sentence', 'sentence'), ('translate', 'translate'), ('sentenceAnswer', 'answer')]:
-            if source in result:
-                entry[target] = result[source].strip()
-        if 'sentenceOccurrence' in result:
-            if type(result['sentenceOccurrence']) is not int or result['sentenceOccurrence'] < 1:
-                raise ValueError('sentenceOccurrence ต้องเป็นจำนวนเต็มบวก')
-            entry['occurrence'] = result['sentenceOccurrence']
-        if any(field in result for field in language_fields):
-            entry['confirmed'] = False
-            if 'sentence' in result and 'sentenceAnswer' not in result:
-                entry['answer'] = ''
-            if 'sentenceOccurrence' not in result:
-                entry['occurrence'] = 1
-            if entry.get('answer'):
-                count = len(positions(entry.get('sentence', ''), entry['answer'], entry['level'].startswith('english')))
-                if not count or entry.get('occurrence', 1) > count:
-                    raise ValueError(f"{entry['word']}: คำตอบไม่ตรงกับประโยค/ตำแหน่ง")
+        for field in ('sentence', 'translate'):
+            if field in result:
+                entry[field] = result[field].strip()
+                entry['confirmed'] = False
+        entry.pop('answer', None)
+        entry.pop('occurrence', None)
         entry['import_note'] = result.get('note', '')
         return entry
 
@@ -134,7 +125,7 @@ def parse_response(text, repo, request):
         source = repo.prepare([row], task['level'])[0]
         source['sense_confirmed'] = 'review_image_sense' not in task['reasons']
         if request.get('sharingOnly'):
-            for field,target in [('sentence','sentence'),('translate','translate'),('sentenceAnswer','answer'),('sentenceOccurrence','occurrence')]:
+            for field,target in [('sentence','sentence'),('translate','translate')]:
                 if field in result and result[field]!=source.get(target):
                     raise ValueError('งานภาพร่วมไม่ควรแก้ประโยคต้นทาง ให้ส่งเฉพาะ matches ที่คุณเลือก')
         source = apply_language(source, result)
@@ -172,7 +163,7 @@ def parse_response(text, repo, request):
                 if not isinstance(meaning, str) or not meaning.strip() or len(meaning) > 1000:
                     raise ValueError(f'{word}: คำใหม่ต้องมี meaning')
                 entry = dict(row, level=level, word=word, source_meaning=meaning.strip(), is_new=True,
-                             sentence='', translate='', answer='', occurrence=1, confirmed=False, sense_confirmed=False)
+                             sentence='', translate='', confirmed=False, sense_confirmed=False)
                 entry['meaning'] = meaning.strip()
                 notices.append(f'คำใหม่ {level}:{word} — {meaning}')
             else:

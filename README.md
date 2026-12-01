@@ -90,7 +90,7 @@ An independent first typed response earns 60 points. A previous qualifying corre
 
 The 24-hour gate uses elapsed timestamps, not crossing midnight. A recent exposure, same-day repetition, skipped question, invalidated question, early practice or listening exercise cannot fast-track a word. Initially learned words may enter box 1. Dictionary browsing and details do not count as exposure. Learning feedback and summaries do. Due words waiting for that spacing are explained on Today rather than repeatedly offered as fresh assessments.
 
-Context/form review has its own step and date. It never demotes the lexical box. A word gets one independent assessment objective per round. Later related exercises are practice. Learning stages and retries cannot overwrite a first failure. Incorrect questions can be reported/edited while feedback is open: the current assessed outcome is invalidated and its box change is reversed, preserving earlier history.
+Stage 5 uses shuffled sentence tiles. All tiles must be selected before checking; tapping a selected tile returns it. Tile order and selections survive pause/reload. Seeing the bank records exposure, so ordering results are practice rather than independent recall evidence. Existing SRS scores, box jumps and intervals are unchanged. Retries append to the existing queue. A correct result stays open and optionally offers sentence recording (20 seconds, listen/record/compare, no pronunciation score). Saving records sentence practice only and preserves any separate speaking session; audio is discarded on leaving the question.
 
 These are experimental product rules, not validated predictions of retention. Progress shows subsequent cold-recall outcomes grouped by the previous box jump. Long-term usefulness still needs real usage covering the 30-day schedule.
 
@@ -112,7 +112,7 @@ Local editing retains a stable word/sense ID even if spelling changes. It never 
 
 ## Content readiness
 
-There are 7,653 source rows at this revision; 7,649 valid unambiguous entries are playable. Existing source issues are reported rather than guessed: the two duplicate `number` rows in A1, one empty A1 row, and an invalid `operation` row in B1. All 2,665 TOPIK 2 entries are now accessible without images. Sentence exercises still require a reviewed answer span; missing images/sentences never lower lexical scores.
+There are 7,653 source rows at this revision; 7,649 valid unambiguous entries are playable. Existing source issues are reported rather than guessed: the two duplicate `number` rows in A1, one empty A1 row, and an invalid `operation` row in B1. All 2,665 TOPIK 2 entries are accessible without images. Sentence exercises derive their tiles from the full `sentense` or `sentence` text (at least two tiles); `translate` supplies the prompt. Cloze answer, occurrence and accepted-answer fields are obsolete. Vocabulary Studio and the in-app editor export sentence text without those fields. Missing images/sentences never lower lexical scores. Old saved cloze sessions are upgraded when their underlying content is unchanged, preserving history and queue position.
 
 ## Mobile interaction
 

@@ -37,8 +37,8 @@ fs.mkdirSync(output,{recursive:true});
   // A new custom Korean word, full five-stage repair path, IME, and pause/resume.
   await page.goto(url+'/#library');await page.getByRole('button',{name:'＋ เพิ่มคำ',exact:true}).click();
   await page.locator('[name=level]').selectOption('topik1');await page.locator('[name=word]').fill('테스트단어');await page.locator('[name=meaning]').fill('คำสำหรับทดสอบ');
-  await page.locator('#edit-form summary').filter({hasText:'ภาพและประโยค'}).click();await page.locator('[name=sentence]').fill('테스트단어를 씁니다.');await page.locator('[name=translate]').fill('เขียนคำทดสอบ');await page.locator('[name=sentenceAnswer]').fill('테스트단어를');
-  await page.getByRole('button',{name:'ดูตัวอย่างโจทย์',exact:true}).click();assert.ok((await page.locator('#editor-preview').innerText()).includes('_____'));
+  await page.locator('#edit-form summary').filter({hasText:'ภาพและประโยค'}).click();await page.locator('[name=sentence]').fill('테스트단어를 씁니다.');await page.locator('[name=translate]').fill('เขียนคำทดสอบ');
+  await page.getByRole('button',{name:'ดูตัวอย่างโจทย์',exact:true}).click();assert.ok((await page.locator('#editor-preview').innerText()).includes('เรียงประโยค:'));
   await page.getByRole('button',{name:'บันทึกในเครื่อง',exact:true}).click();await page.selectOption('#level','topik1');await page.locator('#search').fill('테스트단어');
   await page.locator('[data-select]').first().check();await page.getByRole('button',{name:'ฝึกคำที่เลือก'}).click();await page.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();await page.locator('#answer').waitFor();
   await page.locator('#answer').fill('테스');
@@ -52,7 +52,23 @@ fs.mkdirSync(output,{recursive:true});
   await page.getByRole('button',{name:'เปิดความหมาย',exact:true}).click();await page.getByRole('button',{name:'นึกออก',exact:true}).click();
   await page.locator('#answer').fill('테스트단어');await page.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();await page.getByRole('button',{name:'คำถัดไป',exact:true}).click();
   await page.getByRole('heading',{name:'เรียนประโยค',exact:true}).waitFor();await page.getByRole('button',{name:'เรียนต่อ',exact:true}).click();
-  await page.locator('#answer').fill('테스트단어를');await page.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();await page.getByRole('button',{name:'คำถัดไป',exact:true}).click();
+  await page.locator('[data-action=order-check]').waitFor();
+  assert.ok(await page.locator('[data-action=order-check]').isDisabled());
+  for(const width of [320,390,768]) {
+    await page.setViewportSize({width,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:path.join(output,'sentence-order-mobile.png'),fullPage:true});
+  await page.locator('[data-action=order-add][data-token="0"]').click();
+  await page.reload();await page.locator('[data-action=order-remove][data-token="0"]').waitFor();
+  assert.ok(await page.locator('[data-action=order-check]').isDisabled());
+  await page.locator('[data-action=order-add][data-token="1"]').click();
+  await page.locator('[data-action=order-check]').click();
+  await page.locator('[data-action=inline-open]').click();
+  assert.ok(await page.locator('[data-action=inline-save]').isDisabled());
+  await page.screenshot({path:path.join(output,'sentence-speaking-mobile.png'),fullPage:true});
+  await page.locator('[data-action=inline-skip]').click();
   await page.getByRole('heading',{name:'ทุกครั้งที่ทวน คือความก้าวหน้า'}).waitFor();
   await page.screenshot({path:path.join(output,'summary-mobile.png'),fullPage:true});
   assert.deepEqual(errors,[]);

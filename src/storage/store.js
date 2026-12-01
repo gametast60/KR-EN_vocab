@@ -36,6 +36,10 @@
       }
     }
     safe(data);
+    // Legacy cloze fields are obsolete content metadata, never learning history.
+    for (const row of Object.values(data?.edits || {}))
+      for (const key of ['sentenceAnswer', 'sentenceOccurrence', 'sentenceAcceptedAnswers'])
+        delete row[key];
     if (data && root.FiveStageSpeaking) {
       if (data.speaking === undefined) data.speaking = root.FiveStageSpeaking.defaults();
       root.FiveStageSpeaking.validate(data.speaking);
@@ -180,6 +184,23 @@
         )
       )
         throw Error('ลำดับรอบเรียนไม่ถูกต้อง');
+      for (const task of s.tasks) {
+        if (task.ordering === undefined) continue;
+        const o = task.ordering;
+        const count = s.cards.find((c) => c.id === task.cardId)?.exercise?.tokens?.length;
+        if (
+          task.stage !== 5 ||
+          !o ||
+          !Array.isArray(o.order) ||
+          !Array.isArray(o.selected) ||
+          o.order.length !== count ||
+          new Set(o.order).size !== count ||
+          !o.order.every((id) => Number.isInteger(id) && id >= 0 && id < count) ||
+          new Set(o.selected).size !== o.selected.length ||
+          !o.selected.every((id) => o.order.includes(id))
+        )
+          throw Error('ข้อมูลลำดับคำในประโยคไม่ถูกต้อง');
+      }
       if (
         s.pendingContext !== undefined &&
         (!Array.isArray(s.pendingContext) ||

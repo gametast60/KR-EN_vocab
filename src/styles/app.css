@@ -1488,3 +1488,36 @@ body.studying:has(.g-reading) .app-header {
 .home-shortcuts-single {
   grid-template-columns: minmax(0, 1fr);
 }
+
+.sentence-order,
+.sentence-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.sentence-order {
+  min-height: 76px;
+  border: 2px dashed var(--purple);
+  border-radius: 16px;
+  align-items: center;
+}
+.sentence-token {
+  min-height: 48px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 1.1rem;
+}
+#inline-speaking:empty {
+  display: none;
+}
+.vocab-study #main.sentence-study .study-card {
+  flex: 0 0 auto !important;
+  min-height: 0;
+  padding: 24px 16px;
+}
+.sentence-study .sentence-order {
+  min-height: 112px;
+  align-content: flex-start;
+}

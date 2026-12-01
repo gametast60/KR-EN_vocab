@@ -144,14 +144,14 @@ class Studio:
         ttk.Label(batchbar,textvariable=self.batch_range).pack(side='left',padx=10)
         badges=ttk.Frame(self.review_tab);badges.pack(fill='x',padx=8,pady=5)
         self.count_badges={}
-        for key,title,bg,fg in [('missing','ยังไม่มีคำตอบ','#ffe0e0','#9b1c1c'),('waiting','รอตรวจ','#fff0bf','#775500'),('ready','คำตอบพร้อม','#dcf4e3','#17633b')]:
+        for key,title,bg,fg in [('missing','ยังไม่มีประโยค','#ffe0e0','#9b1c1c'),('waiting','รอตรวจ','#fff0bf','#775500'),('ready','ประโยคพร้อม','#dcf4e3','#17633b')]:
             label=tk.Label(badges,text=title+' 0 ข้อ',background=bg,foreground=fg,font=('Tahoma',12,'bold'),padx=14,pady=7)
             label.pack(side='left',padx=(0,8));self.count_badges[key]=label
         self.tree=ReviewCards(self.review_tab,self)
         self.tree.pack(fill='both',expand=True,padx=8)
         self.tree.bind('<<TreeviewSelect>>',self.selected)
         editor=ttk.Frame(self.review_tab,padding=8);editor.pack(fill='x')
-        self.word=tk.StringVar();self.meaning=tk.StringVar();self.answer=tk.StringVar();self.occurrence=tk.StringVar(value='1')
+        self.word=tk.StringVar();self.meaning=tk.StringVar()
         self.sense_ok=tk.BooleanVar();self.answer_ok=tk.BooleanVar()
         ttk.Label(editor,text='ความหมาย').grid(row=1,column=0,sticky='w')
         self.meaning_picker=ttk.Entry(editor,textvariable=self.meaning)
@@ -165,18 +165,11 @@ class Studio:
         self.loading_editor=False
         self.sentence.bind('<<Modified>>',self.sentence_modified)
         self.translation.trace_add('write',self.translation_modified)
-        ttk.Label(editor,text='คำตอบในประโยค').grid(row=4,column=0,sticky='w')
-        ttk.Entry(editor,textvariable=self.answer,width=40).grid(row=4,column=1,sticky='ew')
-        ttk.Checkbutton(editor,text='ยืนยันคำตอบและคำแปล',variable=self.answer_ok).grid(row=4,column=2,sticky='w')
-        ttk.Label(editor,text='คำตอบครั้งที่').grid(row=5,column=0,sticky='w')
-        ttk.Spinbox(editor,from_=1,to=99,textvariable=self.occurrence,width=6).grid(row=5,column=1,sticky='w')
-        ttk.Button(editor,text='ใช้ข้อความที่เลือกเป็นคำตอบ',command=lambda:self.guarded(self.use_selection)).grid(row=5,column=2,sticky='w')
+        ttk.Checkbutton(editor,text='ยืนยันประโยคและคำแปล',variable=self.answer_ok).grid(row=4,column=1,sticky='w')
         self.preview_text=tk.StringVar();self.answer_hint=tk.StringVar()
         ttk.Label(editor,textvariable=self.preview_text,font=('Tahoma',11),wraplength=900).grid(row=6,column=0,columnspan=3,sticky='w',pady=(5,0))
         ttk.Label(editor,textvariable=self.answer_hint,foreground='#9a4b00',wraplength=900).grid(row=7,column=0,columnspan=3,sticky='w')
         self.answer_ok.trace_add('write',lambda *args:self.update_summary() if not self.loading_editor else None)
-        self.answer.trace_add('write',self.answer_changed)
-        self.occurrence.trace_add('write',self.answer_changed)
         self.meaning.trace_add('write',self.meaning_changed)
         ttk.Label(editor,text='คำศัพท์').grid(row=0,column=0,sticky='w')
         ttk.Entry(editor,textvariable=self.word).grid(row=0,column=1,sticky='ew')
@@ -184,9 +177,9 @@ class Studio:
         editor.columnconfigure(1,weight=1)
         actions=ttk.Frame(self.review_tab);actions.pack(fill='x')
         self.button(actions,'1. ยืนยันภาพทั้งชุด',self.confirm_senses)
-        self.button(actions,'2. ยืนยันคำตอบที่กรอกแล้ว',self.confirm_answers)
+        self.button(actions,'2. ยืนยันประโยคที่กรอกแล้ว',self.confirm_answers)
         self.button(actions,'3. ตรวจและบันทึกชุดนี้',self.save)
-        ttk.Label(self.review_tab,text='คำตอบว่าง: ลากเลือกในประโยค → ใช้ข้อความที่เลือกเป็นคำตอบ → ยืนยันคำตอบ • คลิกขวาเพื่อคัดลอก/วาง').pack(anchor='w',padx=8,pady=5)
+        ttk.Label(self.review_tab,text='ใช้ประโยคเต็มสร้างเกมเรียงคำและฝึกพูด • ตรวจประโยคและคำแปลก่อนยืนยัน').pack(anchor='w',padx=8,pady=5)
 
     def set_batch(self, maps, assets=None):
         self.pending_image_id=None
@@ -365,12 +358,12 @@ class Studio:
     def render(self):
         self.tree.delete(*self.tree.get_children())
         for i,e in enumerate(self.entries):
-            warning=answer_preview(e)[1] if e.get('answer') else ''
-            state=('คำใหม่ • ' if e.get('is_new') else '')+('ภาพ ✓' if e.get('sense_confirmed') else 'รอภาพ')+' / '+('ตรวจคำตอบ' if warning else 'ประโยค ✓' if e.get('confirmed') else 'รอประโยค')
+            warning=answer_preview(e)[1]
+            state=('คำใหม่ • ' if e.get('is_new') else '')+('ภาพ ✓' if e.get('sense_confirmed') else 'รอภาพ')+' / '+('ตรวจประโยค' if warning else 'ประโยค ✓' if e.get('confirmed') else 'รอประโยค')
             if e.get('dirty'):state='แก้ไขแล้ว ยังไม่บันทึก'
             elif e.get('saved'):state='บันทึกแล้ว • '+state
-            elif not e.get('answer'):state='ยังไม่มีคำตอบ • '+state
-            self.tree.insert('', 'end',iid=str(i),values=(e['image_id'],e['level'],e['word'],e['meaning'],e.get('answer',''),state))
+            elif not e.get('sentence'):state='ยังไม่มีประโยค • '+state
+            self.tree.insert('', 'end',iid=str(i),values=(e['image_id'],e['level'],e['word'],e['meaning'],e.get('sentence',''),state))
         if self.entries:
             index=min(self.current or 0,len(self.entries)-1);self.tree.selection_set(str(index));self.show_entry(index)
         self.update_summary()
@@ -380,17 +373,17 @@ class Studio:
         if not self.entries:
             self.batch_range.set('ยังไม่เปิดชุดงาน')
             self.batch_summary.set('ยังไม่เปิดชุดงาน')
-            for key,title in [('missing','ยังไม่มีคำตอบ'),('waiting','รอตรวจ'),('ready','คำตอบพร้อม')]:self.count_badges[key].configure(text=title+' 0 ข้อ')
+            for key,title in [('missing','ยังไม่มีประโยค'),('waiting','รอตรวจ'),('ready','ประโยคพร้อม')]:self.count_badges[key].configure(text=title+' 0 ข้อ')
             return
         ids=sorted({e['image_id'] for e in self.entries},key=int)
         self.batch_range.set(f'กำลังตรวจ {ids[0]}–{ids[-1]} • {len(self.entries)} คำ')
         checked=[dict(e) for e in self.entries]
         if self.current is not None:
-            checked[self.current].update(answer=self.answer.get(),confirmed=self.answer_ok.get())
+            checked[self.current].update(sentence=self.sentence.get('1.0','end-1c'),translate=self.translation.get(),confirmed=self.answer_ok.get())
         ready=sum(bool(e.get('confirmed') and not answer_preview(e)[1]) for e in checked)
-        missing=sum(not (self.answer.get() if i==self.current else e.get('answer','')).strip() for i,e in enumerate(self.entries))
-        for key,title,value in [('missing','ยังไม่มีคำตอบ',missing),('waiting','รอตรวจ',len(self.entries)-ready),('ready','คำตอบพร้อม',ready)]:self.count_badges[key].configure(text=f'{title} {value} ข้อ')
-        self.batch_summary.set(f"กำลังตรวจ {ids[0]}–{ids[-1]} • {len(self.entries)} คำ • ยังไม่มีคำตอบ {missing} ข้อ • คำตอบพร้อม {ready} / รอตรวจ {len(self.entries)-ready}")
+        missing=sum(not (self.sentence.get('1.0','end-1c') if i==self.current else e.get('sentence','')).strip() for i,e in enumerate(self.entries))
+        for key,title,value in [('missing','ยังไม่มีประโยค',missing),('waiting','รอตรวจ',len(self.entries)-ready),('ready','ประโยคพร้อม',ready)]:self.count_badges[key].configure(text=f'{title} {value} ข้อ')
+        self.batch_summary.set(f"กำลังตรวจ {ids[0]}–{ids[-1]} • {len(self.entries)} คำ • ยังไม่มีประโยค {missing} ข้อ • ประโยคพร้อม {ready} / รอตรวจ {len(self.entries)-ready}")
 
     def install_review_scroll(self,widget):
         if widget.winfo_toplevel()!=self.root:return
@@ -406,8 +399,8 @@ class Studio:
     def reset_review(self):
         self.pending_image_id=None
         self.entries=[];self.assets={};self.current=None;self.loading_editor=True
-        self.word.set('');self.meaning.set('');self.answer.set('');self.translation.set('')
-        self.occurrence.set('1');self.sense_ok.set(False);self.answer_ok.set(False)
+        self.word.set('');self.meaning.set('');self.translation.set('')
+        self.sense_ok.set(False);self.answer_ok.set(False)
         self.sentence.delete('1.0','end');self.sentence.edit_modified(False)
         self.preview_text.set('');self.answer_hint.set('');self.batch_var.set('')
         self.loading_editor=False;self.render();self.tree.canvas.yview_moveto(0)
@@ -425,7 +418,7 @@ class Studio:
     def show_entry(self,index):
         self.loading_editor=True
         self.current=index;e=self.entries[index];data=self.repo.entry_data(e)
-        self.word.set(e['word']);self.meaning.set(e['meaning']);self.answer.set(e.get('answer',''));self.occurrence.set(str(e.get('occurrence',1)))
+        self.word.set(e['word']);self.meaning.set(e['meaning'])
         self.sense_ok.set(e.get('sense_confirmed',False));self.answer_ok.set(e.get('confirmed',False))
         self.sentence.configure(state='normal');self.sentence.delete('1.0','end')
         self.sentence.insert('1.0',e.get('sentence',data.get('sentense') or data.get('sentence') or ''))
@@ -446,12 +439,6 @@ class Studio:
         if not self.loading_editor:
             self.answer_ok.set(False);self.sync_row()
 
-    def answer_changed(self,*args):
-        if not self.loading_editor:
-            self.answer_ok.set(False)
-            self.sync_row()
-        self.update_preview()
-
     def meaning_changed(self,*args):
         if not self.loading_editor:
             self.sense_ok.set(False);self.sync_row()
@@ -465,8 +452,8 @@ class Studio:
         iid=str(self.current)
         if not self.tree.exists(iid):return
         values=list(self.tree.item(iid,'values'))
-        values[2]=self.word.get();values[3]=self.meaning.get();values[4]=self.answer.get()
-        values[5]='แก้ไขแล้ว ยังไม่บันทึก' if self.answer.get().strip() else 'ยังไม่มีคำตอบ • ยังไม่บันทึก'
+        values[2]=self.word.get();values[3]=self.meaning.get();values[4]=self.sentence.get('1.0','end-1c')
+        values[5]='แก้ไขแล้ว ยังไม่บันทึก' if self.sentence.get('1.0','end-1c').strip() else 'ยังไม่มีประโยค • ยังไม่บันทึก'
         self.tree.item(iid,values=values)
         self.entries[self.current]['dirty']=True
         self.update_summary()
@@ -474,58 +461,45 @@ class Studio:
     def update_preview(self):
         if not hasattr(self,'preview_text') or self.current is None or self.loading_editor:return
         try:
-            e=dict(self.entries[self.current],sentence=self.sentence.get('1.0','end-1c'),answer=self.answer.get(),occurrence=int(self.occurrence.get()))
+            e=dict(self.entries[self.current],sentence=self.sentence.get('1.0','end-1c'),translate=self.translation.get())
             preview,hint,_=answer_preview(e)
             self.preview_text.set('ตัวอย่างโจทย์: '+preview)
-            self.answer_hint.set(hint or ('คำตอบที่ตรวจ: '+e['answer'] if e['answer'] else ''))
-        except (ValueError,IndexError):self.answer_hint.set('ตรวจตำแหน่งคำตอบ')
+            self.answer_hint.set(hint or 'ชุดปุ่มคำจะสุ่มตำแหน่งในเกม')
+        except (ValueError,IndexError):self.answer_hint.set('ตรวจประโยค')
 
     def store_edit(self):
         if self.current is None:return
         e=self.entries[self.current]
         e.setdefault('original_word',e['word'])
-        e.update(word=self.word.get().strip(),meaning=self.meaning.get().strip(),answer=self.answer.get().strip(),
+        e.update(word=self.word.get().strip(),meaning=self.meaning.get().strip(),
                  sentence=self.sentence.get('1.0','end-1c').strip(),translate=self.translation.get().strip(),
-                 occurrence=int(self.occurrence.get()),sense_confirmed=self.sense_ok.get(),confirmed=self.answer_ok.get())
+                 sense_confirmed=self.sense_ok.get(),confirmed=self.answer_ok.get())
 
     def apply_edit(self):
         self.store_edit();self.render()
 
     def confirm_senses(self):
         self.store_edit()
-        if self.entries and messagebox.askyesno('ยืนยันภาพทั้งชุด','ตรวจลำดับภาพและความหมายทุกแถวแล้วใช่ไหม?\nปุ่มนี้ยืนยันเฉพาะความหมายภาพ ไม่ยืนยันคำตอบในประโยค',parent=self.root):
+        if self.entries and messagebox.askyesno('ยืนยันภาพทั้งชุด','ตรวจลำดับภาพและความหมายทุกแถวแล้วใช่ไหม?\nปุ่มนี้ยืนยันเฉพาะความหมายภาพ ไม่ยืนยันประโยคในประโยค',parent=self.root):
             for entry in self.entries:entry['sense_confirmed']=True
             self.render()
-            self.status.set('ยืนยันภาพทั้งชุดแล้ว • ขั้นถัดไปยืนยันคำตอบที่กรอกแล้ว')
+            self.status.set('ยืนยันภาพทั้งชุดแล้ว • ขั้นถัดไปยืนยันประโยคที่กรอกแล้ว')
 
     def confirm_answers(self):
         self.store_edit()
         ready=[];skipped=[]
         for entry in self.entries:
-            answer=entry.get('answer','').strip()
-            found=positions(entry.get('sentence',''),answer,entry['level'].startswith('english')) if answer else []
-            if answer and entry.get('translate','').strip() and 1<=entry.get('occurrence',1)<=len(found):
+            if not answer_preview(entry)[1]:
                 ready.append(entry)
-            else:skipped.append(entry)
+            else:
+                entry['confirmed']=False
+                skipped.append(entry)
         if not ready:
-            self.status.set('ยังไม่มีคำตอบที่ยืนยันได้ • ลากเลือกคำตอบในประโยคก่อน');return
-        if not messagebox.askyesno('ยืนยันคำตอบที่กรอกแล้ว',f'ยืนยันคำตอบและคำแปล {len(ready)} รายการ?\nข้าม {len(skipped)} รายการที่ว่างหรือข้อมูลไม่ครบ\nยังไม่บันทึกต้นฉบับจนกด “ตรวจและบันทึกชุดนี้”',parent=self.root):return
+            self.status.set('ยังไม่มีประโยคที่ยืนยันได้ • กรอกประโยคและคำแปลก่อน');return
+        if not messagebox.askyesno('ยืนยันประโยคที่กรอกแล้ว',f'ยืนยันประโยคและคำแปล {len(ready)} รายการ?\nข้าม {len(skipped)} รายการที่ว่างหรือข้อมูลไม่ครบ\nยังไม่บันทึกต้นฉบับจนกด “ตรวจและบันทึกชุดนี้”',parent=self.root):return
         for entry in ready:entry['confirmed']=True
         self.render()
-        self.status.set(f'ยืนยันคำตอบ {len(ready)} รายการแล้ว • ข้าม {len(skipped)} รายการ • กดตรวจและบันทึกชุดนี้เมื่อพร้อม')
-
-    def use_selection(self):
-        if self.current is None:return
-        try:
-            text=self.sentence.get('sel.first','sel.last')
-            before=self.sentence.get('1.0','sel.first')
-        except tk.TclError:raise ValueError('ลากเลือกคำตอบในประโยคก่อน')
-        e=self.entries[self.current]
-        sentence=self.sentence.get('1.0','end-1c')
-        places=positions(sentence,text,e['level'].startswith('english'))
-        if len(before) not in places:raise ValueError('ข้อความที่เลือกไม่ใช่ตำแหน่งคำตอบที่ใช้ได้')
-        self.answer.set(text);self.occurrence.set(str(places.index(len(before))+1))
-        self.answer_ok.set(False)
+        self.status.set(f'ยืนยันประโยค {len(ready)} รายการแล้ว • ข้าม {len(skipped)} รายการ • กดตรวจและบันทึกชุดนี้เมื่อพร้อม')
 
     def preview_image(self):
         if self.current is None:return
@@ -744,7 +718,7 @@ class Studio:
         if self.current is None:return
         del self.entries[self.current];self.current=None;self.render()
         if not self.entries:
-            self.sentence.delete('1.0','end');self.translation.set('');self.answer.set('');self.meaning.set('')
+            self.sentence.delete('1.0','end');self.translation.set('');self.meaning.set('')
 
     def clipboard_menu(self,event):
         widget=event.widget

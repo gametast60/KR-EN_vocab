@@ -56,7 +56,7 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(len(queue),25)
         self.repo.commit(changes)
         current=Repository(self.root)
-        self.assertEqual(current.unique('topik1','각')['data']['sentenceAnswer'],'각')
+        self.assertNotIn('sentenceAnswer',current.unique('topik1','각')['data'])
         self.assertNotIn('sentenceAnswer',current.unique('topik1','가지다')['data'])
         self.assertEqual(current.unique('topik1','감다')['data']['imageId'],'0036')
         # Every other vocabulary object is byte-for-byte preserved.
@@ -81,7 +81,7 @@ class StudioTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'ภายนอก'):self.repo.commit(changes)
 
     def test_bad_answer_missing_image_and_collision(self):
-        e=self.entries[0];e.update(sense_confirmed=True,confirmed=True,answer='wrong')
+        e=self.entries[0];e.update(sense_confirmed=True,confirmed=True,sentence='')
         with self.assertRaises(ValueError):self.repo.plan([e])
         e.update(confirmed=False,image_id='9999')
         with self.assertRaisesRegex(ValueError,'ไม่พบไฟล์'):self.repo.plan([e])
@@ -133,13 +133,12 @@ class StudioTests(unittest.TestCase):
         good['results'][0]['matches'][0].update(level='english_a2',word='home',sentence='This is my home.',sentenceAnswer='home')
         with self.assertRaisesRegex(ValueError,'ไม่ใช่คำที่คุณเลือก'):parse_response(json.dumps(good),repo,request)
 
-    def test_preview_warns_for_partial_verb_but_not_noun_particle(self):
+    def test_preview_uses_full_sentence_and_needs_translation(self):
         from studio_review import answer_preview,meaning_choices
-        entry=dict(level='topik1',word='가지다',sentence='돈을 가지고 있어요.',answer='가지',occurrence=1)
+        entry=dict(level='topik1',word='가지다',sentence='돈을 가지고 있어요.',translate='ฉันมีเงิน',answer='obsolete')
         preview,warning,whole=answer_preview(entry)
-        self.assertIn('［_____］고',preview);self.assertTrue(warning);self.assertEqual(whole,'가지고')
-        entry.update(answer='가지고');self.assertEqual(answer_preview(entry)[1],'')
-        entry.update(word='돈',answer='돈');self.assertEqual(answer_preview(entry)[1],'')
+        self.assertEqual(preview,'돈을 · 가지고 · 있어요.');self.assertEqual(warning,'')
+        entry['translate']='';self.assertTrue(answer_preview(entry)[1])
         self.assertEqual(meaning_choices('หมา, อัน(ลักษณะนาม)'),['หมา','อัน(ลักษณะนาม)'])
 
     def test_saved_batch_history_uses_actual_journal(self):
@@ -167,7 +166,7 @@ class StudioTests(unittest.TestCase):
         repo=Repository(self.root);data=repo.unique('topik1','가지다')['data']
         self.assertEqual(data['sentense'],'책을 가지고 있어요.')
         self.assertEqual(data['translate'],'ฉันมีหนังสืออยู่')
-        self.assertEqual(data['sentenceAnswer'],'가지고')
+        self.assertNotIn('sentenceAnswer',data)
         e.update(sentence='가방을 가지고 있어요.',confirmed=False)
         changes,_=repo.plan([e]);repo.commit(changes)
         data=Repository(self.root).unique('topik1','가지다')['data']
@@ -217,7 +216,7 @@ class StudioTests(unittest.TestCase):
         for bad in [dict(good,requestId='wrong'),
                     dict(good,results=[{'key':'topik1:가지다','imageId':'9999'}]),
                     dict(good,results=[{'key':'topik1:ไม่มีคำนี้'}]),
-                    dict(good,results=[{'key':'topik1:가지다','sentence':'abc','sentenceAnswer':'xyz'}])]:
+                    dict(good,results=[{'key':'topik1:가지다','sentence':123}])]:
             with self.assertRaises(ValueError):parse_response(json.dumps(bad),repo,request)
         duplicate='{"requestId":"x","requestId":"y","results":[]}'
         with self.assertRaises(ValueError):parse_response(duplicate,repo,request)
@@ -241,8 +240,7 @@ class StudioTests(unittest.TestCase):
             app.sentence.delete('1.0','end');app.sentence.insert('1.0','책을 가지고 있어요.')
             root.update()
             app.translation.set('ฉันมีหนังสืออยู่')
-            app.sentence.tag_add('sel','1.3','1.6');app.use_selection()
-            self.assertEqual(app.answer.get(),'가지고')
+            self.assertFalse(hasattr(app,'answer'))
             app.meaning.set('มี');app.answer_ok.set(True);app.sense_ok.set(True)
             with patch.object(studio.messagebox,'askyesno',return_value=True),patch.object(studio.messagebox,'showinfo'):
                 app.save(True)
@@ -255,13 +253,13 @@ class StudioTests(unittest.TestCase):
         root=studio.tk.Tk();root.withdraw()
         try:
             app=studio.Studio(root,self.root);app.set_batch(self.maps);root.update()
-            # One blank conjugation, one invalid answer and one missing translation.
-            app.entries[1]['answer']='not in sentence'
+            # An incomplete sentence and a missing translation cannot be confirmed.
+            app.entries[1]['sentence']=''
             app.entries[2]['translate']=''
             before=(self.root/'flashcard1.js').read_bytes()
             with patch.object(studio.messagebox,'askyesno',return_value=True):
                 app.confirm_senses();app.confirm_answers()
-            self.assertFalse(app.entries[0]['confirmed'])
+            self.assertTrue(app.entries[0]['confirmed'])
             self.assertFalse(app.entries[1]['confirmed'])
             self.assertFalse(app.entries[2]['confirmed'])
             self.assertTrue(next(e for e in app.entries if e['word']=='간식')['confirmed'])
@@ -269,12 +267,11 @@ class StudioTests(unittest.TestCase):
             with patch.object(studio.messagebox,'askyesno',return_value=True),patch.object(studio.messagebox,'showinfo'):
                 app.save()
             self.assertEqual(app.entries,[])
-            self.assertEqual(app.answer.get(),'')
             self.assertEqual(app.sentence.get('1.0','end-1c'),'')
             self.assertEqual(app.tree.get_children(),())
             data=Repository(self.root).unique('topik1','간식')['data']
-            self.assertEqual(data['sentenceAnswer'],'간식')
-            self.assertEqual(set(data),{'word','meaning','sentense','translate','imageId','sentenceAnswer'})
+            self.assertNotIn('sentenceAnswer',data)
+            self.assertEqual(set(data),{'word','meaning','sentense','translate','imageId'})
         finally:root.destroy()
 
     def test_grouped_cards_live_answer_and_edit_identity(self):
@@ -287,8 +284,8 @@ class StudioTests(unittest.TestCase):
             self.assertEqual(len(app.tree.groups),1)
             self.assertEqual(len(app.tree.get_children()),2)
             self.assertEqual(app.entries[1]['meaning'],app.repo.unique('english_a1','each')['data']['meaning'])
-            app.answer.set('각')
-            self.assertEqual(app.tree.item('0','values')[4],'각')
+            app.sentence.delete('1.0','end');app.sentence.insert('1.0','각 방에 있어요.');root.update()
+            self.assertEqual(app.tree.item('0','values')[4],'각 방에 있어요.')
             self.assertIn('ยังไม่บันทึก',app.tree.item('0','values')[5])
             app.word.set('각-test');app.meaning.set('ความหมายแก้แล้ว')
             app.answer_ok.set(True);app.sense_ok.set(True)
@@ -319,7 +316,7 @@ class StudioTests(unittest.TestCase):
         import vocab_studio as studio
         root=studio.tk.Tk();root.withdraw()
         try:
-            app=studio.Studio(root,self.root);app.set_batch(self.maps[:1]);root.update()
+            app=studio.Studio(root,self.root);app.set_batch(self.maps[:1]);root.update();app.sentence.delete('1.0','end');root.update()
             observed=[]
             def fail(changes,progress):
                 progress(35,'สำรองต้นฉบับ')
@@ -403,11 +400,11 @@ class StudioTests(unittest.TestCase):
             self.assertIsNone(app.cutter.image)
             self.assertEqual(list(self.root.rglob('*.zip')),[])
             self.assertFalse((self.root/'VocabularyStudio/data/vocabulary_map.md').exists())
-            app.answer.set('가지고');app.store_edit()
+            app.sentence.delete('1.0','end');app.sentence.insert('1.0','책을 가지고 있어요.');root.update();app.store_edit()
             # Closing persists the in-progress editor, then startup resumes it.
             app.close()
             root=studio.tk.Tk();root.withdraw();app=studio.Studio(root,self.root);root.update()
-            self.assertEqual(app.answer.get(),'가지고')
+            self.assertEqual(app.sentence.get('1.0','end-1c'),'책을 가지고 있어요.')
             for entry in app.entries:entry['sense_confirmed']=True
             app.sense_ok.set(True)
             with patch.object(studio.messagebox,'askyesno',return_value=True),patch.object(app,'choose_next_step') as destination:
@@ -475,13 +472,13 @@ class StudioTests(unittest.TestCase):
         from types import SimpleNamespace
         root=studio.tk.Tk();root.withdraw()
         try:
-            app=studio.Studio(root,self.root);app.set_batch(self.maps[:1]);root.update()
-            self.assertIn('ยังไม่มีคำตอบ 1 ข้อ',app.batch_summary.get())
-            self.assertEqual(app.count_badges['missing'].cget('text'),'ยังไม่มีคำตอบ 1 ข้อ')
+            app=studio.Studio(root,self.root);app.set_batch(self.maps[:1]);root.update();app.sentence.delete('1.0','end');root.update()
+            self.assertIn('ยังไม่มีประโยค 1 ข้อ',app.batch_summary.get())
+            self.assertEqual(app.count_badges['missing'].cget('text'),'ยังไม่มีประโยค 1 ข้อ')
             self.assertIn('missing',app.tree.item('0','tags'))
-            app.answer.set('가지고')
-            self.assertIn('ยังไม่มีคำตอบ 0 ข้อ',app.batch_summary.get())
-            self.assertEqual(app.count_badges['missing'].cget('text'),'ยังไม่มีคำตอบ 0 ข้อ')
+            app.sentence.insert('1.0','책을 가지고 있어요.');root.update()
+            self.assertIn('ยังไม่มีประโยค 0 ข้อ',app.batch_summary.get())
+            self.assertEqual(app.count_badges['missing'].cget('text'),'ยังไม่มีประโยค 0 ข้อ')
             self.assertIn('waiting',app.tree.item('0','tags'))
             with patch.object(app.tree,'wheel',return_value='break') as wheel:
                 self.assertEqual(app.scroll_review(SimpleNamespace(widget=app.sentence,delta=-120)),'break')

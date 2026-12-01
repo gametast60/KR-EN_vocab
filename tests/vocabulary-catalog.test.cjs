@@ -11,8 +11,8 @@ test('one entry supplies images and sentences without offsets or separate manife
   const before = JSON.stringify(data), result = build(data);
   assert.equal(result.issues.length, 0);
   assert.equal(result.images[0].file, 'visual/images/1001.webp');
-  assert.equal(result.exercises[0].targetAnswer, '갑니다');
-  assert.equal(result.exercises[0].sourceSentence.slice(result.exercises[0].start, result.exercises[0].end), '갑니다');
+  assert.equal(result.exercises[0].sourceSentence, '학교에 갑니다.');
+  assert.equal(result.exercises[0].targetAnswer, undefined);
   assert.equal(JSON.stringify(data), before);
 });
 
@@ -24,13 +24,11 @@ test('shared images retain per-language senses and unsupported sentences are not
   assert.equal(result.exercises.length, 0);
 });
 
-test('repeated answer requires an explicit occurrence; sentence-only entries also work', () => {
-  const row = { word: 'go', meaning: 'ไป', sentence: 'go then go', sentenceAnswer: 'go' };
-  assert.equal(build({ flashVocabDataEnA1: [row] }).issues[0].reason, 'ambiguous_target');
-  const result = build({ flashVocabDataEnA1: [{ ...row, sentenceOccurrence: 2 }] });
-  assert.equal(result.exercises[0].start, 8); assert.equal(result.images.length, 0);
-  assert.equal(build({ flashVocabDataEnA1: [{ ...row, sentenceOccurrence: 3 }] }).exercises.length, 0);
-  assert.equal(build({ flashVocabDataEnA1: [{ ...row, sentence: 'went home' }] }).issues[0].reason, 'missing_target');
+test('sentence-only rows and repeated words need no cloze metadata',()=>{
+  for(const row of [{word:'go',meaning:'ไป',sentence:'go then go'}, {word:'go',meaning:'ไป',sentense:'go then go',sentenceAnswer:'invalid old answer'}]) {
+    const result=build({flashVocabDataEnA1:[row]});
+    assert.equal(result.exercises.length,1);assert.equal(result.issues.length,0);
+  }
 });
 
 test('invalid IDs, duplicate words and conflicting file types fail closed', () => {

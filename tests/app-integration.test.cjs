@@ -25,6 +25,63 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today'}
 }
 const snapshot=storage=>Object.fromEntries(Array.from({length:storage.length},(_,n)=>storage.key(n)).map(k=>[k,storage.getItem(k)]));
 
+test('ordering resumes tiles, requires all words, records exposure and offers inline speaking without replacing queue',async()=>{
+  let a=await boot();try {
+    const w=a.w,built=w.VocabularyCatalog.build(w),card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],built.images,built.exercises).find(c=>c.exercise.status==='ready');
+    w.testStore.transact(d=>{
+      d.settings.autoAudio=false;d.settings.autoNext=true;
+      d.items[card.id]={...w.FiveStageScheduler.blank(),box:3,nextReview:'2099-01-01',contextDue:'2000-01-01'};
+      d.session=w.FiveStageSession.create([card],d.items,{level:'english_a1',mode:'due',format:'sentence'},Date.now());
+      w.FiveStageSpeaking.sync(d.speaking,[card]);w.FiveStageSpeaking.begin(d.speaking,[card],'lesson','english_a1');
+    });
+    let args={factory:a.factory,local:snapshot(w.localStorage),hash:'#study'};await a.close();a=await boot(args);
+    assert.ok(a.w.document.querySelector('[data-action=order-check]').disabled);
+    assert.equal(a.w.document.querySelector('#answer'),null);
+    let state=a.w.testStore.read(),task=state.session.tasks[0];
+    const bank=JSON.stringify(task.ordering.order),queue=JSON.stringify(state.speaking.session);
+    assert.ok(state.items[card.id].lastExposure);
+    await a.click('[data-action=order-add][data-token="0"]');
+    args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#study'};await a.close();a=await boot(args);
+    task=a.w.testStore.read().session.tasks[0];
+    assert.equal(JSON.stringify(task.ordering.order),bank);assert.deepEqual(Array.from(task.ordering.selected),[0]);
+    for(let i=1;i<card.exercise.tokens.length;i++)await a.click('[data-action=order-add][data-token="'+i+'"]');
+    assert.equal(a.w.document.querySelector('[data-action=order-check]').disabled,false);
+    const last=card.exercise.tokens.length-1;
+    await a.click('[data-action=order-remove][data-token="'+last+'"]');assert.ok(a.w.document.querySelector('[data-action=order-check]').disabled);
+    await a.click('[data-action=order-add][data-token="'+last+'"]');await a.click('[data-action=order-check]');
+    await new Promise(r=>setTimeout(r,1600));
+    assert.equal(a.w.testStore.read().session.phase,'feedback');
+    assert.equal(a.w.testStore.read().session.events[0].rated,false);
+    assert.equal(a.w.testStore.read().items[card.id].box,3);
+    assert.equal(a.w.testStore.read().items[card.id].nextReview,'2099-01-01');
+    const mic=installSpeakingMic(a);
+    await a.click('[data-action=inline-open]');assert.ok(a.w.document.querySelector('[data-action=inline-save]').disabled);
+    await a.click('[data-action=inline-record]');await a.click('[data-action=inline-stop]');
+    assert.equal(a.w.document.querySelector('[data-action=inline-save]').disabled,false);
+    await a.click('[data-action=inline-save]');
+    state=a.w.testStore.read();assert.equal(state.session.phase,'summary');
+    assert.equal(state.speaking.records[card.id].sentenceCount,1);assert.equal(state.speaking.records[card.id].wordCount,0);
+    assert.equal(JSON.stringify(state.speaking.session),queue);
+    assert.equal(mic.stopped,1);assert.equal(mic.revoked,1);assert.deepEqual(a.errors,[]);
+  } finally {await a.close();}
+});
+
+test('legacy cloze session upgrades without losing history and microphone failure can be skipped',async()=>{
+  let a=await boot();try {
+    const w=a.w,built=w.VocabularyCatalog.build(w),card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],built.images,built.exercises).find(c=>c.exercise.status==='ready');
+    const legacy=JSON.parse(JSON.stringify(card));delete legacy.exercise.tokens;delete legacy.exercise.kind;legacy.exercise.targetAnswer='old';
+    w.testStore.transact(d=>{d.settings.autoAudio=false;d.session=w.FiveStageSession.create([legacy],d.items,{level:'english_a1',mode:'practice',format:'sentence'},Date.now());});
+    const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#study'};await a.close();a=await boot(args);
+    assert.equal(a.w.testStore.read().session.cards[0].exercise.kind,'ordering');
+    for(let i=0;i<card.exercise.tokens.length;i++)await a.click('[data-action=order-add][data-token="'+i+'"]');
+    await a.click('[data-action=order-check]');await a.click('[data-action=inline-open]');await a.click('[data-action=inline-record]');
+    assert.match(a.w.document.querySelector('#inline-speaking').textContent,/อัดเสียงไม่ได้/);
+    await a.click('[data-action=inline-skip]');
+    assert.equal(a.w.testStore.read().session.phase,'summary');
+    assert.equal(a.w.testStore.read().speaking.records[card.id].sentenceCount,0);assert.deepEqual(a.errors,[]);
+  } finally {await a.close();}
+});
+
 test('delayed context remains unfinished in UI and survives IndexedDB reload',async()=>{
   let a=await boot();try{
     const w=a.w,built=w.VocabularyCatalog.build(w),cards=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],built.images,built.exercises).filter(c=>c.exercise.status==='ready').slice(0,3);

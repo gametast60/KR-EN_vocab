@@ -9,23 +9,11 @@ def meaning_choices(text):
 
 
 def answer_preview(entry):
-    sentence=entry.get('sentence','');answer=entry.get('answer','')
-    found=positions(sentence,answer,entry['level'].startswith('english'))
-    occurrence=entry.get('occurrence',1)
-    if not answer:return sentence,'ยังไม่ได้เลือกคำตอบ',''
-    if not found or occurrence<1 or occurrence>len(found):return sentence,'คำตอบหรือตำแหน่งไม่ตรงประโยค',''
-    start=found[occurrence-1];end=start+len(answer)
-    preview=sentence[:start]+'［_____］'+sentence[end:]
-    warning='';whole=''
-    if entry['level'].startswith('topik') and entry['word'].endswith('다'):
-        for match in re.finditer(r'[가-힣]+',sentence):
-            if match.start()<=start<match.end():
-                whole=match.group()
-                if end<match.end() or start>match.start():
-                    warning=f'เลือกเพียงส่วนของคำ: {answer} ใน {whole} — ตรวจรูปที่ต้องการสอน'
-                elif end>match.end():warning='คำตอบรวมข้อความถัดจากคำกริยา — ตรวจว่าต้องการเว้นทั้งวลีหรือไม่'
-                break
-    return preview,warning,whole
+    sentence=entry.get('sentence','')
+    warning=''
+    if len(sentence.split()) < 2:warning='ต้องมีประโยคอย่างน้อยสองคำ'
+    elif not entry.get('translate','').strip():warning='ยังไม่มีคำแปลประโยค'
+    return ' · '.join(sentence.split()),warning,''
 
 
 def saved_batches(repo):

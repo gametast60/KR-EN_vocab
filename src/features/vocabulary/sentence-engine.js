@@ -1,100 +1,72 @@
-/* Shared sentence exercises. Pure functions: no DOM, storage, or SRS writes. */
+/* Sentence text is the answer source. */
 (function (root) {
   'use strict';
-
-  function readSentence(item) {
-    if (!item) return '';
-    // Preserve the existing popup's field priority, ignoring empty whitespace.
-    return (
-      [item.sentense, item.sentence].find((value) => typeof value === 'string' && value.trim()) ||
-      ''
-    );
-  }
-
-  function normalizeAnswer(value, language) {
+  const readSentence = (item) =>
+    [item?.sentense, item?.sentence].find((v) => typeof v === 'string' && v.trim()) || '';
+  const normalizeAnswer = (value, language) => {
     const text = String(value ?? '')
       .normalize('NFC')
       .trim();
     return language === 'en' ? text.toLowerCase() : text;
-  }
-
-  function unavailable(reason) {
-    return { status: 'unavailable', reason };
-  }
-
-  // Vocabulary must be the source array for this level, not an SRS projection.
-  function createExercise(levelId, word, vocabulary, records) {
+  };
+  const tokens = (sentence) =>
+    String(sentence || '')
+      .normalize('NFC')
+      .trim()
+      .split(/\s+/)
+      .map((word) => word.replace(/^[.,!?;:…。！？“”"«»]+|[.,!?;:…。！？“”"«»]+$/gu, ''))
+      .filter(Boolean);
+  const unavailable = (reason) => ({ status: 'unavailable', reason });
+  function createExercise(levelId, word, vocabulary) {
     if (!Array.isArray(vocabulary)) return unavailable('missing_vocabulary');
-    const matches = vocabulary.filter((item) => item && item.word === word);
+    const matches = vocabulary.filter((row) => row?.word === word);
     if (matches.length !== 1)
       return unavailable(matches.length ? 'ambiguous_word' : 'missing_word');
-    const item = matches[0];
-    const sentence = readSentence(item);
+    const item = matches[0],
+      sentence = readSentence(item);
     if (!sentence) return unavailable('missing_sentence');
-    const candidates = (Array.isArray(records) ? records : []).filter(
-      (record) => record && record.levelId === levelId && record.word === word,
-    );
-    if (candidates.length !== 1)
-      return unavailable(candidates.length ? 'ambiguous_exercise' : 'needs_review');
-    const record = candidates[0];
-    if (record.status !== 'verified') return unavailable('needs_review');
-    if (record.sourceSentence !== sentence || record.sourceMeaning !== item.meaning) {
-      return unavailable('stale_source');
-    }
-    const { start, end, targetAnswer } = record;
-    if (
-      !Number.isInteger(start) ||
-      !Number.isInteger(end) ||
-      start < 0 ||
-      end <= start ||
-      end > sentence.length ||
-      typeof targetAnswer !== 'string' ||
-      !targetAnswer.trim() ||
-      sentence.slice(start, end) !== targetAnswer
-    )
-      return unavailable('invalid_target');
-    const language = levelId.startsWith('english_') ? 'en' : 'ko';
-    const alternatives = record.acceptedAnswers || [];
-    if (
-      !Array.isArray(alternatives) ||
-      alternatives.some((value) => typeof value !== 'string' || !value.trim())
-    ) {
-      return unavailable('invalid_answers');
-    }
+    const words = tokens(sentence);
+    if (words.length < 2) return unavailable('too_few_words');
     return {
       status: 'ready',
+      kind: 'ordering',
       levelId,
       word,
-      language,
+      language: levelId.startsWith('english_') ? 'en' : 'ko',
       meaning: item.meaning,
       sentence,
       translation: item.translate || '',
-      targetAnswer,
-      before: sentence.slice(0, start),
-      after: sentence.slice(end),
-      blankedSentence: sentence.slice(0, start) + '_____' + sentence.slice(end),
-      acceptedAnswers: [targetAnswer, ...alternatives],
+      tokens: words,
     };
   }
-
   function checkAnswer(exercise, answer) {
-    if (!exercise || exercise.status !== 'ready') return unavailable('exercise_not_ready');
-    const normalized = normalizeAnswer(answer, exercise.language);
-    if (!normalized) return { status: 'empty', correct: false };
-    const correct = exercise.acceptedAnswers.some(
-      (value) => normalizeAnswer(value, exercise.language) === normalized,
-    );
-    return {
-      status: correct ? 'correct' : 'incorrect',
-      correct,
-      targetAnswer: exercise.targetAnswer,
-    };
+    if (exercise?.status !== 'ready') return unavailable('exercise_not_ready');
+    const given = Array.isArray(answer) ? answer : tokens(answer);
+    const expected = exercise.tokens || tokens(exercise.sentence);
+    if (!given.length) return { status: 'empty', correct: false };
+    const correct =
+      given.length === expected.length && given.every((v, i) => v.normalize('NFC') === expected[i]);
+    return { status: correct ? 'correct' : 'incorrect', correct };
   }
-
+  function makeOrder(exercise, random = Math.random) {
+    const words = exercise.tokens || tokens(exercise.sentence);
+    const order = words.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    if (order.every((id, i) => words[id] === words[i])) {
+      const different = words.findIndex((word) => word !== words[0]);
+      if (different > 0) [order[0], order[different]] = [order[different], order[0]];
+    }
+    return { order, selected: [] };
+  }
   root.SentenceEngine = Object.freeze({
     readSentence,
     normalizeAnswer,
+    tokens,
     createExercise,
     checkAnswer,
+    makeOrder,
   });
 })(typeof window !== 'undefined' ? window : globalThis);

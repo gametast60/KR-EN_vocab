@@ -88,6 +88,27 @@
     }
     return session;
   }
+  function upgradeSentences(state, catalog) {
+    const session = state.session;
+    if (!session) return;
+    for (const old of session.cards) {
+      if (old.exercise?.kind === 'ordering') continue;
+      const current = catalog.find((c) => c.id === old.id);
+      if (
+        !current ||
+        current.word !== old.word ||
+        current.meaning !== old.meaning ||
+        current.displayWord !== old.displayWord ||
+        current.file !== old.file ||
+        current.exercise.sentence !== old.exercise.sentence ||
+        current.exercise.translation !== old.exercise.translation ||
+        current.exercise.status !== old.exercise.status
+      )
+        continue;
+      old.exercise = JSON.parse(JSON.stringify(current.exercise));
+      old.fingerprint = fingerprint(old);
+    }
+  }
   function complete(state, status, answer, now) {
     const session = state.session,
       task = session?.tasks[session.cursor];
@@ -140,7 +161,7 @@
         at: now,
         assess: task.assess,
         enroll: session.mode === 'new' || session.mode === 'due',
-        tainted: task.tainted || task.stage === 6,
+        tainted: task.tainted || task.stage === 5 || task.stage === 6,
       };
       state.items[card.id] = S.assess(previous, event);
       session.events.push(state.items[card.id].history.at(-1));
@@ -249,6 +270,7 @@
     next,
     invalidate,
     reportAnswer,
+    upgradeSentences,
     fingerprint,
     shuffle,
     uid,
