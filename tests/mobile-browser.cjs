@@ -49,7 +49,7 @@ fs.mkdirSync(output,{recursive:true});
   await page.getByRole('button',{name:'เรียนต่อ',exact:true}).click();assert.equal(await page.locator('#answer').inputValue(),'테스');
   await page.getByRole('button',{name:'ดูเฉลย',exact:true}).click();await page.getByRole('button',{name:'ฝึกต่อ',exact:true}).click();
   await page.getByRole('heading',{name:'เรียนคำศัพท์',exact:true}).waitFor();await page.getByRole('button',{name:'เรียนต่อ',exact:true}).click();
-  await page.getByRole('button',{name:'เปิดความหมาย',exact:true}).click();await page.getByRole('button',{name:'นึกออก',exact:true}).click();
+  await page.getByRole('button',{name:'เปิดความหมาย',exact:true}).click();await page.getByRole('button',{name:'ฝึกต่อ',exact:true}).click();
   await page.locator('#answer').fill('테스트단어');await page.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();await page.getByRole('button',{name:'คำถัดไป',exact:true}).click();
   await page.getByRole('heading',{name:'เรียนประโยค',exact:true}).waitFor();await page.getByRole('button',{name:'เรียนต่อ',exact:true}).click();
   await page.locator('[data-action=order-check]').waitFor();

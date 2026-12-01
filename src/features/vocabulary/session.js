@@ -33,7 +33,7 @@
     });
     if (stage === 4) session.tasks.at(-1).spacedContext = true;
   }
-  function releaseContext(session) {
+  function releaseContext(session, drain = false) {
     const pending = session.pendingContext || [];
     const gap = Math.min(
       Math.max(0, new Set(session.cards.map((c) => c.id)).size - 1),
@@ -41,7 +41,7 @@
     );
     const ready = pending.filter((p) => p.seen.length >= gap);
     // Drain one oldest waiting question only when no ordinary task remains.
-    if (!ready.length && session.cursor >= session.tasks.length && pending.length)
+    if (!ready.length && (drain || session.cursor >= session.tasks.length) && pending.length)
       ready.push(pending[0]);
     for (const p of ready)
       add(
@@ -52,6 +52,90 @@
         p.attempt,
       );
     session.pendingContext = pending.filter((p) => !ready.includes(p));
+  }
+  // Keep task IDs and completed history intact, including saved rounds from older versions.
+  function upgradeWordSpacing(state) {
+    const s = state.session;
+    if (!s || s.wordSpacingVersion === 1) return;
+    const previous = new Map();
+    for (const t of s.tasks) {
+      const key = `${t.cardId}:${t.attempt || 0}`;
+      const before = previous.get(key);
+      if ([2, 3].includes(t.stage) && before?.stage === t.stage - 1) {
+        t.wordSpacing = { after: before.id, started: false, seen: [], released: false };
+        for (const e of s.events) updateWordWait(t, e);
+      }
+      previous.set(key, t);
+    }
+    s.wordSpacingVersion = 1;
+  }
+  function updateWordWait(t, event) {
+    const wait = t.wordSpacing;
+    if (!wait) return;
+    if (event.id === wait.after) {
+      wait.started = true;
+      wait.seen = [];
+    } else if (wait.started && !['skipped', 'invalidated'].includes(event.status)) {
+      if (event.cardId === t.cardId) {
+        wait.seen = [];
+        wait.released = false;
+      } else if (!wait.seen.includes(event.cardId)) wait.seen.push(event.cardId);
+    }
+  }
+  function exposeWord(state, cardId) {
+    upgradeWordSpacing(state);
+    const s = state.session;
+    if (!s) return;
+    for (const t of s.tasks.slice(s.cursor + 1)) {
+      if (t.cardId === cardId && t.wordSpacing?.started) {
+        t.wordSpacing.seen = [];
+        t.wordSpacing.released = false;
+      }
+    }
+  }
+  function releaseWords(session) {
+    const start = session.cursor;
+    // Newly eligible work joins the tail; it never jumps ahead of existing work.
+    const ready = session.tasks
+      .slice(start)
+      .filter(
+        (t) =>
+          !t.invalidated &&
+          t.wordSpacing?.started &&
+          t.wordSpacing.seen.length >= 2 &&
+          !t.wordSpacing.released,
+      );
+    for (const t of ready) {
+      session.tasks.splice(session.tasks.indexOf(t), 1);
+      t.wordSpacing.released = true;
+      delete t.shortWordGap;
+      session.tasks.push(t);
+    }
+    const blocked = (t) => !t.invalidated && t.wordSpacing && !t.wordSpacing.released;
+    const select = () => {
+      const available = session.tasks.findIndex((t, i) => i >= start && !blocked(t));
+      if (available < 0) return false;
+      const waiting = session.tasks.splice(start, available - start);
+      session.tasks.push(...waiting);
+      return true;
+    };
+    if (select()) return;
+    // A waiting sentence can supply a real intervening word before we shorten the gap.
+    releaseContext(session, true);
+    if (select()) return;
+    const oldest = session.tasks
+      .slice(start)
+      .filter((t) => t.wordSpacing?.started)
+      .sort(
+        (a, b) =>
+          session.events.findIndex((e) => e.id === a.wordSpacing.after) -
+          session.events.findIndex((e) => e.id === b.wordSpacing.after),
+      )[0];
+    if (oldest) {
+      oldest.wordSpacing.released = true;
+      oldest.shortWordGap = true;
+      select();
+    }
   }
   function create(cards, items, options, now) {
     const session = {
@@ -113,6 +197,7 @@
     const session = state.session,
       task = session?.tasks[session.cursor];
     if (!task || session.phase !== 'question') return;
+    upgradeWordSpacing(state);
     const card = session.cards.find((c) => c.id === task.cardId),
       previous = state.items[card.id] || S.blank();
     session.before ||= {};
@@ -169,8 +254,22 @@
         if (status !== 'correct' && task.attempt < 2 && task.stage !== 6) {
           if (task.stage === 3) {
             add(session, card, 1, false, task.attempt + 1);
+            const learned = session.tasks.at(-1);
             add(session, card, 2, false, task.attempt + 1);
+            const recognition = session.tasks.at(-1);
+            recognition.wordSpacing = {
+              after: learned.id,
+              started: false,
+              seen: [],
+              released: false,
+            };
             add(session, card, 3, false, task.attempt + 1);
+            session.tasks.at(-1).wordSpacing = {
+              after: recognition.id,
+              started: false,
+              seen: [],
+              released: false,
+            };
           }
           if (task.stage === 5) {
             add(session, card, 4, false, task.attempt + 1);
@@ -226,16 +325,21 @@
   function next(state) {
     const session = state.session;
     if (!session || session.phase !== 'feedback') return;
+    upgradeWordSpacing(state);
     // Rollback is available only while the current feedback is open; do not duplicate old histories.
     session.before = {};
     const task = session.tasks[session.cursor],
       event = session.events.find((e) => e.id === task.id);
+    if (event) {
+      for (const waiting of session.tasks.slice(session.cursor + 1)) updateWordWait(waiting, event);
+    }
     if (event && !task.invalidated && !['skipped', 'invalidated'].includes(event.status)) {
       for (const p of session.pendingContext || [])
         if (p.cardId !== task.cardId && !p.seen.includes(task.cardId)) p.seen.push(task.cardId);
     }
     session.cursor++;
     releaseContext(session);
+    releaseWords(session);
     session.phase = session.cursor >= session.tasks.length ? 'summary' : 'question';
     session.draft = '';
     root.FiveStageSpeaking?.trackLesson(state);
@@ -271,6 +375,8 @@
     invalidate,
     reportAnswer,
     upgradeSentences,
+    upgradeWordSpacing,
+    exposeWord,
     fingerprint,
     shuffle,
     uid,

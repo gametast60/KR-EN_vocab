@@ -20,6 +20,79 @@ function step(state,status) {
   Session.next(state);
   return [t.cardId,t.stage];
 }
+
+test('word repairs interleave both transitions, keep IDs and never rate retries',()=>{
+  const state=spacedRound(3,'word'),order=[];
+  for(let i=0;i<3;i++) step(state,'incorrect');
+  const originalIds=state.session.tasks.map(t=>t.id);
+  while(state.session.phase!=='summary') {
+    assert.ok(order.length<20);
+    order.push(step(state));
+  }
+  assert.deepEqual(order.map(x=>x[1]),[1,1,1,2,2,2,3,3,3]);
+  for(const c of state.session.cards) {
+    const positions=order.flatMap((x,i)=>x[0]===c.id?[i]:[]);
+    assert.deepEqual(positions.slice(1).map((p,i)=>p-positions[i]),[3,3]);
+    assert.equal(state.items[c.id].box,1);
+    assert.equal(state.items[c.id].nextReview,'2026-11-02');
+    assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);
+  }
+  assert.deepEqual([...state.session.tasks.map(t=>t.id)].sort(),[...originalIds].sort());
+});
+
+test('word spacing survives backup and migrates old queued repairs without losing events',()=>{
+  const state=spacedRound(3,'word');
+  for(let i=0;i<3;i++) step(state,'incorrect');
+  // Simulate a pre-update round at Stage 1.
+  delete state.session.wordSpacingVersion;
+  for(const t of state.session.tasks) delete t.wordSpacing;
+  const history=JSON.stringify(state.session.events),ids=state.session.tasks.map(t=>t.id);
+  step(state,'learned');
+  const restored=Store.validate(json(state));
+  assert.equal(JSON.stringify(restored.session.events.slice(0,3)),history);
+  assert.equal(restored.session.tasks[restored.session.cursor].stage,1);
+  step(restored,'learned');step(restored,'learned');
+  assert.equal(restored.session.tasks[restored.session.cursor].stage,2);
+  assert.deepEqual([...restored.session.tasks.map(t=>t.id)].sort(),[...ids].sort());
+  const broken=json(restored);
+  broken.session.tasks.find(t=>t.wordSpacing).wordSpacing.seen=['missing'];
+  assert.throws(()=>Store.validate(broken));
+});
+
+test('duplicate words and skips do not fill a gap; seeing the target resets it',()=>{
+  const state=spacedRound(4,'word');
+  for(let i=0;i<4;i++) step(state,'incorrect');
+  const first=state.session.tasks[state.session.cursor];
+  step(state,'learned');step(state,'learned');
+  const waiting=state.session.tasks.find(t=>t.wordSpacing?.after===first.id);
+  assert.equal(waiting.wordSpacing.seen.length,1);
+  Session.exposeWord(state,first.cardId);
+  assert.equal(waiting.wordSpacing.seen.length,0);
+  step(state,'skipped');
+  assert.equal(waiting.wordSpacing.seen.length,0);
+  step(state,'learned');
+  assert.equal(waiting.wordSpacing.seen.length,1);
+  // A second completed step of the same other word is not a second distinct word.
+  const s=state.session,other=waiting.wordSpacing.seen[0];
+  s.tasks.splice(s.cursor,0,{id:'duplicate-step',cardId:other,stage:1,attempt:0,assess:false,skill:'word'});
+  step(state,'learned');
+  assert.equal(waiting.wordSpacing.seen.length,1);
+});
+
+test('one and two word rounds shorten gaps without hanging or bypassing prerequisites',()=>{
+  for(const count of [1,2]) {
+    const state=spacedRound(count,'word'),order=[];
+    for(let i=0;i<count;i++) step(state,'incorrect');
+    while(state.session.phase!=='summary') {
+      assert.ok(order.length<15);
+      order.push(step(state));
+    }
+    for(const c of state.session.cards)
+      assert.deepEqual(order.filter(x=>x[0]===c.id).map(x=>x[1]),[1,2,3]);
+    assert.ok(state.session.tasks.some(t=>t.shortWordGap));
+    if(count===2) assert.deepEqual(order.map(x=>x[1]),[1,1,2,2,3,3]);
+  }
+});
 test('ordering cannot rate recall even when an old saved task requests assessment',()=>{
   const c=card('bank','english_a1',true),state=Store.defaults();
   state.items[c.id]={...S.blank(),box:3,nextReview:'2026-12-01',contextDue:'2026-11-01',contextStep:2};
@@ -50,10 +123,10 @@ test('gap scales with round size and counts distinct completed words only',()=>{
     assert.equal(state.session.tasks.some(t=>t.stage===5),true);
   }
   const state=spacedRound(3);
-  // A completed Stage 4, followed by the repair stages of B, then C.
+  // Multiple completed presentations of B still count as only one intervening word.
   state.session.tasks=[
     {id:'a4',cardId:state.session.cards[0].id,stage:4,attempt:0,spacedContext:true},
-    ...[1,2,3].map(stage=>({id:'b'+stage,cardId:state.session.cards[1].id,stage,attempt:2,skill:'word'})),
+    ...[1,2,3].map(n=>({id:'b'+n,cardId:state.session.cards[1].id,stage:1,attempt:2,skill:'word'})),
     {id:'c3',cardId:state.session.cards[2].id,stage:3,attempt:2,skill:'word'}
   ];
   step(state);step(state);step(state);step(state,'incorrect');

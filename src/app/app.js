@@ -109,6 +109,7 @@
     exposureBuffer.clear();
     save((d) => {
       for (const id of ids) {
+        Session.exposeWord(d, id);
         const record = d.items[id] || S.blank();
         record.lastExposure = Date.now();
         record.contextExposure = Date.now();
@@ -170,6 +171,7 @@
     if (ids.length)
       save((d) => {
         for (const id of ids) {
+          Session.exposeWord(d, id);
           d.items[id] ||= S.blank();
           d.items[id].lastExposure = Date.now();
           d.items[id].contextExposure = Date.now();
@@ -811,12 +813,8 @@
       save((d) => (d.session.recognition = true));
       renderStudy();
     },
-    'recognition-yes': () => {
-      submit('known');
-      advance();
-    },
-    'recognition-no': () => {
-      submit('unknown');
+    'recognition-next': () => {
+      submit('learned');
       advance();
     },
     pause: () =>

@@ -212,23 +212,26 @@
     }
     return result;
   }
-  function begin(p, cards, source, level) {
+  function begin(p, cards, source, level, mode = 'both') {
+    if (!['word', 'sentence', 'both'].includes(mode)) throw Error('รูปแบบฝึกพูดไม่ถูกต้อง');
     const unique = [...new Map(cards.map((c) => [c.id, c])).values()];
     const tasks = [];
     for (const kind of ['word', 'sentence'])
       for (const c of unique) {
+        if (mode !== 'both' && mode !== kind) continue;
         const v = versions(c)[kind],
           r = p.records[c.id];
         if (v && (source === 'lesson' || !r[kind]))
           tasks.push({ id: c.id, kind, version: v, status: 'pending' });
       }
+    if (!tasks.length) throw Error('ชุดนี้ไม่มีเนื้อหาที่พร้อมฝึกในรูปแบบที่เลือก');
     p.session = {
       source,
       level,
       ids: unique.map((c) => c.id),
       tasks,
       cursor: 0,
-      sentenceStarted: false,
+      sentenceStarted: mode === 'sentence',
     };
     return p.session;
   }
@@ -267,6 +270,7 @@
     record.sentence = true;
     record.sentenceCount++;
     t.inlineSpoken = true;
+    root.FiveStageSession?.exposeWord(state, card.id);
     state.items[card.id] ||= root.FiveStageScheduler.blank();
     state.items[card.id].lastExposure = now;
     state.items[card.id].contextExposure = now;

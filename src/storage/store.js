@@ -185,6 +185,23 @@
       )
         throw Error('ลำดับรอบเรียนไม่ถูกต้อง');
       for (const task of s.tasks) {
+        if (task.wordSpacing !== undefined) {
+          const wait = task.wordSpacing;
+          const prior = s.tasks.find((t) => t.id === wait?.after);
+          if (
+            !wait ||
+            ![2, 3].includes(task.stage) ||
+            !prior ||
+            prior.cardId !== task.cardId ||
+            prior.stage !== task.stage - 1 ||
+            typeof wait.started !== 'boolean' ||
+            typeof wait.released !== 'boolean' ||
+            !Array.isArray(wait.seen) ||
+            new Set(wait.seen).size !== wait.seen.length ||
+            !wait.seen.every((id) => id !== task.cardId && s.cards.some((c) => c.id === id))
+          )
+            throw Error('ข้อมูลคำคั่นในรอบฝึกคำศัพท์ไม่ถูกต้อง');
+        }
         if (task.ordering === undefined) continue;
         const o = task.ordering;
         const count = s.cards.find((c) => c.id === task.cardId)?.exercise?.tokens?.length;

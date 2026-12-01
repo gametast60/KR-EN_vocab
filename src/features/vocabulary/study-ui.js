@@ -181,7 +181,7 @@
       if (t.stage === 1 || t.stage === 3)
         content = `${c.file ? `<img src="${esc(c.file)}" alt="ภาพประกอบโจทย์" width="210" height="210">` : ''}${t.stage === 1 ? `<p class="word" lang="${c.language}">${esc(c.displayWord)}</p>` : ''}<p class="meaning">${esc(c.meaning)}</p>`;
       if (t.stage === 2)
-        content = `<p class="word" lang="${c.language}">${esc(c.displayWord)}</p><p class="muted">ลองนึกความหมายก่อนเปิดเฉลย</p>${s.recognition ? `<p class="meaning">${esc(c.meaning)}</p>` : ''}`;
+        content = `<p class="word" lang="${c.language}">${esc(c.displayWord)}</p><p class="muted">${s.recognition ? 'อีกสักครู่จะได้ลองพิมพ์คำนี้' : 'ลองนึกความหมายก่อนเปิดเฉลย'}</p>${s.recognition ? `<p class="meaning">${esc(c.meaning)}</p>` : ''}`;
       if (t.stage === 4)
         content = `<p class="word" lang="${c.language}">${esc(c.displayWord)}</p><p class="sentence" lang="${c.language}">${esc(c.exercise.sentence)}</p><p>${esc(c.exercise.translation)}</p>`;
       if (t.stage === 5)
@@ -191,6 +191,11 @@
       if (t.stage === 6)
         content = `<p class="word" aria-hidden="true">♫</p><p>ฟังคำศัพท์ แล้วลองพิมพ์</p>${button('ฟังอีกครั้ง', 'speak')}`;
       main.innerHTML = `<div class="study-head"><div><p class="eyebrow">${esc(labels[s.level])}</p><p class="small muted">เรียนครบแล้ว ${finished}/${s.cards.length} คำ</p></div><div class="study-tools">${button('เพิ่มเติม', 'study-menu', '', 'quiet')}${button('พัก', 'pause', '', 'quiet')}</div></div><div class="study-progress" role="progressbar" aria-label="คำที่เรียนครบแล้วในรอบนี้" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${(finished / s.cards.length) * 100}%"></span></div><p class="small muted study-retry" role="status">รอฝึกซ้ำ ${retryCount} คำ</p><div class="study-label"><h2>${titles[t.stage]}</h2><span class="badge">${t.stage === 6 ? 'ฝึกฟัง' : 'Stage ' + t.stage}</span></div><p class="study-context muted small">${t.assess && t.stage !== 5 ? 'ทวนตามกำหนด · ประเมินก่อนเห็นเฉลย' : s.mode === 'new' ? 'เรียนคำใหม่ · ฝึกให้คุ้นเคย' : 'ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ'}</p><section class="panel study-card">${content}</section><p id="audio-status" class="muted small" role="status"></p>`;
+      if (!feedback && t.shortWordGap)
+        main.insertAdjacentHTML(
+          'beforeend',
+          '<p class="small muted" role="status">ไม่มีคำอื่นให้คั่นแล้ว ฝึกคำนี้ต่อได้เลย</p>',
+        );
       if (feedback) {
         const i = item(c.id),
           status = event?.status;
@@ -259,7 +264,7 @@
         main.insertAdjacentHTML(
           'beforeend',
           s.recognition
-            ? `<div class="grid section-title">${button('ยังนึกไม่ออก', 'recognition-no')}${button('นึกออก', 'recognition-yes', '', 'primary')}</div>`
+            ? button('ฝึกต่อ', 'recognition-next', '', 'primary wide section-title')
             : button('เปิดความหมาย', 'recognition', '', 'primary wide section-title'),
         );
       } else {
@@ -274,6 +279,7 @@
         .forEach((img) => img.addEventListener('error', () => (img.hidden = true)));
       if (!feedback && [1, 2, 4, 5, 6].includes(t.stage))
         save((d) => {
+          Session.exposeWord(d, c.id);
           const i = d.items[c.id] || S.blank();
           i.lastExposure = Date.now();
           i.contextExposure = Date.now();

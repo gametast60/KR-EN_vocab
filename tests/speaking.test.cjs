@@ -2,6 +2,23 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const S=require('../src/features/vocabulary/scheduler.js'),P=require('../src/features/speaking/session.js');
 const Store=require('../src/storage/store.js');
 const now=new Date('2026-11-30T12:00:00').getTime();
+test('lesson modes preserve order, separate completion, missing sentences and saved queues',()=>{
+  for(const mode of ['word','sentence','both']) {
+    const {state,cards}=fixture(3);cards[1].exercise.status='unavailable';P.sync(state.speaking,cards);
+    const before=JSON.stringify(state.items);
+    P.begin(state.speaking,[...cards,cards[0]],'lesson','topik1',mode);
+    const expected=mode==='word'?['word','word','word']:mode==='sentence'?['sentence','sentence']:['word','word','word','sentence','sentence'];
+    assert.deepEqual(state.speaking.session.tasks.map(t=>t.kind),expected);
+    assert.deepEqual(state.speaking.session.tasks.filter(t=>t.kind==='sentence').map(t=>t.id),mode==='word'?[]:[cards[0].id,cards[2].id]);
+    P.finish(state.speaking,'done');const restored=JSON.parse(JSON.stringify(state.speaking));P.validate(restored);
+    assert.equal(restored.session.cursor,1);assert.equal(restored.session.sentenceStarted,mode==='sentence');
+    assert.equal(restored.records[cards[0].id].word,mode!=='sentence');assert.equal(restored.records[cards[0].id].sentence,mode==='sentence');
+    assert.equal(JSON.stringify(state.items),before);
+    const saved=JSON.stringify(restored.session);
+    assert.throws(()=>P.begin(restored,[cards[1]],'lesson','topik1','sentence'));
+    assert.equal(JSON.stringify(restored.session),saved);
+  }
+});
 function fixture(n=25){
   const state=Store.defaults();state.speaking=P.defaults();
   const cards=Array.from({length:n},(_,i)=>({id:'topik1|w'+i,word:'w'+i,displayWord:'w'+i,meaning:'ความหมาย',levelId:'topik1',language:'ko',exercise:{status:'ready',sentence:'w'+i+' example',translation:'ตัวอย่าง',targetAnswer:'w'+i}}));
