@@ -27,6 +27,7 @@
     if(data.session){const s=data.session;if(!['question','feedback','summary'].includes(s.phase)||!['due','new','practice','needs'].includes(s.mode)||!['adaptive','word','sentence','listen'].includes(s.format)||!Array.isArray(s.events)||!s.events.every(eventOK)||!Array.isArray(s.contextStarted)||!Number.isFinite(s.startedAt)||typeof s.draft!=='string')throw Error('สถานะรอบเรียนไม่ถูกต้อง');
       if(!s.cards.every(c=>c&&typeof c.id==='string'&&c.levelId===s.level&&typeof c.word==='string'&&typeof c.displayWord==='string'&&typeof c.meaning==='string'&&c.exercise&&['en','ko'].includes(c.language)&&(!c.file||/^visual\/images\/\d{4,}\.(webp|png)$/.test(c.file))))throw Error('ข้อมูลการ์ดในรอบไม่ถูกต้อง');
       if(!s.tasks.every(t=>t&&typeof t.id==='string'&&[1,2,3,4,5,6].includes(t.stage)&&s.cards.some(c=>c.id===t.cardId)))throw Error('ลำดับรอบเรียนไม่ถูกต้อง');
+      if(s.pendingContext!==undefined&&(!Array.isArray(s.pendingContext)||!s.pendingContext.every(p=>p&&s.cards.some(c=>c.id===p.cardId)&&Number.isInteger(p.attempt)&&p.attempt>=0&&p.attempt<=2&&Array.isArray(p.seen)&&new Set(p.seen).size===p.seen.length&&p.seen.every(id=>id!==p.cardId&&s.cards.some(c=>c.id===id)))))throw Error('ข้อมูลคำคั่นไม่ถูกต้อง');
     }
     return data;
   }

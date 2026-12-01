@@ -6,6 +6,16 @@
   const shuffle = rows => { const result=rows.slice(); for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [result[i],result[j]]=[result[j],result[i]];}return result; };
   function add(session, card, stage, assess = false, attempt = 0) {
     session.tasks.push({ id: `${session.id}:${session.tasks.length}`, cardId: card.id, stage, assess, attempt, skill: stage===4||stage===5?'context':'word' });
+    if(stage===4) session.tasks.at(-1).spacedContext=true;
+  }
+  function releaseContext(session) {
+    const pending=session.pendingContext || [];
+    const gap=Math.min(Math.max(0,new Set(session.cards.map(c=>c.id)).size-1),Math.max(2,Math.min(5,Math.ceil(session.cards.length*.2))));
+    const ready=pending.filter(p=>p.seen.length>=gap);
+    // Drain one oldest waiting question only when no ordinary task remains.
+    if(!ready.length && session.cursor>=session.tasks.length && pending.length) ready.push(pending[0]);
+    for(const p of ready) add(session,session.cards.find(c=>c.id===p.cardId),5,false,p.attempt);
+    session.pendingContext=pending.filter(p=>!ready.includes(p));
   }
   function create(cards, items, options, now) {
     const session = { id: uid(), level: options.level, mode: options.mode, format: options.format || 'adaptive', startedAt: now, cards: cards.map(card=>({...card,fingerprint:fingerprint(card)})), tasks: [], cursor: 0, phase:'question', draft:'', events:[], before: {}, contextStarted:[], suspended: false };
@@ -30,7 +40,11 @@
       session.events.push({id:task.id,cardId:card.id,stage:task.stage,status,at:now,rated:false});
     } else if ([1,4].includes(task.stage)) {
       state.items[card.id]={...previous,lastExposure:now,contextExposure:now};
-      session.events.push({id:task.id,cardId:card.id,stage:task.stage,status:'learned',at:now,rated:false});
+      session.events.push({id:task.id,cardId:card.id,stage:task.stage,status:status==='skipped'?'skipped':'learned',at:now,rated:false});
+      // Older saved tasks already have their Stage 5 queued; keep that queue intact.
+      if(task.stage===4 && task.spacedContext && status!=='skipped') {
+        (session.pendingContext ||= []).push({cardId:card.id,attempt:task.attempt,seen:[]});
+      }
     } else if(task.stage===2) {
       state.items[card.id]={...previous,lastExposure:now,contextExposure:now};
       session.events.push({id:task.id,cardId:card.id,stage:2,status,at:now,rated:false});
@@ -42,10 +56,10 @@
       if (!['skipped','invalidated'].includes(status)) {
         if(status!=='correct' && task.attempt<2 && task.stage!==6) {
           if(task.stage===3) { add(session,card,1,false,task.attempt+1); add(session,card,2,false,task.attempt+1); add(session,card,3,false,task.attempt+1); }
-          if(task.stage===5) { add(session,card,4,false,task.attempt+1); add(session,card,5,false,task.attempt+1); }
+          if(task.stage===5) { add(session,card,4,false,task.attempt+1); }
         }
         if(task.stage===3 && status==='correct' && session.format==='adaptive' && card.exercise.status==='ready' && !session.contextStarted.includes(card.id)) {
-          session.contextStarted.push(card.id); add(session,card,4); add(session,card,5);
+          session.contextStarted.push(card.id); add(session,card,4);
         }
       }
     }
@@ -67,12 +81,19 @@
     if(!session || session.phase!=='feedback') return;
     // Rollback is available only while the current feedback is open; do not duplicate old histories.
     session.before={};
-    session.cursor++; session.phase=session.cursor>=session.tasks.length?'summary':'question'; session.draft='';
+    const task=session.tasks[session.cursor],event=session.events.find(e=>e.id===task.id);
+    if(event && !task.invalidated && !['skipped','invalidated'].includes(event.status)) {
+      for(const p of session.pendingContext || []) if(p.cardId!==task.cardId && !p.seen.includes(task.cardId)) p.seen.push(task.cardId);
+    }
+    session.cursor++;
+    releaseContext(session);
+    session.phase=session.cursor>=session.tasks.length?'summary':'question'; session.draft='';
     root.FiveStageSpeaking?.trackLesson(state);
   }
   function invalidate(state, cardId) {
     const session=state.session;
     if(!session || session.phase==='summary') return;
+    session.pendingContext=(session.pendingContext || []).filter(p=>p.cardId!==cardId);
     const current=session.tasks[session.cursor], result=session.events.find(e=>e.id===current?.id);
     // A faulty question reported while its feedback is still open must not keep a penalty/reward.
     if(current?.cardId===cardId && result?.rated && session.before?.[current.id]){

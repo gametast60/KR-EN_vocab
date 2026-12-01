@@ -25,6 +25,27 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today'}
 }
 const snapshot=storage=>Object.fromEntries(Array.from({length:storage.length},(_,n)=>storage.key(n)).map(k=>[k,storage.getItem(k)]));
 
+test('delayed context remains unfinished in UI and survives IndexedDB reload',async()=>{
+  let a=await boot();try{
+    const w=a.w,built=w.VocabularyCatalog.build(w),cards=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],built.images,built.exercises).filter(c=>c.exercise.status==='ready').slice(0,3);
+    assert.equal(cards.length,3);
+    w.testStore.transact(d=>{
+      d.settings.autoAudio=false;d.settings.autoNext=false;
+      d.session=w.FiveStageSession.create(cards,d.items,{level:'english_a1',mode:'new'},Date.now());
+      for(let i=0;i<3;i++){w.FiveStageSession.complete(d,'correct',cards[i].displayWord,Date.now());w.FiveStageSession.next(d);}
+      w.FiveStageSession.complete(d,'learned','',Date.now());
+    });
+    const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#study'};
+    await a.close();a=await boot(args);
+    assert.equal(a.w.testStore.read().session.pendingContext.length,1);
+    assert.equal(a.w.document.querySelector('[role=progressbar]').getAttribute('aria-valuenow'),'0');
+    await a.click('[data-action=next]');
+    assert.equal(a.w.testStore.read().session.tasks[a.w.testStore.read().session.cursor].stage,4);
+    assert.equal(a.w.testStore.read().speaking.records[cards[0].id].learningPending,true);
+    assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+});
+
 function installSpeakingSpeech(a){
   const spoken=[];a.w.SpeechSynthesisUtterance=function(text){this.text=text;};
   a.w.speechSynthesis={speak:u=>spoken.push(u),cancel:()=>{}};

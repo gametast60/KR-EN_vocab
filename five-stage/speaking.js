@@ -34,7 +34,7 @@
   const complete=r=>!!(r?.word&&(!r.sentenceVersion||r.sentence));
   function trackLesson(state){
     const s=state.session;if(!s)return;state.speaking||=defaults();sync(state.speaking,s.cards);
-    const pending=new Set(s.tasks.slice(s.cursor).filter(t=>!t.invalidated).map(t=>t.cardId));
+    const pending=new Set([...s.tasks.slice(s.cursor),...(s.pendingContext||[])].filter(t=>!t.invalidated).map(t=>t.cardId));
     for(const c of s.cards)state.speaking.records[c.id].learningPending=pending.has(c.id);
   }
   function reason(state,c,now=Date.now()){

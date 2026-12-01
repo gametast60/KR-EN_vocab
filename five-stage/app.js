@@ -121,7 +121,7 @@
       save(d=>Session.complete(d,'invalidated','',Date.now()));({s,t,c}=current());
     }
     const feedback=s.phase==='feedback', event=s.events.find(e=>e.id===t.id);
-    const pendingTasks=s.tasks.slice(s.cursor+(feedback?1:0));
+    const pendingTasks=[...s.tasks.slice(s.cursor+(feedback?1:0)),...(s.pendingContext||[])];
     const remaining=new Set(pendingTasks.map(x=>x.cardId)),finished=s.cards.filter(x=>!remaining.has(x.id)).length;
     const retryCount=new Set(pendingTasks.filter(x=>x.attempt>0&&!x.invalidated).map(x=>x.cardId)).size;
     const titles={1:'เรียนคำศัพท์',2:'ลองนึกความหมาย',3:'พิมพ์คำศัพท์',4:'เรียนประโยค',5:'เติมคำในประโยค',6:'ฟังแล้วพิมพ์คำ'};

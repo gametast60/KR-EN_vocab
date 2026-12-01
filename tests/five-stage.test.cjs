@@ -8,6 +8,114 @@ const card=(word='bank',level='english_a1',sentence=false)=>({id:Store.id(level,
 function memory(seed={}){const map=new Map(Object.entries(seed));return {get length(){return map.size;},key:n=>[...map.keys()][n],getItem:k=>map.get(k)??null,setItem(k,v){map.set(k,String(v));}};}
 function json(value){return JSON.parse(JSON.stringify(value));}
 
+function spacedRound(count,format='adaptive') {
+  const state=Store.defaults();
+  state.settings.level='english_a1';
+  state.session=Session.create(Array.from({length:count},(_,i)=>card('word'+i,'english_a1',true)),state.items,{level:'english_a1',mode:'new',format},at(1));
+  return state;
+}
+function step(state,status) {
+  const t=state.session.tasks[state.session.cursor];
+  Session.complete(state,status || ([1,4].includes(t.stage)?'learned':t.stage===2?'known':'correct'),'answer',at(1));
+  Session.next(state);
+  return [t.cardId,t.stage];
+}
+test('three-word round spaces context questions and preserves append order',()=>{
+  const state=spacedRound(3),order=[];
+  while(state.session.phase!=='summary') { assert.ok(order.length<20);order.push(step(state)); }
+  assert.deepEqual(order.map(x=>x[1]),[3,3,3,4,4,4,5,5,5]);
+  assert.deepEqual(order.slice(6).map(x=>x[0]),state.session.cards.map(c=>c.id));
+  assert.equal(state.session.pendingContext.length,0);
+  assert.equal(new Set(state.session.tasks.map(t=>t.id)).size,state.session.tasks.length);
+  for(const c of state.session.cards)assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);
+});
+test('gap scales with round size and counts distinct completed words only',()=>{
+  for(const [count,gap] of [[1,0],[2,1],[5,2],[10,2],[11,3],[20,4],[30,5]]) {
+    const state=spacedRound(count);
+    for(let i=0;i<count;i++)step(state);
+    step(state);
+    for(let i=0;i<gap;i++) {
+      assert.equal(state.session.tasks.some(t=>t.stage===5),false);
+      step(state);
+    }
+    assert.equal(state.session.tasks.some(t=>t.stage===5),true);
+  }
+  const state=spacedRound(3);
+  // A completed Stage 4, followed by the repair stages of B, then C.
+  state.session.tasks=[
+    {id:'a4',cardId:state.session.cards[0].id,stage:4,attempt:0,spacedContext:true},
+    ...[1,2,3].map(stage=>({id:'b'+stage,cardId:state.session.cards[1].id,stage,attempt:2,skill:'word'})),
+    {id:'c3',cardId:state.session.cards[2].id,stage:3,attempt:2,skill:'word'}
+  ];
+  step(state);step(state);step(state);step(state,'incorrect');
+  assert.equal(state.session.pendingContext[0].seen.length,1);
+  assert.equal(state.session.tasks.some(t=>t.stage===5),false);
+  step(state,'incorrect');
+  assert.equal(state.session.tasks.at(-1).stage,5);
+});
+test('skips and invalidated work do not count; exhausted queue releases oldest only',()=>{
+  const state=spacedRound(5);
+  for(let i=0;i<5;i++)step(state);
+  step(state); // A waits
+  step(state); // B waits, A has one separator
+  step(state,'invalidated');
+  step(state,'skipped');
+  assert.equal(state.session.pendingContext[0].seen.length,1);
+  step(state,'invalidated');
+  assert.equal(state.session.tasks.at(-1).cardId,state.session.cards[0].id);
+  assert.equal(state.session.pendingContext.length,1);
+  step(state,'skipped'); // No separator, but fallback still drains B.
+  assert.equal(state.session.tasks.at(-1).cardId,state.session.cards[1].id);
+  step(state);assert.equal(state.session.phase,'summary');
+});
+test('waiting context survives backup and feedback resume without duplicate work',()=>{
+  const state=spacedRound(3);
+  for(let i=0;i<3;i++)step(state);
+  Session.complete(state,'learned','',at(1));
+  const store=Store.create(memory(),at(1));store.transact(d=>Object.assign(d,json(state)));
+  const restored=store.preview(store.backup());
+  assert.equal(restored.session.pendingContext.length,1);
+  Session.complete(restored,'learned','',at(1));
+  assert.equal(restored.session.pendingContext.length,1);
+  Session.next(restored);
+  let steps=0;while(restored.session.phase!=='summary') {assert.ok(steps++<20);step(restored);}
+  assert.equal(restored.session.events.filter(e=>e.stage===5).length,3);
+  assert.throws(()=>Store.validate({...json(state),session:{...json(state.session),pendingContext:[{cardId:'missing',attempt:0,seen:[]}]}}));
+});
+test('invalidating a waiting card cancels its delayed question',()=>{
+  const state=spacedRound(3);
+  for(let i=0;i<4;i++)step(state);
+  const id=state.session.cards[0].id;
+  Session.invalidate(state,id);
+  assert.equal(state.session.pendingContext.length,0);
+  let steps=0;while(state.session.phase!=='summary'){assert.ok(steps++<20);step(state);}
+  assert.equal(state.session.tasks.some(t=>t.cardId===id&&t.stage===5),false);
+});
+test('sentence mode still starts at Stage 5 and failed retries remain bounded',()=>{
+  const state=spacedRound(3,'sentence');
+  assert.deepEqual(json(state.session.tasks.map(t=>t.stage)),[5,5,5]);
+  let steps=0;while(state.session.phase!=='summary') {
+    assert.ok(steps++<30);
+    step(state,state.session.tasks[state.session.cursor].stage===5?'revealed':'learned');
+  }
+  for(const c of state.session.cards) {
+    assert.equal(state.session.tasks.filter(t=>t.cardId===c.id&&t.stage===5).length,3);
+    assert.equal(state.session.tasks.filter(t=>t.cardId===c.id&&t.stage===4).length,2);
+  }
+});
+test('legacy saved Stage 4/5 pairs resume without duplicate questions or lost history',()=>{
+  const state=spacedRound(1);
+  step(state);
+  delete state.session.tasks[1].spacedContext;
+  delete state.session.pendingContext;
+  state.session.tasks.push({id:state.session.id+':2',cardId:state.session.cards[0].id,stage:5,skill:'context',attempt:0,assess:false});
+  const history=json(state.items[state.session.cards[0].id].history);
+  step(state);step(state);
+  assert.equal(state.session.phase,'summary');
+  assert.equal(state.session.tasks.length,3);
+  assert.deepEqual(json(state.items[state.session.cards[0].id].history.slice(0,history.length)),history);
+});
+
 test('fresh cold recall starts box 1; next day earns 90 and jumps two boxes',()=>{const first=S.assess(S.blank(),event('a',1));assert.equal(first.box,1);assert.equal(first.history[0].score,60);assert.equal(first.nextReview,'2026-11-02');const next=S.assess(first,event('b',2));assert.equal(next.box,3);assert.equal(next.history[1].score,90);assert.equal(next.nextReview,'2026-11-09');});
 
 test('shared eligibility preserves new-word, elapsed-day, context and already-rated rules',()=>{
@@ -62,7 +170,7 @@ test('malformed dates and prototype keys are rejected',()=>{const d=Store.defaul
 
 test('adaptive rounds test first, repair failures, and never enroll free listening practice',()=>{const c=card(),state=Store.defaults();state.session=Session.create([c],state.items,{level:'english_a1',mode:'new'},at(1));assert.equal(state.session.tasks[0].stage,3);Session.complete(state,'incorrect','no',at(1));assert.deepEqual(json(state.session.tasks.map(t=>t.stage)),[3,1,2,3]);assert.equal(state.items[c.id].box,1);Session.complete(state,'correct','bank',at(1));assert.equal(state.session.events.length,1);const listen=Store.defaults();listen.session=Session.create([c],listen.items,{level:'english_a1',mode:'practice',format:'listen'},at(1));Session.complete(listen,'correct','bank',at(1));assert.equal(listen.items[c.id].box,0);assert.equal(listen.items[c.id].contextDue,null);});
 test('only context-due words start with stage 5; lexical-due words start with stage 3',()=>{const c=card('bank','english_a1',true);for(const [record,expected]of [[{...S.blank(),box:3,nextReview:'2026-12-01',contextDue:'2026-11-01'},5],[{...S.blank(),box:2,nextReview:'2026-11-01',contextDue:'2026-11-01'},3]]){const session=Session.create([c],{[c.id]:record},{level:'english_a1',mode:'due'},at(1));assert.equal(session.tasks[0].stage,expected);}});
-test('learned-word and context results commit once and resume feedback without repetition',()=>{const c=card('bank','english_a1',true),store=Store.create(memory(),at(1));store.transact(d=>{d.settings.level='english_a1';d.session=Session.create([c],d.items,{level:'english_a1',mode:'new'},at(1));});store.transact(d=>Session.complete(d,'correct','bank',at(1)));assert.deepEqual(json(store.read().session.tasks.map(t=>t.stage)),[3,4,5]);const recovered=store.preview(store.backup());assert.equal(recovered.session.phase,'feedback');Session.complete(recovered,'correct','bank',at(1));assert.equal(recovered.items[c.id].history.length,1);Session.next(recovered);Session.complete(recovered,'learned','',at(1));Session.next(recovered);Session.complete(recovered,'correct','banks',at(1));assert.equal(recovered.items[c.id].box,1);assert.equal(recovered.items[c.id].history.at(-1).rated,false);});
+test('learned-word and context results commit once and resume feedback without repetition',()=>{const c=card('bank','english_a1',true),store=Store.create(memory(),at(1));store.transact(d=>{d.settings.level='english_a1';d.session=Session.create([c],d.items,{level:'english_a1',mode:'new'},at(1));});store.transact(d=>Session.complete(d,'correct','bank',at(1)));assert.deepEqual(json(store.read().session.tasks.map(t=>t.stage)),[3,4]);const recovered=store.preview(store.backup());assert.equal(recovered.session.phase,'feedback');Session.complete(recovered,'correct','bank',at(1));assert.equal(recovered.items[c.id].history.length,1);Session.next(recovered);Session.complete(recovered,'learned','',at(1));Session.next(recovered);Session.complete(recovered,'correct','banks',at(1));assert.equal(recovered.items[c.id].box,1);assert.equal(recovered.items[c.id].history.at(-1).rated,false);});
 test('content editing invalidates outstanding tasks including learning stages',()=>{const c=card(),state=Store.defaults();state.session=Session.create([c],state.items,{level:'english_a1',mode:'new'},at(1));Session.complete(state,'incorrect','x',at(1));Session.next(state);Session.invalidate(state,c.id);const before=JSON.stringify(state.items[c.id]);Session.complete(state,'invalidated','',at(2));assert.equal(JSON.stringify(state.items[c.id]),before);assert.equal(state.session.events.at(-1).status,'invalidated');assert.ok(state.session.tasks.slice(1).every(t=>t.invalidated));});
 test('complete repair round terminates and cannot loop forever or promote again',()=>{const c=card(),state=Store.defaults();state.session=Session.create([c],state.items,{level:'english_a1',mode:'new'},at(1));let attempts=0;while(state.session.phase!=='summary'&&attempts++<30){const task=state.session.tasks[state.session.cursor];Session.complete(state,task.stage===1?'learned':task.stage===2?'unknown':'incorrect','x',at(1));Session.next(state);}assert.ok(attempts<30);assert.equal(state.items[c.id].box,1);assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);});
 test('reporting a faulty assessed question during feedback removes its penalty without erasing older history',()=>{const c=card(),state=Store.defaults();state.items[c.id]={...S.blank(),box:4,nextReview:'2026-11-01'};state.session=Session.create([c],state.items,{level:'english_a1',mode:'due'},at(1));Session.complete(state,'incorrect','bad',at(1));assert.equal(state.items[c.id].box,1);Session.invalidate(state,c.id);assert.equal(state.items[c.id].box,4);assert.equal(state.items[c.id].nextReview,'2026-11-01');assert.equal(state.session.events[0].status,'invalidated');assert.equal(state.items[c.id].history[0].rated,false);});
