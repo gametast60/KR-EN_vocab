@@ -111,6 +111,51 @@ test('three-word round spaces context questions and preserves append order',()=>
   assert.equal(new Set(state.session.tasks.map(t=>t.id)).size,state.session.tasks.length);
   for(const c of state.session.cards)assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);
 });
+test('ten-word context practice alternates short batches without changing either word order',()=>{
+  let state=spacedRound(10);
+  for(let i=0;i<10;i++)step(state);
+  const order=[];
+  while(state.session.phase!=='summary') {
+    assert.ok(order.length<30);
+    order.push(step(state));
+    // Persist and resume at every boundary, including between the two sentence questions.
+    state=Store.validate(json(state));
+  }
+  assert.deepEqual(order.slice(0,6).map(x=>[state.session.cards.findIndex(c=>c.id===x[0]),x[1]]),
+    [[0,4],[1,4],[2,4],[0,5],[1,5],[3,4]]);
+  for(const stage of [4,5])
+    assert.deepEqual(order.filter(x=>x[1]===stage).map(x=>x[0]),state.session.cards.map(c=>c.id));
+  let run4=0,run5=0;
+  for(let i=0;i<order.length;i++) {
+    run4=order[i][1]===4?run4+1:0;
+    run5=order[i][1]===5?run5+1:0;
+    assert.ok(run4<=3);
+    if(order.slice(i+1).some(x=>x[1]===4))assert.ok(run5<=2);
+  }
+  assert.equal(new Set(state.session.tasks.map(t=>t.id)).size,state.session.tasks.length);
+  for(const c of state.session.cards)assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);
+});
+
+test('interleaved context keeps scaled distinct-word gaps and finishes retries',()=>{
+  for(const count of [1,2,5,10,11,20,30]) {
+    const state=spacedRound(count),order=[];
+    while(state.session.phase!=='summary') {
+      assert.ok(order.length<count*10);
+      const t=state.session.tasks[state.session.cursor];
+      const pending=state.session.tasks.slice(state.session.cursor+1);
+      if(t.stage===5 && pending.some(x=>x.stage===4)) {
+        const learned=order.findLastIndex(x=>x[0]===t.cardId && x[1]===4);
+        const intervening=new Set(order.slice(learned+1).filter(x=>x[0]!==t.cardId).map(x=>x[0]));
+        assert.ok(intervening.size>=Math.min(count-1,Math.max(2,Math.min(5,Math.ceil(count*.2)))));
+      }
+      order.push(step(state,t.stage===5 && t.attempt===0?'incorrect':undefined));
+    }
+    for(const c of state.session.cards)
+      assert.deepEqual(order.filter(x=>x[0]===c.id).map(x=>x[1]),[3,4,5,4,5]);
+    assert.equal(new Set(state.session.tasks.map(t=>t.id)).size,state.session.tasks.length);
+  }
+});
+
 test('gap scales with round size and counts distinct completed words only',()=>{
   for(const [count,gap] of [[1,0],[2,1],[5,2],[10,2],[11,3],[20,4],[30,5]]) {
     const state=spacedRound(count);

@@ -43,7 +43,7 @@
     // Drain one oldest waiting question only when no ordinary task remains.
     if (!ready.length && (drain || session.cursor >= session.tasks.length) && pending.length)
       ready.push(pending[0]);
-    for (const p of ready)
+    for (const p of ready) {
       add(
         session,
         session.cards.find((c) => c.id === p.cardId),
@@ -51,7 +51,26 @@
         false,
         p.attempt,
       );
+      session.tasks.at(-1).spacedContext = true;
+    }
     session.pendingContext = pending.filter((p) => !ready.includes(p));
+  }
+  function interleaveContext(session) {
+    const start = session.cursor;
+    let recentQuestions = 0;
+    for (let i = session.events.length - 1; i >= 0 && session.events[i].stage === 5; i--)
+      recentQuestions++;
+    const wanted = recentQuestions >= 2 ? 4 : 5;
+    // Only mix the sentence-practice block. Word work and legacy pairs keep their order.
+    // Stage 5 enters this block only after releaseContext has satisfied the existing gap.
+    for (let i = start; i < session.tasks.length; i++) {
+      const task = session.tasks[i];
+      if (!task.spacedContext || task.invalidated || ![4, 5].includes(task.stage)) return;
+      if (task.stage === wanted) {
+        if (i > start) session.tasks.splice(start, 0, session.tasks.splice(i, 1)[0]);
+        return;
+      }
+    }
   }
   // Keep task IDs and completed history intact, including saved rounds from older versions.
   function upgradeWordSpacing(state) {
@@ -340,6 +359,7 @@
     session.cursor++;
     releaseContext(session);
     releaseWords(session);
+    interleaveContext(session);
     session.phase = session.cursor >= session.tasks.length ? 'summary' : 'question';
     session.draft = '';
     root.FiveStageSpeaking?.trackLesson(state);
