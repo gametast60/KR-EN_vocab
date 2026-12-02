@@ -59,15 +59,16 @@
         waiting = groups.reduce((n, g) => n + g.waiting, 0);
       const ongoing = data.session && data.session.phase !== 'summary';
       main.innerHTML =
-        heading('YOUR DAILY PRACTICE', 'วันนี้ทวนอะไรดี', 'ภาพรวมคำศัพท์ทุกระดับ') +
+        '<div class="learning-trail">' +
+        heading('เส้นทางเล็ก ๆ ของวันนี้', 'วันนี้ทวนอะไรดี', 'อีกนิด ก็จำแม่นขึ้น · ภาพรวมทุกระดับ') +
         (ongoing
-          ? `<section class="panel section-title"><div class="row between"><div><span class="badge accent">รอบที่ค้างไว้ · ${esc(labels[data.session.level])}</span><h2>กลับมาเรียนต่อได้เลย</h2><p class="muted small">บันทึกคำตอบและตำแหน่งไว้แล้ว</p></div>${button('เรียนต่อ', 'resume', '', 'primary')}</div></section>`
+          ? `<section class="panel section-title trail-resume"><div class="row between"><div><span class="badge accent">รอบที่ค้างไว้ · ${esc(labels[data.session.level])}</span><h2>กลับมาเรียนต่อได้เลย</h2><p class="muted small">บันทึกคำตอบและตำแหน่งไว้แล้ว</p></div>${button('เรียนต่อ', 'resume', '', 'primary')}</div></section>`
           : '') +
-        `<section class="hero"><p class="eyebrow">ALL LEVELS</p><div class="row between"><h2>${total ? 'พร้อมทวนตอนนี้' : waiting ? 'รอเว้นระยะก่อนทวน' : 'ทวนครบทุกระดับแล้ว'}</h2><span class="number" data-review-total>${total}</span></div><p class="muted">${total ? total + ' คำ · ' + available.length + ' ระดับ · เลือกทวนทีละชุดด้านล่าง' : waiting ? 'คำที่ถึงกำหนดจะกลับมาเมื่อเว้นระยะครบ' : 'ไม่มีคำพร้อมทวนตอนนี้ พักหรือเลือกเรียนคำใหม่ได้'}</p></section>
-        ${available.length ? '<section class="section-title"><h2>ระดับที่มีคำพร้อมทวน</h2><div class="panel">' + available.map(levelRow).join('') + '</div></section>' : ''}
+        `<section class="hero trail-hero"><p class="eyebrow">TODAY’S JOURNEY</p><h2>${total ? `<span data-review-total>${total}</span> คำ · ${available.length} จุดแวะ` : `<span class="sr-only" data-review-total>0</span>${waiting ? 'รอเว้นระยะก่อนทวน' : 'ทวนครบทุกระดับแล้ว'}`}</h2><p class="muted">${total ? 'พร้อมทวนตอนนี้ · เริ่มทีละชุด เลือกเส้นทางของคุณเอง' : waiting ? 'คำที่ถึงกำหนดจะกลับมาเมื่อเว้นระยะครบ' : 'ไม่มีคำพร้อมทวนตอนนี้ พักหรือเลือกเรียนคำใหม่ได้'}</p>${available.length ? button(ongoing ? 'กลับไปเรียนรอบที่ค้าง →' : `เริ่มจาก ${esc(available[0].label)} →`, ongoing ? 'resume' : 'review-level', ongoing ? '' : `data-level="${available[0].level}"`, 'primary wide') : ''}</section>
+        ${available.length ? `<section class="trail-stops" aria-label="ระดับที่มีคำพร้อมทวน"><p class="small muted trail-hint">เลือกชุดไหนก่อนก็ได้ · ไม่ต้องปลดล็อก</p><ol>${available.map((g, index) => `<li data-review-level="${g.level}"><span class="trail-node" aria-hidden="true">${index + 1}</span>${button(`<span class="trail-stop-label">${index === 0 ? 'เริ่มตรงนี้' : 'จุดแวะถัดไป'}</span><span class="trail-stop-title"><strong>${esc(g.label)}</strong><span class="trail-pill">${g.count} คำ <span aria-hidden="true">→</span></span></span><span class="small muted">พร้อมทวน${g.overdue ? ` · ในนี้เลยกำหนด ${g.overdue} คำ` : ''}</span>${g.waiting ? `<span class="small muted">รอเว้นระยะอีก ${g.waiting} คำ</span>` : ''}`, 'review-level', `data-level="${g.level}" aria-label="ทวน ${esc(g.label)} ${g.count} คำ"`, `trail-stop${index === 0 ? ' trail-first' : ''}`)}</li>`).join('')}</ol></section>` : ''}
         ${waiting ? '<p class="notice">มีคำถึงกำหนด ' + waiting + ' คำที่รอเว้นระยะ 24 ชั่วโมงหลังเห็นคำตอบ หรือประเมินแล้ววันนี้ วันทวนเดิมยังคงอยู่</p>' : ''}
-        ${later.length ? '<section class="section-title"><h2>ยังไม่ถึงรอบทวน</h2><div class="panel">' + later.map(levelRow).join('') + '</div></section>' : ''}
-        <section class="section-title"><h2>เรียนคำใหม่ / ฝึกเพิ่มเติม</h2><label class="field">เลือกระดับ<select id="home-level">${Object.entries(
+        ${later.length ? '<section class="section-title trail-later"><h2>นัดครั้งถัดไป</h2><div class="panel">' + later.map(levelRow).join('') + '</div></section>' : ''}
+        <section class="section-title trail-extras"><h2>เรียนคำใหม่ / ฝึกเพิ่มเติม</h2><label class="field">เลือกระดับ<select id="home-level">${Object.entries(
           labels,
         )
           .map(
@@ -83,7 +84,7 @@
           .join('')}</select></label>
         <p class="small muted">เครื่องมือด้านล่างสำหรับ ${esc(labels[data.settings.level])}</p><div class="grid section-title">${button('เรียนคำใหม่', 'setup', 'data-mode="new"', 'shortcut')}${button('ฝึกเพิ่มเติม<small>เลือกคำ กล่อง หรือฝึกฟัง · ไม่เพิ่ม–ลดกล่อง SRS</small>', 'setup', 'data-mode="practice"', 'shortcut')}</div>
         ${button('ฝึกพูด', 'speaking', '', 'wide section-title')}<div class="row section-title">${button('คำที่ยังต้องฝึก', 'needs')}${button('ดูความก้าวหน้า', 'progress')}</div></section>
-        ${data.migrationNotes.length ? '<p class="notice">พบข้อมูลเดิมบางรายการที่อ่านไม่ได้ ต้นฉบับยังอยู่ในเครื่อง ดูรายละเอียดในตั้งค่า</p>' : ''}`;
+        ${data.migrationNotes.length ? '<p class="notice">พบข้อมูลเดิมบางรายการที่อ่านไม่ได้ ต้นฉบับยังอยู่ในเครื่อง ดูรายละเอียดในตั้งค่า</p>' : ''}</div>`;
     }
 
     function renderProgress() {

@@ -532,7 +532,7 @@ test('all-level home counts unique ready words, preserves exposure and starts th
     const before=JSON.stringify(w.testStore.read().items);
     await w.testStore.flush();const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
     assert.equal(a.w.document.querySelector('[data-review-total]').textContent,'2');
-    assert.equal(a.w.document.querySelectorAll('[data-action=review-level]').length,2);
+    assert.equal(a.w.document.querySelectorAll('.trail-stops [data-action=review-level]').length,2);
     assert.equal(a.w.document.querySelector('[data-action=review-level]').dataset.level,'topik1');
     assert.match(a.w.document.querySelector('[data-review-level=topik2]').textContent,/รอเว้นระยะ/);
     assert.match(a.w.document.querySelector('[data-review-level=english_a2]').textContent,/พรุ่งนี้/);

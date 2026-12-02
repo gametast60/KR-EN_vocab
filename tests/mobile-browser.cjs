@@ -114,7 +114,7 @@ fs.mkdirSync(output,{recursive:true});
   await p.addInitScript(()=>{if(!localStorage.getItem('test-seeded')){localStorage.setItem('test-seeded','yes');localStorage.setItem('topik_srs_english_a1_v1',JSON.stringify({'bank (money)':{word:'bank (money)',meaning:'ธนาคาร',box:1,nextReview:'2020-01-01'}}));}});
   await p.goto(url);await p.locator('#main h1').waitFor();
   await p.evaluate(async()=>{const d=await testReadState(),i=d.items['english_a1|bank%20(money)'];d.settings.level='english_a1';d.settings.autoAudio=false;d.settings.autoNext=false;i.lastExposure=Date.now()-8*86400000;i.lastCold={at:i.lastExposure,correct:true};await FiveStageDatabase.recover(d,localStorage);});
-  await p.reload();await p.locator('[data-action=review-level][data-level=english_a1]').click();await p.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();
+  await p.reload();await p.locator('.trail-stops [data-action=review-level][data-level=english_a1]').click();await p.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();
   await p.locator('#answer').fill('bank');await p.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();
   await p.getByText('กล่อง 1 → 4',{exact:false}).waitFor();await p.reload();await p.getByText('กล่อง 1 → 4',{exact:false}).waitFor();
   assert.equal(await p.evaluate(async()=>(await testReadState()).items['english_a1|bank%20(money)'].box),4);
