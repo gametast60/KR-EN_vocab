@@ -11,8 +11,28 @@ fs.mkdirSync(output,{recursive:true});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const url=`http://127.0.0.1:${server.address().port}`;
   await require('./browser-storage.cjs')(page);
-  await page.goto(url);await page.getByRole('heading',{name:'ค่อย ๆ จำได้ มากขึ้นทุกวัน'}).waitFor();
+  await page.goto(url);await page.getByRole('heading',{name:'วันนี้ทวนอะไรดี'}).waitFor();
   await page.screenshot({path:path.join(output,'today-mobile.png'),fullPage:true});
+  const overview=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),hp=await overview.newPage();
+  hp.on('pageerror',e=>errors.push(e.message));await require('./browser-storage.cjs')(hp);
+  await hp.goto(url);await hp.locator('#home-level').waitFor();
+  await hp.evaluate(async()=>{
+    const d=await testReadState(),S=FiveStageScheduler;
+    for(const [level,date] of [['topik1','2000-01-01'],['topik2','2001-01-01'],['english_a1','2002-01-01'],['english_a2',S.addDays(Date.now(),1)]]){
+      const card=VisualEngine.getCards(level,window[VocabularyCatalog.levels[level]],window.visualImageMap,window.sentenceExerciseMap)[0];
+      d.items[card.id]={...S.blank(),box:1,nextReview:date};
+    }
+    await FiveStageDatabase.recover(d,localStorage);
+  });
+  await hp.reload();await hp.locator('[data-review-total]').waitFor();
+  assert.equal(await hp.locator('[data-review-total]').innerText(),'3');
+  for(const width of [320,390,768,1280]){
+    await hp.setViewportSize({width,height:844});
+    assert.ok(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`all-level home overflows at ${width}`);
+  }
+  await hp.setViewportSize({width:390,height:844});await hp.screenshot({path:path.join(output,'all-level-home-mobile.png'),fullPage:true});
+  await hp.locator('[data-action=review-level][data-level=topik2]').click();
+  assert.match(await hp.locator('#dialog-body').innerText(),/TOPIK 2/);await overview.close();
   for(const width of [320,360,390,768,1280]){
     await page.setViewportSize({width,height:844});
     for(const tab of ['today','library','progress','settings']){
@@ -49,7 +69,22 @@ fs.mkdirSync(output,{recursive:true});
   await page.getByRole('button',{name:'เรียนต่อ',exact:true}).click();assert.equal(await page.locator('#answer').inputValue(),'테스');
   await page.getByRole('button',{name:'ดูเฉลย',exact:true}).click();await page.getByRole('button',{name:'ฝึกต่อ',exact:true}).click();
   await page.getByRole('heading',{name:'เรียนคำศัพท์',exact:true}).waitFor();await page.getByRole('button',{name:'เรียนต่อ',exact:true}).click();
-  await page.getByRole('button',{name:'เปิดความหมาย',exact:true}).click();await page.getByRole('button',{name:'ฝึกต่อ',exact:true}).click();
+  for(const revealed of [false,true]){
+    if(revealed) await page.getByRole('button',{name:'เปิดความหมาย',exact:true}).click();
+    for(const [width,height] of [[320,568],[360,640],[390,844],[667,375]]){
+      await page.setViewportSize({width,height});
+      await page.waitForFunction(()=>Math.abs(parseFloat(document.documentElement.style.getPropertyValue('--study-height'))-visualViewport.height)<1);
+      const boxes=await page.locator('.study-footer button').evaluateAll(buttons=>buttons.map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,height:r.height};}));
+      assert.equal(boxes.length,2);
+      assert.ok(boxes[0].right<=boxes[1].x,'Stage 2 buttons do not overlap');
+      for(const b of boxes)assert.ok(b.x>=0&&b.right<=width+1&&b.y>=0&&b.bottom<=height+1&&b.height>=44,`Stage 2 touch controls fit ${width}x${height}: ${JSON.stringify(b)}`);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      await page.screenshot({path:path.join(output,`stage2-${revealed?'meaning':'word'}-${width}.png`),fullPage:true});
+    }
+    await page.getByRole('button',{name:'ฟังอีกครั้ง',exact:true}).click();
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole('button',{name:'ฝึกต่อ',exact:true}).click();
   await page.locator('#answer').fill('테스트단어');await page.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();await page.getByRole('button',{name:'คำถัดไป',exact:true}).click();
   await page.getByRole('heading',{name:'เรียนประโยค',exact:true}).waitFor();await page.getByRole('button',{name:'เรียนต่อ',exact:true}).click();
   await page.locator('[data-action=order-check]').waitFor();
@@ -79,7 +114,7 @@ fs.mkdirSync(output,{recursive:true});
   await p.addInitScript(()=>{if(!localStorage.getItem('test-seeded')){localStorage.setItem('test-seeded','yes');localStorage.setItem('topik_srs_english_a1_v1',JSON.stringify({'bank (money)':{word:'bank (money)',meaning:'ธนาคาร',box:1,nextReview:'2020-01-01'}}));}});
   await p.goto(url);await p.locator('#main h1').waitFor();
   await p.evaluate(async()=>{const d=await testReadState(),i=d.items['english_a1|bank%20(money)'];d.settings.level='english_a1';d.settings.autoAudio=false;d.settings.autoNext=false;i.lastExposure=Date.now()-8*86400000;i.lastCold={at:i.lastExposure,correct:true};await FiveStageDatabase.recover(d,localStorage);});
-  await p.reload();await p.getByRole('button',{name:'เริ่มทวน 1 คำ'}).click();await p.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();
+  await p.reload();await p.locator('[data-action=review-level][data-level=english_a1]').click();await p.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();
   await p.locator('#answer').fill('bank');await p.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();
   await p.getByText('กล่อง 1 → 4',{exact:false}).waitFor();await p.reload();await p.getByText('กล่อง 1 → 4',{exact:false}).waitFor();
   assert.equal(await p.evaluate(async()=>(await testReadState()).items['english_a1|bank%20(money)'].box),4);
@@ -106,8 +141,8 @@ fs.mkdirSync(output,{recursive:true});
   // Actual service worker shell caching, optional images, and offline navigation.
   const offline=await browser.newContext({viewport:{width:390,height:844}}),op=await offline.newPage();
   op.on('pageerror',e=>errors.push(e.message));await op.goto(url);await op.evaluate(()=>navigator.serviceWorker.ready);await op.reload();
-  await op.waitForFunction(()=>!!navigator.serviceWorker.controller);await offline.setOffline(true);await op.reload();await op.getByRole('heading',{name:'ค่อย ๆ จำได้ มากขึ้นทุกวัน'}).waitFor();
-  await op.selectOption('#level','topik2');await op.getByRole('link',{name:'คลังคำศัพท์',exact:false}).click();await op.locator('#search').fill('가');assert.ok(await op.locator('[data-action=detail]').count()>0);
+  await op.waitForFunction(()=>!!navigator.serviceWorker.controller);await offline.setOffline(true);await op.reload();await op.getByRole('heading',{name:'วันนี้ทวนอะไรดี'}).waitFor();
+  await op.selectOption('#home-level','topik2');await op.getByRole('link',{name:'คลังคำศัพท์',exact:false}).click();await op.locator('#search').fill('가');assert.ok(await op.locator('[data-action=detail]').count()>0);
   await offline.close();assert.deepEqual(errors,[]);console.log('Mobile browser workflows, SRS integration, migration, backup/restore, exports and offline passed. Screenshots: '+output);
   await context.close();
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

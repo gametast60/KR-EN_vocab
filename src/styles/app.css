@@ -1489,6 +1489,25 @@ body.studying:has(.g-reading) .app-header {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.home-level-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 0;
+}
+.home-level-row + .home-level-row {
+  border-top: 1px solid var(--line);
+}
+.home-level-row .grow {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.home-level-row button {
+  min-height: 44px;
+}
+
 .sentence-order,
 .sentence-bank {
   display: flex;

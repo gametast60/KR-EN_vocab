@@ -263,10 +263,9 @@
       } else if (t.stage === 2) {
         main.insertAdjacentHTML(
           'beforeend',
-          s.recognition
-            ? button('ฝึกต่อ', 'recognition-next', '', 'primary wide section-title')
-            : button('เปิดความหมาย', 'recognition', '', 'primary wide section-title'),
+          `<div class="study-footer">${button('ฟังอีกครั้ง', 'speak', '', 'quiet')}${s.recognition ? button('ฝึกต่อ', 'recognition-next', '', 'primary') : button('เปิดความหมาย', 'recognition', '', 'primary')}</div>`,
         );
+        if (data.settings.autoAudio) speakCurrent();
       } else {
         main.insertAdjacentHTML(
           'beforeend',

@@ -1,0 +1,45 @@
+<div class="viz-dotted-background" id="review-home-proposal">
+<style>
+#review-home-proposal {padding:16px 0;color-scheme:light dark}
+#review-home-proposal .phone {max-width:430px;margin:auto;padding:22px;background:light-dark(#faf9f6,#191c1c);color:light-dark(#233c38,#edf4f1);border:1px solid light-dark(#dbe2dc,#3b4943);border-radius:24px;font:15px/1.55 system-ui,sans-serif}
+#review-home-proposal h2 {font-size:24px;margin:4px 0 18px;font-weight:650}
+#review-home-proposal h3 {font-size:17px;margin:0;font-weight:600}
+#review-home-proposal p {margin:0}
+#review-home-proposal .sub {font-size:13px;color:light-dark(#586b63,#b0c5ba)}
+#review-home-proposal .summary {padding:18px;border-radius:18px;background:light-dark(#e4eee7,#283e32);margin-bottom:22px}
+#review-home-proposal .big {font-size:32px;font-weight:650;margin:4px 0}
+#review-home-proposal .row {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid light-dark(#dee5df,#36443c)}
+#review-home-proposal button {font:inherit;border:1px solid light-dark(#cbd8cf,#546a5c);background:light-dark(#ffffff,#293a30);color:inherit;border-radius:12px;padding:10px 14px;min-height:44px;white-space:nowrap}
+#review-home-proposal .primary {background:light-dark(#235942,#a4d6b6);color:light-dark(#ffffff,#123722);border:0;width:100%;margin-top:12px}
+#review-home-proposal .later {margin-top:20px}
+#review-home-proposal .nav {text-align:center;margin-top:24px;padding-top:14px;border-top:1px solid light-dark(#dee5df,#36443c);word-spacing:12px}
+#review-home-proposal .notice {margin-top:14px;font-size:13px}
+#review-home-proposal [hidden] {display:none}
+</style>
+<div class="phone" aria-label="ตัวอย่างหน้าแรกรวมทุกระดับ">
+<p class="sub">ตัวอย่างแนวคิด · ตัวเลขสมมติ</p>
+<h2>วันนี้ทวนอะไรดี</h2>
+<section class="summary">
+<p>พร้อมทวนตอนนี้ · 3 ระดับ</p>
+<p class="big">38 คำ</p>
+<p class="sub">เริ่มทีละชุด ตามเวลาที่คุณมี</p>
+</section>
+<h3>ระดับที่มีคำพร้อมทวน</h3>
+<div class="row"><div><h3>TOPIK 1</h3><p>18 คำพร้อมทวน</p><p class="sub">ในนี้เลยกำหนด 6 คำ</p></div><button class="cursor-interaction" data-level="TOPIK 1" data-count="18">ทวนชุดนี้</button></div>
+<div class="row"><div><h3>TOPIK 2</h3><p>12 คำพร้อมทวน</p><p class="sub">รอเว้นระยะอีก 3 คำ</p></div><button class="cursor-interaction" data-level="TOPIK 2" data-count="12">ทวนชุดนี้</button></div>
+<div class="row"><div><h3>English A1</h3><p>8 คำพร้อมทวน</p></div><button class="cursor-interaction" data-level="English A1" data-count="8">ทวนชุดนี้</button></div>
+<section class="later"><h3>ยังไม่ถึงรอบทวน</h3><div class="row"><div><h3>English A2</h3><p class="sub">รอบถัดไป พรุ่งนี้ · 5 คำ</p></div><span class="sub">ครบแล้ว</span></div></section>
+<details class="later"><summary>เรียนคำใหม่ / ระดับอื่น</summary><p class="sub">เลือกภาษาและระดับเพื่อเรียนคำใหม่ได้ตามเดิม</p></details>
+<section class="summary later" id="review-preview" hidden aria-live="polite"><h3 id="review-choice"></h3><p class="notice">ตัวอย่างขั้นถัดไป: เลือกจำนวนคำและรูปแบบฝึก แล้วเริ่มรอบของระดับนี้</p></section>
+<div class="nav" aria-label="ตัวอย่างเมนูหลัก">หน้าแรก คลังศัพท์ สถิติ</div>
+</div>
+<script>
+(() => {
+ const root = document.getElementById('review-home-proposal');
+ root.querySelectorAll('button[data-level]').forEach(button => button.addEventListener('click', () => {
+  root.querySelector('#review-preview').hidden = false;
+  root.querySelector('#review-choice').textContent = button.dataset.level + ' · พร้อมทวน ' + button.dataset.count + ' คำ';
+ }));
+})();
+</script>
+</div>

@@ -2,10 +2,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {JSDOM,VirtualConsole}=require('jsdom'),{IDBFactory}=require('fake-indexeddb');
 const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-async function boot({factory=new IDBFactory(),local={},session={},hash='#today'}={}){
+async function boot({factory=new IDBFactory(),local={},session={},hash='#today',spoken=null}={}){
   const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
   const dom=new JSDOM(html,{url:'https://test.invalid/'+hash,runScripts:'outside-only',virtualConsole:vc}),w=dom.window;
   w.indexedDB=factory;w.scrollTo=()=>{};w.console.error=e=>errors.push(e.message);
+  if(spoken){w.SpeechSynthesisUtterance=function(text){this.text=text;};w.speechSynthesis={cancel(){},speak(u){spoken.push({text:u.text,lang:u.lang});queueMicrotask(()=>u.onend());}};}
   w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
   w.HTMLDialogElement.prototype.close=function(){this.open=false;w.setTimeout(()=>this.dispatchEvent(new w.Event('close')),0);};
   for(const [k,v] of Object.entries(local))w.localStorage.setItem(k,v);for(const [k,v] of Object.entries(session))w.sessionStorage.setItem(k,v);
@@ -24,6 +25,29 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today'}
   return {w,errors,click,input,submit,factory,async close(){await w.testStore?.flush();w.testStore?.close();w.close();}};
 }
 const snapshot=storage=>Object.fromEntries(Array.from({length:storage.length},(_,n)=>storage.key(n)).map(k=>[k,storage.getItem(k)]));
+
+test('stage 2 auto audio and replay read only the word before reveal, then word and Thai meaning',async()=>{
+  for(const autoAudio of [true,false]){
+    let a=await boot();const spoken=[];
+    try{
+      const w=a.w,built=w.VocabularyCatalog.build(w);
+      const card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],built.images,built.exercises)[0];
+      w.testStore.transact(d=>{
+        d.settings.autoAudio=autoAudio;d.settings.autoNext=false;
+        d.session=w.FiveStageSession.create([card],d.items,{level:'english_a1',mode:'new',format:'word'},Date.now());
+        d.session.tasks[0].stage=2;
+      });
+      const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#study',spoken};await a.close();a=await boot(args);
+      const word={text:card.displayWord,lang:'en-US'},meaning={text:card.meaning,lang:'th-TH'};
+      assert.deepEqual(spoken,autoAudio?[word]:[]);spoken.length=0;
+      await a.click('.study-footer [data-action=speak]');assert.deepEqual(spoken,[word]);spoken.length=0;
+      await a.click('[data-action=recognition]');assert.deepEqual(spoken,autoAudio?[word,meaning]:[]);spoken.length=0;
+      await a.click('.study-footer [data-action=speak]');assert.deepEqual(spoken,[word,meaning]);
+      assert.equal(a.w.testStore.read().session.phase,'question');
+      assert.deepEqual(a.errors,[]);
+    }finally{await a.close();}
+  }
+});
 
 test('word repair spaces both stages and resumes a single neutral continue button from IndexedDB',async()=>{
   let a=await boot();
@@ -304,6 +328,36 @@ test('speech locks study controls and Enter until all parts finish, and releases
     assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
 });
+test('stage 2 locks reveal and continue throughout automatic speech and replay, including Thai',async()=>{
+  const a=await boot();try{
+    const spoken=[];
+    a.w.SpeechSynthesisUtterance=function(text){this.text=text;};
+    a.w.speechSynthesis={speak:u=>spoken.push(u),cancel:()=>{}};
+    await startPractice(a);spoken.at(-1).onend();
+    await a.click('[data-action=reveal]');spoken.at(-1).onend();spoken.at(-1).onend();
+    await a.click('[data-action=next]');spoken.at(-1).onend();spoken.at(-1).onend();
+    await a.click('[data-action=learned]');
+    const doc=a.w.document;
+    const locked=(action,value)=>{
+      for(const name of ['speak',action,'pause','study-menu'])assert.equal(doc.querySelector('[data-action='+name+']').disabled,value,name);
+    };
+    locked('recognition',true);
+    const revision=a.w.testStore.read().revision;
+    doc.querySelector('[data-action=recognition]').dispatchEvent(new a.w.MouseEvent('click',{bubbles:true}));
+    assert.equal(a.w.testStore.read().revision,revision);
+    spoken.at(-1).onend();locked('recognition',false);
+    await a.click('[data-action=speak]');locked('recognition',true);
+    spoken.at(-1).onend();locked('recognition',false);
+    await a.click('[data-action=recognition]');
+    locked('recognition-next',true);
+    spoken.at(-1).onend();assert.equal(spoken.at(-1).lang,'th-TH');locked('recognition-next',true);
+    spoken.at(-1).onend();locked('recognition-next',false);
+    await a.click('[data-action=speak]');locked('recognition-next',true);
+    spoken.at(-1).onend();locked('recognition-next',true);
+    spoken.at(-1).onend();locked('recognition-next',false);
+    assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+});
 async function startPractice(a,query='bank (money)'){
   await a.click('[data-page=library]');a.input('#search',query);
   const checkbox=a.w.document.querySelector('[data-select]');checkbox.checked=true;checkbox.dispatchEvent(new a.w.Event('change',{bubbles:true}));
@@ -438,7 +492,7 @@ test('reviewed alternative answers render neutral feedback, and unreviewed dispu
   }finally{await a.close();}
 });
 
-test('home prioritizes ready reviews and offers one new-word entry when none are ready',async()=>{
+test('home prioritizes ready reviews and keeps new-word learning below the overview',async()=>{
   for(const state of ['ready','waiting','fresh']){
     let a=await boot();try{
       const w=a.w,S=w.FiveStageScheduler;
@@ -446,19 +500,55 @@ test('home prioritizes ready reviews and offers one new-word entry when none are
       if(state!=='fresh')w.testStore.transact(d=>{d.items[cards[0].id]={...S.blank(),box:1,nextReview:'2000-01-01',...(state==='waiting'?{lastExposure:Date.now(),contextExposure:Date.now()}: {})};});
       await w.testStore.flush();const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);
       const doc=a.w.document,newButtons=doc.querySelectorAll('#main [data-action=setup][data-mode=new]');
-      assert.equal(newButtons.length,state==='ready'?0:1);
+      assert.equal(newButtons.length,1);
       assert.equal(doc.querySelectorAll('#main [data-action=setup]:not([data-mode=practice])').length,1);
       if(state==='ready'){
-        await a.click('.hero [data-mode=due]');
+        await a.click('[data-action=review-level][data-level=english_a1]');
         assert.equal(doc.querySelector('#setup-form').elements.mode.value,'due');
       }else{
         assert.equal(newButtons[0].disabled,false);
-        assert.ok(doc.querySelector('.hero [data-mode=new]'));
+        assert.equal(doc.querySelector('[data-review-total]').textContent,'0');
         if(state==='waiting')assert.match(doc.querySelector('#main').textContent,/24 ชั่วโมง/);
-        await a.click('.hero [data-mode=new]');
+        await a.click('[data-action=setup][data-mode=new]');
         assert.equal(doc.querySelector('#setup-form').elements.mode.value,'new');
       }
       assert.deepEqual(a.errors,[]);
     }finally{await a.close();}
   }
+});
+
+test('all-level home counts unique ready words, preserves exposure and starts the chosen level',async()=>{
+  let a=await boot();try{
+    let w=a.w;const S=w.FiveStageScheduler;
+    const cards=level=>w.VisualEngine.getCards(level,w[w.VocabularyCatalog.levels[level]],w.visualImageMap,w.sentenceExerciseMap);
+    const topik=cards('topik1')[0],english=cards('english_a1').find(c=>c.exercise.status==='ready'),waiting=cards('topik2')[0],future=cards('english_a2')[0];
+    w.testStore.transact(d=>{
+      d.settings.autoAudio=false;
+      d.items[topik.id]={...S.blank(),box:1,nextReview:'2000-01-01'};
+      d.items[english.id]={...S.blank(),box:2,nextReview:'2001-01-01',contextDue:'2001-01-01'};
+      d.items[waiting.id]={...S.blank(),box:1,nextReview:'2000-01-01',lastExposure:Date.now(),contextExposure:Date.now()};
+      d.items[future.id]={...S.blank(),box:1,nextReview:S.addDays(Date.now(),1)};
+    });
+    const before=JSON.stringify(w.testStore.read().items);
+    await w.testStore.flush();const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
+    assert.equal(a.w.document.querySelector('[data-review-total]').textContent,'2');
+    assert.equal(a.w.document.querySelectorAll('[data-action=review-level]').length,2);
+    assert.equal(a.w.document.querySelector('[data-action=review-level]').dataset.level,'topik1');
+    assert.match(a.w.document.querySelector('[data-review-level=topik2]').textContent,/รอเว้นระยะ/);
+    assert.match(a.w.document.querySelector('[data-review-level=english_a2]').textContent,/พรุ่งนี้/);
+    assert.deepEqual(JSON.parse(JSON.stringify(w.testStore.read().items)),JSON.parse(before));
+    await a.click('[data-action=review-level][data-level=topik1]');
+    assert.match(w.document.querySelector('#dialog-body').textContent,/TOPIK 1/);
+    assert.deepEqual(JSON.parse(JSON.stringify(w.testStore.read().items)),JSON.parse(before));
+    await a.submit('#setup-form');
+    let state=w.testStore.read();assert.equal(state.session.level,'topik1');assert.ok(state.session.cards.every(c=>c.levelId==='topik1'));
+    await a.click('[data-page=library]');await a.click('[data-page=today]');
+    const old=JSON.stringify(w.testStore.read().session);
+    await a.click('[data-action=review-level][data-level=english_a1]');
+    assert.equal(JSON.stringify(w.testStore.read().session),old);
+    assert.match(w.document.querySelector('#dialog-body').textContent,/ยังอยู่ครบ/);
+    await a.click('#dialog-body [data-action=resume]');
+    assert.equal(w.testStore.read().session.level,'topik1');assert.equal(w.document.querySelector('#dialog').open,false);
+    assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
 });

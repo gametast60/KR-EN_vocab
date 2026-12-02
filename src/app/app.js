@@ -280,7 +280,7 @@
         page.startsWith('grammar-learn/'),
     );
     $('level').value = data.settings.level;
-    $('level').closest('label').hidden = grammar || page === 'speaking';
+    $('level').closest('label').hidden = grammar || page === 'speaking' || page === 'today';
     $('mode-switch').hidden = document.body.classList.contains('studying');
     document
       .querySelectorAll('#mode-switch a')
@@ -321,6 +321,7 @@
   const { renderToday, renderProgress, renderSettings, renderSummary } = VocabularyPages.create({
     read: () => data,
     main,
+    allCards: () => catalog,
     levelCards,
     words,
     due,
@@ -395,7 +396,8 @@
     else if (t.stage === 5) texts = [c.exercise.sentence].map((text) => ({ text, lang }));
     else if (t.stage === 2)
       texts = [
-        { text: s.recognition ? c.meaning : c.displayWord, lang: s.recognition ? 'th-TH' : lang },
+        { text: c.displayWord, lang },
+        ...(s.recognition ? [{ text: c.meaning, lang: 'th-TH' }] : []),
       ];
     else
       texts = [
@@ -728,10 +730,25 @@
     today: () => go('today'),
     progress: () => go('progress'),
     setup: (b) => setup(b.dataset.mode),
+    'review-level': (b) => {
+      const level = b.dataset.level;
+      if (!Object.hasOwn(labels, level)) return;
+      if (data.session && data.session.phase !== 'summary') {
+        showDialog(
+          'มีรอบที่ยังเรียนไม่จบ',
+          `<p>รอบ ${esc(labels[data.session.level])} ยังอยู่ครบ กรุณาเรียนรอบนี้ให้จบก่อนเริ่มชุดใหม่</p><div class="actions">${button('กลับ', 'close-dialog')}${button('เรียนต่อ', 'resume', '', 'primary')}</div>`,
+        );
+        return;
+      }
+      save((d) => (d.settings.level = level));
+      render();
+      setup('due');
+    },
     'set-count': (b) => {
       $('setup-form').elements.count.value = b.dataset.count;
     },
     resume: () => {
+      if (dialog.open) closeDialog();
       save((d) => {
         d.session.suspended = false;
         d.settings.level = d.session.level;
@@ -1158,7 +1175,7 @@
   document.addEventListener('change', (event) => {
     try {
       const el = event.target;
-      if (el.id === 'level') {
+      if (el.id === 'level' || el.id === 'home-level') {
         save((d) => (d.settings.level = el.value));
         selected.clear();
         library.limit = 60;

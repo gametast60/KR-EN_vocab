@@ -4,35 +4,86 @@
   const { button, heading, labels, scoreExplanation } = root.VocabularyViewHelpers;
   const esc = root.AppHtml.escape;
 
-  function create({ read, main, levelCards, words, due, ready, item, today, go }) {
+  function create({ read, main, allCards, levelCards, words, due, ready, item, today, go }) {
     const S = root.FiveStageScheduler;
+    function reviewLevels() {
+      const groups = Object.entries(labels).map(([level, label]) => {
+        const cards = allCards().filter((c) => c.levelId === level);
+        const readyCards = cards.filter(ready);
+        const dates = (c) => {
+          const i = item(c.id);
+          return [i.box > 0 && i.nextReview, c.exercise.status === 'ready' && i.contextDue]
+            .filter(Boolean)
+            .sort();
+        };
+        const upcoming = cards
+          .flatMap(dates)
+          .filter((d) => d > today())
+          .sort()[0];
+        return {
+          level,
+          label,
+          count: readyCards.length,
+          waiting: cards.filter((c) => due(c) && !ready(c)).length,
+          overdue: readyCards.filter((c) => dates(c).some((d) => d < today())).length,
+          oldest: readyCards.flatMap(dates).sort()[0] || '',
+          upcoming,
+          scheduled: cards.some((c) => dates(c).length),
+          learned: cards.some((c) => item(c.id).box > 0 || item(c.id).history.length),
+        };
+      });
+      return groups.sort(
+        (a, b) =>
+          Number(b.count > 0) - Number(a.count > 0) ||
+          (a.count && b.count ? a.oldest.localeCompare(b.oldest) : 0),
+      );
+    }
+    function levelRow(g) {
+      const status = g.count
+        ? `${g.count} คำพร้อมทวน`
+        : g.waiting
+          ? 'รอเว้นระยะก่อนทวน'
+          : g.upcoming
+            ? `รอบถัดไป ${g.upcoming === S.addDays(Date.now(), 1) ? 'พรุ่งนี้' : g.upcoming}`
+            : g.scheduled
+              ? 'ประเมินวันนี้แล้ว'
+              : 'ยังไม่มีนัดทวน';
+      return `<div class="home-level-row" data-review-level="${g.level}"><div class="grow"><h3>${esc(g.label)}</h3><p>${esc(status)}</p>${g.overdue ? `<p class="small muted">ในนี้เลยกำหนด ${g.overdue} คำ</p>` : ''}${g.waiting ? `<p class="small muted">รอเว้นระยะอีก ${g.waiting} คำ</p>` : ''}</div>${g.count ? button('ทวนชุดนี้', 'review-level', `data-level="${g.level}" aria-label="ทวน ${esc(g.label)} ${g.count} คำ"`, 'primary') : ''}</div>`;
+    }
     function renderToday() {
       const data = read();
-      const cards = levelCards(),
-        dueCards = words(),
-        waiting = cards.filter((c) => due(c) && !ready(c)).length,
-        context = dueCards.filter(
-          (c) => item(c.id).contextDue && item(c.id).contextDue <= today(),
-        ).length;
-      const needs = cards.filter((c) => item(c.id).needsWord || item(c.id).needsContext).length;
-      const tomorrow = S.addDays(Date.now(), 1),
-        tomorrowCount = cards.filter(
-          (c) => item(c.id).nextReview === tomorrow || item(c.id).contextDue === tomorrow,
-        ).length;
+      const groups = reviewLevels(),
+        available = groups.filter((g) => g.count),
+        later = groups.filter((g) => !g.count && (g.learned || g.waiting || g.scheduled)),
+        total = groups.reduce((n, g) => n + g.count, 0),
+        waiting = groups.reduce((n, g) => n + g.waiting, 0);
       const ongoing = data.session && data.session.phase !== 'summary';
       main.innerHTML =
-        heading(
-          'YOUR DAILY PRACTICE',
-          'ค่อย ๆ จำได้ มากขึ้นทุกวัน',
-          `${esc(labels[data.settings.level])} · คลัง ${cards.length.toLocaleString()} คำ`,
-        ) +
+        heading('YOUR DAILY PRACTICE', 'วันนี้ทวนอะไรดี', 'ภาพรวมคำศัพท์ทุกระดับ') +
         (ongoing
           ? `<section class="panel section-title"><div class="row between"><div><span class="badge accent">รอบที่ค้างไว้ · ${esc(labels[data.session.level])}</span><h2>กลับมาเรียนต่อได้เลย</h2><p class="muted small">บันทึกคำตอบและตำแหน่งไว้แล้ว</p></div>${button('เรียนต่อ', 'resume', '', 'primary')}</div></section>`
           : '') +
-        `<section class="hero"><p class="eyebrow">${dueCards.length ? 'READY FOR REVIEW' : waiting ? 'SPACED PRACTICE' : 'ALL CAUGHT UP'}</p><div class="row between"><h2>${dueCards.length ? 'ถึงเวลาทวนแล้ว' : waiting ? 'เว้นระยะก่อนทวนอีกครั้ง' : 'ทวนที่ถึงกำหนดครบแล้ว'}</h2><span class="number">${dueCards.length}</span></div><p class="muted">${dueCards.length ? `${dueCards.length} คำ · มีงานฝึกประโยค ${context} รายการ` : waiting ? 'คำที่เพิ่งเห็นเฉลยจะกลับมาเมื่อเว้นระยะครบ' : 'พักได้เต็มที่ หรือเลือกเรียนคำใหม่ต่อ'}</p>${button(dueCards.length ? `เริ่มทวน ${Math.min(data.settings.count, dueCards.length)} คำ` : 'เรียนคำใหม่', 'setup', `data-mode="${dueCards.length ? 'due' : 'new'}"`, 'primary wide')}<p class="small muted home-mode-note">${dueCards.length ? 'SRS · ผลทดสอบก่อนเห็นเฉลยมีผลต่อกล่องและวันทวน' : 'เริ่มเข้า SRS · ผลทดสอบก่อนเห็นเฉลยใช้จัดกล่องและวันทวน'}</p></section>
-      ${waiting ? `<p class="notice">มีคำถึงกำหนด ${waiting} คำที่เพิ่งเห็นคำตอบ รอเว้นระยะครบ 24 ชั่วโมงก่อนประเมินอีกครั้ง วันทวนเดิมยังคงอยู่</p>` : ''}<div class="grid section-title home-shortcuts-single">${button('ฝึกเพิ่มเติม<small>เลือกคำ กล่อง หรือฝึกฟัง</small><small class="home-mode-note">ไม่เพิ่ม–ลดกล่อง SRS</small>', 'setup', 'data-mode="practice"', 'shortcut')}</div>
-      ${button('ฝึกพูด<small>ฟัง · อัด · ฟังตัวเอง / คิวกล่อง 1–5</small>', 'speaking', '', 'shortcut wide section-title')}<div class="panel stack"><div class="row between"><div><h3>ยังต้องฝึก</h3><p class="muted small">เก็บต่อเนื่อง ไม่ล้างเมื่อเปลี่ยนวัน</p></div>${button(`${needs} คำ`, 'needs')}</div><hr class="divider"><div class="row between"><div><h3>เตรียมไว้สำหรับพรุ่งนี้</h3><p class="muted small">คำที่นัดไว้ ${tomorrowCount} คำ</p></div>${button('ดูตาราง', 'progress', '', 'quiet')}</div></div>
-      ${data.migrationNotes.length ? `<p class="notice">พบข้อมูลเดิมบางรายการที่อ่านไม่ได้ ต้นฉบับยังอยู่ในเครื่อง ดูรายละเอียดในตั้งค่า</p>` : ''}`;
+        `<section class="hero"><p class="eyebrow">ALL LEVELS</p><div class="row between"><h2>${total ? 'พร้อมทวนตอนนี้' : waiting ? 'รอเว้นระยะก่อนทวน' : 'ทวนครบทุกระดับแล้ว'}</h2><span class="number" data-review-total>${total}</span></div><p class="muted">${total ? total + ' คำ · ' + available.length + ' ระดับ · เลือกทวนทีละชุดด้านล่าง' : waiting ? 'คำที่ถึงกำหนดจะกลับมาเมื่อเว้นระยะครบ' : 'ไม่มีคำพร้อมทวนตอนนี้ พักหรือเลือกเรียนคำใหม่ได้'}</p></section>
+        ${available.length ? '<section class="section-title"><h2>ระดับที่มีคำพร้อมทวน</h2><div class="panel">' + available.map(levelRow).join('') + '</div></section>' : ''}
+        ${waiting ? '<p class="notice">มีคำถึงกำหนด ' + waiting + ' คำที่รอเว้นระยะ 24 ชั่วโมงหลังเห็นคำตอบ หรือประเมินแล้ววันนี้ วันทวนเดิมยังคงอยู่</p>' : ''}
+        ${later.length ? '<section class="section-title"><h2>ยังไม่ถึงรอบทวน</h2><div class="panel">' + later.map(levelRow).join('') + '</div></section>' : ''}
+        <section class="section-title"><h2>เรียนคำใหม่ / ฝึกเพิ่มเติม</h2><label class="field">เลือกระดับ<select id="home-level">${Object.entries(
+          labels,
+        )
+          .map(
+            ([level, label]) =>
+              '<option value="' +
+              level +
+              '" ' +
+              (level === data.settings.level ? 'selected' : '') +
+              '>' +
+              esc(label) +
+              '</option>',
+          )
+          .join('')}</select></label>
+        <p class="small muted">เครื่องมือด้านล่างสำหรับ ${esc(labels[data.settings.level])}</p><div class="grid section-title">${button('เรียนคำใหม่', 'setup', 'data-mode="new"', 'shortcut')}${button('ฝึกเพิ่มเติม<small>เลือกคำ กล่อง หรือฝึกฟัง · ไม่เพิ่ม–ลดกล่อง SRS</small>', 'setup', 'data-mode="practice"', 'shortcut')}</div>
+        ${button('ฝึกพูด', 'speaking', '', 'wide section-title')}<div class="row section-title">${button('คำที่ยังต้องฝึก', 'needs')}${button('ดูความก้าวหน้า', 'progress')}</div></section>
+        ${data.migrationNotes.length ? '<p class="notice">พบข้อมูลเดิมบางรายการที่อ่านไม่ได้ ต้นฉบับยังอยู่ในเครื่อง ดูรายละเอียดในตั้งค่า</p>' : ''}`;
     }
 
     function renderProgress() {
@@ -112,7 +163,14 @@
           'ทุกครั้งที่ทวน คือความก้าวหน้า',
           `${esc(labels[s.level])} · เริ่มรอบ ${Math.max(1, Math.round((Date.now() - s.startedAt) / 60000))} นาทีที่แล้ว`,
         ) +
-        `<div class="summary-metrics"><div><p class="number">${completed.size}</p><small>คำที่ได้ฝึก</small></div><div><p class="number">${promoted.length}</p><small>เลื่อนกล่อง</small></div><div><p class="number">${needs.size}</p><small>คำที่ติดขัด</small></div></div><div class="stack">${button(needs.size ? 'ฝึกคำที่ยังติดขัด' : words().length ? 'ทวนชุดถัดไป' : 'กลับหน้าวันนี้', needs.size ? 'retry' : words().length ? 'next-set' : 'today', '', 'primary wide')}${s.cursor >= s.tasks.length ? button('ฝึกพูดชุดนี้ · ' + s.cards.length + ' คำ', 'speaking-lesson', '', 'wide') : ''}${button('ฝึกชุดนี้อีกครั้ง', 'replay', '', 'wide quiet')}${needs.size || words().length ? button('กลับหน้าวันนี้', 'today', '', 'wide quiet') : ''}</div><h2 class="section-title">ผลรายคำ</h2><ul class="list">${s.cards
+        `<div class="summary-metrics"><div><p class="number">${completed.size}</p><small>คำที่ได้ฝึก</small></div><div><p class="number">${promoted.length}</p><small>เลื่อนกล่อง</small></div><div><p class="number">${needs.size}</p><small>คำที่ติดขัด</small></div></div><div class="stack">${button(needs.size ? 'ฝึกคำที่ยังติดขัด' : words().length ? 'ทวนชุดถัดไป' : 'กลับหน้าวันนี้', needs.size ? 'retry' : words().length ? 'next-set' : 'today', '', 'primary wide')}${s.cursor >= s.tasks.length ? button('ฝึกพูดชุดนี้ · ' + s.cards.length + ' คำ', 'speaking-lesson', '', 'wide') : ''}${button('ฝึกชุดนี้อีกครั้ง', 'replay', '', 'wide quiet')}${needs.size || words().length ? button('กลับหน้าวันนี้', 'today', '', 'wide quiet') : ''}</div>${
+          reviewLevels().some((g) => g.count && g.level !== s.level)
+            ? `<section class="section-title"><h2>ระดับอื่นที่ยังพร้อมทวน</h2><div class="panel">${reviewLevels()
+                .filter((g) => g.count && g.level !== s.level)
+                .map(levelRow)
+                .join('')}</div></section>`
+            : ''
+        }<h2 class="section-title">ผลรายคำ</h2><ul class="list">${s.cards
           .map((c) => {
             const e = tested.find((x) => x.cardId === c.id && x.rated),
               i = item(c.id);
