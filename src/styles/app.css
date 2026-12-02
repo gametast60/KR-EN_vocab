@@ -1541,20 +1541,7 @@ body.studying:has(.g-reading) .app-header {
   align-content: flex-start;
 }
 
-/* Learning Trail is a presentation-only theme for the vocabulary home. */
-:root:has(.learning-trail) {
-  color-scheme: light;
-  --bg: #f3f2ff;
-  --panel: #ffffff;
-  --panel2: #eee8ff;
-  --line: #ded8ef;
-  --text: #28224b;
-  --muted: #706785;
-  --purple: #6650c5;
-  --gold: #77521b;
-  --green: #326849;
-  --red: #a43346;
-}
+/* Learning Trail keeps the app palette while using its own layout. */
 body:has(.learning-trail) #main {
   max-width: 640px;
 }
@@ -1566,19 +1553,19 @@ body:has(.learning-trail) .mode-switch a {
   border-color: transparent;
 }
 body:has(.learning-trail) .mode-switch a[aria-current='page'] {
-  background: #e6defa;
+  background: var(--panel2);
 }
 body:has(.learning-trail) .brand-mark {
-  background: #ddd2ff;
-  color: #423274;
+  background: var(--purple);
+  color: #201438;
   border-radius: 15px;
 }
 body:has(.learning-trail) #nav {
-  background: #ffffff;
-  border-color: #e6e0f1;
+  background: var(--bg);
+  border-color: var(--line);
 }
 body:has(.learning-trail) #nav a[aria-current='page'] {
-  background: #eee8ff;
+  background: var(--panel2);
   border-radius: 18px;
 }
 .learning-trail > .stack {
@@ -1605,9 +1592,8 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #302464;
-  color: #ffffff;
-  border: 0;
+  background: linear-gradient(135deg, #2e2542, var(--panel));
+  border: 1px solid #55416f;
   border-radius: 27px;
   padding: 26px;
   margin: 25px 0 18px;
@@ -1628,7 +1614,7 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
   pointer-events: none;
 }
 .learning-trail .trail-hero .eyebrow {
-  color: #ddd3ff;
+  color: var(--purple);
   font-size: 11px;
   letter-spacing: 2px;
 }
@@ -1637,12 +1623,12 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
   margin: 12px 0 9px;
 }
 .learning-trail .trail-hero .muted {
-  color: #d9d1ed;
+  color: var(--muted);
   font-size: 13px;
 }
 .learning-trail .trail-hero button {
-  background: #dcd3ff;
-  color: #362566;
+  background: var(--purple);
+  color: #201438;
   margin-top: 24px;
   border-radius: 17px;
   min-height: 52px;
@@ -1669,7 +1655,7 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
   top: 43px;
   bottom: -42px;
   width: 2px;
-  background: #dcd3f2;
+  background: var(--line);
 }
 .trail-node {
   display: grid;
@@ -1679,8 +1665,8 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
   height: 38px;
   margin-top: 18px;
   border: 6px solid var(--bg);
-  background: #ded5fb;
-  color: #594395;
+  background: var(--panel2);
+  color: var(--purple);
   border-radius: 50%;
   font-size: 12px;
   font-weight: 700;
@@ -1693,20 +1679,20 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
   align-items: stretch;
   gap: 6px;
   padding: 21px;
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   border-radius: 23px;
-  background: #ffffff;
+  background: var(--panel);
   text-align: left;
   font-weight: 400;
   overflow-wrap: anywhere;
 }
 .trail-stop:hover {
-  border-color: #b5a5e5;
-  background: #fdfbff;
+  border-color: var(--purple);
+  background: var(--panel2);
 }
 .learning-trail .trail-first {
-  border-color: #9c84e7;
-  box-shadow: 0 5px 0 #e3dbf6;
+  border-color: var(--purple);
+  box-shadow: 0 5px 0 #b6a0ff20;
 }
 .trail-stop-label {
   font-size: 11px;
@@ -1723,8 +1709,8 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
   font-size: 18px;
 }
 .trail-pill {
-  background: #eee8ff;
-  color: #6246ae;
+  background: var(--panel2);
+  color: var(--purple);
   border-radius: 10px;
   padding: 6px 10px;
   font-size: 12px;
@@ -1741,7 +1727,7 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
 }
 .trail-later .home-level-row {
   padding: 12px 0 12px 17px;
-  border-left: 2px solid #dcd3f2;
+  border-left: 2px solid var(--line);
   margin-left: 18px;
 }
 .trail-later .home-level-row h3 {
@@ -1753,16 +1739,16 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
 }
 .trail-resume {
   border-radius: 23px;
-  border-color: #c9b9ed;
+  border-color: var(--line);
 }
 .learning-trail .trail-resume button.primary {
-  background: #6650c5;
-  color: #ffffff;
+  background: var(--purple);
+  color: #201438;
 }
 .learning-trail .notice {
-  background: #ede7f6;
-  color: #64507e;
-  border: 0;
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--line);
   border-radius: 16px;
   font-size: 13px;
 }
@@ -1772,12 +1758,12 @@ body:has(.learning-trail) #nav a[aria-current='page'] {
 }
 .trail-extras .shortcut,
 .trail-extras button {
-  background: #ffffff;
+  background: var(--panel);
   border-color: var(--line);
   border-radius: 18px;
 }
 .trail-extras select {
-  background: #ffffff;
+  background: var(--panel);
 }
 @media (max-width: 380px) {
   .learning-trail .trail-hero {
