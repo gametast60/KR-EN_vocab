@@ -472,7 +472,7 @@ window.flashVocabDataEnB1 = [
 { word:"official", meaning:"ทางการ, เจ้าหน้าที่", sentence: "Please check the official website for updates.", translate: "กรุณาตรวจสอบข้อมูลอัปเดตจากเว็บไซต์ทางการ" },
 { word:"old-fashioned", meaning:"ล้าสมัย", sentence: "My dad still likes old-fashioned watches.", translate: "พ่อของฉันยังชอบนาฬิกาแบบคลาสสิกเก่าๆ อยู่" },
 { word:"once", meaning:"ครั้งหนึ่ง", sentence: "I visit my hometown once a month.", translate: "ฉันกลับไปเยี่ยมบ้านเกิดเดือนละครั้ง" },
-{ word:"operation", processing:"การดำเนินการ, ผ่าตัด", sentence: "He is recovering well after his knee operation.", translate: "เขาฟื้นตัวได้ดีหลังการผ่าตัดหัวเข่า" },
+{ word:"operation", meaning:"การดำเนินการ, ผ่าตัด", sentence: "He is recovering well after his knee operation.", translate: "เขาฟื้นตัวได้ดีหลังการผ่าตัดหัวเข่า" },
 { word:"organized", meaning:"มีระเบียบ", sentence: "Keeping a planner helps me stay organized.", translate: "การจดสมุดแพลนเนอร์ช่วยให้ฉันเป็นระเบียบมากขึ้น" },
 { word:"organizer", meaning:"ผู้จัดงาน", sentence: "Ask the event organizer where to sit.", translate: "ลองถามผู้จัดงานดูสิว่าต้องนั่งตรงไหน" },
 { word:"original", meaning:"ดั้งเดิม, ต้นฉบับ", sentence: "I prefer the original flavor of this snack.", translate: "ฉันชอบรสชาติดั้งเดิมของขนมนี้มากกว่า" },

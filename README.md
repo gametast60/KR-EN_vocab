@@ -112,7 +112,7 @@ Local editing retains a stable word/sense ID even if spelling changes. It never 
 
 ## Content readiness
 
-There are 7,653 source rows at this revision; 7,649 valid unambiguous entries are playable. Existing source issues are reported rather than guessed: the two duplicate `number` rows in A1, one empty A1 row, and an invalid `operation` row in B1. All 2,665 TOPIK 2 entries are accessible without images. Sentence exercises derive their tiles from the full `sentense` or `sentence` text (at least two tiles); `translate` supplies the prompt. Cloze answer, occurrence and accepted-answer fields are obsolete. Vocabulary Studio and the in-app editor export sentence text without those fields. Missing images/sentences never lower lexical scores. Old saved cloze sessions are upgraded when their underlying content is unchanged, preserving history and queue position.
+There are 7,652 source rows at this revision; all 7,652 valid unambiguous entries are playable. All 2,665 TOPIK 2 entries are accessible without images. Sentence exercises derive their tiles from the full `sentense` or `sentence` text (at least two tiles); `translate` supplies the prompt. Cloze answer, occurrence and accepted-answer fields are obsolete. Vocabulary Studio and the in-app editor export sentence text without those fields. Missing images/sentences never lower lexical scores. Old saved cloze sessions are upgraded when their underlying content is unchanged, preserving history and queue position.
 
 ## Mobile interaction
 

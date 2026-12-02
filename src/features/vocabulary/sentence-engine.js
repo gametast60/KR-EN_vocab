@@ -23,7 +23,10 @@
     if (matches.length !== 1)
       return unavailable(matches.length ? 'ambiguous_word' : 'missing_word');
     const item = matches[0],
+      validWord = typeof item.word === 'string' && item.word.trim(),
+      validMeaning = typeof item.meaning === 'string' && item.meaning.trim(),
       sentence = readSentence(item);
+    if (!validWord || !validMeaning) return unavailable('invalid_vocabulary');
     if (!sentence) return unavailable('missing_sentence');
     const words = tokens(sentence);
     if (words.length < 2) return unavailable('too_few_words');

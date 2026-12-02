@@ -26,15 +26,17 @@ test('sentences generate ordering exercises without cloze answers or separate re
   assert.equal(JSON.stringify(vocab),before);
 });
 test('both sentence spellings, Unicode, repeated words and punctuation work',()=>{
-  const ex=engine.createExercise('topik1','가다',[{word:'가다',sentense:' ',sentence:'저는 학교에 갈 거예요.'}]);
+  const ex=engine.createExercise('topik1','가다',[{word:'가다',meaning:'ไป',sentense:' ',sentence:'저는 학교에 갈 거예요.'}]);
   assert.deepEqual(Array.from(ex.tokens),['저는','학교에','갈','거예요']);
   assert.equal(engine.checkAnswer(ex,ex.tokens.map(x=>x.normalize('NFD'))).status,'correct');
   assert.equal(engine.checkAnswer(ex,['학교에','저는','갈','거예요']).status,'incorrect');
   assert.equal(engine.checkAnswer(ex,[]).status,'empty');
   assert.equal(create('missing').reason,'missing_word');
-  assert.equal(create('x',[{word:'x'}]).reason,'missing_sentence');
-  assert.equal(create('x',[{word:'x',sentence:'x'}]).reason,'too_few_words');
-  assert.equal(create('x',[{word:'x'},{word:'x'}]).reason,'ambiguous_word');
+  assert.equal(create('x',[{word:'x',meaning:'x'}]).reason,'missing_sentence');
+  assert.equal(create('x',[{word:'x',meaning:'x',sentence:'x'}]).reason,'too_few_words');
+  assert.equal(create('x',[{word:'x',meaning:'x'},{word:'x',meaning:'y'}]).reason,'ambiguous_word');
+  assert.equal(create(undefined,[{meaning:'ที่ไหน',sentence:'Where did you buy that cute bag?'}]).reason,'invalid_vocabulary');
+  assert.equal(create('operation',[{word:'operation',sentence:'He is recovering well after his knee operation.'}]).reason,'invalid_vocabulary');
 });
 test('shuffling retains every tile, avoids a solved bank and supports duplicate words',()=>{
   const ex={tokens:['go','go','home']};
