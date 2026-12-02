@@ -36,7 +36,7 @@
         ready: 'อัดแล้ว · ฟังเปรียบเทียบหรือฝึกต่อได้',
         playing: 'กำลังเล่นเสียงของคุณ',
       };
-      area.innerHTML = `<p role="status" aria-live="polite">${esc(recording.error || status[recording.state])}</p><div class="speaking-actions">${button('ฟังตัวอย่าง', 'sample', busy())}${button(recording.hasAudio ? 'อัดใหม่' : 'เริ่มอัดเสียง', 'record', busy(), 'primary')}${recording.state === 'recording' ? button('หยุดอัด', 'stop-record', false, 'danger') : ''}${button('ฟังเสียงฉัน', 'play', !recording.hasAudio || busy())}${button('ฝึกต่อ', 'next', !recording.hasAudio || busy(), 'primary')}${button('ข้ามข้อนี้', 'skip')}</div>`;
+      area.innerHTML = `<p role="status" aria-live="polite">${esc(recording.error || status[recording.state])}</p><div class="speaking-actions">${button('ฟังตัวอย่าง', 'sample', busy())}${button(recording.hasAudio ? 'อัดใหม่' : 'เริ่มอัดเสียง', 'record', busy(), recording.hasAudio ? 'record-again' : 'record-start')}${recording.state === 'recording' ? button('หยุดอัด', 'stop-record', false, 'record-stop') : ''}${button('ฟังเสียงฉัน', 'play', !recording.hasAudio || busy(), 'record-playback')}${button('ฝึกต่อ', 'next', !recording.hasAudio || busy(), 'primary')}${button('ข้ามข้อนี้', 'skip')}</div>`;
     }
     function leave() {
       active = false;

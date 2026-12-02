@@ -42,8 +42,8 @@
       main.querySelectorAll('.study-footer,[data-action="inline-open"]').forEach((el) => {
         el.hidden = true;
       });
-      const control = (text, action, disabled = false) =>
-        button(text, 'inline-' + action, disabled ? 'disabled' : '', 'quiet');
+      const control = (text, action, disabled = false, kind = 'quiet') =>
+        button(text, 'inline-' + action, disabled ? 'disabled' : '', kind);
       area.innerHTML =
         '<h3>ลองพูดประโยคนี้</h3><p class="small muted">อัดได้สูงสุด 20 วินาที · ฟังเปรียบเทียบด้วยตัวเอง ไม่มีคะแนนออกเสียง · ออกจากข้อแล้วทิ้งเสียง</p>' +
         '<p role="status">' +
@@ -60,9 +60,14 @@
         ) +
         '</p><div class="speaking-actions">' +
         control('ฟังตัวอย่าง', 'sample', busy()) +
-        control(recording.hasAudio ? 'อัดใหม่' : 'เริ่มอัดเสียง', 'record', busy()) +
-        (recording.state === 'recording' ? control('หยุดอัด', 'stop') : '') +
-        control('ฟังเสียงฉัน', 'play', !recording.hasAudio || busy()) +
+        control(
+          recording.hasAudio ? 'อัดใหม่' : 'เริ่มอัดเสียง',
+          'record',
+          busy(),
+          recording.hasAudio ? 'record-again' : 'record-start',
+        ) +
+        (recording.state === 'recording' ? control('หยุดอัด', 'stop', false, 'record-stop') : '') +
+        control('ฟังเสียงฉัน', 'play', !recording.hasAudio || busy(), 'record-playback') +
         control('บันทึกการฝึกและไปต่อ', 'save', !recording.hasAudio || busy()) +
         control('ข้ามการฝึกพูด', 'skip') +
         control('กลับ', 'back') +
