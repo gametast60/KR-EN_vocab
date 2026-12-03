@@ -1,7 +1,7 @@
 /* Study presentation, including the existing exposure and stale-card checks. */
 (function (root) {
   'use strict';
-  const { button, labels, scoreExplanation } = root.VocabularyViewHelpers;
+  const { button, labels, scoreExplanation, sessionLabel } = root.VocabularyViewHelpers;
   const esc = root.AppHtml.escape;
 
   function create({
@@ -195,7 +195,7 @@
           : `<p class="small muted">เรียงคำให้ตรงกับประโยคนี้</p><p class="meaning">${esc(c.exercise.translation || 'เรียงประโยคที่ได้เรียนไป')}</p>`;
       if (t.stage === 6)
         content = `<p class="word" aria-hidden="true">♫</p><p>ฟังคำศัพท์ แล้วลองพิมพ์</p>${button('ฟังอีกครั้ง', 'speak')}`;
-      main.innerHTML = `<div class="study-head"><div><p class="eyebrow">${esc(labels[s.level])}</p><p class="small muted">เรียนครบแล้ว ${finished}/${s.cards.length} คำ</p></div><div class="study-tools">${button('เพิ่มเติม', 'study-menu', '', 'quiet')}${button('พัก', 'pause', '', 'quiet')}</div></div><div class="study-progress" role="progressbar" aria-label="คำที่เรียนครบแล้วในรอบนี้" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${(finished / s.cards.length) * 100}%"></span></div><p class="small muted study-retry" role="status">รอฝึกซ้ำ ${retryCount} คำ</p><div class="study-label"><h2>${titles[t.stage]}</h2><span class="badge">${t.stage === 6 ? 'ฝึกฟัง' : 'Stage ' + t.stage}</span></div><p class="study-context muted small">${t.assess && t.stage !== 5 ? 'ทวนตามกำหนด · ประเมินก่อนเห็นเฉลย' : s.mode === 'new' ? 'เรียนคำใหม่ · ฝึกให้คุ้นเคย' : 'ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ'}</p><section class="panel study-card">${content}</section><p id="audio-status" class="muted small" role="status"></p>`;
+      main.innerHTML = `<div class="study-head"><div><p class="eyebrow">${esc(sessionLabel(s))}${s.levels?.length > 1 ? ` · ${esc(labels[c.levelId])}` : ''}</p><p class="small muted">เรียนครบแล้ว ${finished}/${s.cards.length} คำ</p></div><div class="study-tools">${button('เพิ่มเติม', 'study-menu', '', 'quiet')}${button('พัก', 'pause', '', 'quiet')}</div></div><div class="study-progress" role="progressbar" aria-label="คำที่เรียนครบแล้วในรอบนี้" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${(finished / s.cards.length) * 100}%"></span></div><p class="small muted study-retry" role="status">รอฝึกซ้ำ ${retryCount} คำ</p><div class="study-label"><h2>${titles[t.stage]}</h2><span class="badge">${t.stage === 6 ? 'ฝึกฟัง' : 'Stage ' + t.stage}</span></div><p class="study-context muted small">${(c.studyMode || s.mode) === 'new' ? 'เรียนคำใหม่ · ฝึกให้คุ้นเคย' : t.assess && t.stage !== 5 ? 'ทวนตามกำหนด · ประเมินก่อนเห็นเฉลย' : 'ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ'}</p><section class="panel study-card">${content}</section><p id="audio-status" class="muted small" role="status"></p>`;
       if (!feedback && t.shortWordGap)
         main.insertAdjacentHTML(
           'beforeend',
@@ -285,6 +285,7 @@
         save((d) => {
           Session.exposeWord(d, c.id);
           const i = d.items[c.id] || S.blank();
+          root.PersonalTeacher?.markStarted(i, Date.now());
           i.lastExposure = Date.now();
           i.contextExposure = Date.now();
           d.items[c.id] = i;

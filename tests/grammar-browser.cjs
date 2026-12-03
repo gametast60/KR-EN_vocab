@@ -42,7 +42,7 @@ try{
  assert.equal(await page.evaluate(async()=>(await testReadState()).grammar.session.result.status),'invalidated');
  await page.goto(url+'/#grammar-today');
  // Old word UI is still available through the subject switch.
- await page.locator('[data-mode=vocabulary]').click();await page.getByRole('heading',{name:'วันนี้ทวนอะไรดี'}).waitFor();
+ await page.locator('[data-mode=vocabulary]').click();await page.getByRole('heading',{name:'The Personal teacher'}).waitFor();
  await page.goto(url+'/#settings');const downloadPromise=page.waitForEvent('download');await page.locator('[data-action=backup]').click();const download=await downloadPromise,backupFile=path.join(output,'backup.json');await download.saveAs(backupFile);const backup=JSON.parse(fs.readFileSync(backupFile,'utf8'));assert.equal(backup.data.grammar.items['ko.stem.basic'].stage,1);assert.ok(backup.data.grammar.session);
  await page.locator('#restore-file').setInputFiles(backupFile);await page.locator('[data-action=confirm-restore]').click();assert.equal(await page.evaluate(async()=>(await testReadState()).grammar.items['ko.stem.basic'].stage),1);
  assert.deepEqual(errors,[]);

@@ -127,7 +127,13 @@
       save((next) => {
         next.speaking ||= P.defaults();
         P.sync(next.speaking, selected);
-        P.begin(next.speaking, selected, 'lesson', lesson.level, mode);
+        P.begin(
+          next.speaking,
+          selected,
+          'lesson',
+          lesson.levels?.length > 1 ? 'รวมหลายระดับ' : lesson.levels?.[0] || lesson.level,
+          mode,
+        );
       });
       pendingMode = null;
       view = 'exercise';

@@ -86,6 +86,14 @@ profile and a loopback server, never a personal browser profile.
 
 ## MVP review policy
 
+### The Personal teacher
+
+Today offers one recommendation from local learning history: resume an unfinished round, review due words across levels, mix ready reviews with a small number of new words, or explicitly try an untouched level. Manual review, new learning and practice remain under **เลือกเรียนเอง**, with all-level, language and single-level scopes. Dictionary browsing never supplies learning evidence. Teacher settings default to all levels, up to 20 distinct words per round and five newly started words per local day; manual learning counts toward that recommendation budget but is not blocked by it. Tomorrow's review burden can reduce new-word suggestions further. These are conservative product defaults, not proficiency estimates.
+
+Overdue eligible reviews precede new words. Equal-priority selections rotate languages and levels rather than letting the largest source dominate. An unfamiliar level is offered as an explicit trial of up to three words, can be deferred for the day, and is not added to routine new-word suggestions until successful assessed reviews exist on two different days. The existing adaptive study path, exposure rules, SRS scores and append-to-tail repairs remain unchanged. Selection is stable while the underlying recommendation evidence is unchanged; after starting, the complete cards and queue are saved.
+
+Legacy single-level sessions remain valid. New sessions optionally carry a level list and mixed sessions carry a per-card due/new intent, including after backup/restore. First-learning timestamps are additive metadata; original histories and recovery storage are retained. Recommendations refresh on returning to Today and once per minute while Today is visible and its choices are closed. No external AI service or push-notification permission is required.
+
 An independent first typed response earns 60 points. A previous qualifying correct recall on a different day adds 20. At least 24 hours since the latest answer exposure adds 10; at least seven days adds 20 instead. Scores 60–79 advance one box, 80–99 two, and 100 three (maximum box 5). Destination intervals are 1, 3, 7, 14 and 30 local-calendar days. Wrong/revealed assessed answers return to box 1. Unknown legacy history receives no invented bonus.
 
 The 24-hour gate uses elapsed timestamps, not crossing midnight. A recent exposure, same-day repetition, skipped question, invalidated question, early practice or listening exercise cannot fast-track a word. Initially learned words may enter box 1. Dictionary browsing and details do not count as exposure. Learning feedback and summaries do. Due words waiting for that spacing are explained on Today rather than repeatedly offered as fresh assessments.

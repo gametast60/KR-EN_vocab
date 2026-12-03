@@ -95,6 +95,28 @@
         'alternative',
       ].includes(e.status) &&
       (e.answer === undefined || typeof e.answer === 'string');
+    if (data.settings.teacher !== undefined) {
+      const t = data.settings.teacher;
+      if (
+        !t ||
+        !['all', 'ko', 'en', ...levels].includes(t.scope) ||
+        !Number.isInteger(t.count) ||
+        t.count < 1 ||
+        t.count > 200 ||
+        !Number.isInteger(t.newLimit) ||
+        t.newLimit < 0 ||
+        t.newLimit > 200 ||
+        !validDate(t.deferredDay) ||
+        !validDate(t.restDay) ||
+        !t.trials ||
+        typeof t.trials !== 'object' ||
+        Array.isArray(t.trials) ||
+        !Object.entries(t.trials).every(
+          ([level, day]) => levels.includes(level) && typeof day === 'string' && validDate(day),
+        )
+      )
+        throw Error('การตั้งค่า Personal teacher ไม่ถูกต้อง');
+    }
     for (const key of ['items', 'edits', 'pending'])
       if (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key]))
         throw Error('โครงสร้างข้อมูลไม่ถูกต้อง');
@@ -123,7 +145,12 @@
           ))
       )
         throw Error('รายการคำตอบรอตรวจไม่ถูกต้อง');
-      for (const time of [item.lastExposure, item.contextExposure, item.lastCold?.at])
+      for (const time of [
+        item.lastExposure,
+        item.contextExposure,
+        item.lastCold?.at,
+        item.learningStartedAt,
+      ])
         if (time !== undefined && !Number.isFinite(time)) throw Error('เวลาทบทวนไม่ถูกต้อง');
     }
     for (const [key, edit] of Object.entries(data.edits))
@@ -150,7 +177,7 @@
       const s = data.session;
       if (
         !['question', 'feedback', 'summary'].includes(s.phase) ||
-        !['due', 'new', 'practice', 'needs'].includes(s.mode) ||
+        !['due', 'new', 'mixed', 'practice', 'needs'].includes(s.mode) ||
         !['adaptive', 'word', 'sentence', 'listen'].includes(s.format) ||
         !Array.isArray(s.events) ||
         !s.events.every(eventOK) ||
@@ -160,11 +187,25 @@
       )
         throw Error('สถานะรอบเรียนไม่ถูกต้อง');
       if (
+        s.levels !== undefined &&
+        (!Array.isArray(s.levels) ||
+          !s.levels.length ||
+          new Set(s.levels).size !== s.levels.length ||
+          !s.levels.every((level) => levels.includes(level)))
+      )
+        throw Error('ขอบเขตรอบเรียนไม่ถูกต้อง');
+      if (s.teacher !== undefined && typeof s.teacher !== 'boolean')
+        throw Error('ที่มารอบเรียนไม่ถูกต้อง');
+      if (new Set(s.cards.map((c) => c?.id)).size !== s.cards.length) throw Error('มีคำซ้ำในรอบเรียน');
+      if (
         !s.cards.every(
           (c) =>
             c &&
             typeof c.id === 'string' &&
-            c.levelId === s.level &&
+            (s.levels ? s.levels.includes(c.levelId) : c.levelId === s.level) &&
+            (s.mode === 'mixed'
+              ? ['due', 'new'].includes(c.studyMode)
+              : c.studyMode === undefined) &&
             typeof c.word === 'string' &&
             typeof c.displayWord === 'string' &&
             typeof c.meaning === 'string' &&

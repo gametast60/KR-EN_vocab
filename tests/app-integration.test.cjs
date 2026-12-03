@@ -492,7 +492,7 @@ test('reviewed alternative answers render neutral feedback, and unreviewed dispu
   }finally{await a.close();}
 });
 
-test('home prioritizes ready reviews and keeps new-word learning below the overview',async()=>{
+test('teacher home offers one primary action and keeps manual new/review choices collapsed',async()=>{
   for(const state of ['ready','waiting','fresh']){
     let a=await boot();try{
       const w=a.w,S=w.FiveStageScheduler;
@@ -500,8 +500,10 @@ test('home prioritizes ready reviews and keeps new-word learning below the overv
       if(state!=='fresh')w.testStore.transact(d=>{d.items[cards[0].id]={...S.blank(),box:1,nextReview:'2000-01-01',...(state==='waiting'?{lastExposure:Date.now(),contextExposure:Date.now()}: {})};});
       await w.testStore.flush();const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);
       const doc=a.w.document,newButtons=doc.querySelectorAll('#main [data-action=setup][data-mode=new]');
-      assert.equal(newButtons.length,1);
-      assert.equal(doc.querySelectorAll('#main [data-action=setup]:not([data-mode=practice])').length,1);
+      assert.equal(newButtons.length,2);
+      assert.equal(doc.querySelectorAll('.teacher-card button.primary').length,1);
+      assert.equal(doc.querySelector('.teacher-manual').open,false);
+      assert.equal(doc.querySelectorAll('#main [data-action=setup]:not([data-mode=practice])').length,3);
       if(state==='ready'){
         await a.click('[data-action=review-level][data-level=english_a1]');
         assert.equal(doc.querySelector('#setup-form').elements.mode.value,'due');
@@ -551,4 +553,67 @@ test('all-level home counts unique ready words, preserves exposure and starts th
     assert.equal(w.testStore.read().session.level,'topik1');assert.equal(w.document.querySelector('#dialog').open,false);
     assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
+});
+
+
+test('teacher starts a mixed cross-level round in one click, resumes exactly, and preserves backup history',async()=>{
+ let a=await boot();try{
+  let w=a.w;const S=w.FiveStageScheduler;
+  const cards=level=>w.VisualEngine.getCards(level,w[w.VocabularyCatalog.levels[level]],w.visualImageMap,w.sentenceExerciseMap);
+  const ko=cards('topik1')[0],en=cards('english_a1')[0];
+  w.testStore.transact(d=>{
+   d.settings.autoAudio=false;d.settings.autoNext=false;
+   d.settings.teacher={...w.PersonalTeacher.defaults(),count:6,newLimit:2};
+   for(const c of [ko,en])d.items[c.id]={...S.blank(),box:2,nextReview:S.date(Date.now())};
+  });
+  let args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
+  assert.equal(w.document.querySelector('[data-teacher-kind]').dataset.teacherKind,'mixed');
+  await a.click('[data-action=teacher-start]');
+  let d=w.testStore.read();assert.equal(d.session.mode,'mixed');assert.equal(d.session.levels.length,2);assert.equal(d.session.cards.length,4);
+  assert.equal(d.session.cards.filter(c=>c.studyMode==='new').length,2);
+  assert.match(w.document.querySelector('.study-head').textContent,/รวม 2 ระดับ/);
+  const id=d.session.id,queue=JSON.stringify(d.session.tasks),cardsBefore=JSON.stringify(d.session.cards);
+  a.input('#answer','saved draft');await a.click('[data-action=pause]');await a.click('[data-action=suspend]');
+  args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
+  assert.equal(w.document.querySelector('[data-teacher-kind]').dataset.teacherKind,'resume');
+  await a.click('[data-action=resume]');d=w.testStore.read();
+  assert.equal(d.session.id,id);assert.equal(JSON.stringify(d.session.tasks),queue);assert.equal(JSON.stringify(d.session.cards),cardsBefore);
+  assert.equal(w.document.querySelector('#answer').value,'saved draft');
+  const c=d.session.cards.find(c=>c.id===d.session.tasks[d.session.cursor].cardId);
+  a.input('#answer',c.word);await a.submit('#answer-form');d=w.testStore.read();assert.equal(d.items[c.id].box,3);
+  const backup=w.testStore.backup();const restored=w.FiveStageStore.preview(backup);
+  assert.equal(JSON.stringify(restored.session),JSON.stringify(d.session));assert.equal(JSON.stringify(restored.items),JSON.stringify(d.items));
+  assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
+test('manual all-level learning starts without changing teacher scope and carries new exposure into the daily limit',async()=>{
+ let a=await boot();try{
+  let w=a.w;w.testStore.transact(d=>{d.settings.autoAudio=false;d.settings.autoNext=false;d.settings.teacher={...w.PersonalTeacher.defaults(),scope:'ko',newLimit:1};});
+  const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
+  await a.click('[data-action=setup][data-mode=new][data-scope=all]');
+  assert.equal(w.document.querySelector('[name=scope]').value,'all');a.input('[name=count]','6');
+  await a.submit('#setup-form');let d=w.testStore.read();
+  assert.ok(d.session.levels.length>1);assert.equal(d.settings.teacher.scope,'ko');
+  a.input('#answer','wrong');await a.submit('#answer-form');d=w.testStore.read();
+  const id=d.session.cards[0].id;assert.ok(d.items[id].learningStartedAt);
+  await a.click('[data-action=pause]');await a.click('[data-action=finish]');await a.click('[data-page=today]');
+  assert.equal(w.PersonalTeacher.plan([],w.testStore.read()).newToday,1);
+  assert.equal(w.document.querySelector('[data-teacher-kind]').dataset.teacherKind,'done');
+  assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
+test('teacher trial deferral and settings survive reload without recording learning exposure',async()=>{
+ let a=await boot();try{
+  const before=JSON.stringify(a.w.testStore.read().items);
+  await a.click('[data-action=teacher-later]');assert.equal(JSON.stringify(a.w.testStore.read().items),before);
+  await a.click('[data-page=settings]');
+  a.input('#teacher-count','12');a.input('#teacher-new-limit','0');a.w.document.querySelector('#teacher-scope').value='en';
+  await a.click('[data-action=save-teacher]');
+  const args={factory:a.factory,local:snapshot(a.w.localStorage)};await a.close();a=await boot(args);
+  const cfg=a.w.testStore.read().settings.teacher;assert.equal(cfg.count,12);assert.equal(cfg.newLimit,0);assert.equal(cfg.scope,'en');
+  assert.equal(cfg.deferredDay,a.w.FiveStageScheduler.date(Date.now()));assert.equal(JSON.stringify(a.w.testStore.read().items),before);
+  assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
 });

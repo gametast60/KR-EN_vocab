@@ -11,11 +11,11 @@ fs.mkdirSync(output,{recursive:true});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const url=`http://127.0.0.1:${server.address().port}`;
   await require('./browser-storage.cjs')(page);
-  await page.goto(url);await page.getByRole('heading',{name:'วันนี้ทวนอะไรดี'}).waitFor();
+  await page.goto(url);await page.getByRole('heading',{name:'The Personal teacher'}).waitFor();
   await page.screenshot({path:path.join(output,'today-mobile.png'),fullPage:true});
   const overview=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),hp=await overview.newPage();
   hp.on('pageerror',e=>errors.push(e.message));await require('./browser-storage.cjs')(hp);
-  await hp.goto(url);await hp.locator('#home-level').waitFor();
+  await hp.goto(url);await hp.locator('.teacher-manual > summary').click();await hp.locator('#home-level').waitFor();
   await hp.evaluate(async()=>{
     const d=await testReadState(),S=FiveStageScheduler;
     for(const [level,date] of [['topik1','2000-01-01'],['topik2','2001-01-01'],['english_a1','2002-01-01'],['english_a2',S.addDays(Date.now(),1)]]){
@@ -24,7 +24,7 @@ fs.mkdirSync(output,{recursive:true});
     }
     await FiveStageDatabase.recover(d,localStorage);
   });
-  await hp.reload();await hp.locator('[data-review-total]').waitFor();
+  await hp.reload();await hp.locator('.teacher-manual > summary').click();await hp.locator('[data-review-total]').waitFor();
   assert.equal(await hp.locator('[data-review-total]').innerText(),'3');
   for(const width of [320,390,768,1280]){
     await hp.setViewportSize({width,height:844});
@@ -33,6 +33,37 @@ fs.mkdirSync(output,{recursive:true});
   await hp.setViewportSize({width:390,height:844});await hp.screenshot({path:path.join(output,'all-level-home-mobile.png'),fullPage:true});
   await hp.locator('[data-action=review-level][data-level=topik2]').click();
   assert.match(await hp.locator('#dialog-body').innerText(),/TOPIK 2/);await overview.close();
+  // Personal teacher: real multi-level mixed round, saved queue/draft, then manual choices.
+  const guided=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'}),gp=await guided.newPage();
+  gp.on('pageerror',e=>errors.push(e.message));await require('./browser-storage.cjs')(gp);await gp.goto(url);await gp.locator('.teacher-card').waitFor();
+  await gp.evaluate(async()=>{
+    const d=await testReadState(),S=FiveStageScheduler;d.settings.autoAudio=false;d.settings.autoNext=false;
+    d.settings.teacher={...PersonalTeacher.defaults(),newLimit:2,count:6};
+    for(const level of ['topik1','english_a1']){
+      const c=VisualEngine.getCards(level,window[VocabularyCatalog.levels[level]],window.visualImageMap,window.sentenceExerciseMap)[0];
+      d.items[c.id]={...S.blank(),box:2,nextReview:S.date(Date.now())};
+    }
+    await FiveStageDatabase.recover(d,localStorage);
+  });
+  await gp.reload();await gp.locator('[data-teacher-kind=mixed]').waitFor();
+  assert.equal(await gp.locator('.teacher-card button.primary').count(),1);
+  for(const width of [320,390,768]){
+    await gp.setViewportSize({width,height:844});
+    assert.ok(await gp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Teacher fits '+width);
+    await gp.screenshot({path:path.join(output,'personal-teacher-'+width+'.png'),fullPage:true});
+  }
+  await gp.setViewportSize({width:390,height:844});await gp.locator('[data-action=teacher-start]').click();await gp.locator('#answer').waitFor();
+  const guidedState=await gp.evaluate(async()=>{const s=(await testReadState()).session;return {id:s.id,mode:s.mode,levels:s.levels,cards:s.cards.map(c=>c.id),tasks:s.tasks};});
+  assert.equal(guidedState.mode,'mixed');assert.equal(guidedState.levels.length,2);assert.equal(guidedState.cards.length,4);
+  await gp.locator('#answer').fill('unfinished');await gp.reload();await gp.locator('#answer').waitFor();
+  assert.equal(await gp.locator('#answer').inputValue(),'unfinished');
+  assert.deepEqual(await gp.evaluate(async()=>{const s=(await testReadState()).session;return {id:s.id,mode:s.mode,levels:s.levels,cards:s.cards.map(c=>c.id),tasks:s.tasks};}),guidedState);
+  await gp.locator('[data-action=pause]').click();await gp.locator('[data-action=suspend]').click();await gp.locator('[data-teacher-kind=resume]').waitFor();
+  await gp.locator('[data-action=resume]').click();assert.equal(await gp.locator('#answer').inputValue(),'unfinished');
+  await gp.locator('[data-action=pause]').click();await gp.locator('[data-action=finish]').click();await gp.goto(url+'/#today');
+  await gp.locator('.teacher-manual > summary').click();await gp.locator('[data-action=setup][data-mode=new][data-scope=all]').click();
+  assert.equal(await gp.locator('[name=scope]').inputValue(),'all');await gp.locator('[name=scope]').selectOption('topik2');
+  assert.match(await gp.locator('#setup-note').innerText(),/มีคำพร้อม/);await guided.close();
   for(const width of [320,360,390,768,1280]){
     await page.setViewportSize({width,height:844});
     for(const tab of ['today','library','progress','settings']){
@@ -114,7 +145,7 @@ fs.mkdirSync(output,{recursive:true});
   await p.addInitScript(()=>{if(!localStorage.getItem('test-seeded')){localStorage.setItem('test-seeded','yes');localStorage.setItem('topik_srs_english_a1_v1',JSON.stringify({'bank (money)':{word:'bank (money)',meaning:'ธนาคาร',box:1,nextReview:'2020-01-01'}}));}});
   await p.goto(url);await p.locator('#main h1').waitFor();
   await p.evaluate(async()=>{const d=await testReadState(),i=d.items['english_a1|bank%20(money)'];d.settings.level='english_a1';d.settings.autoAudio=false;d.settings.autoNext=false;i.lastExposure=Date.now()-8*86400000;i.lastCold={at:i.lastExposure,correct:true};await FiveStageDatabase.recover(d,localStorage);});
-  await p.reload();await p.locator('.trail-stops [data-action=review-level][data-level=english_a1]').click();await p.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();
+  await p.reload();await p.locator('.teacher-manual > summary').click();await p.locator('.trail-stops [data-action=review-level][data-level=english_a1]').click();await p.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();
   await p.locator('#answer').fill('bank');await p.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();
   await p.getByText('กล่อง 1 → 4',{exact:false}).waitFor();await p.reload();await p.getByText('กล่อง 1 → 4',{exact:false}).waitFor();
   assert.equal(await p.evaluate(async()=>(await testReadState()).items['english_a1|bank%20(money)'].box),4);
@@ -133,7 +164,7 @@ fs.mkdirSync(output,{recursive:true});
   const exported=p.waitForEvent('download');await p.getByRole('button',{name:'ส่งออกทั้งหมด',exact:true}).click();assert.ok((await exported).suggestedFilename().endsWith('.json'));
   await p.getByRole('button',{name:'ล้างสถานะรายการที่ส่งออกแล้ว',exact:true}).click();await p.getByRole('button',{name:'ยืนยัน',exact:true}).click();
   assert.equal(await p.evaluate(async()=>Object.keys((await testReadState()).pending).length),0);
-  await p.getByRole('button',{name:'ปิด',exact:true}).click();await p.getByRole('button',{name:'ซิงก์และตรวจคลังคำศัพท์',exact:false}).click();await p.getByText('พร้อมเรียน 7,649 คำ',{exact:true}).waitFor();
+  await p.getByRole('button',{name:'ปิด',exact:true}).click();await p.getByRole('button',{name:'ซิงก์และตรวจคลังคำศัพท์',exact:false}).click();const readyCount=await p.evaluate(()=>Object.entries(VocabularyCatalog.levels).reduce((n,[level,key])=>n+VisualEngine.getCards(level,window[key],window.visualImageMap,window.sentenceExerciseMap).length,0));await p.getByText('พร้อมเรียน '+readyCount.toLocaleString()+' คำ',{exact:true}).waitFor();
   await p.evaluate(async()=>{const db=await new Promise(resolve=>{const r=indexedDB.open(FiveStageDatabase.NAME);r.onsuccess=()=>resolve(r.result);});await new Promise(resolve=>{const tx=db.transaction('meta','readwrite');tx.objectStore('meta').put({version:999},'state');tx.oncomplete=resolve;});db.close();});await p.reload();await p.getByRole('heading',{name:'เปิดข้อมูลไม่ได้',exact:true}).waitFor();
   await p.locator('#restore-file').setInputFiles(backupPath);await p.getByRole('button',{name:'กู้คืนจากไฟล์นี้',exact:true}).click();await p.getByRole('heading',{name:'ตั้งค่า',exact:true}).waitFor();
   assert.equal(await p.evaluate(async()=>(await testReadState()).items['english_a1|bank%20(money)'].box),1);
@@ -141,8 +172,8 @@ fs.mkdirSync(output,{recursive:true});
   // Actual service worker shell caching, optional images, and offline navigation.
   const offline=await browser.newContext({viewport:{width:390,height:844}}),op=await offline.newPage();
   op.on('pageerror',e=>errors.push(e.message));await op.goto(url);await op.evaluate(()=>navigator.serviceWorker.ready);await op.reload();
-  await op.waitForFunction(()=>!!navigator.serviceWorker.controller);await offline.setOffline(true);await op.reload();await op.getByRole('heading',{name:'วันนี้ทวนอะไรดี'}).waitFor();
-  await op.selectOption('#home-level','topik2');await op.getByRole('link',{name:'คลังคำศัพท์',exact:false}).click();await op.locator('#search').fill('가');assert.ok(await op.locator('[data-action=detail]').count()>0);
+  await op.waitForFunction(()=>!!navigator.serviceWorker.controller);await offline.setOffline(true);await op.reload();await op.getByRole('heading',{name:'The Personal teacher'}).waitFor();
+  await op.locator('.teacher-manual > summary').click();await op.selectOption('#home-level','topik2');await op.getByRole('link',{name:'คลังคำศัพท์',exact:false}).click();await op.locator('#search').fill('가');assert.ok(await op.locator('[data-action=detail]').count()>0);
   await offline.close();assert.deepEqual(errors,[]);console.log('Mobile browser workflows, SRS integration, migration, backup/restore, exports and offline passed. Screenshots: '+output);
   await context.close();
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

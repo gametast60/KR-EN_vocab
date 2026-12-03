@@ -1561,6 +1561,78 @@ button.record-playback {
 }
 
 /* Learning Trail keeps the app palette while using its own layout. */
+.teacher-card {
+  margin: 24px 0 18px;
+  padding: 26px;
+  background: linear-gradient(140deg, #30283e, var(--panel));
+  border: 1px solid #51445f;
+  border-radius: 24px;
+}
+.teacher-card h2 {
+  font-size: clamp(24px, 5vw, 30px);
+  margin: 17px 0 12px;
+  overflow-wrap: anywhere;
+}
+.teacher-kicker {
+  color: var(--gold);
+  font-size: 13px;
+}
+.teacher-reason {
+  color: var(--text);
+}
+.teacher-tags {
+  margin: 20px 0;
+}
+.teacher-card .primary {
+  min-height: 52px;
+}
+.teacher-card .teacher-note {
+  margin-top: 14px;
+  text-align: center;
+}
+.teacher-next {
+  padding-left: 15px;
+  border-left: 2px solid var(--gold);
+  font-size: 13px;
+  margin: 20px 0;
+}
+.teacher-next span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.teacher-manual > summary,
+.teacher-evidence > summary {
+  min-height: 48px;
+  align-content: center;
+}
+.teacher-manual > summary {
+  text-align: center;
+  color: var(--muted);
+}
+.teacher-evidence {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 14px;
+}
+.teacher-evidence > summary {
+  color: var(--muted);
+  font-size: 13px;
+}
+.teacher-evidence p {
+  margin-top: 10px;
+}
+.teacher-gentle {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 20px;
+}
+@media (max-width: 380px) {
+  .teacher-card {
+    padding: 20px;
+  }
+}
 body:has(.learning-trail) #main {
   max-width: 640px;
 }

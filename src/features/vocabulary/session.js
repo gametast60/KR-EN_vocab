@@ -173,21 +173,25 @@
       contextStarted: [],
       suspended: false,
     };
+    if (options.levels) session.levels = [...options.levels];
+    if (options.teacher) session.teacher = true;
+    if (options.mode === 'mixed')
+      for (const card of session.cards)
+        card.studyMode = options.newIds?.includes(card.id) ? 'new' : 'due';
+    else for (const card of session.cards) delete card.studyMode;
     for (const card of session.cards) {
+      const mode = card.studyMode || options.mode;
       const item = items[card.id] || S.blank();
       const wordDue = S.eligibility(item, now).reviewReady;
       const contextDue =
         card.exercise.status === 'ready' && S.eligibility(item, now, 'context').reviewReady;
       if (session.format === 'listen') add(session, card, 6);
-      else if (
-        session.format === 'sentence' ||
-        (options.mode === 'due' && contextDue && !wordDue)
-      ) {
+      else if (session.format === 'sentence' || (mode === 'due' && contextDue && !wordDue)) {
         if (card.exercise.status === 'ready') {
-          add(session, card, 5, options.mode === 'due');
+          add(session, card, 5, mode === 'due');
           session.contextStarted.push(card.id);
         }
-      } else add(session, card, 3, options.mode === 'due' || options.mode === 'new');
+      } else add(session, card, 3, mode === 'due' || mode === 'new');
     }
     return session;
   }
@@ -219,6 +223,8 @@
     upgradeWordSpacing(state);
     const card = session.cards.find((c) => c.id === task.cardId),
       previous = state.items[card.id] || S.blank();
+    if (!['skipped', 'invalidated'].includes(status))
+      root.PersonalTeacher?.markStarted(previous, now);
     session.before ||= {};
     session.before[task.id] = JSON.parse(JSON.stringify(previous));
     if (status === 'invalidated') {
@@ -264,7 +270,7 @@
         answer,
         at: now,
         assess: task.assess,
-        enroll: session.mode === 'new' || session.mode === 'due',
+        enroll: ['new', 'due'].includes(card.studyMode || session.mode),
         tainted: task.tainted || task.stage === 5 || task.stage === 6,
       };
       state.items[card.id] = S.assess(previous, event);

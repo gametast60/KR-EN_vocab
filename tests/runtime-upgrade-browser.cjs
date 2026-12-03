@@ -127,7 +127,7 @@ assert.equal(
       localStorage.setItem('topik_srs_english_a1_v1', '{"recovery-marker":"keep-original-bytes"}');
     });
     await page.reload();
-    await page.getByRole('heading', { name: 'วันนี้ทวนอะไรดี' }).waitFor();
+    await page.getByRole('heading', { name: 'The Personal teacher' }).waitFor();
     const before = await page.evaluate(() => testReadState());
     const oldCaches = await page.evaluate(() => caches.keys());
     serveCurrent = true;

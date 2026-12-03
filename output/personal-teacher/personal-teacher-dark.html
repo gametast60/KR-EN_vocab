@@ -1,0 +1,184 @@
+<div id="personal-teacher-preview">
+  <div class="viz-controls">
+    <label class="form-label">สถานการณ์ตัวอย่าง
+      <select class="form-select" id="pt-scenario">
+        <option value="due">มีคำถึงกำหนดทวน</option>
+        <option value="mixed">ทวนเล็กน้อยและเรียนใหม่</option>
+        <option value="explore">ลองระดับที่ยังไม่เคยเรียน</option>
+        <option value="resume">มีรอบที่เรียนค้างไว้</option>
+        <option value="waiting">รอเว้นระยะก่อนทวน</option>
+        <option value="done">เรียนครบชุดวันนี้แล้ว</option>
+      </select>
+    </label>
+  </div>
+  <p class="text-small text-muted pt-preview-note">ข้อมูลสมมติสำหรับออกแบบ · ปุ่มเริ่มเรียนเปิดตัวอย่างหน้าฝึก</p>
+  <div class="viz-dotted-background pt-preview-stage">
+    <article class="pt-app" aria-label="The Personal teacher · Dark">
+      <header class="pt-top"><span class="pt-brand"><span class="pt-brand-mark">5</span><span>STAGE<small>Vocab by 톤님</small></span></span><span class="pt-day">วันนี้</span></header>
+      <div class="pt-subject" aria-label="วิชาปัจจุบัน"><span class="pt-current">คำศัพท์</span><span>ไวยากรณ์</span></div>
+      <div id="pt-home">
+        <div class="pt-intro"><p class="pt-eyebrow">YOUR NEXT SMALL STEP</p><h1>The Personal teacher</h1><p class="pt-muted">ค่อย ๆ เรียนไปด้วยกัน ทีละก้าว</p></div>
+        <section class="pt-hero" aria-labelledby="pt-title">
+          <div class="pt-teacher-label"><span class="pt-teacher-icon"><i data-lucide="book-open" aria-hidden="true"></i></span><span>แนะนำสำหรับคุณตอนนี้</span></div>
+          <h2 id="pt-title">มี 12 คำ<br>ถึงเวลาทวนแล้ว</h2>
+          <p id="pt-reason" class="pt-reason">มี 4 คำเลยกำหนดแล้ว วันนี้เริ่มจากคำเหล่านี้ก่อนกัน</p>
+          <div class="pt-tags"><span id="pt-scope">รวมทุกระดับ</span><span id="pt-count">ทวน 12 คำ</span></div>
+          <button id="pt-primary" class="pt-primary cursor-interaction" type="button"><span id="pt-primary-label">เริ่มทวนด้วยกัน</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+          <p id="pt-footnote" class="pt-footnote">คัดคำที่พร้อมทวน · ยังไม่เพิ่มคำใหม่ในรอบนี้</p>
+          <button id="pt-later" class="pt-text-button cursor-interaction" type="button" hidden>ไว้คราวหน้า</button>
+        </section>
+        <section class="pt-next" id="pt-next"><span class="pt-next-dot" aria-hidden="true"></span><div><p class="pt-next-label" id="pt-next-label">หลังจากรอบนี้</p><p id="pt-next-text">ค่อยลอง TOPIK 2 ชุดเล็ก 3 คำ</p></div></section>
+        <button id="pt-manual-toggle" class="pt-text-button cursor-interaction" type="button" aria-expanded="false" aria-controls="pt-manual">เลือกเรียนเอง <span aria-hidden="true">↗</span></button>
+        <section id="pt-manual" class="pt-manual" hidden aria-label="เลือกเรียนเอง">
+          <label>อยากเรียนแบบไหน<select id="pt-manual-mode"><option value="due">ทวนอย่างเดียว</option><option value="new">เรียนคำใหม่</option><option value="practice">ฝึกเพิ่มเติม</option></select></label>
+          <label>ขอบเขต<select id="pt-manual-scope"><option>รวมทุกระดับ</option><option>เกาหลี · ทุกระดับ</option><option>อังกฤษ · ทุกระดับ</option><option>KR · TOPIK 1</option><option>KR · TOPIK 2</option><option>EN · A1</option><option>EN · A2</option><option>EN · B1</option><option>EN · B2</option></select></label>
+          <button id="pt-manual-start" class="pt-secondary cursor-interaction" type="button">เริ่มชุดที่เลือก</button>
+        </section>
+        <details class="pt-evidence"><summary class="cursor-interaction">ครูเห็นอะไรจากการเรียนของคุณ</summary><div id="pt-evidence-content"><p>TOPIK 1 · พร้อมทวน 8 คำ</p><p>EN · A1 · พร้อมทวน 4 คำ</p><p>TOPIK 2 · ยังไม่มีประวัติการเรียน</p></div></details>
+        <p class="pt-gentle">เรียนเท่าที่ไหว พักแล้วกลับมาต่อได้เสมอ</p>
+      </div>
+      <section id="pt-study" class="pt-study" hidden aria-label="ตัวอย่างหน้าฝึก">
+        <div class="pt-study-top"><p id="pt-study-scope" class="pt-muted">รวมทุกระดับ</p><button id="pt-pause" class="pt-secondary cursor-interaction" type="button">พัก</button></div>
+        <p class="pt-muted">คำที่ 1 ของรอบ · KR · TOPIK 1</p>
+        <div class="pt-progress" aria-hidden="true"><span></span></div>
+        <div class="pt-study-label"><span id="pt-study-kind">ทวนตามกำหนด</span><span id="pt-stage">Stage 3</span></div>
+        <h2 id="pt-prompt">คำนี้ภาษาเกาหลีคืออะไร</h2><div class="pt-question" id="pt-question">โรงเรียน</div>
+        <label class="pt-answer-label" id="pt-answer-label">คำตอบของคุณ<input id="pt-answer" type="text" placeholder="พิมพ์คำศัพท์" autocomplete="off"></label>
+        <button id="pt-check" class="pt-primary cursor-interaction" type="button">ตรวจคำตอบตัวอย่าง</button>
+        <p id="pt-feedback" class="pt-feedback" role="status"></p>
+        <button id="pt-finish" class="pt-text-button cursor-interaction" type="button">จำลองจบรอบ → ดูคำแนะนำถัดไป</button>
+      </section>
+      <nav class="pt-nav" aria-label="ตัวอย่างแถบนำทาง"><span class="pt-active"><i data-lucide="sun" aria-hidden="true"></i>วันนี้</span><span><i data-lucide="library" aria-hidden="true"></i>คลังศัพท์</span><span><i data-lucide="chart-no-axes-column" aria-hidden="true"></i>ความก้าวหน้า</span><span><i data-lucide="settings" aria-hidden="true"></i>ตั้งค่า</span></nav>
+    </article>
+  </div>
+</div>
+<style>
+  #personal-teacher-preview .pt-preview-note{margin:12px 0 18px}
+  #personal-teacher-preview .pt-preview-stage{padding:24px 0;display:flex;justify-content:center}
+  #personal-teacher-preview .pt-app{--pt-bg:#15151c;--pt-panel:#20202b;--pt-panel2:#292936;--pt-line:#3b3b4b;--pt-text:#f3f1fa;--pt-muted:#b4b0c5;--pt-purple:#b6a0ff;--pt-gold:#f1d28b;--pt-green:#8bdfb3;--pt-radius:24px;color-scheme:dark;box-sizing:border-box;width:100%;max-width:412px;background:var(--pt-bg);color:var(--pt-text);border:1px solid var(--pt-line);border-radius:28px;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.65;overflow:hidden}
+  #personal-teacher-preview .pt-app *{box-sizing:border-box}
+  #personal-teacher-preview .pt-app [hidden]{display:none!important}
+  #personal-teacher-preview .pt-app p,#personal-teacher-preview .pt-app h1,#personal-teacher-preview .pt-app h2{margin:0}
+  #personal-teacher-preview .pt-app button,#personal-teacher-preview .pt-app select,#personal-teacher-preview .pt-app input{font:inherit}
+  #personal-teacher-preview .pt-app button{touch-action:manipulation}
+  #personal-teacher-preview .pt-top{display:flex;justify-content:space-between;align-items:center;padding:24px 24px 20px}
+  #personal-teacher-preview .pt-brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:2px;line-height:1.2}
+  #personal-teacher-preview .pt-brand small{display:block;font-size:10px;letter-spacing:.5px;color:var(--pt-muted);font-weight:400;margin-top:5px}
+  #personal-teacher-preview .pt-brand-mark{display:grid;place-items:center;background:var(--pt-purple);color:#201438;border-radius:12px;width:38px;height:38px;font-size:24px}
+  #personal-teacher-preview .pt-day{font-size:13px;color:var(--pt-muted)}
+  #personal-teacher-preview .pt-subject{display:flex;gap:5px;background:var(--pt-panel);padding:4px;border-radius:14px;margin:0 24px}
+  #personal-teacher-preview .pt-subject span{flex:1;text-align:center;padding:7px;color:var(--pt-muted);font-size:13px}
+  #personal-teacher-preview .pt-subject .pt-current{background:var(--pt-panel2);color:var(--pt-text);border-radius:10px}
+  #personal-teacher-preview #pt-home{padding:25px 24px 16px}
+  #personal-teacher-preview .pt-eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--pt-gold);font-weight:500}
+  #personal-teacher-preview .pt-intro h1{font-size:24px;letter-spacing:-.6px;font-weight:600;line-height:1.4;margin:6px 0}
+  #personal-teacher-preview .pt-muted{color:var(--pt-muted);font-size:13px}
+  #personal-teacher-preview .pt-hero{margin-top:24px;padding:23px;background:linear-gradient(145deg,#30283e 0%,#22212e 65%);border:1px solid #51445f;border-radius:var(--pt-radius)}
+  #personal-teacher-preview .pt-teacher-label{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--pt-gold);margin-bottom:19px}
+  #personal-teacher-preview .pt-teacher-icon{display:grid;place-items:center;border-radius:10px;width:32px;height:32px;background:#423743}
+  #personal-teacher-preview .pt-hero h2{font-size:28px;line-height:1.4;font-weight:600;letter-spacing:-.4px}
+  #personal-teacher-preview .pt-reason{margin-top:12px!important;color:#d0c9de;font-size:14px}
+  #personal-teacher-preview .pt-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;margin-bottom:22px}
+  #personal-teacher-preview .pt-tags span{font-size:11px;color:#ded7eb;background:#393344;padding:4px 9px;border-radius:7px}
+  #personal-teacher-preview .pt-primary{border:0;border-radius:13px;background:var(--pt-purple);color:#201438;display:flex;justify-content:center;align-items:center;gap:10px;padding:13px 12px;min-height:50px;width:100%;font-weight:600}
+  #personal-teacher-preview .pt-footnote{font-size:11px;text-align:center;margin-top:12px!important;color:var(--pt-muted)}
+  #personal-teacher-preview .pt-next{display:flex;gap:13px;margin-top:22px;align-items:flex-start;padding:0 4px}
+  #personal-teacher-preview .pt-next-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--pt-gold);margin-top:8px}
+  #personal-teacher-preview .pt-next p{font-size:13px}
+  #personal-teacher-preview .pt-next-label{font-size:11px!important;color:var(--pt-muted);margin-bottom:3px!important}
+  #personal-teacher-preview .pt-text-button{background:transparent;border:0;color:var(--pt-muted);min-height:44px;padding:10px 0;font-size:13px;display:block;margin:12px auto 0;text-align:center}
+  #personal-teacher-preview .pt-text-button:hover{color:var(--pt-text)}
+  #personal-teacher-preview .pt-evidence{border-top:1px solid var(--pt-line);margin-top:15px;padding-top:15px;font-size:12px;color:var(--pt-muted)}
+  #personal-teacher-preview .pt-evidence summary{min-height:44px;display:list-item;align-content:center}
+  #personal-teacher-preview .pt-evidence div{display:grid;gap:8px;padding:10px 0;color:var(--pt-text)}
+  #personal-teacher-preview .pt-gentle{font-size:11px;text-align:center;margin-top:15px!important;color:var(--pt-muted)}
+  #personal-teacher-preview .pt-nav{display:flex;justify-content:space-around;padding:15px 10px 20px;background:#191920;border-top:1px solid var(--pt-line);gap:4px}
+  #personal-teacher-preview .pt-nav span{font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--pt-muted)}
+  #personal-teacher-preview .pt-nav .pt-active{color:var(--pt-purple)}
+  #personal-teacher-preview .pt-manual{background:var(--pt-panel);padding:16px;border-radius:16px;margin-top:8px}
+  #personal-teacher-preview .pt-manual label{display:block;font-size:13px;margin-bottom:12px}
+  #personal-teacher-preview .pt-app select,#personal-teacher-preview .pt-app input{width:100%;min-width:0;min-height:46px;padding:10px;border:1px solid var(--pt-line);border-radius:10px;background:var(--pt-bg);color:var(--pt-text);margin-top:7px;font-size:16px}
+  #personal-teacher-preview .pt-secondary{padding:9px 14px;border:1px solid var(--pt-line);background:var(--pt-panel2);color:var(--pt-text);border-radius:10px;min-height:44px}
+  #personal-teacher-preview .pt-study{padding:24px;min-height:600px}
+  #personal-teacher-preview .pt-study-top,#personal-teacher-preview .pt-study-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  #personal-teacher-preview .pt-progress{height:4px;background:var(--pt-panel2);margin:16px 0 28px;border-radius:4px}
+  #personal-teacher-preview .pt-progress span{display:block;width:8%;height:100%;background:var(--pt-purple);border-radius:4px}
+  #personal-teacher-preview .pt-study-label{font-size:12px;color:var(--pt-muted)}
+  #personal-teacher-preview .pt-study h2{font-size:20px;font-weight:500}
+  #personal-teacher-preview .pt-question{font-size:32px;text-align:center;background:var(--pt-panel);border-radius:20px;padding:35px 16px;margin:20px 0}
+  #personal-teacher-preview .pt-answer-label{display:block;font-size:13px;margin-bottom:18px}
+  #personal-teacher-preview .pt-feedback{color:var(--pt-green);font-size:13px;margin-top:12px!important;min-height:24px}
+  @media(max-width:370px){#personal-teacher-preview .pt-preview-stage{padding:12px 0}#personal-teacher-preview .pt-top{padding:20px 16px}#personal-teacher-preview .pt-subject{margin:0 16px}#personal-teacher-preview #pt-home{padding:22px 16px 16px}#personal-teacher-preview .pt-hero{padding:18px}#personal-teacher-preview .pt-hero h2{font-size:25px}#personal-teacher-preview .pt-intro h1{font-size:22px}}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('personal-teacher-preview');
+  const find = id => root.querySelector('#' + id);
+  const scenarios = {
+    due: {title:'มี 12 คำ\nถึงเวลาทวนแล้ว', reason:'มี 4 คำเลยกำหนดแล้ว วันนี้เริ่มจากคำเหล่านี้ก่อนกัน', scope:'รวมทุกระดับ', count:'ทวน 12 คำ', action:'เริ่มทวนด้วยกัน', foot:'คัดคำที่พร้อมทวน · ยังไม่เพิ่มคำใหม่ในรอบนี้', next:'ค่อยลอง TOPIK 2 ชุดเล็ก 3 คำ', evidence:['TOPIK 1 · พร้อมทวน 8 คำ','EN · A1 · พร้อมทวน 4 คำ','TOPIK 2 · ยังไม่มีประวัติการเรียน']},
+    mixed: {title:'ทวนอีกนิด\nแล้วรู้จักคำใหม่', reason:'วันนี้มี 4 คำพร้อมทวน ต่อด้วยคำใหม่ 3 คำจากระดับที่คุณกำลังเรียน', scope:'รวมทุกระดับ', count:'ทวน 4 · ใหม่ 3', action:'เริ่มชุดวันนี้', foot:'ทวนก่อน · ต่อด้วยคำใหม่ในรอบเดียว', next:'ครบชุดนี้แล้ว พักได้เลย', evidence:['TOPIK 1 และ EN · A1 · พร้อมทวนรวม 4 คำ','คำใหม่ 3 คำ · กระจายจากระดับที่เคยเรียน','คำที่เพิ่งเห็นคำตอบยังไม่ถูกนำมาประเมินซ้ำ']},
+    explore: {title:'ลองรู้จัก\nTOPIK 2 กันไหม', reason:'ยังไม่มีประวัติการเรียนระดับนี้ ลองเพียง 3 คำก่อน แล้วค่อยดูว่าเหมาะกับคุณไหม', scope:'KR · TOPIK 2', count:'คำใหม่ 3 คำ', action:'ลองเรียน 3 คำ', foot:'เริ่มทีละนิด · ยังไม่เพิ่มคำจากระดับนี้อัตโนมัติ', next:'เรียนครบแล้ว ครูจะดูผลเพื่อแนะนำครั้งต่อไป', evidence:['คำพร้อมทวนตอนนี้ · 0 คำ','TOPIK 1 · เคยเรียนแล้ว','TOPIK 2 · ยังไม่มีประวัติการเรียน']},
+    resume: {title:'มาเรียนต่อ\nจากครั้งก่อนกัน', reason:'ยังเหลืออีก 4 คำในรอบรวมทุกระดับ คำตอบที่ทำแล้วและลำดับเดิมยังอยู่ครบ', scope:'รวมทุกระดับ', count:'เหลือ 4 จาก 12 คำ', action:'เรียนต่อ', foot:'กลับตำแหน่งเดิม · ไม่จัดชุดใหม่ทับรอบค้าง', next:'เรียนรอบนี้ให้จบ แล้วค่อยเลือกก้าวถัดไปให้คุณ', evidence:['รอบที่พักไว้ · ทวนรวมทุกระดับ','เรียนครบแล้ว 8 จาก 12 คำ','ยังไม่มีคำใหม่เพิ่มเข้ารอบที่ค้าง']},
+    waiting: {title:'ให้คำเหล่านี้\nได้เว้นระยะอีกนิด', reason:'มี 6 คำถึงวันทวน แต่เพิ่งเห็นคำตอบ ตอนนี้ยังไม่พร้อมประเมินซ้ำ', scope:'รอเว้นระยะ', count:'วันนี้ยังไม่เพิ่มคำใหม่', action:'พักไว้ก่อน', foot:'วันนัดและประวัติยังอยู่ครบ', next:'กลับมาดูคำแนะนำเมื่อพร้อมเรียนอีกครั้ง', evidence:['ถึงวันนัดแต่ยังรอเว้นระยะ · 6 คำ','ไม่มีคำพร้อมประเมินตอนนี้','วันนี้เรียนคำใหม่ตามชุดที่จัดให้แล้ว']},
+    done: {title:'วันนี้ได้ก้าวต่อ\nอีกนิดแล้ว', reason:'เรียนครบชุดที่จัดให้แล้ว วันนี้พอแค่นี้ได้ กลับมาครั้งหน้าเราจะดูให้ว่าควรเรียนอะไรต่อ', scope:'ชุดวันนี้เสร็จแล้ว', count:'ทวน 12 · ใหม่ 3', action:'เสร็จสำหรับวันนี้', foot:'ครบชุดวันนี้ · ไม่ได้หมายความว่าทวนหมดทั้งคลัง', next:'รอบถัดไปจะตรวจวันนัดและประวัติให้อีกครั้ง', evidence:['ทวนครบ 12 คำ · เรียนคำใหม่ 3 คำ','คำที่เห็นเฉลยนับเป็นการเห็นคำตอบตามเดิม','ไม่มีคำพร้อมทวนเหลือในตัวอย่างนี้']}
+  };
+  let scenario = 'due';
+  let screen = 'home';
+  const design = {radius:24, accent:'#b6a0ff'};
+  function persist() {
+    if (window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{feature:'The Personal teacher',scenario},privateContent:{screen}}).catch(() => {});
+  }
+  function render() {
+    const data = scenarios[scenario];
+    find('pt-scenario').value = scenario;
+    find('pt-title').replaceChildren(...data.title.split('\n').flatMap((line,index) => index ? [document.createElement('br'),document.createTextNode(line)] : [document.createTextNode(line)]));
+    ['reason','scope','count','footnote'].forEach(key => {find('pt-' + key).textContent = data[key === 'footnote' ? 'foot' : key];});
+    find('pt-primary-label').textContent = data.action;
+    find('pt-later').hidden = scenario !== 'explore';
+    find('pt-next-label').textContent = scenario === 'done' || scenario === 'waiting' ? 'ครั้งถัดไป' : 'หลังจากรอบนี้';
+    find('pt-next-text').textContent = data.next;
+    find('pt-evidence-content').replaceChildren(...data.evidence.map(text => {const p = document.createElement('p');p.textContent=text;return p;}));
+    find('pt-home').hidden = screen === 'study';
+    find('pt-study').hidden = screen !== 'study';
+    root.querySelector('.pt-nav').hidden = screen === 'study';
+    root.querySelector('.pt-subject').hidden = screen === 'study';
+    root.querySelector('.pt-app').style.setProperty('--pt-radius', design.radius + 'px');
+    root.querySelector('.pt-app').style.setProperty('--pt-purple', design.accent);
+  }
+  function study(scope, kind) {
+    screen='study'; find('pt-study-scope').textContent=scope;find('pt-study-kind').textContent=kind;
+    const learning = kind.includes('ใหม่');
+    find('pt-stage').textContent=learning ? 'Stage 1' : 'Stage 3';
+    find('pt-prompt').textContent=learning ? 'มารู้จักคำนี้กัน' : 'คำนี้ภาษาเกาหลีคืออะไร';
+    find('pt-question').textContent=learning ? '학교 · โรงเรียน' : 'โรงเรียน';
+    find('pt-answer-label').hidden=learning;
+    find('pt-check').textContent=learning ? 'จำคำนี้แล้ว' : 'ตรวจคำตอบตัวอย่าง';
+    find('pt-feedback').textContent='';find('pt-answer').value='';render();persist();
+  }
+  find('pt-scenario').addEventListener('change', event => {scenario=event.target.value;screen='home';render();persist();});
+  find('pt-primary').addEventListener('click', () => {
+    if (scenario === 'done' || scenario === 'waiting') {find('pt-footnote').textContent='พักได้เลย แล้วกลับมาเรียนต่อเมื่อพร้อม';return;}
+    study(scenarios[scenario].scope, scenario === 'explore' ? 'เรียนคำใหม่ · ตัวอย่างหน้าฝึก' : 'ทวนตามกำหนด');
+  });
+  find('pt-pause').addEventListener('click', () => {screen='home';render();persist();});
+  find('pt-check').addEventListener('click', () => {const answer=find('pt-answer').value.trim();find('pt-feedback').textContent=find('pt-answer-label').hidden ? 'ต่อไปฝึกจำคำนี้ตามเส้นทางการเรียน' : !answer ? 'ลองพิมพ์คำตอบก่อนนะ' : answer==='학교' ? 'ถูกต้อง · 학교 แปลว่า โรงเรียน' : 'คำตอบตัวอย่างคือ 학교 · โรงเรียน';});
+  find('pt-later').addEventListener('click', () => {scenario='done';screen='home';render();find('pt-reason').textContent='วันนี้พักได้เลย เก็บคำชวนลองระดับใหม่ไว้คราวหน้า';persist();});
+  find('pt-finish').addEventListener('click', () => {scenario=scenario==='due' ? 'explore' : 'done';screen='home';render();persist();});
+  find('pt-manual-toggle').addEventListener('click', () => {const panel=find('pt-manual');panel.hidden=!panel.hidden;find('pt-manual-toggle').setAttribute('aria-expanded',String(!panel.hidden));});
+  find('pt-manual-start').addEventListener('click', () => {const select=find('pt-manual-mode');study(find('pt-manual-scope').value, select.options[select.selectedIndex].textContent);});
+  function restore(saved) {
+    const value=saved?.modelContent?.scenario;
+    if (Object.hasOwn(scenarios,value)) scenario=value;
+    screen=saved?.privateContent?.screen==='study' ? 'study' : 'home';
+    find('pt-study-scope').textContent=scenarios[scenario].scope;
+    render();
+  }
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',event => {if (event.detail?.globals?.widgetState) restore(event.detail.globals.widgetState);});
+  if (globalThis.Tweak) {
+    const tweak = new Tweak({container:root.querySelector('.pt-app'),onChange:render});
+    tweak.addSlider(design,'radius',{label:'ความโค้งการ์ด',min:12,max:30,unit:'px'});
+    tweak.addColorPicker(design,'accent',{label:'สีปุ่มหลัก',reference:'--pt-purple'});
+  }
+})();
+</script>

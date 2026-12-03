@@ -7,7 +7,7 @@
     Audio = FiveStageAudio;
   const $ = (id) => document.getElementById(id),
     esc = AppHtml.escape;
-  const { labels, button, scoreExplanation } = VocabularyViewHelpers;
+  const { labels, button, scoreExplanation, scopeLabel, sessionLabel } = VocabularyViewHelpers;
   const original = Object.fromEntries(
     Object.entries(VocabularyCatalog.levels).map(([level, key]) => [
       level,
@@ -111,6 +111,7 @@
       for (const id of ids) {
         Session.exposeWord(d, id);
         const record = d.items[id] || S.blank();
+        PersonalTeacher.markStarted(record, Date.now());
         record.lastExposure = Date.now();
         record.contextExposure = Date.now();
         d.items[id] = record;
@@ -173,6 +174,7 @@
         for (const id of ids) {
           Session.exposeWord(d, id);
           d.items[id] ||= S.blank();
+          PersonalTeacher.markStarted(d.items[id], Date.now());
           d.items[id].lastExposure = Date.now();
           d.items[id].contextExposure = Date.now();
         }
@@ -220,17 +222,12 @@
       (card.exercise.status === 'ready' && S.eligibility(i, now, 'context').reviewReady)
     );
   }
-  function words(mode = 'due', ids = null) {
-    let cards = ids ? catalog.filter((c) => ids.includes(c.id)) : levelCards();
-    if (mode === 'due')
-      cards = cards
-        .filter((c) => ready(c))
-        .sort((a, b) => {
-          const dates = (c) =>
-            [item(c.id).nextReview, item(c.id).contextDue].filter(Boolean).sort()[0] || '';
-          return dates(a).localeCompare(dates(b));
-        });
-    if (mode === 'new') cards = Session.shuffle(cards.filter((c) => item(c.id).box === 0));
+  function words(mode = 'due', ids = null, scope = data.settings.level) {
+    let cards = ids
+      ? catalog.filter((c) => ids.includes(c.id))
+      : catalog.filter((c) => PersonalTeacher.inScope(c, scope));
+    if (mode === 'due' || mode === 'new')
+      cards = PersonalTeacher.select(cards, data.items, mode, cards.length);
     if (mode === 'needs')
       cards = Session.shuffle(cards.filter((c) => item(c.id).needsWord || item(c.id).needsContext));
     if (mode === 'practice') cards = Session.shuffle(cards);
@@ -431,13 +428,68 @@
     renderStudy();
     window.scrollTo(0, 0);
   }
-  function setup(mode = 'practice', ids = null) {
+  function setup(mode = 'practice', ids = null, scope = data.settings.level) {
     setupSelection = ids;
     const count = data.settings.count;
     showDialog(
       mode === 'due' ? 'จัดชุดทวนวันนี้' : mode === 'new' ? 'เรียนคำใหม่' : 'จัดชุดฝึกเพิ่มเติม',
-      `<form id="setup-form"><input type="hidden" name="mode" value="${esc(mode)}"><p class="dialog-note">${mode === 'due' || mode === 'new' ? 'ผลการทดสอบก่อนเห็นเฉลยมีผลต่อกล่องและวันทวน' : 'บันทึกการฝึก แต่ไม่เลื่อนกล่อง'} · ${esc(labels[data.settings.level])}</p><div class="row section-title">${[10, 20, 30].map((n) => button(n + ' คำ', 'set-count', `data-count="${n}"`, 'quiet')).join('')}</div><label class="field">จำนวนคำ<input name="count" type="number" min="1" max="200" value="${count}" required></label><label class="field">รูปแบบฝึก<select name="format"><option value="adaptive">เส้นทางตามคำ · 5 Stage</option><option value="word">เฉพาะคำศัพท์</option><option value="sentence">เฉพาะประโยค</option><option value="listen">ฟังแล้วพิมพ์ · ฝึกเพิ่มเติม</option></select></label>${['practice', 'needs'].includes(mode) ? `<fieldset><legend>เลือกกล่อง</legend><div class="row">${[0, 1, 2, 3, 4, 5].map((n) => `<label class="check"><input name="box" type="checkbox" value="${n}" ${data.settings.practiceBoxes.includes(n) ? 'checked' : ''}>${n ? 'กล่อง ' + n : 'ใหม่'}</label>`).join('')}</div></fieldset>` : ''}<p id="setup-note" class="small muted"></p><div class="actions"><button class="primary" type="submit">เริ่มเรียน</button></div></form>`,
+      `<form id="setup-form"><input type="hidden" name="mode" value="${esc(mode)}"><p class="dialog-note">${mode === 'due' || mode === 'new' ? 'ผลการทดสอบก่อนเห็นเฉลยมีผลต่อกล่องและวันทวน' : 'บันทึกการฝึก แต่ไม่เลื่อนกล่อง'}</p>${ids ? `<p class="small muted">คำที่เลือก ${ids.length} คำ</p>` : `<label class="field">ขอบเขต<select name="scope">${PersonalTeacher.scopes.map((s) => `<option value="${s}" ${s === scope ? 'selected' : ''}>${esc(scopeLabel(s))}</option>`).join('')}</select></label>`}<div class="row section-title">${[10, 20, 30].map((n) => button(n + ' คำ', 'set-count', `data-count="${n}"`, 'quiet')).join('')}</div><label class="field">จำนวนคำ<input name="count" type="number" min="1" max="200" value="${count}" required></label><label class="field">รูปแบบฝึก<select name="format"><option value="adaptive">เส้นทางตามคำ · 5 Stage</option><option value="word">เฉพาะคำศัพท์</option><option value="sentence">เฉพาะประโยค</option><option value="listen">ฟังแล้วพิมพ์ · ฝึกเพิ่มเติม</option></select></label>${['practice', 'needs'].includes(mode) ? `<fieldset><legend>เลือกกล่อง</legend><div class="row">${[0, 1, 2, 3, 4, 5].map((n) => `<label class="check"><input name="box" type="checkbox" value="${n}" ${data.settings.practiceBoxes.includes(n) ? 'checked' : ''}>${n ? 'กล่อง ' + n : 'ใหม่'}</label>`).join('')}</div></fieldset>` : ''}<p id="setup-note" class="small muted"></p><div class="actions"><button class="primary" type="submit">เริ่มเรียน</button></div></form>`,
     );
+    updateSetupNote();
+  }
+  function setupCards(values) {
+    let cards = words(
+      values.get('mode'),
+      setupSelection,
+      values.get('scope') || data.settings.level,
+    );
+    if (['practice', 'needs'].includes(values.get('mode')))
+      cards = cards.filter((c) => values.getAll('box').map(Number).includes(item(c.id).box));
+    if (values.get('format') === 'sentence')
+      cards = cards.filter((c) => c.exercise.status === 'ready');
+    return cards;
+  }
+  function updateSetupNote() {
+    const form = $('setup-form');
+    if (!form) return;
+    const values = new FormData(form),
+      total = setupCards(values).length;
+    $('setup-note').textContent =
+      `มีคำพร้อม ${total} คำ · รอบนี้ไม่เกิน ${Math.min(total, Math.max(0, Number(values.get('count')) || 0))} คำ${values.get('format') === 'listen' ? ' · ฝึกฟังไม่เพิ่มหรือลดกล่อง' : ''}`;
+  }
+  function startTeacher() {
+    flushExposures();
+    const plan = PersonalTeacher.plan(catalog, data);
+    if (plan.kind === 'resume') {
+      actions.resume();
+      return;
+    }
+    if (!plan.cards.length) {
+      renderToday();
+      return;
+    }
+    save((d) => {
+      FiveStageSpeaking.trackLesson(d);
+      if (plan.trialLevel) {
+        d.settings.teacher = PersonalTeacher.settings(d);
+        d.settings.teacher.trials = { ...d.settings.teacher.trials, [plan.trialLevel]: today() };
+      }
+      d.session = Session.create(
+        plan.cards,
+        d.items,
+        {
+          level: d.settings.level,
+          levels: [...new Set(plan.cards.map((c) => c.levelId))],
+          mode: plan.mode,
+          newIds: plan.newIds,
+          format: 'adaptive',
+          teacher: true,
+        },
+        Date.now(),
+      );
+      FiveStageSpeaking.trackLesson(d);
+    });
+    go('study');
   }
   function startFromForm(form) {
     const values = new FormData(form),
@@ -447,10 +499,7 @@
     const boxes = values.getAll('box').map(Number);
     if (!Number.isInteger(count) || count < 1 || count > 200)
       throw Error('เลือกจำนวนคำระหว่าง 1–200');
-    let cards = words(mode, setupSelection);
-    if (['practice', 'needs'].includes(mode))
-      cards = cards.filter((c) => boxes.includes(item(c.id).box));
-    if (format === 'sentence') cards = cards.filter((c) => c.exercise.status === 'ready');
+    let cards = setupCards(values);
     cards = cards.slice(0, count);
     if (!cards.length) throw Error('ไม่มีคำที่ตรงกับตัวเลือกนี้ ลองเปลี่ยนกล่องหรือรูปแบบฝึก');
     const next = () => {
@@ -461,7 +510,12 @@
         d.session = Session.create(
           cards,
           d.items,
-          { level: d.settings.level, mode: format === 'listen' ? 'practice' : mode, format },
+          {
+            level: d.settings.level,
+            levels: [...new Set(cards.map((c) => c.levelId))],
+            mode: format === 'listen' ? 'practice' : mode,
+            format,
+          },
           Date.now(),
         );
         FiveStageSpeaking.trackLesson(d);
@@ -474,7 +528,7 @@
       return;
     }
     const tomorrow = S.addDays(Date.now(), 1),
-      burden = levelCards().filter(
+      burden = catalog.filter(
         (c) => item(c.id).nextReview === tomorrow || item(c.id).contextDue === tomorrow,
       ).length;
     if (mode === 'new' && burden + cards.length >= data.settings.warning) {
@@ -729,14 +783,36 @@
     'close-dialog': closeDialog,
     today: () => go('today'),
     progress: () => go('progress'),
-    setup: (b) => setup(b.dataset.mode),
+    setup: (b) => setup(b.dataset.mode, null, b.dataset.scope || data.settings.level),
+    'teacher-start': startTeacher,
+    'teacher-later': () => {
+      save((d) => {
+        d.settings.teacher = PersonalTeacher.settings(d);
+        d.settings.teacher.deferredDay = today();
+      });
+      go('today');
+    },
+    'teacher-rest': () => {
+      save((d) => {
+        d.settings.teacher = PersonalTeacher.settings(d);
+        d.settings.teacher.restDay = today();
+      });
+      go('today');
+    },
+    'teacher-again': () => {
+      save((d) => {
+        d.settings.teacher = PersonalTeacher.settings(d);
+        d.settings.teacher.restDay = null;
+      });
+      go('today');
+    },
     'review-level': (b) => {
       const level = b.dataset.level;
       if (!Object.hasOwn(labels, level)) return;
       if (data.session && data.session.phase !== 'summary') {
         showDialog(
           'มีรอบที่ยังเรียนไม่จบ',
-          `<p>รอบ ${esc(labels[data.session.level])} ยังอยู่ครบ กรุณาเรียนรอบนี้ให้จบก่อนเริ่มชุดใหม่</p><div class="actions">${button('กลับ', 'close-dialog')}${button('เรียนต่อ', 'resume', '', 'primary')}</div>`,
+          `<p>รอบ ${esc(sessionLabel(data.session))} ยังอยู่ครบ กรุณาเรียนรอบนี้ให้จบก่อนเริ่มชุดใหม่</p><div class="actions">${button('กลับ', 'close-dialog')}${button('เรียนต่อ', 'resume', '', 'primary')}</div>`,
         );
         return;
       }
@@ -746,12 +822,14 @@
     },
     'set-count': (b) => {
       $('setup-form').elements.count.value = b.dataset.count;
+      updateSetupNote();
     },
     resume: () => {
       if (dialog.open) closeDialog();
       save((d) => {
         d.session.suspended = false;
-        d.settings.level = d.session.level;
+        if (!d.session.levels || d.session.levels.length === 1)
+          d.settings.level = d.session.levels?.[0] || d.session.level;
       });
       go('study');
     },
@@ -787,7 +865,6 @@
     'selected-practice': () => {
       const ids = [...selected],
         levels = new Set(catalog.filter((c) => ids.includes(c.id)).map((c) => c.levelId));
-      if (levels.size > 1) throw Error('เลือกคำจากระดับเดียวกันต่อหนึ่งรอบ');
       if (levels.size === 1) save((d) => (d.settings.level = [...levels][0]));
       setup('practice', ids);
     },
@@ -860,7 +937,12 @@
             .map((e) => e.cardId),
         ),
       ]),
-    'next-set': () => setup('due'),
+    'next-set': () =>
+      setup(
+        'due',
+        null,
+        data.session?.levels?.length > 1 ? 'all' : data.session?.levels?.[0] || data.settings.level,
+      ),
     'study-settings': () =>
       showDialog(
         'เสียงและการเลื่อน',
@@ -917,6 +999,31 @@
         }),
       );
       notify('บันทึกการตั้งค่าแล้ว');
+    },
+    'save-teacher': () => {
+      const count = Number($('teacher-count').value),
+        newLimit = Number($('teacher-new-limit').value),
+        scope = $('teacher-scope').value;
+      if (
+        !Number.isInteger(count) ||
+        count < 1 ||
+        count > 200 ||
+        !Number.isInteger(newLimit) ||
+        newLimit < 0 ||
+        newLimit > 200 ||
+        !PersonalTeacher.scopes.includes(scope)
+      )
+        throw Error('ตรวจจำนวนคำและขอบเขตของครู');
+      save((d) => {
+        d.settings.teacher = {
+          ...PersonalTeacher.settings(d),
+          count,
+          newLimit,
+          scope,
+          restDay: null,
+        };
+      });
+      notify('บันทึกการตั้งค่า The Personal teacher แล้ว');
     },
     backup: () => {
       flushDraft();
@@ -1040,6 +1147,7 @@
         () => {
           save((d) => {
             d.items = {};
+            delete d.settings.teacher;
             d.session = null;
             d.grammar = GrammarScheduler.defaults();
             d.speaking = FiveStageSpeaking.defaults();
@@ -1162,6 +1270,7 @@
   });
   document.addEventListener('input', (event) => {
     try {
+      if (event.target.closest('#setup-form')) updateSetupNote();
       if (event.target.id === 'search') {
         library.query = event.target.value;
         library.limit = 60;
@@ -1175,6 +1284,7 @@
   document.addEventListener('change', (event) => {
     try {
       const el = event.target;
+      if (el.closest('#setup-form')) updateSetupNote();
       if (el.id === 'level' || el.id === 'home-level') {
         save((d) => (d.settings.level = el.value));
         selected.clear();
@@ -1245,6 +1355,23 @@
       handleError(e);
     }
   });
+  // Refresh due/exposure gates while Today stays open, without collapsing a user's choices.
+  const teacherRefresh = setInterval(() => {
+    if (
+      !data ||
+      document.hidden ||
+      page !== 'today' ||
+      dialog.open ||
+      main.querySelector('details[open]')
+    )
+      return;
+    try {
+      renderToday();
+    } catch (error) {
+      handleError(error);
+    }
+  }, 60000);
+  window.addEventListener('unload', () => clearInterval(teacherRefresh));
   window.addEventListener('pagehide', () => {
     try {
       flushDraft();

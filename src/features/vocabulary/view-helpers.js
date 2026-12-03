@@ -10,6 +10,12 @@
   };
   const button = (text, action, extra = '', kind = '') =>
     `<button type="button" data-action="${action}" ${extra} class="${kind}">${text}</button>`;
+  const scopeLabel = (scope) =>
+    ({ all: 'รวมทุกระดับ', ko: 'เกาหลี · ทุกระดับ', en: 'อังกฤษ · ทุกระดับ' })[scope] || labels[scope];
+  const sessionLabel = (session) =>
+    session.levels?.length > 1
+      ? `รวม ${session.levels.length} ระดับ`
+      : labels[session.levels?.[0] || session.level];
   function heading(kicker, title, description = '') {
     return `<div class="stack"><p class="eyebrow">${kicker}</p><h1>${title}</h1>${description ? `<p class="muted">${description}</p>` : ''}</div>`;
   }
@@ -19,5 +25,12 @@
       : '';
   }
 
-  root.VocabularyViewHelpers = Object.freeze({ labels, button, heading, scoreExplanation });
+  root.VocabularyViewHelpers = Object.freeze({
+    labels,
+    button,
+    heading,
+    scoreExplanation,
+    scopeLabel,
+    sessionLabel,
+  });
 })(window);
