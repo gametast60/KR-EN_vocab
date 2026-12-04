@@ -38,7 +38,7 @@ fs.mkdirSync(output,{recursive:true});
   gp.on('pageerror',e=>errors.push(e.message));await require('./browser-storage.cjs')(gp);await gp.goto(url);await gp.locator('.teacher-card').waitFor();
   await gp.evaluate(async()=>{
     const d=await testReadState(),S=FiveStageScheduler;d.settings.autoAudio=false;d.settings.autoNext=false;
-    d.settings.teacher={...PersonalTeacher.defaults(),newLimit:2,count:6};
+    d.settings.teacher={...PersonalTeacher.defaults(),newGoal:2,count:6};
     for(const level of ['topik1','english_a1']){
       const c=VisualEngine.getCards(level,window[VocabularyCatalog.levels[level]],window.visualImageMap,window.sentenceExerciseMap)[0];
       d.items[c.id]={...S.blank(),box:2,nextReview:S.date(Date.now())};
@@ -52,9 +52,21 @@ fs.mkdirSync(output,{recursive:true});
     assert.ok(await gp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Teacher fits '+width);
     await gp.screenshot({path:path.join(output,'personal-teacher-'+width+'.png'),fullPage:true});
   }
-  await gp.setViewportSize({width:390,height:844});await gp.locator('[data-action=teacher-start]').click();await gp.locator('#answer').waitFor();
+  await gp.setViewportSize({width:390,height:844});await gp.locator('[data-action=teacher-start]').click();await gp.locator('#teacher-source-form').waitFor();
+  await gp.locator('[name=new-level][value=english_b2]').uncheck();
+  assert.equal(await gp.locator('[data-new-language=en]').evaluate(el=>el.indeterminate),true);
+  for(const level of ['topik2','english_a2','english_b1'])await gp.locator('[name=new-level][value='+level+']').uncheck();
+  for(const width of [320,390,768]){
+    await gp.setViewportSize({width,height:844});
+    assert.ok(await gp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Source dialog fits '+width);
+    assert.ok(await gp.locator('#dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Dialog has no horizontal overflow');
+    await gp.screenshot({path:path.join(output,'teacher-source-'+width+'.png'),fullPage:true});
+  }
+  await gp.setViewportSize({width:390,height:844});
+  assert.match(await gp.locator('#teacher-source-note').innerText(),/ทวน 2 คำ \+ ใหม่ 4 คำ/);
+  await gp.locator('#teacher-source-start').click();await gp.locator('#answer').waitFor();
   const guidedState=await gp.evaluate(async()=>{const s=(await testReadState()).session;return {id:s.id,mode:s.mode,levels:s.levels,cards:s.cards.map(c=>c.id),tasks:s.tasks};});
-  assert.equal(guidedState.mode,'mixed');assert.equal(guidedState.levels.length,2);assert.equal(guidedState.cards.length,4);
+  assert.equal(guidedState.mode,'mixed');assert.equal(guidedState.levels.length,2);assert.equal(guidedState.cards.length,6);
   await gp.locator('#answer').fill('unfinished');await gp.reload();await gp.locator('#answer').waitFor();
   assert.equal(await gp.locator('#answer').inputValue(),'unfinished');
   assert.deepEqual(await gp.evaluate(async()=>{const s=(await testReadState()).session;return {id:s.id,mode:s.mode,levels:s.levels,cards:s.cards.map(c=>c.id),tasks:s.tasks};}),guidedState);

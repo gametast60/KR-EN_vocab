@@ -7,6 +7,7 @@ const runtime = Object.fromEntries(
     'VisualEngine',
     'FiveStageScheduler',
     'PersonalTeacher',
+    'PersonalTeacherUI',
     'FiveStageStore',
     'FiveStageDatabase',
     'FiveStageSession',

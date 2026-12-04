@@ -116,6 +116,36 @@
         )
       )
         throw Error('การตั้งค่า Personal teacher ไม่ถูกต้อง');
+      if (
+        t.newGoal !== undefined &&
+        (!Number.isInteger(t.newGoal) || t.newGoal < 0 || t.newGoal > 200)
+      )
+        throw Error('เป้าหมายคำใหม่ไม่ถูกต้อง');
+      if (t.reviewDay !== undefined && !validDate(t.reviewDay)) throw Error('วันทวนของครูไม่ถูกต้อง');
+      if (t.newChoice !== undefined) {
+        const c = t.newChoice;
+        if (
+          !c ||
+          !['single', 'mixed'].includes(c.mode) ||
+          !levels.includes(c.single) ||
+          !Array.isArray(c.levels) ||
+          !c.levels.length ||
+          new Set(c.levels).size !== c.levels.length ||
+          !c.levels.every((level) => levels.includes(level))
+        )
+          throw Error('ตัวเลือกระดับคำใหม่ไม่ถูกต้อง');
+      }
+      if (
+        t.allocation !== undefined &&
+        (!t.allocation ||
+          !['language', 'ko', 'en'].every(
+            (key) =>
+              Number.isInteger(t.allocation[key]) &&
+              t.allocation[key] >= 0 &&
+              t.allocation[key] < (key === 'en' ? 4 : 2),
+          ))
+      )
+        throw Error('ลำดับหมุนเวียนคำใหม่ไม่ถูกต้อง');
     }
     for (const key of ['items', 'edits', 'pending'])
       if (!data[key] || typeof data[key] !== 'object' || Array.isArray(data[key]))

@@ -14,76 +14,84 @@ const card=(level,n=0)=>({id:level+'|word'+n,levelId:level,word:'word'+n,display
 const catalog = T.levels.flatMap(l=>Array.from({length:l==='topik2'?100:12},(_,i)=>card(l,i)));
 const state=()=>Store.defaults();
 
-test('balanced selection gives languages and levels turns regardless of pool sizes, with no duplicates',()=>{
- const chosen=T.select(catalog,{},'new',12,now,()=>0.4);
- assert.equal(chosen.filter(c=>c.language==='ko').length,6);
- assert.equal(chosen.filter(c=>c.levelId==='topik1').length,3);
- assert.equal(chosen.filter(c=>c.levelId==='topik2').length,3);
- for(const l of T.levels.filter(l=>l.startsWith('english')))assert.ok(chosen.some(c=>c.levelId===l));
- assert.equal(new Set(chosen.map(c=>c.id)).size,12);
- const exhausted=T.select([card('topik1'),...Array.from({length:9},(_,i)=>card('english_a1',i))],{},'new',20,now,()=>0.4);
- assert.equal(exhausted.length,10);
+test('ten-word rounds fill shortages even with overdue reviews, a reached goal and high tomorrow burden',()=>{
+ for(const n of [0,3,8,10,25]){
+  const d=state();d.settings.teacher={...T.defaults(),count:10,newGoal:1,newLimit:0};d.settings.warning=1;
+  const pool=Array.from({length:40},(_,i)=>card('topik1',i));
+  for(const c of pool.slice(0,n))d.items[c.id]={...S.blank(),box:2,nextReview:'2000-01-01'};
+  d.items['english_a1|old']={...S.blank(),box:2,nextReview:S.addDays(now,1)};
+  if(n)d.items['english_a1|today']={...S.blank(),learningStartedAt:now,lastExposure:now};
+  const p=T.plan(pool,d,now);assert.equal(p.cards.length,Math.min(n,10));assert.equal(p.newWanted,Math.max(0,10-n));
+  const picked=T.allocate(pool.filter(c=>T.eligibleNew(c,d.items,now)),d.items,p.newWanted,T.levels,{},()=>0.3);
+  assert.equal(p.cards.length+picked.cards.length,10);
+ }
 });
-test('review urgency wins over balance, and an ineligible old context date cannot jump the queue',()=>{
+test('recommendations and previews are read-only; new words never enter without confirmation',()=>{
+ const d=state();d.items[catalog[0].id]=S.blank();const before=JSON.stringify(d);
+ const p=T.plan(catalog,d,now);assert.equal(p.kind,'new');assert.equal(p.cards.length,0);assert.equal(p.newWanted,20);
+ const a=T.allocate(catalog,d.items,7,T.levels,{},T.randomFor('preview'));
+ const b=T.allocate(catalog,d.items,7,T.levels,{},T.randomFor('preview'));
+ assert.deepEqual(copy(a),copy(b));assert.equal(JSON.stringify(d),before);
+});
+test('review urgency and exposure gates win over balancing',()=>{
  const a=card('topik1'),b=card('english_a1'),c=card('topik2');a.exercise.status='ready';
  const items={ [a.id]:{...S.blank(),box:2,nextReview:S.date(now),contextDue:'2000-01-01',contextExposure:now},[b.id]:{...S.blank(),box:1,nextReview:'2026-12-01'},[c.id]:{...S.blank(),box:2,nextReview:'2026-12-02',lastExposure:now}};
  assert.deepEqual(Array.from(T.select([a,b,c],items,'due',3,now),c=>c.id),[b.id,a.id]);
+ assert.equal(T.eligibleNew(card('topik1',3),{[card('topik1',3).id]:{...S.blank(),lastExposure:now}},now),false);
 });
-test('recommendations are read-only and stable; dictionary-only empty records are not learning',()=>{
- const d=state();d.items[catalog[0].id]=S.blank();const before=JSON.stringify(d);
- const a=T.plan(catalog,d,now),b=T.plan(catalog,d,now);
- assert.equal(a.kind,'explore');assert.equal(a.trialLevel,'topik1');assert.equal(a.cards.length,3);
- assert.equal(JSON.stringify(a),JSON.stringify(b));assert.equal(JSON.stringify(d),before);
+test('one-word rounds rotate both languages and all selected levels across saved rounds',()=>{
+ const d=state();const chosen=[];const selected=['topik1','topik2','english_a1','english_a2'];
+ for(let i=0;i<8;i++){
+  const pick=T.allocate(catalog,d.items,1,selected,T.settings(d).allocation,()=>0.4).cards;
+  chosen.push(pick[0].levelId);T.remember(d,pick);
+  const restored=Store.validate(copy(d));assert.deepEqual(copy(restored.settings.teacher),copy(d.settings.teacher));
+ }
+ assert.deepEqual(chosen,['topik1','english_a1','topik2','english_a2','topik1','english_a1','topik2','english_a2']);
+ const before=JSON.stringify(d);T.allocate(catalog,d.items,7,selected,T.settings(d).allocation);assert.equal(JSON.stringify(d),before);
 });
-test('resume precedes all recommendations and keeps saved cards and tasks unchanged',()=>{
- const d=state();d.session=Session.create([catalog[0]],d.items,{level:'topik1',mode:'new'},now);
- d.settings.teacher={...T.defaults(),scope:'en',restDay:S.date(now)};
- const before=JSON.stringify(d);assert.equal(T.plan(catalog,d,now).kind,'resume');assert.equal(JSON.stringify(d),before);
+test('unequal level counts do not overweight a language and odd-round excess rotates',()=>{
+ const selected=['topik1','english_a1','english_a2','english_b1','english_b2'];
+ const a=T.allocate(catalog,{},10,selected,{},()=>0.5);assert.equal(a.cards.filter(c=>c.language==='ko').length,5);
+ assert.equal(new Set(a.cards.map(c=>c.id)).size,10);
+ const x=T.allocate(catalog,{},7,T.levels,{},()=>0.5),y=T.allocate(catalog,{},7,T.levels,x.allocation,()=>0.5);
+ assert.equal(x.cards.filter(c=>c.language==='ko').length,4);assert.equal(y.cards.filter(c=>c.language==='ko').length,3);
 });
-test('overdue rounds suppress new words; ordinary due rounds can mix modes within the cap',()=>{
- const d=state(),c=catalog[0];d.items[c.id]={...S.blank(),box:2,nextReview:'2000-01-01'};
- let p=T.plan(catalog,d,now);assert.equal(p.kind,'due');assert.equal(p.newIds.length,0);
- d.items[c.id].nextReview=S.date(now);p=T.plan(catalog,d,now);
- assert.equal(p.kind,'mixed');assert.equal(p.newIds.length,5);assert.equal(p.cards[0].id,c.id);
- d.settings.teacher={...T.defaults(),count:2};p=T.plan(catalog,d,now);assert.equal(p.cards.length,2);assert.equal(p.newIds.length,1);
+test('shortages redistribute within a selected language before crossing, never outside chosen levels',()=>{
+ const pool=[card('topik1'),...Array.from({length:4},(_,i)=>card('topik2',i)),...Array.from({length:10},(_,i)=>card('english_b2',i))];
+ const selected=['topik1','topik2'];const p=T.allocate(pool,{},9,selected,{},()=>0.5);
+ assert.equal(p.cards.length,5);assert.ok(p.cards.every(c=>selected.includes(c.levelId)));
+ assert.equal(T.allocate(pool,{},7,['topik1'],{}).cards.length,1);
+ assert.equal(T.allocate(pool,{},7,[],{}).cards.length,0);
+ const a=card('topik2'),b=card('topik2',1);const items={[b.id]:{...S.blank(),lastExposure:now-2*S.DAY}};
+ assert.equal(T.allocate([a,b],items,1,['topik2'],{}).cards[0].id,b.id);
 });
-test('manual first exposure counts toward daily budget, old reviews do not become new words',()=>{
- const d=state();
- for(let i=0;i<5;i++){const item=S.blank();T.markStarted(item,now);item.lastExposure=now;d.items[catalog[i].id]=item;}
- d.items[catalog[7].id]={...S.blank(),box:3,nextReview:'2026-12-04',lastExposure:now};
- const p=T.plan(catalog,d,now);assert.equal(p.newToday,5);assert.equal(p.newIds.length,0);assert.equal(p.kind,'done');
- const tomorrow=T.plan(catalog,d,now+S.DAY);assert.equal(tomorrow.newToday,0);
+test('a completed review round unlocks a new-word recommendation without clearing all overdue words',()=>{
+ const d=state();d.settings.teacher={...T.defaults(),count:10,newGoal:10};
+ for(const c of catalog.slice(0,12))d.items[c.id]={...S.blank(),box:1,nextReview:'2000-01-01'};
+ d.session=Session.create([catalog[0]],d.items,{level:'topik1',mode:'due',format:'word'},now);
+ Session.complete(d,'correct','word0',now);Session.next(d);T.finished(d,now);
+ assert.equal(d.settings.teacher.reviewDay,S.date(now));
+ const p=T.plan(catalog,d,now);assert.equal(p.kind,'new');assert.equal(p.newWanted,10);assert.equal(p.due,11);
+ const review=T.plan(catalog,d,now,{reviewOnly:true});assert.equal(review.cards.length,10);assert.equal(review.newWanted,0);
 });
-test('legacy first-learning events count, skipped events do not, and unfinished words precede untouched words',()=>{
- const d=state(),a=card('topik1'),b=card('topik1',1);
- d.items[a.id]={...S.blank(),lastExposure:now-2*S.DAY,history:[{id:'old',at:now-2*S.DAY,status:'incorrect',skill:'word',from:0}]};
- d.items[b.id]={...S.blank(),history:[{id:'skip',at:now,status:'skipped',skill:'word',from:0}]};
- assert.equal(T.plan([a,b],d,now).newToday,0);
- assert.equal(T.select([b,a],d.items,'new',1,now,()=>0.2)[0].id,a.id);
- d.items[a.id].history[0].at=now;assert.equal(T.plan([a,b],d,now).newToday,1);
+test('resume wins, goals never cap explicit learning, and yesterday progress does not consume today',()=>{
+ const d=state();d.settings.teacher={...T.defaults(),newGoal:2};
+ for(const c of catalog.slice(0,2))d.items[c.id]={...S.blank(),learningStartedAt:now,lastExposure:now};
+ assert.equal(T.plan(catalog,d,now).kind,'done');assert.equal(T.plan(catalog,d,now,{more:true}).newWanted,20);
+ assert.equal(T.plan(catalog,d,now+S.DAY).newToday,0);
+ d.session=Session.create([catalog[3]],d.items,{level:'topik1',mode:'new'},now);
+ const before=JSON.stringify(d);assert.equal(T.plan(catalog,d,now,{more:true}).kind,'resume');assert.equal(JSON.stringify(d),before);
 });
-test('deferred exploration waits until another day and new levels are not silently mixed in',()=>{
- const d=state();d.items[catalog[0].id]={...S.blank(),box:2,nextReview:'2026-12-05'};
- let p=T.plan(catalog,d,now);assert.equal(p.kind,'explore');assert.equal(p.trialLevel,'topik2');
- d.settings.teacher={...T.defaults(),deferredDay:S.date(now)};p=T.plan(catalog,d,now);
- assert.equal(p.kind,'new');assert.ok(p.cards.every(c=>c.levelId==='topik1'));
- assert.equal(T.plan(catalog,d,now+S.DAY).kind,'explore');
+test('legacy limits/trial gates do not restrict new learning and legacy recovery history remains intact',()=>{
+ const d=state();d.settings.teacher={scope:'topik2',count:10,newLimit:0,deferredDay:S.date(now),restDay:null,trials:{topik2:'2026-11-30'}};
+ const before=JSON.stringify(d);assert.equal(T.plan(catalog,d,now).newWanted,10);assert.equal(JSON.stringify(d),before);
+ assert.doesNotThrow(()=>Store.validate(copy(d)));
+ const invalid=copy(d);invalid.settings.teacher.allocation={language:9,ko:0,en:0};assert.throws(()=>Store.validate(invalid));
 });
-test('a trial needs successful review evidence on two days before receiving routine new words',()=>{
- const d=state(),c=card('topik2');d.settings.teacher={...T.defaults(),scope:'topik2',trials:{topik2:'2026-11-30'}};
- d.items[c.id]={...S.blank(),box:2,nextReview:'2026-12-05',history:[]};
- assert.equal(T.plan(catalog,d,now).cards.length,0);
- for(let i=1;i<=2;i++)d.items[c.id].history.push({id:'review'+i,at:now-i*S.DAY,status:'correct',rated:true,skill:'word',from:1});
- assert.equal(T.plan(catalog,d,now).kind,'new');
-});
-test('waiting gates, tomorrow burden, scope and a daily rest are respected without changing dates',()=>{
- const d=state(),c=catalog[0];d.items[c.id]={...S.blank(),box:2,nextReview:'2000-01-01',lastExposure:now};
- d.settings.teacher={...T.defaults(),newLimit:0};const before=JSON.stringify(d.items);
- assert.equal(T.plan(catalog,d,now).kind,'waiting');assert.equal(JSON.stringify(d.items),before);
- d.settings.teacher.scope='en';assert.equal(T.plan(catalog,d,now).waiting,0);
- d.settings.teacher={...T.defaults(),restDay:S.date(now)};assert.equal(T.plan(catalog,d,now).kind,'rest');
- d.settings.teacher={...T.defaults()};d.settings.warning=1;d.items[c.id].nextReview=S.addDays(now,1);
- assert.equal(T.plan(catalog,d,now).newIds.length,0);
+test('progress includes inactive days and distinguishes starting from mastery',()=>{
+ const d=state();for(let i=0;i<7;i++)d.items[catalog[i].id]={...S.blank(),learningStartedAt:now-i*S.DAY};
+ const p=T.progress(catalog,d,now);assert.equal(p.started,7);assert.equal(p.recent,7);assert.equal(p.estimate,catalog.length-7);
+ const fresh=T.progress(catalog,state(),now);assert.equal(fresh.estimate,null);
 });
 test('mixed sessions match existing per-word scoring, preserve repair tail order, and round-trip through validation',()=>{
  const d=state(),due=card('topik1'),fresh=card('english_a1'),contextOnly=card('topik2');contextOnly.exercise={status:'ready'};

@@ -447,6 +447,14 @@
       cards = cards.filter((c) => values.getAll('box').map(Number).includes(item(c.id).box));
     if (values.get('format') === 'sentence')
       cards = cards.filter((c) => c.exercise.status === 'ready');
+    if (values.get('mode') === 'new')
+      cards = PersonalTeacher.allocate(
+        cards,
+        data.items,
+        cards.length,
+        PersonalTeacher.levels,
+        PersonalTeacher.settings(data).allocation,
+      ).cards;
     return cards;
   }
   function updateSetupNote() {
@@ -457,31 +465,48 @@
     $('setup-note').textContent =
       `มีคำพร้อม ${total} คำ · รอบนี้ไม่เกิน ${Math.min(total, Math.max(0, Number(values.get('count')) || 0))} คำ${values.get('format') === 'listen' ? ' · ฝึกฟังไม่เพิ่มหรือลดกล่อง' : ''}`;
   }
-  function startTeacher() {
+  const teacherUI = PersonalTeacherUI.create({
+    read: () => data,
+    cards: () => catalog,
+    showDialog,
+    start: startTeacherRound,
+  });
+  function startTeacher(options = {}) {
     flushExposures();
-    const plan = PersonalTeacher.plan(catalog, data);
+    const plan = PersonalTeacher.plan(catalog, data, Date.now(), options);
     if (plan.kind === 'resume') {
       actions.resume();
       return;
     }
-    if (!plan.cards.length) {
-      renderToday();
+    if (plan.newWanted) {
+      teacherUI.open(plan);
       return;
     }
+    if (plan.cards.length) {
+      startTeacherRound(plan.cards, []);
+      return;
+    }
+    renderToday();
+  }
+  function startTeacherRound(reviews, fresh, choice) {
+    if (data.session && data.session.phase !== 'summary') {
+      actions.resume();
+      return;
+    }
+    const cards = [...reviews, ...fresh];
+    if (!cards.length) return;
     save((d) => {
       FiveStageSpeaking.trackLesson(d);
-      if (plan.trialLevel) {
-        d.settings.teacher = PersonalTeacher.settings(d);
-        d.settings.teacher.trials = { ...d.settings.teacher.trials, [plan.trialLevel]: today() };
-      }
+      PersonalTeacher.remember(d, fresh, choice);
+      d.settings.teacher.restDay = null;
       d.session = Session.create(
-        plan.cards,
+        cards,
         d.items,
         {
           level: d.settings.level,
-          levels: [...new Set(plan.cards.map((c) => c.levelId))],
-          mode: plan.mode,
-          newIds: plan.newIds,
+          levels: [...new Set(cards.map((c) => c.levelId))],
+          mode: reviews.length ? (fresh.length ? 'mixed' : 'due') : 'new',
+          newIds: fresh.map((c) => c.id),
           format: 'adaptive',
           teacher: true,
         },
@@ -505,6 +530,18 @@
     const next = () => {
       save((d) => {
         d.settings.count = count;
+        if (mode === 'new') {
+          const scope = values.get('scope') || d.settings.level;
+          PersonalTeacher.remember(d, cards, {
+            mode: PersonalTeacher.levels.includes(scope) ? 'single' : 'mixed',
+            levels: PersonalTeacher.levels.filter((level) =>
+              PersonalTeacher.inScope({ levelId: level }, scope),
+            ),
+            single: PersonalTeacher.levels.includes(scope)
+              ? scope
+              : PersonalTeacher.selection(d).single,
+          });
+        }
         if (['practice', 'needs'].includes(mode)) d.settings.practiceBoxes = boxes;
         FiveStageSpeaking.trackLesson(d);
         d.session = Session.create(
@@ -784,7 +821,9 @@
     today: () => go('today'),
     progress: () => go('progress'),
     setup: (b) => setup(b.dataset.mode, null, b.dataset.scope || data.settings.level),
-    'teacher-start': startTeacher,
+    'teacher-start': () => startTeacher(),
+    'teacher-more': () => startTeacher({ more: true }),
+    'teacher-review-only': () => startTeacher({ reviewOnly: true }),
     'teacher-later': () => {
       save((d) => {
         d.settings.teacher = PersonalTeacher.settings(d);
@@ -1002,15 +1041,15 @@
     },
     'save-teacher': () => {
       const count = Number($('teacher-count').value),
-        newLimit = Number($('teacher-new-limit').value),
+        newGoal = Number($('teacher-new-goal').value),
         scope = $('teacher-scope').value;
       if (
         !Number.isInteger(count) ||
         count < 1 ||
         count > 200 ||
-        !Number.isInteger(newLimit) ||
-        newLimit < 0 ||
-        newLimit > 200 ||
+        !Number.isInteger(newGoal) ||
+        newGoal < 0 ||
+        newGoal > 200 ||
         !PersonalTeacher.scopes.includes(scope)
       )
         throw Error('ตรวจจำนวนคำและขอบเขตของครู');
@@ -1018,7 +1057,7 @@
         d.settings.teacher = {
           ...PersonalTeacher.settings(d),
           count,
-          newLimit,
+          newGoal,
           scope,
           restDay: null,
         };
@@ -1233,6 +1272,10 @@
     event.preventDefault();
     try {
       flushExposures();
+      if (event.target.id === 'teacher-source-form') {
+        teacherUI.submit();
+        return;
+      }
       if (event.target.id === 'setup-form') startFromForm(event.target);
       if (event.target.id === 'answer-form') {
         const { t, c, s } = current();
@@ -1270,6 +1313,8 @@
   });
   document.addEventListener('input', (event) => {
     try {
+      if (event.target.closest('#teacher-source-form') && event.target.type === 'number')
+        teacherUI.refresh();
       if (event.target.closest('#setup-form')) updateSetupNote();
       if (event.target.id === 'search') {
         library.query = event.target.value;
@@ -1284,6 +1329,7 @@
   document.addEventListener('change', (event) => {
     try {
       const el = event.target;
+      teacherUI.change(event);
       if (el.closest('#setup-form')) updateSetupNote();
       if (el.id === 'level' || el.id === 'home-level') {
         save((d) => (d.settings.level = el.value));

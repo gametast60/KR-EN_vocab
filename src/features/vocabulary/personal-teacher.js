@@ -7,7 +7,11 @@
   const defaults = () => ({
     scope: 'all',
     count: 20,
-    newLimit: 5,
+    newLimit: 5, // Retained for old backups; no longer a cap.
+    newGoal: 10,
+    reviewDay: null,
+    newChoice: { mode: 'mixed', levels: [...levels], single: 'topik1' },
+    allocation: { language: 0, ko: 0, en: 0 },
     deferredDay: null,
     restDay: null,
     trials: {},
@@ -123,7 +127,104 @@
       ),
     ].slice(0, count);
   }
-  function plan(cards, state, now = Date.now()) {
+  function eligibleNew(card, items, now = Date.now()) {
+    const item = items[card.id] || S.blank(),
+      gate = S.eligibility(item, now);
+    return item.box === 0 && gate.independent && !gate.sameDay && !readyDate(card, items, now);
+  }
+  function advanceAllocation(allocation, cards) {
+    const next = { language: 0, ko: 0, en: 0, ...allocation };
+    for (const card of cards) {
+      const lang = language(card.levelId),
+        group = levels.filter((l) => language(l) === lang);
+      next.language = (['ko', 'en'].indexOf(lang) + 1) % 2;
+      next[lang] = (group.indexOf(card.levelId) + 1) % group.length;
+    }
+    return next;
+  }
+  function allocate(cards, items, count, selected, allocation = {}, random = Math.random) {
+    const next = { language: 0, ko: 0, en: 0, ...allocation };
+    const unique = [
+      ...new Map(cards.filter((c) => selected.includes(c.levelId)).map((c) => [c.id, c])).values(),
+    ];
+    const queues = new Map(
+      levels.map((level) => {
+        const pool = unique.filter((c) => c.levelId === level);
+        return [
+          level,
+          [
+            ...shuffle(
+              pool.filter((c) => started(items[c.id])),
+              random,
+            ),
+            ...shuffle(
+              pool.filter((c) => !started(items[c.id])),
+              random,
+            ),
+          ],
+        ];
+      }),
+    );
+    const chosen = [];
+    while (chosen.length < count) {
+      let found;
+      for (let offset = 0; offset < 2 && !found; offset++) {
+        const lang = ['ko', 'en'][(next.language + offset) % 2];
+        const group = levels.filter((l) => language(l) === lang);
+        for (let i = 0; i < group.length; i++) {
+          const level = group[(next[lang] + i) % group.length];
+          if (queues.get(level).length) {
+            found = queues.get(level).shift();
+            break;
+          }
+        }
+      }
+      if (!found) break;
+      chosen.push(found);
+      Object.assign(next, advanceAllocation(next, [found]));
+    }
+    return { cards: chosen, allocation: next };
+  }
+  function selection(state) {
+    const saved = state.settings.teacher?.newChoice;
+    return saved
+      ? { ...saved, levels: [...saved.levels] }
+      : { mode: 'mixed', levels: [...levels], single: state.settings.level };
+  }
+  function remember(state, cards, choice) {
+    const cfg = settings(state);
+    state.settings.teacher = { ...cfg, allocation: advanceAllocation(cfg.allocation, cards) };
+    if (choice) state.settings.teacher.newChoice = { ...choice, levels: [...choice.levels] };
+  }
+  function finished(state, now = Date.now()) {
+    const s = state.session;
+    if (!s || s.phase !== 'summary' || s.cursor < s.tasks.length) return;
+    if (
+      s.events.some(
+        (e) => useful(e) && (s.cards.find((c) => c.id === e.cardId)?.studyMode || s.mode) === 'due',
+      )
+    ) {
+      state.settings.teacher = { ...settings(state), reviewDay: S.date(now) };
+    }
+  }
+  function progress(cards, state, now = Date.now()) {
+    const known = cards.filter((c) => started(state.items[c.id]));
+    const dates = cards
+      .map((c) => state.items[c.id] && firstStart(state.items[c.id]))
+      .filter(Boolean);
+    const since = S.addDays(now, -6),
+      day = S.date(now);
+    const recent = dates.filter((at) => S.date(at) >= since && S.date(at) <= day).length;
+    const enough = dates.some((at) => S.date(at) <= since);
+    return {
+      total: cards.length,
+      started: known.length,
+      remaining: cards.length - known.length,
+      recent,
+      estimate: enough && recent ? Math.ceil(((cards.length - known.length) * 7) / recent) : null,
+    };
+  }
+  function plan(cards, state, now = Date.now(), options = {}) {
     const cfg = settings(state),
       day = S.date(now),
       items = state.items;
@@ -132,7 +233,6 @@
       day + ':' + cfg.scope + ':' + Object.values(items).reduce((n, i) => n + i.history.length, 0),
     );
     const due = select(pool, items, 'due', pool.length, now, random);
-    const dueIds = new Set(due.map((c) => c.id));
     const waiting = pool.filter((c) => {
       const i = items[c.id] || S.blank();
       return (
@@ -144,104 +244,62 @@
     const newToday = Object.values(items).filter(
       (i) => firstStart(i) && S.date(firstStart(i)) === day,
     ).length;
-    const tomorrow = S.addDays(now, 1);
     const burden = cards.filter(
       (c) =>
-        items[c.id]?.nextReview === tomorrow ||
-        (c.exercise.status === 'ready' && items[c.id]?.contextDue === tomorrow),
+        items[c.id]?.nextReview === S.addDays(now, 1) ||
+        (c.exercise.status === 'ready' && items[c.id]?.contextDue === S.addDays(now, 1)),
     ).length;
-    const room = Math.max(0, Math.min(cfg.newLimit - newToday, state.settings.warning - burden));
-    const seenLevels = new Set(pool.filter((c) => started(items[c.id])).map((c) => c.levelId));
-    const unknown = levels.filter(
-      (level) => pool.some((c) => c.levelId === level) && !seenLevels.has(level),
-    );
+    const available = cards.some((c) => eligibleNew(c, items, now));
     const result = {
       kind: 'done',
       cards: [],
       newIds: [],
+      newWanted: 0,
       scope: cfg.scope,
       due: due.length,
       waiting,
       newToday,
       burden,
-      unknown,
-      mode: 'mixed',
+      mode: 'due',
     };
     if (state.session && state.session.phase !== 'summary') return { ...result, kind: 'resume' };
-    if (cfg.restDay === day) return { ...result, kind: 'rest' };
-    const reviews = due.slice(0, cfg.count);
-    const overdue = due.some((c) => readyDate(c, items, now) < day);
-    const trials = cfg.trials;
-    const confirmed = (level) =>
-      new Set(
-        pool
-          .filter((c) => c.levelId === level)
-          .flatMap((c) =>
-            (items[c.id]?.history || [])
-              .filter((e) => e.skill === 'word' && e.rated && e.from > 0 && e.status === 'correct')
-              .map((e) => S.date(e.at)),
-          ),
-      ).size >= 2;
-    const active = [...seenLevels].filter((level) => !trials[level] || confirmed(level));
-    const pendingTrial = Object.keys(trials).some(
-      (level) => seenLevels.has(level) && !confirmed(level),
-    );
-    const fresh = pool.filter((c) => {
-      const i = items[c.id] || S.blank(),
-        eligibility = S.eligibility(i, now);
-      return i.box === 0 && eligibility.independent && !eligibility.sameDay && !dueIds.has(c.id);
-    });
-    let newCards = [];
-    if (room && !overdue && reviews.length < cfg.count) {
-      newCards = select(
-        fresh.filter((c) => active.includes(c.levelId)),
-        items,
-        'new',
-        Math.min(room, cfg.count - reviews.length),
-        now,
-        random,
-      );
-    }
-    // Offer one explicitly named trial after reviews, never silently insert an unseen level.
-    if (
-      !reviews.length &&
-      room >= Math.min(3, cfg.newLimit) &&
-      unknown.length &&
-      cfg.deferredDay !== day &&
-      !pendingTrial &&
-      !Object.values(trials).includes(day)
-    ) {
-      const preferred = language(state.settings.level);
-      const level = unknown.find((l) => language(l) === preferred) || unknown[0];
-      const trial = select(
-        fresh.filter((c) => c.levelId === level),
-        items,
-        'new',
-        Math.min(3, room, cfg.count),
-        now,
-        random,
-      );
-      if (trial.length)
-        return {
-          ...result,
-          kind: 'explore',
-          trialLevel: level,
-          cards: trial,
-          newIds: trial.map((c) => c.id),
-          mode: 'new',
-        };
-    }
-    if (reviews.length || newCards.length)
-      return {
-        ...result,
-        kind: reviews.length ? (newCards.length ? 'mixed' : 'due') : 'new',
-        cards: [...reviews, ...newCards],
-        newIds: newCards.map((c) => c.id),
-        mode: reviews.length ? (newCards.length ? 'mixed' : 'due') : 'new',
-      };
-    return { ...result, kind: waiting ? 'waiting' : 'done' };
+    if (cfg.restDay === day && !options.more && !options.reviewOnly)
+      return { ...result, kind: 'rest' };
+    const newRound =
+      !options.reviewOnly &&
+      available &&
+      (options.more || (cfg.reviewDay === day && newToday < cfg.newGoal));
+    const reviews = newRound ? [] : due.slice(0, cfg.count);
+    const wanted =
+      options.reviewOnly || (!reviews.length && !newRound && newToday >= cfg.newGoal)
+        ? 0
+        : cfg.count - reviews.length;
+    const newWanted = available ? wanted : 0;
+    return {
+      ...result,
+      cards: reviews,
+      newWanted,
+      kind: reviews.length
+        ? newWanted
+          ? 'mixed'
+          : 'due'
+        : newWanted
+          ? 'new'
+          : waiting
+            ? 'waiting'
+            : 'done',
+      mode: reviews.length ? (newWanted ? 'mixed' : 'due') : 'new',
+    };
   }
   root.PersonalTeacher = Object.freeze({
+    randomFor,
+    eligibleNew,
+    advanceAllocation,
+    allocate,
+    selection,
+    remember,
+    finished,
+    progress,
     defaults,
     settings,
     scopes,

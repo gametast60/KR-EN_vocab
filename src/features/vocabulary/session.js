@@ -367,6 +367,7 @@
     releaseWords(session);
     interleaveContext(session);
     session.phase = session.cursor >= session.tasks.length ? 'summary' : 'question';
+    root.PersonalTeacher?.finished(state);
     session.draft = '';
     root.FiveStageSpeaking?.trackLesson(state);
   }
