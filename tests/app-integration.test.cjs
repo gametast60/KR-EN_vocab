@@ -26,6 +26,37 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today',
 }
 const snapshot=storage=>Object.fromEntries(Array.from({length:storage.length},(_,n)=>storage.key(n)).map(k=>[k,storage.getItem(k)]));
 
+test('summary shares the home recommendation, keeps extra actions collapsed and confirms new sources before replacing the round',async()=>{
+  let a=await boot();try {
+    const w=a.w,built=w.VocabularyCatalog.build(w);
+    const cards=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],built.images,built.exercises).slice(0,2);
+    w.testStore.transact(d=>{
+      d.settings.teacher={...w.PersonalTeacher.defaults(),scope:'all',count:10,newGoal:0};
+      d.items[cards[1].id]={...w.FiveStageScheduler.blank(),box:1,nextReview:'2020-01-01'};
+      d.session=w.FiveStageSession.create([cards[0]],d.items,{level:'english_a1',mode:'new'},Date.now());
+      d.session.phase='summary';d.session.cursor=d.session.tasks.length;
+    });
+    const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#summary'};await a.close();a=await boot(args);
+    const doc=a.w.document,guide=doc.querySelector('.summary-teacher');
+    assert.equal(guide.dataset.teacherKind,'mixed');
+    assert.equal(doc.querySelectorAll('main button.primary').length,1);
+    assert.ok(guide.querySelector('.teacher-reason').compareDocumentPosition(guide.querySelector('.primary')) & a.w.Node.DOCUMENT_POSITION_FOLLOWING);
+    assert.equal(doc.querySelector('.summary-options').open,false);
+    assert.ok(doc.querySelector('.summary-options [data-action=replay]'));
+    assert.ok(doc.querySelector('.summary-options [data-action=speaking-lesson]'));
+    const before=JSON.stringify(a.w.testStore.read().session);
+    await a.click('.summary-teacher [data-action=teacher-start]');
+    assert.ok(doc.querySelector('#teacher-source-form'));
+    assert.equal(JSON.stringify(a.w.testStore.read().session),before);
+    await a.click('[data-action=close-dialog]');
+    assert.equal(JSON.stringify(a.w.testStore.read().session),before);
+    await a.click('.summary-secondary [data-action=teacher-review-only]');
+    assert.equal(a.w.testStore.read().session.cards.length,1);
+    assert.equal(a.w.testStore.read().session.cards[0].id,cards[1].id);
+    assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+});
+
 test('stage 2 auto audio and replay read only the word before reveal, then word and Thai meaning',async()=>{
   for(const autoAudio of [true,false]){
     let a=await boot();const spoken=[];

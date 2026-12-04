@@ -96,7 +96,7 @@ fs.mkdirSync(output,{recursive:true});
   await page.locator('#answer').fill('bank');await page.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();await page.getByRole('heading',{name:'ถูกต้อง',exact:true}).waitFor();
   assert.equal(await page.evaluate(async()=>(await testReadState()).items['english_a1|bank%20(money)'].box),0);
   await page.screenshot({path:path.join(output,'answer-mobile.png'),fullPage:true});
-  await page.getByRole('button',{name:'คำถัดไป',exact:true}).click();await page.getByRole('heading',{name:'ทุกครั้งที่ทวน คือความก้าวหน้า'}).waitFor();
+  await page.getByRole('button',{name:'คำถัดไป',exact:true}).click();await page.getByRole('heading',{name:'จบรอบนี้แล้ว'}).waitFor();
   // A new custom Korean word, full five-stage repair path, IME, and pause/resume.
   await page.goto(url+'/#library');await page.getByRole('button',{name:'＋ เพิ่มคำ',exact:true}).click();
   await page.locator('[name=level]').selectOption('topik1');await page.locator('[name=word]').fill('테스트단어');await page.locator('[name=meaning]').fill('คำสำหรับทดสอบ');
@@ -147,7 +147,13 @@ fs.mkdirSync(output,{recursive:true});
   assert.ok(await page.locator('[data-action=inline-save]').isDisabled());
   await page.screenshot({path:path.join(output,'sentence-speaking-mobile.png'),fullPage:true});
   await page.locator('[data-action=inline-skip]').click();
-  await page.getByRole('heading',{name:'ทุกครั้งที่ทวน คือความก้าวหน้า'}).waitFor();
+  await page.getByRole('heading',{name:'จบรอบนี้แล้ว'}).waitFor();
+  assert.equal(await page.locator('.summary-options').first().getAttribute('open'),null);
+  assert.equal(await page.locator('.summary-teacher .primary').count(),1);
+  assert.ok(await page.locator('.summary-teacher .teacher-reason').isVisible());
+  await page.locator('.summary-options > summary').first().click();
+  assert.ok(await page.locator('[data-action=replay]').isVisible());
+  await page.locator('.summary-options > summary').first().click();
   await page.screenshot({path:path.join(output,'summary-mobile.png'),fullPage:true});
   assert.deepEqual(errors,[]);
   // Real browser: legacy migration, assessed box jumps, reporting, backup/restore, exports and reset.

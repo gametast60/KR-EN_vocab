@@ -1592,6 +1592,64 @@ button.record-playback {
   font-size: 18px;
   margin-bottom: 12px;
 }
+.summary-teacher {
+  margin-top: 20px;
+}
+.summary-next {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 16px 0 12px;
+}
+.summary-next p + p {
+  margin-top: 6px;
+}
+.summary-teacher .teacher-note {
+  margin-bottom: 16px;
+}
+.summary-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.summary-secondary > button {
+  flex: 1;
+}
+.summary-secondary:empty {
+  display: none;
+}
+.summary-options {
+  margin-top: 16px;
+}
+.summary-options > summary {
+  padding: 12px 0;
+  color: var(--muted);
+}
+#main:has(.summary-teacher) > .stack {
+  gap: 6px;
+}
+#main:has(.summary-teacher) > .stack > .muted {
+  font-size: 13px;
+}
+#main:has(.summary-teacher) .summary-metrics {
+  margin: 16px 0 10px;
+}
+#main:has(.summary-teacher) > .section-title {
+  margin-top: 12px;
+}
+.teacher-card.summary-teacher {
+  padding: 20px;
+  margin: 16px 0 12px;
+}
+.teacher-card.summary-teacher h2 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+.teacher-card.summary-teacher .teacher-note {
+  margin: 10px 0 12px;
+  text-align: left;
+}
 .teacher-card h2 {
   font-size: clamp(24px, 5vw, 30px);
   margin: 17px 0 12px;

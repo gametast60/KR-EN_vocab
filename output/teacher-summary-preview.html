@@ -1,0 +1,77 @@
+<div id="teacher-summary-preview" class="viz-dotted-background">
+  <div class="pt-phone" lang="th">
+    <header><span class="pt-brand">五階 <span>เรียนรู้ทีละก้าว</span></span><span class="pt-small">จบรอบเรียน</span></header>
+    <section class="pt-result">
+      <span class="pt-check"><i data-lucide="check" aria-hidden="true"></i></span>
+      <h2>จบรอบนี้แล้ว</h2>
+      <p>อีกหนึ่งก้าวของการเรียนวันนี้</p>
+      <div class="pt-stats"><div><strong>3 <small>คำ</small></strong><span>ทวนแล้ว</span></div><div><strong>7 <small>คำ</small></strong><span>เรียนใหม่แล้ว</span></div></div>
+    </section>
+    <section class="pt-guide" aria-label="คำแนะนำจากครูส่วนตัว">
+      <div class="pt-eyebrow"><i data-lucide="sparkles" aria-hidden="true"></i> The Personal Teacher</div>
+      <div class="pt-copy" aria-live="polite"><span class="pt-tag">แนะนำถัดไป</span><h2 id="pt-title">ทวนต่ออีกนิด</h2><p id="pt-reason">ยังมีคำถึงกำหนดอีก 8 คำ มาทวนให้จำได้ต่อเนื่องกัน</p></div>
+      <div class="pt-next"><span>รอบถัดไป</span><strong id="pt-round">ทวน 8 คำ + คำใหม่สูงสุด 2 คำ</strong><p id="pt-note">เลือกภาษาและระดับของคำใหม่ก่อนเริ่มได้</p></div>
+      <button type="button" class="pt-primary" id="pt-main">เริ่มรอบถัดไป <span aria-hidden="true">→</span></button>
+    </section>
+    <div class="pt-secondary"><button type="button" id="pt-alt">ทวนอย่างเดียว</button><button type="button" id="pt-rest">พักก่อน</button></div>
+    <details class="pt-details"><summary>ตัวเลือกการเรียนอื่น</summary><div><button type="button" data-action="new">เรียนคำใหม่</button><button type="button" data-action="choose">เลือกภาษาและระดับเอง</button></div></details>
+    <p class="pt-feedback" role="status" id="pt-feedback"></p>
+    <footer>ตัวอย่างหน้าสรุป · ข้อมูลสมมติ</footer>
+  </div>
+</div>
+<style>
+#teacher-summary-preview{padding:20px 0;--pt-bg:light-dark(#f7f6fb,#15151f);--pt-panel:light-dark(#ffffff,#222230);--pt-text:light-dark(#292637,#f1effa);--pt-muted:light-dark(#696477,#b9b4cc);--pt-line:light-dark(#e4e0ef,#3d394d);--pt-soft:light-dark(#f0eafe,#30283f);--pt-accent:light-dark(#6742a4,#bea2f6);--pt-button-text:light-dark(#ffffff,#21152e);color:var(--pt-text);font-family:Tahoma,system-ui,sans-serif}
+#teacher-summary-preview *{box-sizing:border-box}
+#teacher-summary-preview .pt-phone{width:min(100%,398px);margin:auto;padding:24px 20px 16px;background:var(--pt-bg);border:1px solid var(--pt-line);border-radius:26px}
+#teacher-summary-preview header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:27px}
+#teacher-summary-preview .pt-brand{font-size:19px;font-weight:600;color:var(--pt-accent)}
+#teacher-summary-preview .pt-brand span{display:block;font-size:11px;font-weight:400;color:var(--pt-muted);margin-top:3px}
+#teacher-summary-preview .pt-small,#teacher-summary-preview footer{font-size:12px;color:var(--pt-muted)}
+#teacher-summary-preview .pt-result{text-align:center}
+#teacher-summary-preview .pt-check{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--pt-soft);color:var(--pt-accent);margin-bottom:10px}
+#teacher-summary-preview h2{font-size:22px;line-height:1.5;font-weight:600;margin:0}
+#teacher-summary-preview p{font-size:14px;line-height:1.75;margin:4px 0 0;color:var(--pt-muted)}
+#teacher-summary-preview .pt-stats{display:grid;grid-template-columns:1fr 1fr;margin:20px 0 26px}
+#teacher-summary-preview .pt-stats>div+div{border-left:1px solid var(--pt-line)}
+#teacher-summary-preview .pt-stats strong{display:block;font-size:26px;font-weight:500}
+#teacher-summary-preview small{font-size:13px;font-weight:400}
+#teacher-summary-preview .pt-stats span{font-size:13px;color:var(--pt-muted)}
+#teacher-summary-preview .pt-guide{background:var(--pt-panel);border:1px solid var(--pt-line);border-radius:20px;padding:20px}
+#teacher-summary-preview .pt-eyebrow{display:flex;align-items:center;gap:7px;color:var(--pt-accent);font-size:13px;font-weight:600;margin-bottom:19px}
+#teacher-summary-preview .pt-eyebrow svg{width:17px;height:17px}
+#teacher-summary-preview .pt-tag{font-size:12px;color:var(--pt-muted)}
+#teacher-summary-preview .pt-copy h2{margin:5px 0}
+#teacher-summary-preview .pt-next{background:var(--pt-soft);border-radius:12px;padding:13px;margin:17px 0}
+#teacher-summary-preview .pt-next span{display:block;font-size:12px;color:var(--pt-muted);margin-bottom:5px}
+#teacher-summary-preview .pt-next strong{font-size:14px;font-weight:500}
+#teacher-summary-preview .pt-next p{font-size:12px}
+#teacher-summary-preview button{font:inherit;font-size:14px;min-height:44px;border:1px solid var(--pt-line);border-radius:12px;background:var(--pt-panel);color:var(--pt-text);padding:10px 12px;cursor:pointer}
+#teacher-summary-preview .pt-primary{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--pt-accent);color:var(--pt-button-text);border-color:transparent;font-weight:600;min-height:50px}
+#teacher-summary-preview .pt-secondary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#teacher-summary-preview .pt-secondary button{background:transparent}
+#teacher-summary-preview .pt-details{margin-top:15px;text-align:center;font-size:13px;color:var(--pt-muted)}
+#teacher-summary-preview summary{padding:10px;cursor:pointer}
+#teacher-summary-preview .pt-details>div{display:grid;gap:8px;margin-top:8px}
+#teacher-summary-preview .pt-feedback:empty{display:none}
+#teacher-summary-preview .pt-feedback{padding-top:12px;color:var(--pt-accent);font-size:13px;text-align:center}
+#teacher-summary-preview footer{text-align:center;margin-top:22px;font-size:11px}
+@media(max-width:360px){#teacher-summary-preview .pt-phone{padding:20px 14px}#teacher-summary-preview .pt-guide{padding:16px}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('teacher-summary-preview');
+ const q=id=>root.querySelector('#'+id);
+ const scenarios={review:{title:'ทวนต่ออีกนิด',reason:'ยังมีคำถึงกำหนดอีก 8 คำ มาทวนให้จำได้ต่อเนื่องกัน',round:'ทวน 8 คำ + คำใหม่สูงสุด 2 คำ',note:'เลือกภาษาและระดับของคำใหม่ก่อนเริ่มได้',main:'เริ่มรอบถัดไป',alt:'ทวนอย่างเดียว',action:'ตัวอย่าง: เปิดหน้าต่างเลือกภาษาและระดับ เพื่อเติมคำใหม่อีก 2 คำ'},learn:{title:'พร้อมเรียนคำใหม่ต่อแล้ว',reason:'ตอนนี้ไม่มีคำถึงกำหนดทวน วันนี้เริ่มคำใหม่แล้ว 7 จากเป้าหมาย 10 คำ',round:'เรียนคำใหม่ได้สูงสุด 10 คำ',note:'เป้าหมายเป็นแนวทาง เรียนเกินได้ หรือปรับลดจำนวนก่อนเริ่ม',main:'เรียนคำใหม่ต่อ',alt:'เลือกจำนวนคำ',action:'ตัวอย่าง: เปิดหน้าต่างเลือกภาษา ระดับ และจำนวนคำใหม่'},rest:{title:'วันนี้ทำได้ตามเป้าหมายแล้ว',reason:'ไม่มีคำถึงกำหนดเหลือ และเรียนคำใหม่ถึงเป้าหมายแล้ว พักได้เลย',round:'พรุ่งนี้มีนัดทวน 12 คำ',note:'หากยังอยากเรียนต่อ สามารถเลือกเรียนคำใหม่เพิ่มได้',main:'จบวันนี้',alt:'เรียนคำใหม่เพิ่ม',action:'ตัวอย่าง: จบการเรียนวันนี้และกลับหน้าแรก'}};
+ const saved=window.openai?.widgetState?.modelContent;
+ const state={scenario:scenarios[saved?.scenario]?saved.scenario:'review'};
+ function render(){const s=scenarios[state.scenario];q('pt-title').textContent=s.title;q('pt-reason').textContent=s.reason;q('pt-round').textContent=s.round;q('pt-note').textContent=s.note;q('pt-main').replaceChildren(document.createTextNode(s.main+' →'));q('pt-alt').textContent=s.alt;q('pt-feedback').textContent='';q('pt-rest').hidden=state.scenario==='rest';}
+ function save(){window.openai?.setWidgetState?.({modelContent:{scenario:state.scenario},privateContent:null})?.catch(()=>{});}
+ q('pt-main').addEventListener('click',()=>{q('pt-feedback').textContent=scenarios[state.scenario].action;});
+ q('pt-alt').addEventListener('click',()=>{q('pt-feedback').textContent=state.scenario==='review'?'ตัวอย่าง: เริ่มทวน 8 คำ โดยไม่เติมคำใหม่':'ตัวอย่าง: เปิดหน้าต่างจัดคำใหม่';});
+ q('pt-rest').addEventListener('click',()=>{q('pt-feedback').textContent='ตัวอย่าง: กลับหน้าแรก พร้อมเก็บผลรอบนี้แล้ว';});
+ root.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{q('pt-feedback').textContent='ตัวอย่าง: เปิดตัวเลือกภาษาและระดับสำหรับเรียนคำใหม่';}));
+ render();
+ if(globalThis.Tweak){const tweak=new Tweak({container:root.querySelector('.pt-guide'),onChange:()=>{render();save();}});tweak.addSelect(state,'scenario',{label:'สถานการณ์หลังจบรอบ',options:[{label:'ยังมีคำพร้อมทวน',value:'review'},{label:'ถึงเวลาเรียนคำใหม่',value:'learn'},{label:'ทำครบเป้าหมายแล้ว',value:'rest'}]});}
+ window.addEventListener('openai:set_globals',event=>{const s=event.detail?.globals?.widgetState?.modelContent?.scenario;if(scenarios[s]){state.scenario=s;render();}});
+})();
+</script>

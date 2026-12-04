@@ -8,7 +8,7 @@
   function create({ read, main, allCards, levelCards, words, due, ready, item, today, go }) {
     const S = root.FiveStageScheduler;
     const T = root.PersonalTeacher;
-    function teacherCard() {
+    function teacherCard(summary = false) {
       const d = read(),
         p = T.plan(allCards(), d),
         cfg = T.settings(d);
@@ -64,6 +64,26 @@
         p.burden >= d.settings.warning
           ? `พรุ่งนี้มีนัดทวน ${p.burden} คำ · ยังเรียนใหม่ได้ และลดจำนวนก่อนเริ่มได้`
           : `วันนี้เริ่มคำใหม่แล้ว ${p.newToday}/${cfg.newGoal} คำตามเป้าหมาย · เรียนเกินได้`;
+      if (summary) {
+        const hasRound = p.cards.length || p.newWanted;
+        const next = hasRound
+          ? `${reviews ? `ทวน ${reviews} คำ` : ''}${reviews && n ? ' + ' : ''}${n ? `คำใหม่สูงสุด ${n} คำ` : ''}`
+          : `พรุ่งนี้มีนัดทวน ${p.burden} คำ`;
+        const primaryLabel = hasRound
+          ? p.kind === 'new'
+            ? 'เรียนคำใหม่ต่อ'
+            : 'เริ่มรอบถัดไป'
+          : p.kind === 'rest'
+            ? text[2]
+            : 'จบวันนี้';
+        const secondary =
+          p.due && p.kind !== 'due'
+            ? button('ทวนอย่างเดียว', 'teacher-review-only', '', 'quiet')
+            : !hasRound
+              ? button('เรียนคำใหม่เพิ่ม', 'teacher-more', '', 'quiet')
+              : '';
+        return `<section class="teacher-card summary-teacher" data-teacher-kind="${p.kind}"><p class="teacher-kicker">✦ The Personal Teacher</p><p class="small muted">แนะนำถัดไป</p><h2>${esc(text[0])}</h2><p class="teacher-reason">${esc(text[1])}</p><div class="summary-next"><p class="small muted">${hasRound ? 'รอบถัดไป' : 'นัดทวนถัดไป'}</p><p>${esc(next)}</p><p class="small muted">${esc(scope)}${n ? ' · เลือกภาษาและระดับของคำใหม่ก่อนเริ่มได้' : ''}</p></div><p class="small muted teacher-note">${esc(note)}</p>${button(primaryLabel, action, '', 'primary wide')}</section><div class="summary-secondary">${secondary}${hasRound || p.kind === 'rest' ? button('พักก่อน', 'teacher-rest', '', 'quiet') : ''}</div>`;
+      }
       return `<section class="teacher-card" data-teacher-kind="${p.kind}"><p class="teacher-kicker">แนะนำสำหรับคุณตอนนี้</p><h2>${esc(text[0])}</h2><p class="teacher-reason">${esc(text[1])}</p><div class="row teacher-tags"><span class="badge">${esc(scope)}</span>${p.cards.length || p.newWanted ? `<span class="badge">${reviews ? `ทวน ${reviews} คำ` : ''}${reviews && n ? ' · ' : ''}${n ? `ใหม่ ${n} คำ` : ''}</span>` : ''}</div>${button(esc(text[2]), action, '', 'primary wide')}${p.kind === 'new' && p.due ? button('ทวนต่อก่อน', 'teacher-review-only', '', 'quiet wide') : ''}${!p.cards.length && !p.newWanted && p.kind !== 'resume' ? button('เรียนคำใหม่เพิ่ม', 'teacher-more', '', 'quiet wide') : ''}<p class="small muted teacher-note">${esc(note)}</p></section>${p.cards.length || p.newWanted ? `<p class="teacher-next"><span>หลังจากรอบนี้</span>ตรวจคำที่เหลือและภาระทวนให้อีกครั้ง ก่อนแนะนำก้าวถัดไป</p>` : ''}`;
     }
     function reviewLevels() {
@@ -223,26 +243,21 @@
       const completed = new Set(
         s.events.filter((e) => !['skipped', 'invalidated'].includes(e.status)).map((e) => e.cardId),
       );
-      const remainingDue = words(
-        'due',
-        null,
-        s.levels?.length > 1 ? 'all' : s.levels?.[0] || s.level,
-      ).length;
       const newCompleted = s.cards.filter(
         (c) => completed.has(c.id) && (c.studyMode || s.mode) === 'new',
       ).length;
       main.innerHTML =
         heading(
           'SESSION COMPLETE',
-          'ทุกครั้งที่ทวน คือความก้าวหน้า',
+          'จบรอบนี้แล้ว',
           `${esc(sessionLabel(s))} · เริ่มรอบ ${Math.max(1, Math.round((Date.now() - s.startedAt) / 60000))} นาทีที่แล้ว`,
         ) +
-        `<div class="summary-metrics"><div><p class="number">${completed.size}</p><small>คำที่ได้ฝึก</small></div><div><p class="number">${promoted.length}</p><small>เลื่อนกล่อง</small></div><div><p class="number">${needs.size}</p><small>คำที่ติดขัด</small></div></div><p class="small muted section-title">${s.mode === 'mixed' || s.mode === 'new' || s.mode === 'due' ? `คำทวน ${completed.size - newCompleted} คำ · คำใหม่ ${newCompleted} คำ` : 'ฝึกเพิ่มเติม'}</p><div class="stack section-title">${button(s.teacher ? 'ดูคำแนะนำถัดไป' : needs.size ? 'ฝึกคำที่ยังติดขัด' : remainingDue ? 'ทวนชุดถัดไป' : 'กลับหน้าวันนี้', s.teacher ? 'today' : needs.size ? 'retry' : remainingDue ? 'next-set' : 'today', '', 'primary wide')}${s.teacher && needs.size ? button('ฝึกคำที่ยังติดขัด', 'retry', '', 'wide quiet') : ''}${s.cursor >= s.tasks.length ? button('ฝึกพูดชุดนี้ · ' + s.cards.length + ' คำ', 'speaking-lesson', '', 'wide') : ''}${button('ฝึกชุดนี้อีกครั้ง', 'replay', '', 'wide quiet')}${!s.teacher && (needs.size || remainingDue) ? button('กลับหน้าวันนี้', 'today', '', 'wide quiet') : ''}</div>${
+        `<div class="summary-metrics"><div><p class="number">${completed.size}</p><small>คำที่ได้ฝึก</small></div><div><p class="number">${promoted.length}</p><small>เลื่อนกล่อง</small></div><div><p class="number">${needs.size}</p><small>คำที่ติดขัด</small></div></div><p class="small muted section-title">${s.mode === 'mixed' || s.mode === 'new' || s.mode === 'due' ? `คำทวน ${completed.size - newCompleted} คำ · คำใหม่ ${newCompleted} คำ` : 'ฝึกเพิ่มเติม'}</p>${teacherCard(true)}<details class="summary-options"><summary>ตัวเลือกการเรียนอื่น</summary><div class="stack section-title">${needs.size ? button('ฝึกคำที่ยังติดขัด · ' + needs.size + ' คำ', 'retry', '', 'wide quiet') : ''}${button('เรียนคำใหม่เพิ่ม', 'teacher-more', '', 'wide quiet')}${button('เลือกภาษาและระดับเอง', 'setup', 'data-mode="new" data-scope="all"', 'wide quiet')}${s.cursor >= s.tasks.length ? button('ฝึกพูดชุดนี้ · ' + s.cards.length + ' คำ', 'speaking-lesson', '', 'wide quiet') : ''}${button('ฝึกชุดนี้อีกครั้ง', 'replay', '', 'wide quiet')}${button('กลับหน้าวันนี้', 'today', '', 'wide quiet')}</div></details>${
           reviewLevels().some((g) => g.count && !(s.levels || [s.level]).includes(g.level))
-            ? `<section class="section-title"><h2>ระดับอื่นที่ยังพร้อมทวน</h2><div class="panel">${reviewLevels()
+            ? `<details class="summary-options"><summary>ระดับอื่นที่ยังพร้อมทวน</summary><div class="panel">${reviewLevels()
                 .filter((g) => g.count && !(s.levels || [s.level]).includes(g.level))
                 .map(levelRow)
-                .join('')}</div></section>`
+                .join('')}</div></details>`
             : ''
         }<h2 class="section-title">ผลรายคำ</h2><ul class="list">${s.cards
           .map((c) => {
