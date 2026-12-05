@@ -1,145 +1,136 @@
-/* New-word source selection. Opening, editing and cancelling this dialog never mutate learning. */
+/* Source selection is read-only until the learner confirms the round. */
 (function (root) {
   'use strict';
   const T = root.PersonalTeacher;
-  const { labels, scopeLabel } = root.VocabularyViewHelpers;
+  const { labels } = root.VocabularyViewHelpers;
   const esc = root.AppHtml.escape;
+  const langOf = (level) => (level.startsWith('english') ? 'en' : 'ko');
   function create({ read, cards, showDialog, start }) {
     let pending = null;
     const element = (id) => document.getElementById(id);
-    const langOf = (level) => (level.startsWith('english') ? 'en' : 'ko');
-    function open(plan) {
-      const choice = T.selection(read());
-      pending = { plan, seed: String(Date.now()), preview: null };
+    function available() {
+      const state = read(),
+        now = Date.now();
+      return [...new Map(cards().map((c) => [c.id, c])).values()].filter((c) =>
+        pending.mode === 'due'
+          ? T.readyDate(c, state.items, now)
+          : T.eligibleNew(c, state.items, now),
+      );
+    }
+    function open(mode = 'new', levels = null) {
+      pending = { mode, seed: String(Date.now()), preview: null };
+      const pool = available(),
+        review = mode === 'due';
+      const saved = T.selection(read());
+      const selected =
+        levels || (review ? T.levels : saved.mode === 'single' ? [saved.single] : saved.levels);
       showDialog(
-        `เติมคำใหม่อีก ${plan.newWanted} คำ`,
-        `<form id="teacher-source-form">
-        <p>รอบนี้ทวน ${plan.cards.length} คำ + เรียนใหม่ได้อีก ${plan.newWanted} คำ</p>
-        <p class="small muted">คำทวน: ${esc(scopeLabel(plan.scope))} · ตัวเลือกด้านล่างใช้กับคำใหม่เท่านั้น</p>
-        <fieldset class="section-title"><legend>รูปแบบ</legend>
-          <label class="check"><input type="radio" name="new-mode" value="single" ${choice.mode === 'single' ? 'checked' : ''}>ระดับเดียว</label>
-          <label class="check"><input type="radio" name="new-mode" value="mixed" ${choice.mode === 'mixed' ? 'checked' : ''}>รวมมิตรหลายระดับ</label>
-        </fieldset>
-        <div id="teacher-single"><label class="field">ภาษา<select id="teacher-single-language"><option value="ko" ${langOf(choice.single) === 'ko' ? 'selected' : ''}>เกาหลี</option><option value="en" ${langOf(choice.single) === 'en' ? 'selected' : ''}>อังกฤษ</option></select></label><label class="field">ระดับ<select id="teacher-single-level">${T.levels.map((l) => `<option value="${l}" ${l === choice.single ? 'selected' : ''}>${esc(labels[l])}</option>`).join('')}</select></label></div>
-        <div id="teacher-mixed">${['ko', 'en']
+        review ? 'เลือกชุดทวน' : 'เลือกคำใหม่',
+        `<form id="teacher-source-form" data-mode="${mode}">
+        <p>เลือกได้หลายระดับ หรือเพียงระดับเดียว</p>
+        <p class="small muted" id="teacher-source-total"></p>
+        ${['ko', 'en']
           .map(
             (lang) =>
-              `<fieldset class="teacher-language"><legend><label class="check"><input type="checkbox" data-new-language="${lang}">${lang === 'ko' ? 'เกาหลี' : 'อังกฤษ'}</label></legend><div class="teacher-levels">${T.levels
+              `<fieldset class="teacher-language"><legend><label class="check"><input type="checkbox" data-new-language="${lang}">${lang === 'ko' ? 'เกาหลี' : 'อังกฤษ'} <span data-language-count="${lang}"></span></label></legend><div class="teacher-levels">${T.levels
                 .filter((l) => langOf(l) === lang)
                 .map(
                   (l) =>
-                    `<label class="check"><input type="checkbox" name="new-level" value="${l}" ${choice.levels.includes(l) ? 'checked' : ''}>${esc(labels[l])}</label>`,
+                    `<label class="check"><input type="checkbox" name="new-level" value="${l}" ${selected.includes(l) && pool.some((c) => c.levelId === l) ? 'checked' : ''}><span>${esc(labels[l])}</span><span class="small muted" data-level-count="${l}"></span></label>`,
                 )
                 .join('')}</div></fieldset>`,
           )
-          .join('')}</div>
-        <details class="section-title"><summary>ลดคำใหม่รอบนี้</summary><label class="field">จำนวนคำใหม่<input id="teacher-new-count" type="number" min="0" max="${plan.newWanted}" value="${plan.newWanted}" required></label></details>
+          .join('')}
+        <label class="field section-title">จำนวนคำต่อรอบ<input id="teacher-new-count" type="number" min="1" max="200" value="${T.settings(read()).count}" required></label>
         <div id="teacher-source-note" class="section-title" role="status" aria-live="polite"></div>
-        <div class="actions"><button id="teacher-source-start" class="primary wide" type="submit">เริ่มเรียน</button><button type="button" data-action="close-dialog" class="quiet wide">ยกเลิก</button></div>
-      </form>`,
+        <div class="actions"><button id="teacher-source-start" class="primary wide" type="submit"></button><button type="button" data-action="close-dialog" class="quiet wide">ยกเลิก</button></div>
+        </form>`,
       );
-      singleOptions(choice.single);
       refresh();
     }
-    function singleOptions(selected) {
-      const lang = element('teacher-single-language').value;
-      const pool = T.levels.filter((l) => langOf(l) === lang);
-      element('teacher-single-level').innerHTML = pool
-        .map(
-          (l) =>
-            `<option value="${l}" ${l === selected ? 'selected' : ''}>${esc(labels[l])}</option>`,
-        )
-        .join('');
-    }
-    function chosen() {
-      const form = element('teacher-source-form');
-      const mode = form.querySelector('[name=new-mode]:checked').value;
-      const mixed = [...form.querySelectorAll('[name=new-level]:checked')].map((el) => el.value);
-      const single = element('teacher-single-level').value;
-      return { mode, single, levels: mode === 'single' && !mixed.length ? [single] : mixed };
-    }
     function refresh() {
-      if (!pending || !element('teacher-source-form')) return null;
+      const form = element('teacher-source-form');
+      if (!pending || !form) return null;
       const state = read(),
-        choice = chosen(),
-        now = Date.now();
-      element('teacher-single').hidden = choice.mode !== 'single';
-      element('teacher-mixed').hidden = choice.mode !== 'mixed';
-      for (const lang of ['ko', 'en']) {
-        const parent = document.querySelector(`[data-new-language="${lang}"]`);
-        const pool = T.levels.filter((l) => langOf(l) === lang),
-          selected = pool.filter((l) => choice.levels.includes(l)).length;
-        parent.checked = selected === pool.length;
-        parent.indeterminate = selected > 0 && selected < pool.length;
+        pool = available(),
+        review = pending.mode === 'due';
+      for (const input of form.querySelectorAll('[name=new-level]')) {
+        const count = pool.filter((c) => c.levelId === input.value).length;
+        input.disabled = !count;
+        if (!count) input.checked = false;
+        form.querySelector(`[data-level-count="${input.value}"]`).textContent = `${count} คำ`;
       }
-      const selected = choice.mode === 'single' ? [choice.single] : choice.levels;
+      const selected = [...form.querySelectorAll('[name=new-level]:checked')].map((el) => el.value);
+      for (const lang of ['ko', 'en']) {
+        const parent = form.querySelector(`[data-new-language="${lang}"]`);
+        const active = T.levels.filter(
+          (l) => langOf(l) === lang && pool.some((c) => c.levelId === l),
+        );
+        const chosen = active.filter((l) => selected.includes(l)).length;
+        parent.disabled = !active.length;
+        parent.checked = !!active.length && chosen === active.length;
+        parent.indeterminate = chosen > 0 && chosen < active.length;
+        form.querySelector(`[data-language-count="${lang}"]`).textContent =
+          `· ${pool.filter((c) => langOf(c.levelId) === lang).length} คำ`;
+      }
+      element('teacher-source-total').textContent =
+        `${review ? 'พร้อมทวน' : 'คำใหม่พร้อมเรียน'}ทั้งหมด ${pool.length} คำ · ทุกภาษาและทุกระดับ`;
       const count = Number(element('teacher-new-count').value);
-      const valid =
-        Number.isInteger(count) &&
-        count >= 0 &&
-        count <= pending.plan.newWanted &&
-        selected.length > 0;
-      const catalog = cards(),
-        reviewIds = new Set(pending.plan.cards.map((c) => c.id));
-      const reviews = catalog.filter(
-        (c) => reviewIds.has(c.id) && T.readyDate(c, state.items, now),
-      );
-      // Preserve the already chosen urgency order.
-      reviews.sort(
-        (a, b) =>
-          pending.plan.cards.findIndex((c) => c.id === a.id) -
-          pending.plan.cards.findIndex((c) => c.id === b.id),
-      );
-      const available = catalog.filter(
-        (c) => !reviewIds.has(c.id) && T.eligibleNew(c, state.items, now),
-      );
-      const fresh = valid
-        ? T.allocate(
-            available,
-            state.items,
-            count,
-            selected,
-            T.settings(state).allocation,
-            T.randomFor(pending.seed),
-          ).cards
-        : [];
-      const total = reviews.length + fresh.length;
+      const valid = Number.isInteger(count) && count >= 1 && count <= 200 && selected.length > 0;
+      const chosenPool = pool.filter((c) => selected.includes(c.levelId));
+      const random = T.randomFor(pending.seed);
+      const chosen = !valid
+        ? []
+        : review
+          ? T.select(chosenPool, state.items, 'due', count, Date.now(), random)
+          : T.allocate(
+              chosenPool,
+              state.items,
+              count,
+              selected,
+              T.settings(state).allocation,
+              random,
+            ).cards;
       const distribution = T.levels
-        .map((l) => ({ level: l, count: fresh.filter((c) => c.levelId === l).length }))
+        .map((level) => ({ level, count: chosen.filter((c) => c.levelId === level).length }))
         .filter((g) => g.count);
-      const unknown = distribution.filter(
-        (g) => !catalog.some((c) => c.levelId === g.level && T.started(state.items[c.id])),
-      );
-      const note = element('teacher-source-note');
-      note.innerHTML = !selected.length
-        ? '<p class="error">เลือกอย่างน้อยหนึ่งระดับ</p>'
+      element('teacher-source-note').innerHTML = !selected.length
+        ? `<p class="notice">${pool.length ? 'เลือกอย่างน้อยหนึ่งระดับ' : review ? 'ตอนนี้ไม่มีคำพร้อมทวนแล้ว' : 'ตอนนี้ไม่มีคำใหม่พร้อมเรียน'}</p>`
         : !valid
-          ? '<p class="error">ตรวจจำนวนคำใหม่</p>'
-          : `<p>ทวน ${reviews.length} คำ + ใหม่ ${fresh.length} คำ · รวม ${total} คำ</p><p class="small muted">${distribution.map((g) => `${esc(labels[g.level])} ${g.count} คำ`).join(' · ') || 'รอบนี้ไม่เพิ่มคำใหม่'}</p>
-        ${fresh.length < count ? `<p class="notice">ระดับที่เลือกมีคำใหม่ที่พร้อมเรียนเพียง ${fresh.length} คำ เปลี่ยนระดับหรือเลือกเพิ่มได้ หรือเริ่มรอบสั้น ${total} คำตามที่มี</p>` : ''}
-        ${unknown.length ? `<p class="small muted">ยังไม่พบประวัติการเรียน: ${unknown.map((g) => esc(labels[g.level])).join(', ')}</p>` : ''}
-        ${pending.plan.burden + fresh.length >= state.settings.warning && fresh.length ? `<p class="notice">พรุ่งนี้มีนัดทวน ${pending.plan.burden} คำ รอบนี้อาจเพิ่มอีก ${fresh.length} คำ · เรียนต่อได้ หรือลดคำใหม่รอบนี้</p>` : ''}`;
+          ? '<p class="error">เลือกจำนวนคำระหว่าง 1–200</p>'
+          : `<p>เลือก ${selected.length} ระดับ · ${review ? 'พร้อมทวน' : 'คำใหม่พร้อมเรียน'} ${chosenPool.length} คำ</p><p>รอบนี้${review ? 'ทวน' : 'เรียนคำใหม่'} ${chosen.length} คำ</p><p class="small muted">${distribution.map((g) => `${esc(labels[g.level])} ${g.count} คำ`).join(' · ')}</p>${chosen.length < count ? `<p class="notice">ระดับที่เลือกมีคำพร้อมเรียนเพียง ${chosen.length} คำ เริ่มรอบสั้นตามที่มี หรือเลือกระดับเพิ่มได้</p>` : ''}${review ? '<p class="small muted">รอบนี้ทวนอย่างเดียว ไม่มีคำใหม่แทรก</p>' : ''}`;
+      if (!review) {
+        const plan = T.plan(cards(), state),
+          cfg = T.settings(state);
+        element('teacher-source-note').insertAdjacentHTML(
+          'beforeend',
+          `<p class="small muted">วันนี้เริ่มคำใหม่แล้ว ${plan.newToday}/${cfg.newGoal} คำตามเป้าหมาย · เรียนเกินได้</p>${chosen.length && plan.burden + chosen.length >= state.settings.warning ? `<p class="notice">พรุ่งนี้มีนัดทวน ${plan.burden} คำ รอบนี้อาจเพิ่มอีก ${chosen.length} คำ · ลดจำนวนก่อนเริ่มได้</p>` : ''}`,
+        );
+      }
       const button = element('teacher-source-start');
-      button.textContent = `เริ่มเรียน ${total} คำ`;
-      button.disabled = !valid || !total;
-      pending.preview = { reviews, fresh, choice, total, valid };
+      button.textContent = `${review ? 'เริ่มทวน' : 'เริ่มเรียน'} ${chosen.length} คำ`;
+      button.disabled = !valid || !chosen.length;
+      pending.preview = {
+        chosen,
+        valid,
+        choice: { mode: 'mixed', levels: selected, single: selected[0] || T.levels[0] },
+      };
       return pending.preview;
     }
     function change(event) {
       if (!event.target.closest('#teacher-source-form')) return;
       if (event.target.dataset.newLanguage) {
-        const lang = event.target.dataset.newLanguage;
         for (const el of element('teacher-source-form').querySelectorAll('[name=new-level]'))
-          if (langOf(el.value) === lang) el.checked = event.target.checked;
+          if (!el.disabled && langOf(el.value) === event.target.dataset.newLanguage)
+            el.checked = event.target.checked;
       }
-      if (event.target.id === 'teacher-single-language') singleOptions('');
       refresh();
     }
     function submit() {
-      const before = pending?.preview;
-      const latest = refresh();
-      if (!latest?.valid || !latest.total) return;
-      const signature = (p) => [...p.reviews, ...p.fresh].map((c) => c.id).join('\n');
+      const before = pending?.preview,
+        latest = refresh();
+      if (!latest?.valid || !latest.chosen.length) return;
+      const signature = (p) => p.chosen.map((c) => c.id).join('\n');
       if (!before || signature(before) !== signature(latest)) {
         element('teacher-source-note').insertAdjacentHTML(
           'beforeend',
@@ -147,7 +138,8 @@
         );
         return;
       }
-      start(latest.reviews, latest.fresh, latest.choice);
+      if (pending.mode === 'due') start(latest.chosen, []);
+      else start([], latest.chosen, latest.choice);
       pending = null;
     }
     return { open, change, submit, refresh };

@@ -26,6 +26,57 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today',
 }
 const snapshot=storage=>Object.fromEntries(Array.from({length:storage.length},(_,n)=>storage.key(n)).map(k=>[k,storage.getItem(k)]));
 
+test('home and summary prioritize all-level review debt after a completed round, with one new entry and read-only selectors',async()=>{
+ for(const hash of ['#today','#summary']){
+  let a=await boot();try{
+   let w=a.w;const S=w.FiveStageScheduler;
+   const cards=level=>w.VisualEngine.getCards(level,w[w.VocabularyCatalog.levels[level]],w.visualImageMap,w.sentenceExerciseMap);
+   const groups=[['topik1',8],['topik2',4],['english_a1',2]];
+   w.testStore.transact(d=>{
+    d.settings.autoAudio=false;
+    d.settings.teacher={...w.PersonalTeacher.defaults(),scope:'en',count:10,reviewDay:S.date(Date.now())};
+    for(const [level,count] of groups)for(const c of cards(level).slice(0,count))d.items[c.id]={...S.blank(),box:2,nextReview:'2000-01-01',...(c.exercise.status==='ready'?{contextDue:'2000-01-01'}:{})};
+    const c=cards('english_b2')[0];
+    d.session=w.FiveStageSession.create([c],d.items,{level:'english_b2',mode:'new'},Date.now());d.session.phase='summary';d.session.cursor=d.session.tasks.length;
+   });
+   const args={factory:a.factory,local:snapshot(w.localStorage),hash};await a.close();a=await boot(args);w=a.w;const doc=w.document;
+   assert.equal(doc.querySelector('[data-review-total]').textContent,'14');
+   for(const [level,count] of groups)assert.match(doc.querySelector('[data-review-breakdown='+level+']').textContent,new RegExp(count+' คำ'));
+   assert.equal(doc.querySelector('.teacher-card .primary').dataset.action,'teacher-review-only');
+   assert.equal([...doc.querySelectorAll('main button')].filter(b=>b.textContent==='เรียนคำใหม่').length,1);
+   const before=JSON.stringify(w.testStore.read());
+   await a.click('[data-action=teacher-more]');assert.equal(doc.querySelector('#teacher-source-form').dataset.mode,'new');
+   await a.click('[data-action=close-dialog]');assert.equal(JSON.stringify(w.testStore.read()),before);
+   await a.click('.teacher-card [data-action=teacher-review-only]');
+   assert.equal(doc.querySelectorAll('[name=new-level]:checked').length,3);
+   assert.match(doc.querySelector('#teacher-source-note').textContent,/พร้อมทวน 14 คำ/);
+   assert.equal(doc.querySelector('#teacher-source-start').textContent,'เริ่มทวน 10 คำ');
+   await a.click('[name=new-level][value=topik1]');
+   assert.equal(doc.querySelector('[data-new-language=ko]').indeterminate,true);
+   assert.equal(doc.querySelector('#teacher-source-start').textContent,'เริ่มทวน 6 คำ');
+   assert.equal(JSON.stringify(w.testStore.read()),before);
+   await a.submit('#teacher-source-form');
+   const d=w.testStore.read();assert.equal(d.session.mode,'due');assert.equal(d.session.cards.length,6);
+   assert.ok(d.session.cards.every(c=>['topik2','english_a1'].includes(c.levelId)));
+   assert.equal(d.settings.teacher.scope,'en');assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+ }
+});
+
+test('review confirmation rechecks eligibility and never starts a stale preview',async()=>{
+ let a=await boot();try{
+  let w=a.w;const list=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap).slice(0,2);
+  w.testStore.transact(d=>{d.settings.autoAudio=false;for(const [i,c] of list.entries())d.items[c.id]={...w.FiveStageScheduler.blank(),box:2,nextReview:i?w.FiveStageScheduler.addDays(Date.now(),1):'2000-01-01'};});
+  const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
+  await a.click('[data-action=teacher-review-only]');
+  const later=Date.now()+2*24*60*60*1000;w.Date.now=()=>later;
+  await a.submit('#teacher-source-form');assert.equal(w.testStore.read().session,null);
+  assert.match(w.document.querySelector('#teacher-source-note').textContent,/ชุดที่พร้อมเรียนเปลี่ยนแล้ว/);
+  await a.submit('#teacher-source-form');assert.equal(w.testStore.read().session.cards.length,2);
+  assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
 test('summary shares the home recommendation, keeps extra actions collapsed and confirms new sources before replacing the round',async()=>{
   let a=await boot();try {
     const w=a.w,built=w.VocabularyCatalog.build(w);
@@ -38,19 +89,21 @@ test('summary shares the home recommendation, keeps extra actions collapsed and 
     });
     const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#summary'};await a.close();a=await boot(args);
     const doc=a.w.document,guide=doc.querySelector('.summary-teacher');
-    assert.equal(guide.dataset.teacherKind,'mixed');
+    assert.equal(guide.dataset.teacherKind,'due');
     assert.equal(doc.querySelectorAll('main button.primary').length,1);
     assert.ok(guide.querySelector('.teacher-reason').compareDocumentPosition(guide.querySelector('.primary')) & a.w.Node.DOCUMENT_POSITION_FOLLOWING);
     assert.equal(doc.querySelector('.summary-options').open,false);
     assert.ok(doc.querySelector('.summary-options [data-action=replay]'));
     assert.ok(doc.querySelector('.summary-options [data-action=speaking-lesson]'));
     const before=JSON.stringify(a.w.testStore.read().session);
-    await a.click('.summary-teacher [data-action=teacher-start]');
+    await a.click('.summary-teacher [data-action=teacher-more]');
     assert.ok(doc.querySelector('#teacher-source-form'));
     assert.equal(JSON.stringify(a.w.testStore.read().session),before);
     await a.click('[data-action=close-dialog]');
     assert.equal(JSON.stringify(a.w.testStore.read().session),before);
-    await a.click('.summary-secondary [data-action=teacher-review-only]');
+    await a.click('.summary-teacher [data-action=teacher-review-only]');
+    assert.equal(JSON.stringify(a.w.testStore.read().session),before);
+    await a.submit('#teacher-source-form');
     assert.equal(a.w.testStore.read().session.cards.length,1);
     assert.equal(a.w.testStore.read().session.cards[0].id,cards[1].id);
     assert.deepEqual(a.errors,[]);
@@ -523,27 +576,27 @@ test('reviewed alternative answers render neutral feedback, and unreviewed dispu
   }finally{await a.close();}
 });
 
-test('teacher home offers one primary action and keeps manual new/review choices collapsed',async()=>{
+test('teacher home offers one new-word entry and prioritizes available reviews',async()=>{
   for(const state of ['ready','waiting','fresh']){
     let a=await boot();try{
       const w=a.w,S=w.FiveStageScheduler;
       const cards=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap);
       if(state!=='fresh')w.testStore.transact(d=>{d.items[cards[0].id]={...S.blank(),box:1,nextReview:'2000-01-01',...(state==='waiting'?{lastExposure:Date.now(),contextExposure:Date.now()}: {})};});
       await w.testStore.flush();const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);
-      const doc=a.w.document,newButtons=doc.querySelectorAll('#main [data-action=setup][data-mode=new]');
-      assert.equal(newButtons.length,2);
+      const doc=a.w.document,newButtons=doc.querySelectorAll('#main [data-action=teacher-start], #main [data-action=teacher-more]');
+      assert.equal(newButtons.length,1);
       assert.equal(doc.querySelectorAll('.teacher-card button.primary').length,1);
       assert.equal(doc.querySelector('.teacher-manual').open,false);
-      assert.equal(doc.querySelectorAll('#main [data-action=setup]:not([data-mode=practice])').length,3);
+      assert.equal(doc.querySelectorAll('#main [data-action=setup]:not([data-mode=practice])').length,0);
       if(state==='ready'){
         await a.click('[data-action=review-level][data-level=english_a1]');
-        assert.equal(doc.querySelector('#setup-form').elements.mode.value,'due');
+        assert.equal(doc.querySelector('#teacher-source-form').dataset.mode,'due');
       }else{
         assert.equal(newButtons[0].disabled,false);
         assert.equal(doc.querySelector('[data-review-total]').textContent,'0');
         if(state==='waiting')assert.match(doc.querySelector('#main').textContent,/24 ชั่วโมง/);
-        await a.click('[data-action=setup][data-mode=new]');
-        assert.equal(doc.querySelector('#setup-form').elements.mode.value,'new');
+        await a.click('[data-action=teacher-start]');
+        assert.equal(doc.querySelector('#teacher-source-form').dataset.mode,'new');
       }
       assert.deepEqual(a.errors,[]);
     }finally{await a.close();}
@@ -573,21 +626,21 @@ test('all-level home counts unique ready words, preserves exposure and starts th
     await a.click('[data-action=review-level][data-level=topik1]');
     assert.match(w.document.querySelector('#dialog-body').textContent,/TOPIK 1/);
     assert.deepEqual(JSON.parse(JSON.stringify(w.testStore.read().items)),JSON.parse(before));
-    await a.submit('#setup-form');
-    let state=w.testStore.read();assert.equal(state.session.level,'topik1');assert.ok(state.session.cards.every(c=>c.levelId==='topik1'));
+    await a.submit('#teacher-source-form');
+    let state=w.testStore.read();assert.equal(state.session.levels[0],'topik1');assert.ok(state.session.cards.every(c=>c.levelId==='topik1'));
     await a.click('[data-page=library]');await a.click('[data-page=today]');
     const old=JSON.stringify(w.testStore.read().session);
     await a.click('[data-action=review-level][data-level=english_a1]');
     assert.equal(JSON.stringify(w.testStore.read().session),old);
     assert.match(w.document.querySelector('#dialog-body').textContent,/ยังอยู่ครบ/);
     await a.click('#dialog-body [data-action=resume]');
-    assert.equal(w.testStore.read().session.level,'topik1');assert.equal(w.document.querySelector('#dialog').open,false);
+    assert.equal(w.testStore.read().session.levels[0],'topik1');assert.equal(w.document.querySelector('#dialog').open,false);
     assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
 });
 
 
-test('teacher confirms sources then fills a mixed cross-level round, resumes exactly, and preserves backup history',async()=>{
+test('teacher confirms sources then starts a review-only cross-level round, resumes exactly, and preserves backup history',async()=>{
  let a=await boot();try{
   let w=a.w;const S=w.FiveStageScheduler;
   const cards=level=>w.VisualEngine.getCards(level,w[w.VocabularyCatalog.levels[level]],w.visualImageMap,w.sentenceExerciseMap);
@@ -598,14 +651,14 @@ test('teacher confirms sources then fills a mixed cross-level round, resumes exa
    for(const c of [ko,en])d.items[c.id]={...S.blank(),box:2,nextReview:S.date(Date.now())};
   });
   let args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
-  assert.equal(w.document.querySelector('[data-teacher-kind]').dataset.teacherKind,'mixed');
-  await a.click('[data-action=teacher-start]');
+  assert.equal(w.document.querySelector('[data-teacher-kind]').dataset.teacherKind,'due');
+  await a.click('[data-action=teacher-review-only]');
   for(const el of w.document.querySelectorAll('[name=new-level]'))el.checked=['topik1','english_a1'].includes(el.value);
   w.document.querySelector('[name=new-level]').dispatchEvent(new w.Event('change',{bubbles:true}));
-  assert.match(w.document.querySelector('#teacher-source-note').textContent,/ทวน 2 คำ \+ ใหม่ 4 คำ/);
+  assert.match(w.document.querySelector('#teacher-source-note').textContent,/รอบนี้ทวน 2 คำ/);
   await a.submit('#teacher-source-form');
-  let d=w.testStore.read();assert.equal(d.session.mode,'mixed');assert.equal(d.session.levels.length,2);assert.equal(d.session.cards.length,6);
-  assert.equal(d.session.cards.filter(c=>c.studyMode==='new').length,4);
+  let d=w.testStore.read();assert.equal(d.session.mode,'due');assert.equal(d.session.levels.length,2);assert.equal(d.session.cards.length,2);
+  assert.equal(d.session.cards.filter(c=>c.studyMode==='new').length,0);
   assert.match(w.document.querySelector('.study-head').textContent,/รวม 2 ระดับ/);
   const id=d.session.id,queue=JSON.stringify(d.session.tasks),cardsBefore=JSON.stringify(d.session.cards);
   a.input('#answer','saved draft');await a.click('[data-action=pause]');await a.click('[data-action=suspend]');
@@ -626,15 +679,15 @@ test('manual all-level learning starts without changing teacher scope and carrie
  let a=await boot();try{
   let w=a.w;w.testStore.transact(d=>{d.settings.autoAudio=false;d.settings.autoNext=false;d.settings.teacher={...w.PersonalTeacher.defaults(),scope:'ko',newGoal:1};});
   const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
-  await a.click('[data-action=setup][data-mode=new][data-scope=all]');
-  assert.equal(w.document.querySelector('[name=scope]').value,'all');a.input('[name=count]','6');
-  await a.submit('#setup-form');let d=w.testStore.read();
+  await a.click('[data-action=teacher-start]');
+  assert.equal(w.document.querySelectorAll('[name=new-level]:checked').length,6);a.input('#teacher-new-count','6');
+  await a.submit('#teacher-source-form');let d=w.testStore.read();
   assert.ok(d.session.levels.length>1);assert.equal(d.settings.teacher.scope,'ko');
   a.input('#answer','wrong');await a.submit('#answer-form');d=w.testStore.read();
   const id=d.session.cards[0].id;assert.ok(d.items[id].learningStartedAt);
   await a.click('[data-action=pause]');await a.click('[data-action=finish]');await a.click('[data-page=today]');
   assert.equal(w.PersonalTeacher.plan([],w.testStore.read()).newToday,1);
-  assert.equal(w.document.querySelector('[data-teacher-kind]').dataset.teacherKind,'done');
+  assert.equal(w.document.querySelector('[data-teacher-kind]').dataset.teacherKind,'new');
   assert.deepEqual(a.errors,[]);
  }finally{await a.close();}
 });
@@ -683,9 +736,9 @@ test('single-level shortages show real totals without borrowing other levels or 
   });
   const args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
   const before=JSON.stringify(w.testStore.read().items);
-  await a.click('[data-action=teacher-start]');await a.click('[name=new-mode][value=single]');
-  const lang=w.document.querySelector('#teacher-single-language');lang.value='en';lang.dispatchEvent(new w.Event('change',{bubbles:true}));
-  const selected=w.document.querySelector('#teacher-single-level');selected.value=level;selected.dispatchEvent(new w.Event('change',{bubbles:true}));
+  await a.click('[data-action=teacher-start]');
+  for(const el of w.document.querySelectorAll('[name=new-level]'))el.checked=el.value===level;
+  w.document.querySelector('[name=new-level]').dispatchEvent(new w.Event('change',{bubbles:true}));
   assert.match(w.document.querySelector('#teacher-source-note').textContent,/พร้อมเรียนเพียง 1 คำ/);
   assert.equal(w.document.querySelector('#teacher-source-start').textContent,'เริ่มเรียน 1 คำ');assert.equal(JSON.stringify(w.testStore.read().items),before);
   await a.submit('#teacher-source-form');const d=w.testStore.read();assert.equal(d.session.cards.length,1);assert.equal(d.session.cards[0].levelId,level);

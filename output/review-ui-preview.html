@@ -1,0 +1,58 @@
+<div id="review-preview" class="viz-dotted-background">
+<style>
+#review-preview{padding:16px 0;font-family:Tahoma,system-ui,sans-serif}
+#review-preview .preview-tools{display:flex;flex-wrap:wrap;gap:8px;max-width:430px;margin:0 auto 16px;padding-right:80px}
+#review-preview .preview-tools select{font:inherit;padding:8px;border-radius:8px;color:light-dark(#24212c,#eeeaf6);background:light-dark(#faf8ff,#282432);border:1px solid light-dark(#c9c3d4,#60596d);max-width:100%}
+#review-preview .phone{--bg:light-dark(#f8f6fc,#15151d);--panel:light-dark(#eee8f8,#2b2539);--text:light-dark(#242030,#f5f1ff);--muted:light-dark(#665d75,#c2b9d0);--line:light-dark(#d2c8e0,#51465f);--accent:light-dark(#7751ce,#b69bff);--onaccent:light-dark(#ffffff,#201331);box-sizing:border-box;max-width:430px;margin:auto;background:var(--bg);color:var(--text);border-radius:26px;padding:24px 20px 0;overflow:hidden;box-shadow:0 8px 30px #0002;font-size:15px;line-height:1.65}
+#review-preview .phone *{box-sizing:border-box}
+#review-preview h1{font-size:25px;line-height:1.4;margin:8px 0 4px;font-weight:700}
+#review-preview h2{font-size:25px;line-height:1.4;margin:8px 0}
+#review-preview p{margin:0 0 12px}
+#review-preview .muted{color:var(--muted);font-size:13px}
+#review-preview .hero{background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:22px;margin:22px 0 16px}
+#review-preview .eyebrow{font-size:13px;color:var(--muted)}
+#review-preview .total{font-size:44px;font-weight:700;line-height:1.2;margin:14px 0 2px}
+#review-preview .total small{font-size:18px;font-weight:400}
+#review-preview .breakdown{background:var(--bg);padding:14px 16px;border-radius:14px;margin:18px 0}
+#review-preview .line{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+#review-preview .group{font-size:12px;color:var(--muted);margin:8px 0 2px}
+#review-preview button{font:inherit;cursor:pointer}
+#review-preview .action{width:100%;min-height:50px;border-radius:13px;background:transparent;color:var(--text);border:1px solid var(--line);padding:11px;margin-top:10px;font-weight:700}
+#review-preview .primary{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+#review-preview .plain{border:0;background:transparent;color:var(--muted);padding:10px 0;font:inherit}
+#review-preview .nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:17px 0;margin-top:24px;color:var(--muted);font-size:12px;gap:10px}
+#review-preview .nav span:first-child{color:var(--accent)}
+#review-preview .metrics{display:flex;justify-content:space-between;text-align:center;margin:22px 0}
+#review-preview .metrics strong{font-size:25px;display:block}
+#review-preview fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0}
+#review-preview legend{padding:0 7px;font-weight:700}
+#review-preview label.choice{display:flex;align-items:center;gap:10px;min-height:47px}
+#review-preview label.choice span{flex:1}
+#review-preview input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
+#review-preview input[type=number]{width:90px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:9px;font:inherit}
+#review-preview button:disabled{opacity:.45;cursor:default}
+#review-preview .selected{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+#review-preview .preview-label{max-width:430px;margin:12px auto 0;text-align:center;color:light-dark(#665d75,#bcb4c7);font-size:12px}
+</style>
+<div class="preview-tools" aria-label="เลือกสถานะตัวอย่าง">
+<select id="rp-page" aria-label="หน้าตัวอย่าง"><option value="home">หน้าแรก</option><option value="summary">หน้าสรุปผล</option></select>
+<select id="rp-state" aria-label="สถานะคำทวน"><option value="due">มีคำพร้อมทวน 14 คำ</option><option value="empty">ไม่มีคำพร้อมทวน</option></select>
+</div>
+<div class="phone" id="rp-screen"></div>
+<div class="preview-label">ตัวอย่าง UI · จำนวนและชื่อระดับใช้ประกอบการออกแบบ</div>
+<script>
+(()=>{
+const root=document.getElementById('review-preview'),screen=root.querySelector('#rp-screen'),page=root.querySelector('#rp-page'),state=root.querySelector('#rp-state');
+const levels=[{lang:'เกาหลี',name:'ระดับต้น',due:8,fresh:120},{lang:'เกาหลี',name:'ระดับกลาง',due:4,fresh:85},{lang:'อังกฤษ',name:'พื้นฐาน',due:2,fresh:60}];
+let mode=null;
+const nav='<div class="nav"><span>วันนี้</span><span>คลังคำศัพท์</span><span>ความก้าวหน้า</span><span>ตั้งค่า</span></div>';
+function overview(){mode=null;const due=state.value==='due',summary=page.value==='summary';screen.innerHTML=(summary?'<div class="eyebrow">จบรอบนี้แล้ว</div><h1>เก่งมาก ทวนจบอีกหนึ่งรอบ</h1><div class="metrics"><div><strong>10</strong><small>คำที่ได้ฝึก</small></div><div><strong>8</strong><small>เลื่อนกล่อง</small></div><div><strong>2</strong><small>คำที่ติดขัด</small></div></div>':'<div class="eyebrow">คำศัพท์</div><h1>The Personal Teacher</h1><p class="muted">ค่อย ๆ เรียนไปด้วยกัน ทีละก้าว</p>')+'<section class="hero"><div class="eyebrow">'+(summary?'แนะนำถัดไป':'แนะนำสำหรับคุณตอนนี้')+'</div>'+(due?'<h2>ทวนต่ออีกนิดไหม</h2><div class="total">14 <small>คำพร้อมทวน</small></div><p class="muted">รวมทุกภาษาและทุกระดับ</p><div class="breakdown"><div class="group">เกาหลี · รวม 12 คำ</div><div class="line"><span>ระดับต้น</span><strong>8 คำ</strong></div><div class="line"><span>ระดับกลาง</span><strong>4 คำ</strong></div><div class="group">อังกฤษ · รวม 2 คำ</div><div class="line"><span>พื้นฐาน</span><strong>2 คำ</strong></div></div><p class="muted">เลือกทวนหลายระดับ หรือเฉพาะระดับที่ต้องการได้</p><button class="action primary" data-open="review">'+(summary?'ทวนต่อ':'ทวนต่อก่อน')+'</button><button class="action" data-open="new">เรียนคำใหม่</button>':'<h2>มารู้จักคำใหม่กัน</h2><p>ตอนนี้ไม่มีคำพร้อมทวนแล้ว</p><p class="muted">เลือกภาษา ระดับ และจำนวนคำก่อนเริ่มได้</p><button class="action primary" data-open="new">เรียนคำใหม่</button><p class="muted" style="margin-top:16px">วันนี้เริ่มคำใหม่แล้ว 0/30 คำตามเป้าหมาย · เรียนเกินได้</p>')+'</section>'+(summary?'<button class="action" data-rest>พักก่อน</button>':'<button class="plain" data-extra>＋ ฝึกเพิ่มเติม</button><p id="rp-extra" class="muted" hidden>ฝึกฟัง · ฝึกพูด · คำที่ยังต้องฝึก</p>')+nav;
+screen.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>selection(b.dataset.open));const extra=screen.querySelector('[data-extra]');if(extra)extra.onclick=()=>{screen.querySelector('#rp-extra').hidden=!screen.querySelector('#rp-extra').hidden;};const rest=screen.querySelector('[data-rest]');if(rest)rest.onclick=()=>{page.value='home';overview();};}
+function selection(type){mode=type;const review=type==='review';screen.innerHTML='<button class="plain" id="rp-back">← กลับ'+(page.value==='summary'?'หน้าสรุปผล':'หน้าแรก')+'</button><h1>'+ (review?'เลือกชุดทวน':'เลือกคำใหม่')+'</h1><p class="muted">เลือกได้หลายระดับ หรือเพียงระดับเดียว</p><div class="line"><strong>'+(review?'พร้อมทวนทั้งหมด 14 คำ':'คำใหม่ที่เลือกเรียนได้')+'</strong><button class="plain" id="rp-all">เลือกทั้งหมด</button></div>'+['เกาหลี','อังกฤษ'].map(lang=>'<fieldset><legend>'+lang+'</legend>'+levels.map((l,i)=>l.lang===lang?'<label class="choice"><input type="checkbox" data-level="'+i+'" checked><span>'+l.name+'</span><strong>'+(review?l.due:l.fresh)+' คำ</strong></label>':'').join('')+'</fieldset>').join('')+'<div class="line"><label for="rp-count">จำนวนคำต่อรอบ</label><input id="rp-count" type="number" min="1" max="100" value="10"></div><div class="selected" aria-live="polite"><p id="rp-total"></p><p class="muted" id="rp-note"></p></div><button class="action primary" id="rp-start"></button><button class="action" id="rp-cancel">ยกเลิก</button><p id="rp-result" class="muted" aria-live="polite" style="margin-top:14px"></p>';
+screen.querySelector('#rp-back').onclick=overview;screen.querySelector('#rp-cancel').onclick=overview;
+function update(){const chosen=[...screen.querySelectorAll('[data-level]:checked')],total=chosen.reduce((n,c)=>n+levels[Number(c.dataset.level)][review?'due':'fresh'],0),requested=Number(screen.querySelector('#rp-count').value),valid=Number.isInteger(requested)&&requested>0&&requested<=100,count=valid?Math.min(requested,total):0;screen.querySelector('#rp-total').textContent='เลือก '+chosen.length+' ระดับ · '+(review?'พร้อมทวน ':'มีคำใหม่ ')+total+' คำ';screen.querySelector('#rp-note').textContent=!total?'เลือกอย่างน้อยหนึ่งระดับ':!valid?'เลือกจำนวน 1–100 คำ':'รอบนี้ '+count+' คำ'+(review?' · ไม่มีคำใหม่แทรก':' · เรียนเฉพาะคำใหม่');const start=screen.querySelector('#rp-start');start.disabled=!total||!valid;start.textContent=(review?'เริ่มทวน ':'เริ่มเรียน ')+count+' คำ';screen.querySelector('#rp-result').textContent='';start.onclick=()=>{screen.querySelector('#rp-result').textContent='ตัวอย่าง: เริ่ม'+(review?'ทวน ':'เรียน ')+count+' คำจากระดับที่เลือก · ยังไม่เริ่มการเรียนจริง';};}
+screen.querySelectorAll('input').forEach(i=>i.oninput=update);screen.querySelector('#rp-all').onclick=()=>{screen.querySelectorAll('[data-level]').forEach(c=>c.checked=true);update();};update();}
+page.onchange=overview;state.onchange=overview;overview();
+})();
+</script>
+</div>

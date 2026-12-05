@@ -10,81 +10,106 @@
     const T = root.PersonalTeacher;
     function teacherCard(summary = false) {
       const d = read(),
-        p = T.plan(allCards(), d),
-        cfg = T.settings(d);
-      const n = p.newWanted,
-        reviews = p.cards.length;
-      const text = {
-        resume: ['มาเรียนต่อจากครั้งก่อนกัน', 'คำตอบและลำดับเดิมยังอยู่ครบ ไม่ต้องเริ่มใหม่', 'เรียนต่อ'],
-        due: [
-          `มี ${p.due} คำพร้อมทวนแล้ว`,
-          `เริ่มจากคำที่ถึงกำหนดก่อน รอบนี้จัดให้ ${reviews} คำ`,
-          'เริ่มทวนด้วยกัน',
-        ],
-        mixed: [
-          'ทวนอีกนิด แล้วรู้จักคำใหม่',
-          `ทวน ${reviews} คำ แล้วต่อด้วยคำใหม่ ${n} คำในรอบเดียว`,
-          'เริ่มชุดวันนี้',
-        ],
-        new: [
-          'มารู้จักคำใหม่กัน',
-          `รอบนี้เรียนคำใหม่ได้ ${n} คำ เลือกภาษาและระดับก่อนเริ่ม${p.due ? ` · ยังมีคำพร้อมทวนอีก ${p.due} คำ` : ''}`,
-          'เลือกคำใหม่และเริ่มเรียน',
-        ],
-        waiting: [
-          'ให้คำเหล่านี้ได้เว้นระยะอีกนิด',
-          `มี ${p.waiting} คำถึงวันทวน แต่ยังรอเว้นระยะหรือประเมินแล้ววันนี้`,
-          'พักไว้ก่อน',
-        ],
-        done: [
-          'วันนี้พักได้เลย',
-          p.newToday
-            ? `วันนี้เริ่มคำใหม่แล้ว ${p.newToday} คำ ไม่มีคำพร้อมทวนในขอบเขตนี้ตอนนี้`
-            : 'ยังไม่มีชุดที่ครูแนะนำตอนนี้ เลือกเรียนเองได้ตามต้องการ',
-          'เสร็จสำหรับวันนี้',
-        ],
-        rest: [
-          'พักแล้วกลับมาต่อได้เสมอ',
-          p.due
-            ? `ยังมี ${p.due} คำพร้อมทวนในขอบเขตนี้ เก็บไว้เรียนต่อเมื่อพร้อม`
-            : 'วันนี้พอแค่นี้ได้ กลับมาครั้งหน้าเราจะดูให้ว่าควรเรียนอะไรต่อ',
-          'ดูคำแนะนำอีกครั้ง',
-        ],
-      }[p.kind];
-      const scope = p.kind === 'resume' ? sessionLabel(d.session) : scopeLabel(p.scope);
-      const action =
-        p.kind === 'resume'
-          ? 'resume'
-          : p.kind === 'rest'
-            ? 'teacher-again'
-            : p.cards.length || p.newWanted
-              ? 'teacher-start'
-              : 'teacher-rest';
-      const note =
-        p.burden >= d.settings.warning
-          ? `พรุ่งนี้มีนัดทวน ${p.burden} คำ · ยังเรียนใหม่ได้ และลดจำนวนก่อนเริ่มได้`
-          : `วันนี้เริ่มคำใหม่แล้ว ${p.newToday}/${cfg.newGoal} คำตามเป้าหมาย · เรียนเกินได้`;
-      if (summary) {
-        const hasRound = p.cards.length || p.newWanted;
-        const next = hasRound
-          ? `${reviews ? `ทวน ${reviews} คำ` : ''}${reviews && n ? ' + ' : ''}${n ? `คำใหม่สูงสุด ${n} คำ` : ''}`
-          : `พรุ่งนี้มีนัดทวน ${p.burden} คำ`;
-        const primaryLabel = hasRound
-          ? p.kind === 'new'
-            ? 'เรียนคำใหม่ต่อ'
-            : 'เริ่มรอบถัดไป'
-          : p.kind === 'rest'
-            ? text[2]
-            : 'จบวันนี้';
-        const secondary =
-          p.due && p.kind !== 'due'
-            ? button('ทวนอย่างเดียว', 'teacher-review-only', '', 'quiet')
-            : !hasRound
-              ? button('เรียนคำใหม่เพิ่ม', 'teacher-more', '', 'quiet')
-              : '';
-        return `<section class="teacher-card summary-teacher" data-teacher-kind="${p.kind}"><p class="teacher-kicker">✦ The Personal Teacher</p><p class="small muted">แนะนำถัดไป</p><h2>${esc(text[0])}</h2><p class="teacher-reason">${esc(text[1])}</p><div class="summary-next"><p class="small muted">${hasRound ? 'รอบถัดไป' : 'นัดทวนถัดไป'}</p><p>${esc(next)}</p><p class="small muted">${esc(scope)}${n ? ' · เลือกภาษาและระดับของคำใหม่ก่อนเริ่มได้' : ''}</p></div><p class="small muted teacher-note">${esc(note)}</p>${button(primaryLabel, action, '', 'primary wide')}</section><div class="summary-secondary">${secondary}${hasRound || p.kind === 'rest' ? button('พักก่อน', 'teacher-rest', '', 'quiet') : ''}</div>`;
-      }
-      return `<section class="teacher-card" data-teacher-kind="${p.kind}"><p class="teacher-kicker">แนะนำสำหรับคุณตอนนี้</p><h2>${esc(text[0])}</h2><p class="teacher-reason">${esc(text[1])}</p><div class="row teacher-tags"><span class="badge">${esc(scope)}</span>${p.cards.length || p.newWanted ? `<span class="badge">${reviews ? `ทวน ${reviews} คำ` : ''}${reviews && n ? ' · ' : ''}${n ? `ใหม่ ${n} คำ` : ''}</span>` : ''}</div>${button(esc(text[2]), action, '', 'primary wide')}${p.kind === 'new' && p.due ? button('ทวนต่อก่อน', 'teacher-review-only', '', 'quiet wide') : ''}${!p.cards.length && !p.newWanted && p.kind !== 'resume' ? button('เรียนคำใหม่เพิ่ม', 'teacher-more', '', 'quiet wide') : ''}<p class="small muted teacher-note">${esc(note)}</p></section>${p.cards.length || p.newWanted ? `<p class="teacher-next"><span>หลังจากรอบนี้</span>ตรวจคำที่เหลือและภาระทวนให้อีกครั้ง ก่อนแนะนำก้าวถัดไป</p>` : ''}`;
+        cfg = T.settings(d),
+        p = T.plan(allCards(), d);
+      const groups = reviewLevels(),
+        total = groups.reduce((n, g) => n + g.count, 0);
+      const waiting = groups.reduce((n, g) => n + g.waiting, 0);
+      const fresh = allCards().some((c) => T.eligibleNew(c, d.items));
+      const resume = d.session && d.session.phase !== 'summary';
+      const kind = resume ? 'resume' : total ? 'due' : fresh ? 'new' : 'done';
+      const breakdown = total
+        ? '<div class="review-breakdown">' +
+          ['ko', 'en']
+            .map((lang) => {
+              const rows = groups.filter(
+                (g) => g.count && (g.level.startsWith('english') ? 'en' : 'ko') === lang,
+              );
+              if (!rows.length) return '';
+              return (
+                '<div class="review-language"><p class="small muted">' +
+                (lang === 'ko' ? 'เกาหลี' : 'อังกฤษ') +
+                ' · รวม ' +
+                rows.reduce((n, g) => n + g.count, 0) +
+                ' คำ</p>' +
+                rows
+                  .map(
+                    (g) =>
+                      '<div class="review-count-row" data-review-breakdown="' +
+                      g.level +
+                      '"><span>' +
+                      esc(g.label) +
+                      '</span><strong>' +
+                      g.count +
+                      ' คำ</strong></div>',
+                  )
+                  .join('') +
+                '</div>'
+              );
+            })
+            .join('') +
+          '</div>'
+        : '';
+      const title = resume
+        ? 'มาเรียนต่อจากครั้งก่อนกัน'
+        : total
+          ? 'ทวนต่ออีกนิดไหม'
+          : fresh
+            ? 'มารู้จักคำใหม่กัน'
+            : 'วันนี้พักได้เลย';
+      const reason = resume
+        ? 'คำตอบและลำดับเดิมยังอยู่ครบ ไม่ต้องเริ่มใหม่'
+        : total
+          ? 'เลือกทวนหลายระดับ หรือเฉพาะระดับที่ต้องการได้'
+          : fresh
+            ? 'ตอนนี้ไม่มีคำพร้อมทวน เลือกภาษา ระดับ และจำนวนคำก่อนเริ่มได้'
+            : 'ตอนนี้ไม่มีคำพร้อมทวนหรือคำใหม่พร้อมเรียน';
+      const primary = resume
+        ? button('เรียนต่อจากครั้งก่อน', 'resume', '', 'primary wide')
+        : total
+          ? button(summary ? 'ทวนต่อ' : 'ทวนต่อก่อน', 'teacher-review-only', '', 'primary wide')
+          : fresh
+            ? button('เรียนคำใหม่', 'teacher-start', '', 'primary wide')
+            : '';
+      const newButton =
+        !resume && total && fresh ? button('เรียนคำใหม่', 'teacher-more', '', 'quiet wide') : '';
+      return (
+        '<section class="teacher-card' +
+        (summary ? ' summary-teacher' : '') +
+        '" data-teacher-kind="' +
+        kind +
+        '"><p class="teacher-kicker">' +
+        (summary ? '✦ The Personal Teacher · แนะนำถัดไป' : 'แนะนำสำหรับคุณตอนนี้') +
+        '</p><h2>' +
+        title +
+        '</h2><p class="review-total"><strong data-review-total>' +
+        total +
+        '</strong> คำพร้อมทวน</p><p class="small muted">รวมทุกภาษาและทุกระดับ</p>' +
+        breakdown +
+        '<p class="teacher-reason">' +
+        reason +
+        '</p>' +
+        (waiting
+          ? '<p class="small muted teacher-waiting">รอเว้นระยะหรือประเมินแล้ววันนี้อีก ' +
+            waiting +
+            ' คำ · ยังไม่รวมในคำพร้อมทวน</p>'
+          : '') +
+        primary +
+        newButton +
+        (!total && fresh && !resume
+          ? '<p class="small muted teacher-note">วันนี้เริ่มคำใหม่แล้ว ' +
+            p.newToday +
+            '/' +
+            cfg.newGoal +
+            ' คำตามเป้าหมาย · เรียนเกินได้</p>'
+          : '') +
+        '</section>' +
+        (summary
+          ? '<div class="summary-secondary">' +
+            button('พักก่อน', 'teacher-rest', '', 'quiet') +
+            '</div>'
+          : '')
+      );
     }
     function reviewLevels() {
       const groups = Object.entries(labels).map(([level, label]) => {
@@ -135,17 +160,16 @@
       const groups = reviewLevels(),
         available = groups.filter((g) => g.count),
         later = groups.filter((g) => !g.count && (g.learned || g.waiting || g.scheduled)),
-        total = groups.reduce((n, g) => n + g.count, 0),
         waiting = groups.reduce((n, g) => n + g.waiting, 0);
       main.innerHTML =
         '<div class="learning-trail teacher-home">' +
         heading('ก้าวเล็ก ๆ ของวันนี้', 'The Personal teacher', 'ค่อย ๆ เรียนไปด้วยกัน ทีละก้าว') +
         teacherCard() +
-        `<details class="teacher-manual"><summary>เลือกเรียนเอง</summary><div class="grid section-title">${button('ทวนรวมทุกระดับ', 'setup', 'data-mode="due" data-scope="all"', 'shortcut')}${button('เรียนคำใหม่รวมทุกระดับ', 'setup', 'data-mode="new" data-scope="all"', 'shortcut')}</div><p class="small muted section-title">ทุกระดับมี <span data-review-total>${total}</span> คำพร้อมทวน · เลือกทวนแยกระดับด้านล่างได้</p>
+        `<details class="teacher-manual"><summary>เลือกเรียนเอง</summary><p class="small muted section-title">เลือกทวนแยกระดับด้านล่างได้</p>
         ${available.length ? `<section class="trail-stops" aria-label="ระดับที่มีคำพร้อมทวน"><p class="small muted trail-hint">เลือกชุดไหนก่อนก็ได้ · ไม่ต้องปลดล็อก</p><ol>${available.map((g, index) => `<li data-review-level="${g.level}"><span class="trail-node" aria-hidden="true">${index + 1}</span>${button(`<span class="trail-stop-label">${index === 0 ? 'เริ่มตรงนี้' : 'จุดแวะถัดไป'}</span><span class="trail-stop-title"><strong>${esc(g.label)}</strong><span class="trail-pill">${g.count} คำ <span aria-hidden="true">→</span></span></span><span class="small muted">พร้อมทวน${g.overdue ? ` · ในนี้เลยกำหนด ${g.overdue} คำ` : ''}</span>${g.waiting ? `<span class="small muted">รอเว้นระยะอีก ${g.waiting} คำ</span>` : ''}`, 'review-level', `data-level="${g.level}" aria-label="ทวน ${esc(g.label)} ${g.count} คำ"`, `trail-stop${index === 0 ? ' trail-first' : ''}`)}</li>`).join('')}</ol></section>` : ''}
         ${waiting ? '<p class="notice">มีคำถึงกำหนด ' + waiting + ' คำที่รอเว้นระยะ 24 ชั่วโมงหลังเห็นคำตอบ หรือประเมินแล้ววันนี้ วันทวนเดิมยังคงอยู่</p>' : ''}
         ${later.length ? '<section class="section-title trail-later"><h2>นัดครั้งถัดไป</h2><div class="panel">' + later.map(levelRow).join('') + '</div></section>' : ''}
-        <section class="section-title trail-extras"><h2>เรียนคำใหม่ / ฝึกเพิ่มเติม</h2><label class="field">เลือกระดับ<select id="home-level">${Object.entries(
+        <section class="section-title trail-extras"><h2>ฝึกเพิ่มเติม</h2><label class="field">เลือกระดับ<select id="home-level">${Object.entries(
           labels,
         )
           .map(
@@ -159,7 +183,7 @@
               '</option>',
           )
           .join('')}</select></label>
-        <p class="small muted">เครื่องมือด้านล่างสำหรับ ${esc(labels[data.settings.level])}</p><div class="grid section-title">${button('เรียนคำใหม่', 'setup', 'data-mode="new"', 'shortcut')}${button('ฝึกเพิ่มเติม<small>เลือกคำ กล่อง หรือฝึกฟัง · ไม่เพิ่ม–ลดกล่อง SRS</small>', 'setup', 'data-mode="practice"', 'shortcut')}</div>
+        <p class="small muted">เครื่องมือด้านล่างสำหรับ ${esc(labels[data.settings.level])}</p><div class="grid section-title">${button('ฝึกเพิ่มเติม<small>เลือกคำ กล่อง หรือฝึกฟัง · ไม่เพิ่ม–ลดกล่อง SRS</small>', 'setup', 'data-mode="practice"', 'shortcut')}</div>
         ${button('ฝึกพูด', 'speaking', '', 'wide section-title')}<div class="row section-title">${button('คำที่ยังต้องฝึก', 'needs')}${button('ดูความก้าวหน้า', 'progress')}</div></section>
         </details><details class="teacher-evidence"><summary>ครูเห็นอะไรจากการเรียนของคุณ</summary>${groups.map((g) => `<p class="small">${esc(g.label)} · ${g.count ? `พร้อมทวน ${g.count} คำ` : g.learned ? 'มีประวัติการเรียนแล้ว' : 'ยังไม่พบประวัติการเรียน'}${g.waiting ? ` · รอเว้นระยะ ${g.waiting} คำ` : ''}</p>`).join('')}<p class="small muted">ไม่รวมการเปิดดูพจนานุกรม · ปรับขอบเขตและจำนวนคำได้ในตั้งค่า</p></details>${teacherProgress()}<p class="teacher-gentle">เรียนเท่าที่ไหว พักแล้วกลับมาต่อได้เสมอ</p>
         ${data.migrationNotes.length ? '<p class="notice">พบข้อมูลเดิมบางรายการที่อ่านไม่ได้ ต้นฉบับยังอยู่ในเครื่อง ดูรายละเอียดในตั้งค่า</p>' : ''}</div>`;
@@ -252,7 +276,7 @@
           'จบรอบนี้แล้ว',
           `${esc(sessionLabel(s))} · เริ่มรอบ ${Math.max(1, Math.round((Date.now() - s.startedAt) / 60000))} นาทีที่แล้ว`,
         ) +
-        `<div class="summary-metrics"><div><p class="number">${completed.size}</p><small>คำที่ได้ฝึก</small></div><div><p class="number">${promoted.length}</p><small>เลื่อนกล่อง</small></div><div><p class="number">${needs.size}</p><small>คำที่ติดขัด</small></div></div><p class="small muted section-title">${s.mode === 'mixed' || s.mode === 'new' || s.mode === 'due' ? `คำทวน ${completed.size - newCompleted} คำ · คำใหม่ ${newCompleted} คำ` : 'ฝึกเพิ่มเติม'}</p>${teacherCard(true)}<details class="summary-options"><summary>ตัวเลือกการเรียนอื่น</summary><div class="stack section-title">${needs.size ? button('ฝึกคำที่ยังติดขัด · ' + needs.size + ' คำ', 'retry', '', 'wide quiet') : ''}${button('เรียนคำใหม่เพิ่ม', 'teacher-more', '', 'wide quiet')}${button('เลือกภาษาและระดับเอง', 'setup', 'data-mode="new" data-scope="all"', 'wide quiet')}${s.cursor >= s.tasks.length ? button('ฝึกพูดชุดนี้ · ' + s.cards.length + ' คำ', 'speaking-lesson', '', 'wide quiet') : ''}${button('ฝึกชุดนี้อีกครั้ง', 'replay', '', 'wide quiet')}${button('กลับหน้าวันนี้', 'today', '', 'wide quiet')}</div></details>${
+        `<div class="summary-metrics"><div><p class="number">${completed.size}</p><small>คำที่ได้ฝึก</small></div><div><p class="number">${promoted.length}</p><small>เลื่อนกล่อง</small></div><div><p class="number">${needs.size}</p><small>คำที่ติดขัด</small></div></div><p class="small muted section-title">${s.mode === 'mixed' || s.mode === 'new' || s.mode === 'due' ? `คำทวน ${completed.size - newCompleted} คำ · คำใหม่ ${newCompleted} คำ` : 'ฝึกเพิ่มเติม'}</p>${teacherCard(true)}<details class="summary-options"><summary>ตัวเลือกการเรียนอื่น</summary><div class="stack section-title">${needs.size ? button('ฝึกคำที่ยังติดขัด · ' + needs.size + ' คำ', 'retry', '', 'wide quiet') : ''}${s.cursor >= s.tasks.length ? button('ฝึกพูดชุดนี้ · ' + s.cards.length + ' คำ', 'speaking-lesson', '', 'wide quiet') : ''}${button('ฝึกชุดนี้อีกครั้ง', 'replay', '', 'wide quiet')}${button('กลับหน้าวันนี้', 'today', '', 'wide quiet')}</div></details>${
           reviewLevels().some((g) => g.count && !(s.levels || [s.level]).includes(g.level))
             ? `<details class="summary-options"><summary>ระดับอื่นที่ยังพร้อมทวน</summary><div class="panel">${reviewLevels()
                 .filter((g) => g.count && !(s.levels || [s.level]).includes(g.level))

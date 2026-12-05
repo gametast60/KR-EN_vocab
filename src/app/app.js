@@ -473,20 +473,11 @@
   });
   function startTeacher(options = {}) {
     flushExposures();
-    const plan = PersonalTeacher.plan(catalog, data, Date.now(), options);
-    if (plan.kind === 'resume') {
+    if (data.session && data.session.phase !== 'summary') {
       actions.resume();
       return;
     }
-    if (plan.newWanted) {
-      teacherUI.open(plan);
-      return;
-    }
-    if (plan.cards.length) {
-      startTeacherRound(plan.cards, []);
-      return;
-    }
-    renderToday();
+    teacherUI.open(options.reviewOnly ? 'due' : 'new', options.levels);
   }
   function startTeacherRound(reviews, fresh, choice) {
     if (data.session && data.session.phase !== 'summary') {
@@ -503,7 +494,9 @@
         cards,
         d.items,
         {
-          level: d.settings.level,
+          level: cards.every((c) => c.levelId === cards[0].levelId)
+            ? cards[0].levelId
+            : d.settings.level,
           levels: [...new Set(cards.map((c) => c.levelId))],
           mode: reviews.length ? (fresh.length ? 'mixed' : 'due') : 'new',
           newIds: fresh.map((c) => c.id),
@@ -855,9 +848,7 @@
         );
         return;
       }
-      save((d) => (d.settings.level = level));
-      render();
-      setup('due');
+      startTeacher({ reviewOnly: true, levels: [level] });
     },
     'set-count': (b) => {
       $('setup-form').elements.count.value = b.dataset.count;

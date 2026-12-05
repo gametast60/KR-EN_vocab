@@ -1576,11 +1576,47 @@ button.record-playback {
 }
 .teacher-levels {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px 12px;
 }
 .teacher-levels .check {
   overflow-wrap: anywhere;
+  min-height: 44px;
+}
+.teacher-levels .check span:last-child {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.review-total {
+  margin: 16px 0 4px;
+}
+.review-total strong {
+  font-size: 42px;
+  line-height: 1.2;
+}
+.review-breakdown {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 14px;
+  margin: 18px 0;
+}
+.review-language + .review-language {
+  margin-top: 12px;
+}
+.review-count-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+.review-count-row strong {
+  white-space: nowrap;
+}
+.teacher-card > button.wide {
+  margin-top: 12px;
+}
+.teacher-waiting {
+  margin-top: 12px;
 }
 #teacher-source-form .actions {
   flex-direction: column;
