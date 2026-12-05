@@ -26,6 +26,33 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today',
 }
 const snapshot=storage=>Object.fromEntries(Array.from({length:storage.length},(_,n)=>storage.key(n)).map(k=>[k,storage.getItem(k)]));
 
+test('sentence feedback distinguishes retained, overdue and newly scheduled dates without changing SRS',async()=>{
+ for(const [offset,status,expected] of [[-2,'correct',/นัดเดิม:.*เลยกำหนด/],[0,'correct',/คงนัดเดิม: วันนี้/],[5,'correct',/คงนัดเดิม:/],[null,'correct',/นัดฝึกประโยคครั้งถัดไป:/],[-2,'incorrect',/นัดฝึกประโยคครั้งถัดไป:/],[-2,'revealed',/นัดฝึกประโยคครั้งถัดไป:/],[1,'correct',/คงนัดเดิม:/]]){
+  let a=await boot();try{
+   const w=a.w,S=w.FiveStageScheduler,now=Date.now();
+   const card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap).find(c=>c.exercise.status==='ready');
+   w.testStore.transact(d=>{
+    d.settings.autoAudio=false;d.settings.autoNext=false;
+    d.items[card.id]={...S.blank(),box:3,nextReview:'2099-01-01',contextDue:offset===null?null:S.addDays(now,offset)};
+    d.session=w.FiveStageSession.create([card],d.items,{level:'english_a1',mode:'due',format:'sentence'},now);
+    w.FiveStageSession.complete(d,status,'',now);
+   });
+   const before=JSON.stringify(w.testStore.read().items[card.id]);
+   const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#study'};await a.close();a=await boot(args);
+   const feedback=a.w.document.querySelector('.feedback').textContent;
+   assert.match(feedback,expected);
+   assert.match(feedback,/เพิ่งเห็นคำตอบ · รอเว้นระยะก่อนทวนอีกครั้ง/);
+   assert.doesNotMatch(feedback,/ฝึกประโยคอีกครั้ง/);
+   if(offset===-2&&status==='correct'){
+    assert.match(feedback,/การฝึกครั้งนี้ไม่เลื่อนวันนัด/);
+    assert.doesNotMatch(feedback,/ครั้งถัดไป/);
+   }
+   assert.equal(JSON.stringify(a.w.testStore.read().items[card.id]),before);
+   assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+ }
+});
+
 test('home and summary prioritize all-level review debt after a completed round, with one new entry and read-only selectors',async()=>{
  for(const hash of ['#today','#summary']){
   let a=await boot();try{
