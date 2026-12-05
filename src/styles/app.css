@@ -1574,6 +1574,25 @@ button.record-playback {
   padding: 8px 16px 14px;
   margin-top: 16px;
 }
+.teacher-topup {
+  background: linear-gradient(140deg, #30283e, var(--panel));
+  border: 1px solid #615179;
+  border-radius: 18px;
+  padding: 16px;
+}
+.teacher-topup > .check {
+  min-height: 48px;
+}
+.teacher-topup h3 {
+  margin-top: 12px;
+}
+.teacher-topup .teacher-language {
+  min-width: 0;
+  padding-inline: 10px;
+}
+.teacher-topup .teacher-language + p {
+  margin-top: 12px;
+}
 .teacher-levels {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

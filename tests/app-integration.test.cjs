@@ -26,6 +26,38 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today',
 }
 const snapshot=storage=>Object.fromEntries(Array.from({length:storage.length},(_,n)=>storage.key(n)).map(k=>[k,storage.getItem(k)]));
 
+test('review top-up starts a mixed round, persists allocation and resumes the exact queue',async()=>{
+ let a=await boot();try{
+  let w=a.w;
+  const ko=w.VisualEngine.getCards('topik1',w[w.VocabularyCatalog.levels.topik1],w.visualImageMap,w.sentenceExerciseMap).slice(0,4);
+  w.testStore.transact(d=>{
+   d.settings.autoAudio=false;d.settings.autoNext=false;
+   d.settings.teacher={...w.PersonalTeacher.defaults(),count:10};
+   for(const c of ko)d.items[c.id]={...w.FiveStageScheduler.blank(),box:2,nextReview:'2000-01-01'};
+  });
+  let args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
+  await a.click('[data-action=teacher-review-only]');
+  const before=JSON.stringify(w.testStore.read());
+  await a.click('#teacher-topup-enabled');
+  await a.click('[name=topup-level][value=topik2]');
+  await a.click('[name=topup-level][value=english_a1]');
+  assert.equal(w.document.querySelector('#teacher-source-start').textContent,'เริ่มรอบ 10 คำ');
+  assert.equal(JSON.stringify(w.testStore.read()),before);
+  await a.submit('#teacher-source-form');
+  let d=w.testStore.read();
+  assert.equal(d.session.mode,'mixed');assert.equal(d.session.cards.length,10);
+  assert.ok(d.session.cards.slice(0,4).every(c=>c.levelId==='topik1'&&c.studyMode==='due'));
+  assert.ok(d.session.cards.slice(4).every(c=>['topik2','english_a1'].includes(c.levelId)&&c.studyMode==='new'));
+  assert.deepEqual(Array.from(d.settings.teacher.newChoice.levels),['topik2','english_a1']);
+  const id=d.session.id,queue=JSON.stringify(d.session.tasks),cards=JSON.stringify(d.session.cards),allocation=JSON.stringify(d.settings.teacher.allocation);
+  await a.click('[data-action=pause]');await a.click('[data-action=suspend]');
+  args={factory:a.factory,local:snapshot(w.localStorage)};await a.close();a=await boot(args);w=a.w;
+  await a.click('[data-action=resume]');d=w.testStore.read();
+  assert.equal(d.session.id,id);assert.equal(JSON.stringify(d.session.tasks),queue);assert.equal(JSON.stringify(d.session.cards),cards);
+  assert.equal(JSON.stringify(d.settings.teacher.allocation),allocation);assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
 test('sentence feedback distinguishes retained, overdue and newly scheduled dates without changing SRS',async()=>{
  for(const [offset,status,expected] of [[-2,'correct',/นัดเดิม:.*เลยกำหนด/],[0,'correct',/คงนัดเดิม: วันนี้/],[5,'correct',/คงนัดเดิม:/],[null,'correct',/นัดฝึกประโยคครั้งถัดไป:/],[-2,'incorrect',/นัดฝึกประโยคครั้งถัดไป:/],[-2,'revealed',/นัดฝึกประโยคครั้งถัดไป:/],[1,'correct',/คงนัดเดิม:/]]){
   let a=await boot();try{

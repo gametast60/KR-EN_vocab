@@ -1,0 +1,125 @@
+<div id="review-topup-preview" class="viz-dotted-background">
+  <style>
+    #review-topup-preview { padding: 16px 0; }
+    #review-topup-preview .phone { --surface: light-dark(#f8f7fc,#22212c); --ink: light-dark(#242130,#f5f2fc); --muted-ink: light-dark(#666071,#b9b3c6); --line: light-dark(#dad5e5,#46414f); --field: light-dark(#ffffff,#15151d); --purple: light-dark(#7050bd,#b7a0fa); --on-purple: light-dark(#ffffff,#211738); color-scheme: light dark; background: var(--surface); color: var(--ink); font: 16px/1.6 system-ui,sans-serif; max-width: 440px; margin: auto; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
+    #review-topup-preview * { box-sizing: border-box; }
+    #review-topup-preview [hidden] { display: none !important; }
+    #review-topup-preview .head { padding: 24px 24px 16px; border-bottom: 1px solid var(--line); }
+    #review-topup-preview h2 { font-size: 24px; font-weight: 600; margin: 2px 0; }
+    #review-topup-preview h3 { font-size: 17px; font-weight: 600; margin: 0; }
+    #review-topup-preview p { margin: 0; }
+    #review-topup-preview .muted { color: var(--muted-ink); font-size: 14px; }
+    #review-topup-preview .content { padding: 20px 24px; display: grid; gap: 22px; }
+    #review-topup-preview fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 16px; padding: 8px 14px; margin: 10px 0 0; }
+    #review-topup-preview legend { padding: 0 6px; }
+    #review-topup-preview label.row { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+    #review-topup-preview .row span:last-child { margin-left: auto; white-space: nowrap; }
+    #review-topup-preview input[type=checkbox] { accent-color: var(--purple); width: 22px; height: 22px; flex-shrink: 0; }
+    #review-topup-preview label:has(input:disabled) { opacity: .5; }
+    #review-topup-preview input[type=number] { background: var(--field); color: var(--ink); font: inherit; width: 100%; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; margin-top: 8px; }
+    #review-topup-preview .offer { border-radius: 18px; padding: 16px; background: light-dark(#eee8fb,#30293e); border: 1px solid light-dark(#d8c9f3,#615179); }
+    #review-topup-preview .offer .row { align-items: flex-start; padding-top: 12px; }
+    #review-topup-preview .offer .row input { margin-top: 5px; }
+    #review-topup-preview .offer .row span { margin-left: 0; white-space: normal; }
+    #review-topup-preview .sources { margin-top: 16px; }
+    #review-topup-preview .footer { border-top: 1px solid var(--line); padding: 20px 24px 24px; display: grid; gap: 12px; background: var(--surface); }
+    #review-topup-preview .total { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+    #review-topup-preview button { font: inherit; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); color: var(--ink); background: transparent; width: 100%; }
+    #review-topup-preview button.primary { background: var(--purple); color: var(--on-purple); border-color: transparent; font-weight: 600; }
+    #review-topup-preview button:disabled { opacity: .45; }
+    #review-topup-preview .notice { color: light-dark(#795413,#e5c68e); font-size: 14px; margin-top: 8px; }
+    #review-topup-preview .queue { display: grid; gap: 8px; padding: 0; list-style: none; margin: 0; }
+    #review-topup-preview .queue li { padding: 10px 12px; background: var(--field); border-radius: 12px; }
+    @media (max-width:360px) { #review-topup-preview .content, #review-topup-preview .head, #review-topup-preview .footer { padding-left: 16px; padding-right: 16px; } }
+  </style>
+  <section class="phone" aria-label="ตัวเลือกชุดทวนและเติมคำใหม่">
+    <header class="head"><p class="muted">ต้นแบบ · ข้อมูลตัวอย่าง</p><h2>เลือกชุดทวน</h2><p class="muted">จัดรอบนี้ให้พอดีกับคุณ</p></header>
+    <div id="rt-setup">
+      <div class="content">
+        <section><h3>ระดับที่ต้องการทวน</h3><div id="rt-reviews"></div></section>
+        <label for="rt-count">จำนวนคำต่อรอบ<input id="rt-count" type="number" min="1" max="200" value="10" inputmode="numeric"></label>
+        <section id="rt-offer" class="offer">
+          <p id="rt-shortage" aria-live="polite"></p>
+          <label class="row cursor-interaction"><input id="rt-fill" type="checkbox"><span>เติมคำใหม่ให้ครบจำนวนรอบนี้</span></label>
+          <div id="rt-sources" class="sources" hidden><h3>เติมคำใหม่จากระดับไหน?</h3><p class="muted">เลือกได้หลายระดับ แยกจากระดับที่ทวน</p><div id="rt-new"></div><p class="muted" style="margin-top:12px">กระจายคำสลับภาษาและระดับ ตามการเรียนคำใหม่</p></div>
+        </section>
+      </div>
+      <footer class="footer"><div aria-live="polite"><div class="total"><span id="rt-summary"></span><span id="rt-total"></span></div><p id="rt-distribution" class="muted"></p><p id="rt-warning" class="notice"></p></div><button id="rt-start" class="primary cursor-interaction" type="button"></button><p class="muted">ทวนก่อน แล้วต่อด้วยคำใหม่ในรอบเดียว</p></footer>
+    </div>
+    <div id="rt-result" hidden><div class="content"><h3>ตัวอย่างคิวรอบนี้</h3><p id="rt-result-summary"></p><ol id="rt-queue" class="queue"></ol><p class="muted">นี่เป็นการจำลอง ยังไม่เริ่มเรียนหรือบันทึกประวัติจริง</p><button id="rt-back" class="primary cursor-interaction" type="button">กลับไปปรับตัวเลือก</button></div></div>
+  </section>
+  <script>
+    (() => {
+      const root = document.getElementById('review-topup-preview');
+      const $ = id => root.querySelector('#rt-' + id);
+      const levels = [
+        {id:'topik1', label:'TOPIK 1', lang:'ko', due:3, fresh:18},
+        {id:'topik2', label:'TOPIK 2', lang:'ko', due:1, fresh:12},
+        {id:'a1', label:'English A1', lang:'en', due:0, fresh:3},
+        {id:'a2', label:'English A2', lang:'en', due:0, fresh:8},
+        {id:'b1', label:'English B1', lang:'en', due:0, fresh:0},
+        {id:'b2', label:'English B2', lang:'en', due:0, fresh:5}
+      ];
+      function fields(kind) {
+        return ['ko','en'].map(lang => `<fieldset><legend>${lang === 'ko' ? 'เกาหลี' : 'อังกฤษ'}</legend>${levels.filter(l=>l.lang===lang).map(l=>`<label class="row cursor-interaction"><input type="checkbox" data-kind="${kind}" value="${l.id}" ${!l[kind]?'disabled':''} ${kind==='due'&&l.due?'checked':''}><span>${l.label}</span><span class="muted">${l[kind]} คำ</span></label>`).join('')}</fieldset>`).join('');
+      }
+      $('reviews').innerHTML = fields('due'); $('new').innerHTML = fields('fresh');
+      const checked = kind => [...root.querySelectorAll(`[data-kind="${kind}"]:checked`)].map(el=>el.value);
+      let preview = [];
+      function render() {
+        const count = Number($('count').value), valid = Number.isInteger(count)&&count>=1&&count<=200;
+        const selected = checked('due'), fresh = checked('fresh');
+        const available = levels.filter(l=>selected.includes(l.id)).reduce((n,l)=>n+l.due,0);
+        const due = valid ? Math.min(count, available) : 0, gap = valid ? Math.max(0,count-due) : 0;
+        $('offer').hidden = !valid || !selected.length || !gap;
+        $('shortage').textContent = `พร้อมทวน ${due} จาก ${count} คำ · ขาดอีก ${gap} คำ`;
+        $('sources').hidden = !$('fill').checked;
+        preview = [];
+        for (const l of levels.filter(l=>selected.includes(l.id))) for(let i=0;i<l.due&&preview.length<due;i++) preview.push({level:l,kind:'ทวน'});
+        const added = [], remaining = Object.fromEntries(levels.map(l=>[l.id,fresh.includes(l.id)?l.fresh:0]));
+        const pointers = {language:0,ko:0,en:0};
+        if(valid && selected.length && gap && $('fill').checked) {
+          while(added.length<gap) {
+            let found;
+            for(let o=0;o<2&&!found;o++) {
+              const li=(pointers.language+o)%2, lang=['ko','en'][li], group=levels.filter(l=>l.lang===lang);
+              for(let i=0;i<group.length;i++) {
+                const index=(pointers[lang]+i)%group.length, l=group[index];
+                if(remaining[l.id]) {found=l; remaining[l.id]--; pointers.language=(li+1)%2; pointers[lang]=(index+1)%group.length; break;}
+              }
+            }
+            if(!found) break;
+            added.push({level:found,kind:'ใหม่'});
+          }
+        }
+        preview.push(...added);
+        $('summary').textContent=`ทวน ${due} + ใหม่ ${added.length}`;
+        $('total').textContent=`รวม ${preview.length} คำ`;
+        $('distribution').textContent=levels.map(l=>({label:l.label,n:added.filter(c=>c.level.id===l.id).length})).filter(x=>x.n).map(x=>`${x.label} ${x.n} คำ`).join(' · ');
+        const needsChoice=gap>0&&$('fill').checked&&!fresh.length;
+        $('warning').textContent=!valid?'เลือกจำนวนคำระหว่าง 1–200':!selected.length?'เลือกระดับที่ต้องการทวนอย่างน้อย 1 ระดับ':needsChoice?'เลือกระดับสำหรับคำใหม่อย่างน้อย 1 ระดับ':gap&&$('fill').checked&&added.length<gap?`คำใหม่ในระดับที่เลือกมีเพียง ${added.length} คำ รอบนี้จึงได้ ${preview.length} จาก ${count} คำ`:gap&&!$('fill').checked?`รอบนี้ทวน ${due} คำได้เลย โดยไม่ต้องเติมคำใหม่`:'';
+        $('start').textContent=`เริ่มรอบ ${preview.length} คำ`;
+        $('start').disabled=!valid||!selected.length||needsChoice||!preview.length;
+      }
+      function save() {
+        if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{count:Number($('count').value),fill:$('fill').checked,reviewLevels:checked('due'),newLevels:checked('fresh')},privateContent:null}).catch(()=>{});
+      }
+      function restore(state) {
+        const s=state?.modelContent;
+        if(!s) return;
+        if(Number.isInteger(s.count)&&s.count>=1&&s.count<=200) $('count').value=s.count;
+        $('fill').checked=s.fill===true;
+        for(const [kind,key] of [['due','reviewLevels'],['fresh','newLevels']]) if(Array.isArray(s[key])) root.querySelectorAll(`[data-kind="${kind}"]`).forEach(el=>{el.checked=!el.disabled&&s[key].includes(el.value);});
+      }
+      root.addEventListener('input',()=>{render();save();});
+      $('start').addEventListener('click',()=>{
+        $('setup').hidden=true; $('result').hidden=false;
+        $('result-summary').textContent=$('summary').textContent+' · '+$('total').textContent;
+        $('queue').innerHTML=preview.map((c,i)=>`<li>${i+1}. ${c.kind} · ${c.level.label}</li>`).join('');
+      });
+      $('back').addEventListener('click',()=>{$('result').hidden=true;$('setup').hidden=false;});
+      window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState){restore(event.detail.globals.widgetState);render();}});
+      restore(window.openai?.widgetState); render();
+    })();
+  </script>
+</div>
