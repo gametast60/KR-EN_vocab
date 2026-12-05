@@ -1,0 +1,60 @@
+✖ lesson picker preserves pending work and sentence-only resumes directly after reload (903.1238ms)
+✖ speaking lesson entry uses exact set, records exposure only, resumes sentences after reload, and discards audio on navigation (666.8662ms)
+✖ separate speaking menu filters due words and preserves unfinished queue across reload (770.1708ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3864.7362
+
+✖ failing tests:
+
+test at tests\app-integration.test.cjs:345:1
+✖ lesson picker preserves pending work and sentence-only resumes directly after reload (903.1238ms)
+  AssertionError [ERR_ASSERTION]: [data-speaking=home]
+      at Object.click (C:\Users\store\Documents\แอพทวนศัพท์ V5\tests\app-integration.test.cjs:22:83)
+      at TestContext.<anonymous> (C:\Users\store\Documents\แอพทวนศัพท์ V5\tests\app-integration.test.cjs:350:13)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\app-integration.test.cjs:385:1
+✖ speaking lesson entry uses exact set, records exposure only, resumes sentences after reload, and discards audio on navigation (666.8662ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\store\Documents\แอพทวนศัพท์ V5\tests\app-integration.test.cjs:393:12)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\app-integration.test.cjs:410:1
+✖ separate speaking menu filters due words and preserves unfinished queue across reload (770.1708ms)
+  AssertionError [ERR_ASSERTION]: [data-speaking=start]
+      at Object.click (C:\Users\store\Documents\แอพทวนศัพท์ V5\tests\app-integration.test.cjs:22:83)
+      at TestContext.<anonymous> (C:\Users\store\Documents\แอพทวนศัพท์ V5\tests\app-integration.test.cjs:417:51)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -201,7 +201,7 @@
           )
           .join('')}</select></label>
         <p class="small muted">เครื่องมือด้านล่างสำหรับ ${esc(labels[data.settings.level])}</p><div class="grid section-title">${button('ฝึกเพิ่มเติม<small>เลือกคำ กล่อง หรือฝึกฟัง · ไม่เพิ่ม–ลดกล่อง SRS</small>', 'setup', 'data-mode="practice"', 'shortcut')}</div>
-        ${button('ฝึกพูด', 'speaking', '', 'wide section-title')}<div class="row section-title">${button('คำที่ยังต้องฝึก', 'needs')}${button('ดูความก้าวหน้า', 'progress')}</div></section>
+        ${button('ฝึกพูดและประโยค', 'speaking', '', 'wide section-title')}<div class="row section-title">${button('คำที่ยังต้องฝึก', 'needs')}${button('ดูความก้าวหน้า', 'progress')}</div></section>
         </details><details class="teacher-evidence"><summary>ครูเห็นอะไรจากการเรียนของคุณ</summary>${groups.map((g) => `<p class="small">${esc(g.label)} · ${g.count ? `พร้อมทวน ${g.count} คำ` : g.learned ? 'มีประวัติการเรียนแล้ว' : 'ยังไม่พบประวัติการเรียน'}${g.waiting ? ` · รอเว้นระยะ ${g.waiting} คำ` : ''}</p>`).join('')}<p class="small muted">ไม่รวมการเปิดดูพจนานุกรม · ปรับขอบเขตและจำนวนคำได้ในตั้งค่า</p></details>${teacherProgress()}<p class="teacher-gentle">เรียนเท่าที่ไหว พักแล้วกลับมาต่อได้เสมอ</p>
         ${data.migrationNotes.length ? '<p class="notice">พบข้อมูลเดิมบางรายการที่อ่านไม่ได้ ต้นฉบับยังอยู่ในเครื่อง ดูรายละเอียดในตั้งค่า</p>' : ''}</div>`;
     }

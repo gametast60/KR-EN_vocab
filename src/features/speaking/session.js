@@ -17,6 +17,10 @@
         : null,
   });
   function validate(p) {
+    if (p.combined !== undefined) {
+      if (!root.SpeakingPractice) throw Error('เปิดระบบฝึกประโยคไม่ได้');
+      root.SpeakingPractice.validate(p.combined);
+    }
     const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
     const integer = (x) => Number.isInteger(x) && x >= 0;
     if (
@@ -75,7 +79,7 @@
     // Only metadata belongs here. Recordings never enter the persistence layer.
     const allowed = (x, keys) => Object.keys(x).every((k) => keys.includes(k));
     if (
-      !allowed(p, ['version', 'records', 'order', 'round', 'session']) ||
+      !allowed(p, ['version', 'records', 'order', 'round', 'session', 'combined']) ||
       Object.values(p.records).some(
         (r) =>
           !allowed(r, [

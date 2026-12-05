@@ -15,13 +15,29 @@
       exposed = null;
     const modeLabel = (s) => {
       const word = s.tasks.some((t) => t.kind === 'word');
-      const sentence = s.tasks.some((t) => t.kind === 'sentence');
+      const sentence = s.tasks.some((t) => ['sentence', 'learn', 'order'].includes(t.kind));
       return word && sentence ? 'คำศัพท์และประโยค' : word ? 'คำศัพท์อย่างเดียว' : 'ประโยคอย่างเดียว';
     };
     let recording = { state: 'idle', elapsed: 0, hasAudio: false, error: '' };
     const recorder = root.FiveStageRecorder.create((info) => {
       recording = info;
       controls();
+    });
+    const modern = root.SpeakingPracticeUI.create({
+      read,
+      save,
+      cards,
+      main,
+      go,
+      notify,
+      activate: () => {
+        active = true;
+        view = 'modern';
+      },
+      legacyResume: () => {
+        view = 'exercise';
+        exercise();
+      },
     });
     const busy = () => ['requesting', 'recording', 'stopping'].includes(recording.state);
     function controls() {
@@ -39,6 +55,7 @@
       area.innerHTML = `<p role="status" aria-live="polite">${esc(recording.error || status[recording.state])}</p><div class="speaking-actions">${button('ฟังตัวอย่าง', 'sample', busy())}${button(recording.hasAudio ? 'อัดใหม่' : 'เริ่มอัดเสียง', 'record', busy(), recording.hasAudio ? 'record-again' : 'record-start')}${recording.state === 'recording' ? button('หยุดอัด', 'stop-record', false, 'record-stop') : ''}${button('ฟังเสียงฉัน', 'play', !recording.hasAudio || busy(), 'record-playback')}${button('ฝึกต่อ', 'next', !recording.hasAudio || busy(), 'primary')}${button('ข้ามข้อนี้', 'skip')}</div>`;
     }
     function leave() {
+      modern.leave();
       active = false;
       recorder.clear();
       A.stop();
@@ -46,6 +63,7 @@
       view = 'home';
     }
     function suspend() {
+      modern.suspend();
       recorder.clear();
       A.stop();
     }
@@ -73,22 +91,14 @@
     }
     function render() {
       active = true;
-      if (view === 'exercise') exercise();
+      if (view === 'modern') modern.render();
+      else if (view === 'exercise') exercise();
       else if (view === 'lesson-setup') lessonSetup();
       else home();
     }
     function home() {
-      view = 'home';
-      recorder.clear();
-      A.stop();
-      exposed = null;
-      sync();
-      const d = read(),
-        p = d.speaking,
-        st = P.stats(d, pool(), d.settings.level, boxes),
-        s = p.session,
-        ongoing = s && s.cursor < s.tasks.length;
-      main.innerHTML = `<div class="stack"><p class="eyebrow">LISTEN · RECORD · COMPARE</p><h1>ฝึกพูด</h1><p class="muted">ฟังแล้วลองพูด ไม่มีคะแนน · ไม่เลื่อนกล่อง</p></div>${ongoing ? `<section class="panel stack"><h2>ชุดฝึกที่ค้างไว้</h2><p>${s.source === 'lesson' ? 'ชุดจากบทเรียน' : 'ชุดสุ่ม'} · ${esc(s.level)} · ${modeLabel(s)} · ทำแล้ว ${s.cursor}/${s.tasks.length} กิจกรรม</p>${button('ฝึกต่อจากที่ค้าง', 'resume', false, 'primary')}</section>` : ''}<section class="panel stack section-title"><h2>จัดชุดจากกล่อง 1–5</h2><p class="muted small">ฝึกครบในกล่องที่เลือก ${st.done}/${st.total} คำ · พร้อมเลือก ${st.ready} คำ<br>รอทวนก่อน ${st.due} คำ · ยังเรียนไม่จบ ${st.learning} คำ</p><form id="speaking-setup"><label class="field">จำนวนคำ<select name="count">${[5, 10, 15, 20].map((n) => `<option value="${n}" ${n === count ? 'selected' : ''}>${n} คำ</option>`).join('')}</select></label><fieldset><legend>กล่องที่จะฝึก</legend><div class="row">${[1, 2, 3, 4, 5].map((n) => `<label class="check"><input type="checkbox" name="box" value="${n}" ${boxes.includes(n) ? 'checked' : ''}>${n}</label>`).join('')}</div></fieldset><p class="muted small">จำคิวแม้ออกจากโหมด · คำที่ยังไม่ครบได้ฝึกก่อนวนซ้ำ</p>${button(ongoing ? 'เลือกชุดใหม่แทนชุดค้าง' : 'เริ่มฝึกชุดสุ่ม', 'start', !st.ready, 'primary wide')}${st.total && st.done === st.total ? button('เริ่มรอบหมุนถัดไป', 'round', false, 'wide') : ''}</form></section><p class="notice">เสียงอัดอยู่เฉพาะข้อปัจจุบัน เปลี่ยนข้อหรือกลับหน้าหลักแล้วทิ้งทันที เก็บเฉพาะความคืบหน้า การเห็นคำตอบยังนับเป็นการพบคำระหว่างเรียน</p>${button('กลับหน้าหลัก', 'home', false, 'wide quiet')}`;
+      view = 'modern';
+      modern.home();
     }
     function lessonSelection() {
       const d = read(),
@@ -113,32 +123,25 @@
       view = 'lesson-setup';
       go('speaking');
     }
+    function pendingSession() {
+      const p = read().speaking,
+        combined = p?.combined?.session;
+      return combined && combined.cursor < combined.tasks.length ? combined : p?.session;
+    }
     function lessonSetup() {
       recorder.clear();
       A.stop();
       const { lesson, selected } = lessonSelection();
       const sentences = selected.filter((c) => P.versions(c).sentence).length;
-      const s = read().speaking?.session;
+      const s = pendingSession();
       const ongoing = s && s.cursor < s.tasks.length;
-      main.innerHTML = `<section class="panel stack"><p class="eyebrow">SPEAKING PRACTICE</p><h1>ฝึกพูดชุดนี้</h1><p>จากชุดที่เพิ่งเรียนจบ · ${selected.length} คำ · มีประโยคพร้อมฝึก ${sentences} ประโยค</p>${selected.length < lesson.cards.length ? '<p class="notice">พักคำที่ข้อมูลมีปัญหาหรือไม่พบในคลัง</p>' : ''}${pendingMode && ongoing ? `<h2>มีชุดฝึกพูดที่ค้างอยู่</h2><p>${modeLabel(s)} · ทำแล้ว ${s.cursor}/${s.tasks.length} กิจกรรม</p><p>เริ่มชุดใหม่จะแทนคิวที่ค้าง โดยเก็บประวัติที่ฝึกแล้ว</p>${button('ฝึกต่อจากที่ค้าง', 'resume', false, 'primary wide')}${button('เริ่มชุดใหม่แทนชุดค้าง', 'lesson-confirm', false, 'wide')}${button('กลับไปเลือกประเภท', 'lesson-cancel', false, 'quiet wide')}` : `<h2>อยากฝึกแบบไหน?</h2>${button(`คำศัพท์อย่างเดียว<small>${selected.length} คำ · ${selected.length} กิจกรรม</small>`, 'lesson-word', false, 'shortcut wide')}${button(`ประโยคอย่างเดียว<small>${sentences} ประโยค · ${sentences} กิจกรรม</small>`, 'lesson-sentence', !sentences, 'shortcut wide')}${button(`ทั้งคำศัพท์และประโยค<small>${selected.length} คำ + ${sentences} ประโยค · ${selected.length + sentences} กิจกรรม</small>`, 'lesson-both', !sentences, 'shortcut wide')}${!sentences ? '<p class="notice">ชุดนี้ยังไม่มีประโยคพร้อมฝึก เลือกฝึกคำศัพท์ได้</p>' : ''}`}<p class="muted small">ไม่มีคะแนน · ไม่เลื่อนกล่อง · ใช้คำและประโยคเดิมของชุดนี้</p>${button('กลับหน้าสรุปผล', 'lesson-back', false, 'quiet wide')}</section>`;
+      main.innerHTML = `<section class="panel stack"><p class="eyebrow">SPEAKING PRACTICE</p><h1>ฝึกพูดชุดนี้</h1><p>จากชุดที่เพิ่งเรียนจบ · ${selected.length} คำ · มีประโยคพร้อมฝึก ${sentences} ประโยค</p>${selected.length < lesson.cards.length ? '<p class="notice">พักคำที่ข้อมูลมีปัญหาหรือไม่พบในคลัง</p>' : ''}${pendingMode && ongoing ? `<h2>มีชุดฝึกพูดที่ค้างอยู่</h2><p>${modeLabel(s)} · ทำแล้ว ${s.cursor}/${s.tasks.length} กิจกรรม</p><p>เริ่มชุดใหม่จะแทนคิวที่ค้าง โดยเก็บประวัติที่ฝึกแล้ว</p>${button('ฝึกต่อจากที่ค้าง', 'resume', false, 'primary wide')}${button('เริ่มชุดใหม่แทนชุดค้าง', 'lesson-confirm', false, 'wide')}${button('กลับไปเลือกประเภท', 'lesson-cancel', false, 'quiet wide')}` : `<h2>อยากฝึกแบบไหน?</h2>${button(`คำศัพท์อย่างเดียว<small>${selected.length} คำ · ${selected.length} กิจกรรม</small>`, 'lesson-word', false, 'shortcut wide')}${button(`ประโยคอย่างเดียว<small>${sentences} ประโยค · เรียน เรียง และพูด</small>`, 'lesson-sentence', !sentences, 'shortcut wide')}${button(`ทั้งคำศัพท์และประโยค<small>${selected.length} คำ + ${sentences} ประโยค · ${selected.length + sentences * 3} กิจกรรมก่อนฝึกซ่อม</small>`, 'lesson-both', !sentences, 'shortcut wide')}${!sentences ? '<p class="notice">ชุดนี้ยังไม่มีประโยคพร้อมฝึก เลือกฝึกคำศัพท์ได้</p>' : ''}`}<p class="muted small">ไม่มีคะแนน · ไม่เลื่อนกล่อง · ใช้คำและประโยคเดิมของชุดนี้</p>${button('กลับหน้าสรุปผล', 'lesson-back', false, 'quiet wide')}</section>`;
     }
     function beginLesson(mode) {
-      const { lesson, selected } = lessonSelection();
-      save((next) => {
-        next.speaking ||= P.defaults();
-        P.sync(next.speaking, selected);
-        P.begin(
-          next.speaking,
-          selected,
-          'lesson',
-          lesson.levels?.length > 1 ? 'รวมหลายระดับ' : lesson.levels?.[0] || lesson.level,
-          mode,
-        );
-      });
+      const { selected } = lessonSelection();
       pendingMode = null;
-      view = 'exercise';
-      exposed = null;
-      exercise();
+      view = 'modern';
+      modern.beginLesson(selected, mode);
     }
     function exercise() {
       const d = read(),
@@ -202,7 +205,7 @@
       }
       if (['lesson-word', 'lesson-sentence', 'lesson-both'].includes(name)) {
         pendingMode = name.slice(7);
-        const s = read().speaking?.session;
+        const s = pendingSession();
         if (s && s.cursor < s.tasks.length) lessonSetup();
         else beginLesson(pendingMode);
         return;
@@ -221,6 +224,15 @@
         return;
       }
       if (name === 'resume') {
+        if (
+          pendingSession()?.id &&
+          pendingSession().id === read().speaking?.combined?.session?.id
+        ) {
+          view = 'modern';
+          modern.render();
+          main.querySelector('[data-practice=resume]')?.click();
+          return;
+        }
         view = 'exercise';
         exercise();
         return;
