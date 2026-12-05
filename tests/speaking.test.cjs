@@ -56,8 +56,8 @@ test('eligibility ignores SRS score but excludes due, new and unfinished learnin
   const {state,cards}=fixture(5);
   state.items[cards[0].id].box=0;state.items[cards[1].id].nextReview='2026-11-30';state.items[cards[2].id].contextDue='2026-11-30';
   state.session={cards:[cards[3]],tasks:[{cardId:cards[3].id}],cursor:0};P.trackLesson(state);state.session=null;
-  assert.deepEqual(cards.map(c=>P.reason(state,c,now)),['new','due','due','learning',null]);
-  assert.deepEqual(P.select(state,cards,'topik1',[1,2,3,4,5],10,now).map(c=>c.id),[cards[4].id]);
+  assert.deepEqual(cards.map(c=>P.reason(state,c,now)),['new','due',null,'learning',null]);
+  assert.deepEqual(P.select(state,cards,'topik1',[1,2,3,4,5],10,now).map(c=>c.id).sort(),[cards[2].id,cards[4].id].sort());
 });
 test('lesson source includes box zero, deduplicates repeated repair words, and shares completion with random queue',()=>{
   const {state,cards}=fixture(3);state.items[cards[0].id].box=0;cards[1].exercise={status:'unavailable'};P.sync(state.speaking,cards);

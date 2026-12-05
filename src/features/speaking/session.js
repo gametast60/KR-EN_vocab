@@ -164,11 +164,7 @@
     )
       return 'learning';
     const day = root.FiveStageScheduler.date(now);
-    if (
-      (i.nextReview && i.nextReview <= day) ||
-      (c.exercise?.status === 'ready' && i.contextDue && i.contextDue <= day)
-    )
-      return 'due';
+    if (i.nextReview && i.nextReview <= day) return 'due';
     return null;
   }
   function scope(state, cards, level, boxes) {

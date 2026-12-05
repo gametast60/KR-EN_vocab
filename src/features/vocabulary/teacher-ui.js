@@ -25,7 +25,7 @@
       showDialog(
         review ? 'เลือกชุดทวน' : 'เลือกคำใหม่',
         `<form id="teacher-source-form" data-mode="${mode}">
-        <p>เลือกได้หลายระดับ หรือเพียงระดับเดียว</p>
+        <p>เลือกได้หลายระดับ หรือเพียงระดับเดียว</p><p class="small muted">สัดส่วนที่ตั้งไว้: เกาหลี ${T.settings(read()).koreanShare}% / อังกฤษ ${100 - T.settings(read()).koreanShare}% · คำค้างเก่าและคำที่ผิดบ่อยมาก่อน ปรับสัดส่วนได้ในตั้งค่า</p>
         <p class="small muted" id="teacher-source-total"></p>
         ${['ko', 'en']
           .map(
@@ -104,7 +104,15 @@
       const chosen = !valid
         ? []
         : review
-          ? T.select(chosenPool, state.items, 'due', count, Date.now(), random)
+          ? T.select(
+              chosenPool,
+              state.items,
+              'due',
+              count,
+              Date.now(),
+              random,
+              T.settings(state).koreanShare,
+            )
           : T.allocate(
               chosenPool,
               state.items,
@@ -112,6 +120,7 @@
               selected,
               T.settings(state).allocation,
               random,
+              T.settings(state).koreanShare,
             ).cards;
       const distribution = T.levels
         .map((level) => ({ level, count: chosen.filter((c) => c.levelId === level).length }))
@@ -146,6 +155,7 @@
             freshLevels,
             T.settings(state).allocation,
             T.randomFor(pending.seed + ':topup'),
+            T.settings(state).koreanShare,
           ).cards;
         }
       }

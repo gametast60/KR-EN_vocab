@@ -181,12 +181,8 @@
     else for (const card of session.cards) delete card.studyMode;
     for (const card of session.cards) {
       const mode = card.studyMode || options.mode;
-      const item = items[card.id] || S.blank();
-      const wordDue = S.eligibility(item, now).reviewReady;
-      const contextDue =
-        card.exercise.status === 'ready' && S.eligibility(item, now, 'context').reviewReady;
       if (session.format === 'listen') add(session, card, 6);
-      else if (session.format === 'sentence' || (mode === 'due' && contextDue && !wordDue)) {
+      else if (session.format === 'sentence') {
         if (card.exercise.status === 'ready') {
           add(session, card, 5, mode === 'due');
           session.contextStarted.push(card.id);
@@ -380,6 +376,11 @@
     // A faulty question reported while its feedback is still open must not keep a penalty/reward.
     if (current?.cardId === cardId && result?.rated && session.before?.[current.id]) {
       const restored = JSON.parse(JSON.stringify(session.before[current.id]));
+      // Undo the assessment, not the answer the learner has already seen.
+      const exposed = state.items[cardId];
+      for (const key of ['lastExposure', 'contextExposure']) {
+        if (exposed?.[key] != null) restored[key] = Math.max(restored[key] || 0, exposed[key]);
+      }
       const invalid = {
         ...result,
         status: 'invalidated',

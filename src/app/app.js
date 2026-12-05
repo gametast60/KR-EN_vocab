@@ -209,25 +209,27 @@
   }
   function due(card, day = today()) {
     const i = item(card.id);
-    return !!(
-      (i.box > 0 && i.nextReview && i.nextReview <= day) ||
-      (card.exercise.status === 'ready' && i.contextDue && i.contextDue <= day)
-    );
+    return !!(i.box > 0 && i.nextReview && i.nextReview <= day);
   }
   function ready(card) {
     const i = item(card.id),
       now = Date.now();
-    return (
-      S.eligibility(i, now).reviewReady ||
-      (card.exercise.status === 'ready' && S.eligibility(i, now, 'context').reviewReady)
-    );
+    return S.eligibility(i, now).reviewReady;
   }
   function words(mode = 'due', ids = null, scope = data.settings.level) {
     let cards = ids
       ? catalog.filter((c) => ids.includes(c.id))
       : catalog.filter((c) => PersonalTeacher.inScope(c, scope));
     if (mode === 'due' || mode === 'new')
-      cards = PersonalTeacher.select(cards, data.items, mode, cards.length);
+      cards = PersonalTeacher.select(
+        cards,
+        data.items,
+        mode,
+        cards.length,
+        Date.now(),
+        Math.random,
+        PersonalTeacher.settings(data).koreanShare,
+      );
     if (mode === 'needs')
       cards = Session.shuffle(cards.filter((c) => item(c.id).needsWord || item(c.id).needsContext));
     if (mode === 'practice') cards = Session.shuffle(cards);
@@ -454,6 +456,8 @@
         cards.length,
         PersonalTeacher.levels,
         PersonalTeacher.settings(data).allocation,
+        Math.random,
+        PersonalTeacher.settings(data).koreanShare,
       ).cards;
     return cards;
   }
@@ -558,9 +562,7 @@
       return;
     }
     const tomorrow = S.addDays(Date.now(), 1),
-      burden = catalog.filter(
-        (c) => item(c.id).nextReview === tomorrow || item(c.id).contextDue === tomorrow,
-      ).length;
+      burden = catalog.filter((c) => item(c.id).nextReview === tomorrow).length;
     if (mode === 'new' && burden + cards.length >= data.settings.warning) {
       showDialog(
         'ภาระทวนพรุ่งนี้',
@@ -591,7 +593,7 @@
       sentence = c.exercise.status === 'ready';
     showDialog(
       c.displayWord,
-      `<p class="eyebrow">${esc(labels[c.levelId])}</p><p style="font-size:20px;margin-top:10px">${esc(c.meaning)}</p><div class="row section-title">${button('ฟังคำศัพท์', 'detail-speak', `data-id="${esc(id)}"`)}${button('แก้ไข', 'edit', `data-id="${esc(id)}"`)}${button('ฝึกคำนี้', 'practice-one', `data-id="${esc(id)}"`, 'primary')}</div>${c.file ? `<img src="${esc(c.file)}" alt="ภาพประกอบคำศัพท์" width="160" style="max-width:100%;border-radius:12px;margin-top:16px">` : ''}<h3 class="section-title">ประโยค</h3>${sentence ? `<p lang="${c.language}">${esc(c.exercise.sentence)}</p><p class="muted">${esc(c.exercise.translation)}</p>${button('ฟังประโยค', 'sentence-speak', `data-id="${esc(id)}"`, 'quiet')}` : '<p class="muted">ยังไม่มีโจทย์ประโยคพร้อมใช้ · เรียนคำได้ตามปกติ</p>'}<h3 class="section-title">ความคืบหน้า</h3><p>${i.box ? 'กล่อง ' + i.box : 'คำใหม่'} · ทวน ${esc(i.nextReview || 'ยังไม่นัด')}</p><p class="small muted">ประโยค: ${esc(i.contextDue || 'ยังไม่นัด')}</p><details><summary>ประวัติ ${i.history.length} รายการ</summary>${
+      `<p class="eyebrow">${esc(labels[c.levelId])}</p><p style="font-size:20px;margin-top:10px">${esc(c.meaning)}</p><div class="row section-title">${button('ฟังคำศัพท์', 'detail-speak', `data-id="${esc(id)}"`)}${button('แก้ไข', 'edit', `data-id="${esc(id)}"`)}${button('ฝึกคำนี้', 'practice-one', `data-id="${esc(id)}"`, 'primary')}</div>${c.file ? `<img src="${esc(c.file)}" alt="ภาพประกอบคำศัพท์" width="160" style="max-width:100%;border-radius:12px;margin-top:16px">` : ''}<h3 class="section-title">ประโยค</h3>${sentence ? `<p lang="${c.language}">${esc(c.exercise.sentence)}</p><p class="muted">${esc(c.exercise.translation)}</p>${button('ฟังประโยค', 'sentence-speak', `data-id="${esc(id)}"`, 'quiet')}` : '<p class="muted">ยังไม่มีโจทย์ประโยคพร้อมใช้ · เรียนคำได้ตามปกติ</p>'}<h3 class="section-title">ความคืบหน้า</h3><p>${i.box ? 'กล่อง ' + i.box : 'คำใหม่'} · ทวน ${esc(i.nextReview || 'ยังไม่นัด')}</p><p class="small muted">ประโยค: ${i.needsContext ? 'ยังต้องฝึก' : 'ฝึกตามคำศัพท์ · ไม่มีนัดแยก'}</p><details><summary>ประวัติ ${i.history.length} รายการ</summary>${
         i.history
           .slice(-30)
           .reverse()
@@ -1033,6 +1035,7 @@
     'save-teacher': () => {
       const count = Number($('teacher-count').value),
         newGoal = Number($('teacher-new-goal').value),
+        koreanShare = Number($('teacher-korean-share').value),
         scope = $('teacher-scope').value;
       if (
         !Number.isInteger(count) ||
@@ -1041,7 +1044,8 @@
         !Number.isInteger(newGoal) ||
         newGoal < 0 ||
         newGoal > 200 ||
-        !PersonalTeacher.scopes.includes(scope)
+        !PersonalTeacher.scopes.includes(scope) ||
+        ![30, 50, 70].includes(koreanShare)
       )
         throw Error('ตรวจจำนวนคำและขอบเขตของครู');
       save((d) => {
@@ -1049,6 +1053,7 @@
           ...PersonalTeacher.settings(d),
           count,
           newGoal,
+          koreanShare,
           scope,
           restDay: null,
         };

@@ -98,7 +98,7 @@ test('mixed sessions match existing per-word scoring, preserve repair tail order
  d.items[due.id]={...S.blank(),box:2,nextReview:'2000-01-01'};
  d.items[contextOnly.id]={...S.blank(),box:4,nextReview:'2026-12-20',contextDue:'2000-01-01'};
  d.session=Session.create([due,contextOnly,fresh],d.items,{level:'topik1',levels:['topik1','topik2','english_a1'],mode:'mixed',newIds:[fresh.id],format:'word',teacher:true},now);
- assert.deepEqual(Array.from(d.session.tasks,t=>t.stage),[3,5,3]);
+ assert.deepEqual(Array.from(d.session.tasks,t=>t.stage),[3,3,3]);
  const initial=copy(d.session.tasks);
  Session.complete(d,'incorrect','wrong',now);assert.equal(d.items[due.id].box,1);
  assert.deepEqual(copy(d.session.tasks.slice(0,3)),initial);
@@ -110,4 +110,40 @@ test('mixed sessions match existing per-word scoring, preserve repair tail order
  const bad=copy(d);bad.session.cards[0].studyMode='practice';assert.throws(()=>Store.validate(bad));
  const old=state();old.session=Session.create([due],old.items,{level:'topik1',mode:'new'},now);assert.doesNotThrow(()=>Store.validate(copy(old)));
  const wrong=copy(old);wrong.session.cards.push(fresh);assert.throws(()=>Store.validate(wrong));
+});
+
+
+test('weighted language selection persists across one-word rounds and redistributes shortages',()=>{
+ for(const share of [30,70]){
+  const d=state();d.settings.teacher={...T.defaults(),koreanShare:share};const picked=[];
+  for(let n=0;n<10;n++){
+   const result=T.allocate(catalog,d.items,1,T.levels,T.settings(d).allocation,()=>0.3,share);
+   picked.push(...result.cards);T.remember(d,result.cards);Store.validate(copy(d));
+  }
+  assert.equal(picked.filter(c=>c.language==='ko').length,share/10);
+  assert.equal(d.settings.teacher.koreanShare,share);
+  const only=T.allocate(catalog,{},10,['english_a1'],{},()=>0.3,share).cards;
+  assert.equal(only.length,10);assert.ok(only.every(c=>c.levelId==='english_a1'));
+ }
+ const invalid=state();invalid.settings.teacher={...T.defaults(),koreanShare:99};assert.throws(()=>Store.validate(invalid));
+});
+
+test('oldest due date wins, then recent independent failures; retries never inflate priority',()=>{
+ const a=card('topik1',1),b=card('english_a1',2),c=card('topik1',3),d=card('english_a1',4);
+ const items={};for(const x of [a,b,c,d])items[x.id]={...S.blank(),box:2,nextReview:'2026-12-02'};
+ items[a.id].nextReview='2026-12-01';
+ items[b.id].history=[{skill:'word',rated:true,status:'incorrect'},{skill:'word',rated:true,status:'revealed'}];
+ items[c.id].history=[{skill:'word',rated:true,status:'incorrect'}];
+ items[d.id].history=Array.from({length:20},()=>({skill:'word',rated:false,status:'incorrect'}));
+ const before=JSON.stringify(items);
+ assert.deepEqual(Array.from(T.select([d,c,b,a],items,'due',4,now,()=>0.3,70),c=>c.id),[a.id,b.id,c.id,d.id]);
+ assert.equal(JSON.stringify(items),before);
+});
+
+
+test('old sentence dates create no due count, waiting count or tomorrow burden and remain recoverable',()=>{
+ const d=state(),c=card('topik1');c.exercise.status='ready';d.items[c.id]={...S.blank(),box:4,nextReview:'2099-01-01',contextDue:'2000-01-01',needsContext:true};
+ const before=JSON.stringify(d.items);assert.equal(T.readyDate(c,d.items,now),'');assert.equal(T.select([c],d.items,'due',10,now).length,0);
+ const plan=T.plan([c],d,now);assert.equal(plan.due,0);assert.equal(plan.waiting,0);assert.equal(plan.burden,0);assert.equal(JSON.stringify(d.items),before);
+ d.items[c.id].contextDue=S.addDays(now,1);assert.equal(T.plan([c],d,now).burden,0);
 });

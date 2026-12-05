@@ -249,7 +249,7 @@ test('shared eligibility preserves new-word, elapsed-day, context and already-ra
   const fresh=S.eligibility(S.blank(),at(1));assert.equal(fresh.eligible,true);assert.equal(fresh.reviewReady,false);
   for(const skill of ['word','context'])for(const elapsed of [S.DAY-1,S.DAY,7*S.DAY]){
     const old={...S.blank(),box:2,nextReview:'2026-11-01',contextDue:'2026-11-01',lastExposure:at(2)-elapsed,contextExposure:at(2)-elapsed};
-    const gate=S.eligibility(old,at(2),skill);assert.equal(gate.reviewReady,elapsed>=S.DAY);
+    const gate=S.eligibility(old,at(2),skill);assert.equal(gate.reviewReady,skill==='word' && elapsed>=S.DAY);
     const result=S.assess(old,event('eligibility',2,{skill}));assert.equal(result.history.at(-1).rated,gate.eligible);
     old[skill==='word'?'ratedDay':'contextRatedDay']='2026-11-02';assert.equal(S.eligibility(old,at(2),skill).eligible,false);
   }
@@ -280,8 +280,8 @@ test('early review and repeated same-day answers never postpone the due date or 
 test('midnight is not 24 hours, future clock exposure is not independent',()=>{const old={...S.blank(),box:1,nextReview:'2026-11-02',lastExposure:at(1)+11*S.DAY/24};for(const time of [at(2)-11*S.DAY/24,at(1)]){const next=S.assess(old,{...event('a',2),at:time});assert.equal(next.history[0].rated,false);}});
 test('skip and invalidation preserve exposure, boxes, due, and history evidence',()=>{const old=S.assess(S.blank(),event('a',1));for(const status of ['skipped','invalidated']){const next=S.assess(old,event('b',2,{status}));assert.equal(next.box,old.box);assert.equal(next.nextReview,old.nextReview);assert.equal(next.lastExposure,old.lastExposure);assert.equal(next.history[1].rated,false);}});
 test('event IDs make repeated submissions idempotent and inputs are immutable',()=>{const old=S.blank(),before=JSON.stringify(old),e=event('a',1),once=S.assess(old,e);assert.equal(JSON.stringify(S.assess(once,e)),JSON.stringify(once));assert.equal(JSON.stringify(old),before);assert.throws(()=>S.assess(old,{...e,status:'known'}));});
-test('context failure does not demote vocabulary; independent context review advances its own schedule',()=>{const old={...S.blank(),box:4,nextReview:'2026-11-20',contextDue:'2026-11-01',contextStep:2};const failed=S.assess(old,event('a',1,{skill:'context',status:'incorrect'}));assert.equal(failed.box,4);assert.equal(failed.nextReview,old.nextReview);assert.equal(failed.contextDue,'2026-11-02');const pass=S.assess(failed,event('b',2,{skill:'context'}));assert.equal(pass.contextDue,'2026-11-05');assert.equal(pass.needsContext,false);});
-test('after-lesson context success is practice, never a second independent assessment',()=>{let old=S.assess(S.blank(),event('a',1));old=S.assess(old,event('b',1,{skill:'context',assess:false}));assert.equal(old.box,1);assert.equal(old.contextDue,'2026-11-02');assert.equal(old.history.at(-1).rated,false);});
+test('sentence practice updates repair status without changing word or legacy schedules',()=>{const old={...S.blank(),box:4,nextReview:'2026-11-20',contextDue:'2026-11-01',contextStep:2};const failed=S.assess(old,event('a',1,{skill:'context',status:'incorrect'}));assert.equal(failed.box,4);assert.equal(failed.nextReview,old.nextReview);assert.equal(failed.contextDue,old.contextDue);const pass=S.assess(failed,event('b',2,{skill:'context'}));assert.equal(pass.contextDue,old.contextDue);assert.equal(pass.contextStep,old.contextStep);assert.equal(pass.history.at(-1).rated,false);assert.equal(pass.needsContext,false);});
+test('after-lesson context success is practice, never a second independent assessment',()=>{let old=S.assess(S.blank(),event('a',1));old=S.assess(old,event('b',1,{skill:'context',assess:false}));assert.equal(old.box,1);assert.equal(old.contextDue,null);assert.equal(old.history.at(-1).rated,false);});
 
 test('all image-free vocabulary can form cards, preserving senses and language identities',()=>{const vocab=[{word:'bank (money)',meaning:'ธนาคาร'},{word:'bank (river)',meaning:'ฝั่ง'},{word:'x',meaning:'x',imageId:'0001'},{word:'bad',meaning:''}];const cards=w.VisualEngine.getCards('english_a1',vocab,[],[]);assert.equal(cards.length,3);assert.ok(cards.every(c=>!c.file));assert.notEqual(cards[0].id,cards[1].id);assert.notEqual(cards[0].id,w.VisualEngine.getCards('english_a2',vocab,[],[])[0].id);});
 test('word matching ignores notes and Unicode differences in Korean and English; forms stay strict',()=>{for(const [c,answers,bad]of [[card('bank (money)'),['bank',' BANK ','bank (money)'],'banks'],[card('은행 (금융 기관)','topik1'),['은행','은행'.normalize('NFD'),'은행 (설명)'],'은행에']]){for(const a of answers)assert.equal(w.VisualEngine.checkWord(c,a).status,'correct');assert.equal(w.VisualEngine.checkWord(c,bad).status,'incorrect');assert.equal(w.VisualEngine.checkWord(c,'(note)').status,'empty');}const c=card('bank','english_a1',true);assert.equal(w.VisualEngine.checkSentence(c.exercise,'bank').status,'incorrect');assert.equal(w.VisualEngine.checkSentence(c.exercise,'Two banks.').status,'correct');assert.equal(w.VisualEngine.checkSentence(c.exercise,'banks (plural)').status,'incorrect');assert.equal(w.SentenceEngine.checkAnswer(c.exercise,'banks (plural)').status,'incorrect');});
@@ -296,10 +296,68 @@ test('corrupt backups cannot replace data or silently reset progress',()=>{const
 test('malformed dates and prototype keys are rejected',()=>{const d=Store.defaults();d.items['topik1|x']={...S.blank(),box:1,nextReview:'2026-02-31'};assert.throws(()=>Store.validate(d));const poison=JSON.parse(JSON.stringify(Store.defaults()).replace('"items":{}','"items":{"__proto__":{}}'));assert.throws(()=>Store.validate(poison));});
 
 test('adaptive rounds test first, repair failures, and never enroll free listening practice',()=>{const c=card(),state=Store.defaults();state.session=Session.create([c],state.items,{level:'english_a1',mode:'new'},at(1));assert.equal(state.session.tasks[0].stage,3);Session.complete(state,'incorrect','no',at(1));assert.deepEqual(json(state.session.tasks.map(t=>t.stage)),[3,1,2,3]);assert.equal(state.items[c.id].box,1);Session.complete(state,'correct','bank',at(1));assert.equal(state.session.events.length,1);const listen=Store.defaults();listen.session=Session.create([c],listen.items,{level:'english_a1',mode:'practice',format:'listen'},at(1));Session.complete(listen,'correct','bank',at(1));assert.equal(listen.items[c.id].box,0);assert.equal(listen.items[c.id].contextDue,null);});
-test('only context-due words start with stage 5; lexical-due words start with stage 3',()=>{const c=card('bank','english_a1',true);for(const [record,expected]of [[{...S.blank(),box:3,nextReview:'2026-12-01',contextDue:'2026-11-01'},5],[{...S.blank(),box:2,nextReview:'2026-11-01',contextDue:'2026-11-01'},3]]){const session=Session.create([c],{[c.id]:record},{level:'english_a1',mode:'due'},at(1));assert.equal(session.tasks[0].stage,expected);}});
+test('adaptive sessions always start with words, ignoring retained sentence dates',()=>{const c=card('bank','english_a1',true);for(const [record,expected]of [[{...S.blank(),box:3,nextReview:'2026-12-01',contextDue:'2026-11-01'},3],[{...S.blank(),box:2,nextReview:'2026-11-01',contextDue:'2026-11-01'},3]]){const session=Session.create([c],{[c.id]:record},{level:'english_a1',mode:'due'},at(1));assert.equal(session.tasks[0].stage,expected);}});
 test('learned-word and context results commit once and resume feedback without repetition',()=>{const c=card('bank','english_a1',true),store=Store.create(memory(),at(1));store.transact(d=>{d.settings.level='english_a1';d.session=Session.create([c],d.items,{level:'english_a1',mode:'new'},at(1));});store.transact(d=>Session.complete(d,'correct','bank',at(1)));assert.deepEqual(json(store.read().session.tasks.map(t=>t.stage)),[3,4]);const recovered=store.preview(store.backup());assert.equal(recovered.session.phase,'feedback');Session.complete(recovered,'correct','bank',at(1));assert.equal(recovered.items[c.id].history.length,1);Session.next(recovered);Session.complete(recovered,'learned','',at(1));Session.next(recovered);Session.complete(recovered,'correct','banks',at(1));assert.equal(recovered.items[c.id].box,1);assert.equal(recovered.items[c.id].history.at(-1).rated,false);});
 test('content editing invalidates outstanding tasks including learning stages',()=>{const c=card(),state=Store.defaults();state.session=Session.create([c],state.items,{level:'english_a1',mode:'new'},at(1));Session.complete(state,'incorrect','x',at(1));Session.next(state);Session.invalidate(state,c.id);const before=JSON.stringify(state.items[c.id]);Session.complete(state,'invalidated','',at(2));assert.equal(JSON.stringify(state.items[c.id]),before);assert.equal(state.session.events.at(-1).status,'invalidated');assert.ok(state.session.tasks.slice(1).every(t=>t.invalidated));});
 test('complete repair round terminates and cannot loop forever or promote again',()=>{const c=card(),state=Store.defaults();state.session=Session.create([c],state.items,{level:'english_a1',mode:'new'},at(1));let attempts=0;while(state.session.phase!=='summary'&&attempts++<30){const task=state.session.tasks[state.session.cursor];Session.complete(state,task.stage===1?'learned':task.stage===2?'unknown':'incorrect','x',at(1));Session.next(state);}assert.ok(attempts<30);assert.equal(state.items[c.id].box,1);assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);});
 test('reporting a faulty assessed question during feedback removes its penalty without erasing older history',()=>{const c=card(),state=Store.defaults();state.items[c.id]={...S.blank(),box:4,nextReview:'2026-11-01'};state.session=Session.create([c],state.items,{level:'english_a1',mode:'due'},at(1));Session.complete(state,'incorrect','bad',at(1));assert.equal(state.items[c.id].box,1);Session.invalidate(state,c.id);assert.equal(state.items[c.id].box,4);assert.equal(state.items[c.id].nextReview,'2026-11-01');assert.equal(state.session.events[0].status,'invalidated');assert.equal(state.items[c.id].history[0].rated,false);});
 test('retention analytics group later cold recall by previous box jump, excluding practice',()=>{let i=S.assess(S.blank(),event('a',1));i=S.assess(i,event('b',2));i=S.assess(i,event('practice',3,{assess:false}));i=S.assess(i,event('c',10,{status:'incorrect'}));const groups=S.retention([i]);assert.deepEqual(json(groups[1]),{tested:1,correct:1});assert.deepEqual(json(groups[2]),{tested:1,correct:0});assert.equal(groups[3].tested,0);});
 test('recovery can validate a backup without opening corrupt primary storage; future formats fail closed',()=>{const payload={format:'five-stage',version:1,data:json(Store.defaults())};assert.equal(Store.preview(payload).version,1);assert.throws(()=>Store.preview({...payload,version:9}));assert.throws(()=>Store.preview({backupFormat:9,localStorage:{}}));});
+
+
+test('invalidating feedback restores assessment but keeps latest exposure across save and reload',()=>{
+ const c=card(),state=Store.defaults(),now=at(5);
+ const previous={...S.blank(),box:4,nextReview:'2026-11-01',lastExposure:at(1),contextExposure:at(1),history:[{id:'old',at:at(1),skill:'word',status:'correct'}]};
+ state.items[c.id]=json(previous);state.session=Session.create([c],state.items,{level:c.levelId,mode:'due'},now);
+ Session.complete(state,'incorrect','x',now);
+ state.items[c.id].contextExposure=now+1000;
+ Session.invalidate(state,c.id);
+ const restored=Store.validate(json(state)),i=restored.items[c.id];
+ assert.equal(i.box,4);assert.equal(i.nextReview,previous.nextReview);
+ assert.equal(i.lastExposure,now);assert.equal(i.contextExposure,now+1000);
+ assert.equal(S.eligibility(i,now).eligible,false);
+ assert.equal(i.history.length,2);assert.equal(i.history[0].id,'old');assert.equal(i.history[1].status,'invalidated');
+ assert.ok(restored.session.tasks.every(t=>t.invalidated));
+});
+
+test('readiness reports existing gates exactly without changing the schedule',()=>{
+ const now=at(5),i={...S.blank(),box:2,nextReview:'2026-11-05',lastExposure:now-13*3600000,contextDue:'2026-11-06',contextExposure:now};
+ const before=JSON.stringify(i),ready=S.readyAt(i,now);
+ assert.equal(ready,now+11*3600000);assert.equal(S.eligibility(i,ready-1).reviewReady,false);assert.equal(S.eligibility(i,ready).reviewReady,true);
+ assert.equal(S.readyAt(i,now,'context'),null);
+ i.ratedDay=S.date(now);i.lastExposure=at(1);assert.equal(S.readyAt(i,now),new Date('2026-11-06T00:00:00').getTime());
+ assert.equal(S.readyAt(S.blank(),now),null);
+ assert.equal(JSON.parse(before).nextReview,i.nextReview);
+});
+
+test('analytics separate cold recall, sentence work and practice without counting neutral or unknown evidence',()=>{
+ const rows=[{history:[
+ {id:'a',skill:'word',rated:true,status:'correct',from:1,to:3},
+ {id:'b',skill:'context',rated:false,status:'incorrect'},
+ {id:'c',skill:'word',rated:false,status:'correct',from:3,to:3},
+ {id:'d',skill:'context',rated:false,status:'correct'},
+ {id:'e',skill:'word',rated:true,status:'incorrect',from:3,to:1},
+ ...['alternative','invalidated','skipped'].map(status=>({skill:'word',rated:true,status})),
+ {status:'correct'}]}];
+ assert.deepEqual(json(S.evidence(rows)),{word:{tested:2,correct:1},context:{tested:2,correct:1},practice:{tested:1,correct:1}});
+ assert.deepEqual(json(S.retention(rows)[2]),{tested:1,correct:0});
+});
+
+
+test('sentence repair clears on success, survives skip, stays bounded and keeps legacy data after resume',()=>{
+ for(const final of ['correct','incorrect','skipped']){
+  let state=Store.defaults();const c=card('bank','english_a1',true);
+  state.items[c.id]={...S.blank(),box:4,nextReview:'2026-12-01',contextDue:'2026-10-01',contextStep:3,contextRatedDay:'2026-10-01',needsContext:true};
+  state.session=Session.create([c],state.items,{level:c.levelId,mode:'practice',format:'sentence'},at(1));
+  let turns=0;
+  while(state.session.phase!=='summary'&&turns++<20){
+   const task=state.session.tasks[state.session.cursor];
+   Session.complete(state,task.stage===4?'learned':final,'',at(1));
+   state=Store.validate(json(state));Session.next(state);
+  }
+  assert.ok(turns<20);assert.ok(state.session.tasks.filter(t=>t.stage===5).length<=3);
+  const i=state.items[c.id];assert.equal(i.needsContext,final!=='correct');
+  assert.equal(i.box,4);assert.equal(i.nextReview,'2026-12-01');assert.equal(i.contextDue,'2026-10-01');assert.equal(i.contextStep,3);assert.equal(i.contextRatedDay,'2026-10-01');
+  assert.ok(i.history.every(e=>!e.rated));
+ }
+});

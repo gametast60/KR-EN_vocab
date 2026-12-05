@@ -27,7 +27,7 @@
     const exposure = context ? item.contextExposure : item.lastExposure;
     const elapsed = exposure ? Math.max(0, now - exposure) : 0;
     const due = !!(context
-      ? item.contextDue && item.contextDue <= today
+      ? false // Legacy sentence dates are retained for recovery, never scheduled.
       : item.box === 0 || (item.nextReview && item.nextReview <= today));
     const sameDay = (context ? item.contextRatedDay : item.ratedDay) === today;
     const independent = !exposure || elapsed >= DAY;
@@ -75,16 +75,9 @@
       if (event.status === 'alternative') {
         /* Exposure only; retain schedule and flags. */
       } else if (context) {
-        if (rated || !item.contextDue) {
-          const good = event.status === 'correct';
-          item.contextStep = good ? Math.min((item.contextStep || 0) + 1, 5) : 1;
-          item.contextDue = addDays(now, good ? intervals[item.contextStep] : 1);
-          item.needsContext = !good;
-          if (rated) item.contextRatedDay = today;
-        } else if (event.status !== 'correct') {
-          item.needsContext = true;
-          item.contextDue = addDays(now, 1);
-        }
+        // Practice completion, not a retention assessment. Preserve legacy scheduling data.
+        if (event.status === 'correct') item.needsContext = false;
+        else if (['incorrect', 'revealed'].includes(event.status)) item.needsContext = true;
       } else if (rated) {
         if (event.status === 'correct') {
           const prior = item.lastCold;
@@ -119,6 +112,44 @@
     item.history.push(result);
     return item;
   }
+  // Read-only explanation of the existing date / 24-hour gates.
+  function readyAt(item = blank(), now = Date.now(), skill = 'word') {
+    if (skill === 'context') return null;
+    const context = skill === 'context';
+    const due = context ? item.contextDue : item.nextReview;
+    if (!due || (!context && !item.box)) return null;
+    const midnight = new Date(due + 'T00:00:00').getTime();
+    const exposure = context ? item.contextExposure : item.lastExposure;
+    const ratedDay = context ? item.contextRatedDay : item.ratedDay;
+    const tomorrow = new Date(now);
+    tomorrow.setHours(24, 0, 0, 0);
+    return Math.max(
+      midnight,
+      exposure ? exposure + DAY : 0,
+      ratedDay === date(now) ? tomorrow.getTime() : 0,
+    );
+  }
+  function evidence(items) {
+    const groups = {
+      word: { tested: 0, correct: 0 },
+      context: { tested: 0, correct: 0 },
+      practice: { tested: 0, correct: 0 },
+    };
+    for (const item of items)
+      for (const e of item.history || []) {
+        if (!['word', 'context'].includes(e.skill)) continue;
+        if (!['correct', 'incorrect', 'revealed'].includes(e.status)) continue;
+        const group =
+          e.skill === 'word' && e.rated
+            ? groups.word
+            : e.skill === 'context'
+              ? groups.context
+              : groups.practice;
+        group.tested++;
+        if (e.status === 'correct') group.correct++;
+      }
+    return groups;
+  }
   function retention(items) {
     const groups = {
       1: { tested: 0, correct: 0 },
@@ -146,6 +177,8 @@
     addDays,
     blank,
     eligibility,
+    readyAt,
+    evidence,
     assess,
     retention,
   });

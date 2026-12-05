@@ -8,7 +8,7 @@
   function create({ read, cards, main, library, selected, item, due, observeExposures }) {
     function row(card, selectable = false) {
       const i = item(card.id);
-      return `<li class="word-row">${selectable ? `<input type="checkbox" data-select="${esc(card.id)}" aria-label="เลือก ${esc(card.displayWord)}" ${selected.has(card.id) ? 'checked' : ''}>` : ''}<button class="word-link" data-action="detail" data-id="${esc(card.id)}"><span class="word-name" lang="${card.language}">${esc(card.displayWord)}</span><small>${esc(card.meaning)}</small><span class="word-meta"><span class="badge">${i.box ? 'กล่อง ' + i.box : 'คำใหม่'}</span>${i.needsWord || i.needsContext ? '<span class="badge accent">ยังต้องฝึก</span>' : ''}<span class="badge">${esc(labels[card.levelId])}</span></span></button></li>`;
+      return `<li class="word-row">${selectable ? `<input type="checkbox" data-select="${esc(card.id)}" aria-label="เลือก ${esc(card.displayWord)}" ${selected.has(card.id) ? 'checked' : ''}>` : ''}<button class="word-link" data-action="detail" data-id="${esc(card.id)}"><span class="word-name" lang="${card.language}">${esc(card.displayWord)}</span><small>${esc(card.meaning)}</small><span class="word-meta"><span class="badge">${i.box ? 'กล่อง ' + i.box : 'คำใหม่'}</span>${i.needsWord || i.needsContext ? '<span class="badge accent">ยังต้องฝึก</span>' : ''}<span class="badge">${esc(labels[card.levelId])}</span></span><small>${esc(root.VocabularyViewHelpers.readiness(i))}</small>${card.exercise.status === 'ready' ? `<small>ประโยค: ${i.needsContext ? 'ยังต้องฝึก' : 'ฝึกตามคำศัพท์'} · ไม่มีนัดแยก</small>` : ''}</button></li>`;
     }
     function filteredLibrary() {
       const data = read(),

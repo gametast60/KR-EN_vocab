@@ -27,35 +27,13 @@
       renderSpeaking();
     });
     const busy = () => ['recording', 'requesting', 'stopping'].includes(recording.state);
-    function sentenceSchedule(i, event, previous) {
-      const now = Date.now(),
-        today = S.date(now),
-        due = i.contextDue;
-      const displayDate = (value) =>
-        value === today
-          ? 'วันนี้'
-          : new Intl.DateTimeFormat('th-TH', {
-              calendar: 'gregory',
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric',
-            }).format(new Date(value + 'T12:00:00'));
-      const scheduled =
-        event?.skill === 'context' &&
-        ['correct', 'incorrect', 'revealed'].includes(event.status) &&
-        (event.rated || event.status !== 'correct' || (previous && !previous.contextDue));
-      let message;
-      if (!due) message = 'ยังไม่มีนัดฝึกประโยค';
-      else if (due < today && scheduled)
-        message = `นัดฝึกประโยค: ${esc(displayDate(due))} · เลยกำหนด`;
-      else if (due < today)
-        message = `${event?.status === 'correct' ? 'ฝึกถูกแล้ว · การฝึกครั้งนี้ไม่เลื่อนวันนัด<br>' : ''}นัดเดิม: ${esc(displayDate(due))} · เลยกำหนด`;
-      else if (scheduled) message = `นัดฝึกประโยคครั้งถัดไป: ${esc(displayDate(due))}`;
-      else
-        message = `${event?.status === 'correct' ? 'ฝึกถูกแล้ว · ' : ''}คงนัดเดิม: ${esc(displayDate(due))}`;
-      if (!S.eligibility(i, now, 'context').independent)
-        message += '<br><span class="muted">เพิ่งเห็นคำตอบ · รอเว้นระยะก่อนทวนอีกครั้ง</span>';
-      return message;
+    function sentenceSchedule(i, event) {
+      const status = i.needsContext
+        ? 'ประโยคยังต้องฝึก'
+        : event?.status === 'correct'
+          ? 'ผ่านการฝึกประโยคในรอบนี้'
+          : 'ฝึกประโยคตามคำศัพท์';
+      return status + '<br><span class="muted">ไม่มีนัดประโยคแยก · ไม่เปลี่ยนกล่องหรือวันทวนคำศัพท์</span>';
     }
     function leaveStudy() {
       inlineTask = null;

@@ -122,6 +122,15 @@
       )
         throw Error('เป้าหมายคำใหม่ไม่ถูกต้อง');
       if (t.reviewDay !== undefined && !validDate(t.reviewDay)) throw Error('วันทวนของครูไม่ถูกต้อง');
+      if (t.koreanShare !== undefined && ![30, 50, 70].includes(t.koreanShare))
+        throw Error('สัดส่วนภาษาไม่ถูกต้อง');
+      if (
+        t.allocation?.mixCursor !== undefined &&
+        (!Number.isInteger(t.allocation.mixCursor) ||
+          t.allocation.mixCursor < 0 ||
+          t.allocation.mixCursor > 9)
+      )
+        throw Error('ลำดับสัดส่วนภาษาไม่ถูกต้อง');
       if (t.newChoice !== undefined) {
         const c = t.newChoice;
         if (

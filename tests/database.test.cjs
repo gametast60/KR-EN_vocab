@@ -57,3 +57,28 @@ test('restore of a large history bypasses localStorage journal size and preserve
   await a.restore(large);const raw=await w.FiveStageDatabase.raw(factory);assert.equal(raw.events.keys.length,4000);assert.equal(raw.items.keys.length,500);a.close();
   const b=await w.FiveStageDatabase.open(storage,{indexedDB:factory});assert.equal(b.read().items['topik1|499'].history.length,8);b.close();
 });
+
+
+test('large-history benchmark preserves all events through transaction, backup, failed commit and recovery',async(t)=>{
+ const w=env(),factory=new IDBFactory(),storage=memory(),seed=w.FiveStageStore.defaults();
+ for(let n=0;n<1000;n++)seed.items['topik1|'+n]={...w.FiveStageScheduler.blank(),box:2,nextReview:'2026-12-01',history:Array.from({length:20},(_,j)=>({id:n+':'+j,at:j+1,status:j%3?'correct':'incorrect',skill:j%2?'word':'context',rated:j%2===1,from:1,to:2}))};
+ const legacy=JSON.stringify(seed);storage.setItem(w.FiveStageStore.KEY,legacy);
+ const start=performance.now();let db=await w.FiveStageDatabase.open(storage,{indexedDB:factory});
+ const opened=performance.now();
+ const syncStart=performance.now();db.transact(d=>{d.items['topik1|999'].history.push({id:'latest',at:100,status:'correct',skill:'word',rated:true});});
+ const syncEnd=performance.now();await db.flush();const flushed=performance.now();
+ const backup=db.backup();assert.equal(Object.values(backup.data.items).reduce((n,i)=>n+i.history.length,0),20001);
+ const evidence=w.FiveStageScheduler.evidence(Object.values(backup.data.items));
+ db.close();
+ // An accepted action remains in the journal when IndexedDB is no longer writable.
+ db.transact(d=>{d.items['topik1|999'].history.push({id:'journal-recovery',at:101,status:'incorrect',skill:'context'});});
+ await assert.rejects(db.flush());
+ db=await w.FiveStageDatabase.open(storage,{indexedDB:factory});
+ const recovered=db.read();assert.equal(Object.values(recovered.items).reduce((n,i)=>n+i.history.length,0),20002);
+ assert.equal(recovered.items['topik1|999'].history.at(-1).id,'journal-recovery');
+ assert.equal(storage.getItem(w.FiveStageStore.KEY),legacy);assert.equal(storage.getItem(w.FiveStageDatabase.JOURNAL),'[]');
+ assert.deepEqual(json(w.FiveStageScheduler.evidence(Object.values(recovered.items)).word),json(evidence.word));
+ await db.restore(backup.data);assert.deepEqual(json(w.FiveStageScheduler.evidence(Object.values(db.read().items))),json(evidence));
+ assert.equal((await w.FiveStageDatabase.raw(factory)).events.keys.length,20001);db.close();
+ t.diagnostic(JSON.stringify({environment:'Node + fake-indexeddb (not mobile)',items:1000,initialEvents:20000,openMs:Math.round(opened-start),synchronousTransactionMs:Math.round(syncEnd-syncStart),commitMs:Math.round(flushed-syncEnd)}));
+});

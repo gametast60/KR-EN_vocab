@@ -58,8 +58,8 @@ test('review top-up starts a mixed round, persists allocation and resumes the ex
  }finally{await a.close();}
 });
 
-test('sentence feedback distinguishes retained, overdue and newly scheduled dates without changing SRS',async()=>{
- for(const [offset,status,expected] of [[-2,'correct',/นัดเดิม:.*เลยกำหนด/],[0,'correct',/คงนัดเดิม: วันนี้/],[5,'correct',/คงนัดเดิม:/],[null,'correct',/นัดฝึกประโยคครั้งถัดไป:/],[-2,'incorrect',/นัดฝึกประโยคครั้งถัดไป:/],[-2,'revealed',/นัดฝึกประโยคครั้งถัดไป:/],[1,'correct',/คงนัดเดิม:/]]){
+test('sentence feedback uses repair status and never schedules legacy or new sentences',async()=>{
+ for(const [offset,status] of [[-2,'correct'],[0,'correct'],[5,'correct'],[null,'correct'],[-2,'incorrect'],[-2,'revealed'],[1,'skipped']]){
   let a=await boot();try{
    const w=a.w,S=w.FiveStageScheduler,now=Date.now();
    const card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap).find(c=>c.exercise.status==='ready');
@@ -72,13 +72,11 @@ test('sentence feedback distinguishes retained, overdue and newly scheduled date
    const before=JSON.stringify(w.testStore.read().items[card.id]);
    const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#study'};await a.close();a=await boot(args);
    const feedback=a.w.document.querySelector('.feedback').textContent;
-   assert.match(feedback,expected);
-   assert.match(feedback,/เพิ่งเห็นคำตอบ · รอเว้นระยะก่อนทวนอีกครั้ง/);
-   assert.doesNotMatch(feedback,/ฝึกประโยคอีกครั้ง/);
-   if(offset===-2&&status==='correct'){
-    assert.match(feedback,/การฝึกครั้งนี้ไม่เลื่อนวันนัด/);
-    assert.doesNotMatch(feedback,/ครั้งถัดไป/);
+   if(status !== 'skipped') {
+    assert.match(feedback,/ไม่มีนัดประโยคแยก/);
+    assert.match(feedback,status==='correct'?/ผ่านการฝึกประโยค/:/ประโยคยังต้องฝึก/);
    }
+   assert.doesNotMatch(feedback,/นัดเดิม|นัดฝึกประโยคครั้งถัดไป|เลยกำหนด/);
    assert.equal(JSON.stringify(a.w.testStore.read().items[card.id]),before);
    assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
@@ -801,6 +799,45 @@ test('single-level shortages show real totals without borrowing other levels or 
   assert.match(w.document.querySelector('#teacher-source-note').textContent,/พร้อมเรียนเพียง 1 คำ/);
   assert.equal(w.document.querySelector('#teacher-source-start').textContent,'เริ่มเรียน 1 คำ');assert.equal(JSON.stringify(w.testStore.read().items),before);
   await a.submit('#teacher-source-form');const d=w.testStore.read();assert.equal(d.session.cards.length,1);assert.equal(d.session.cards[0].levelId,level);
+  assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
+
+test('language preference survives reload, drives preview and starts a 70/30 round without preview exposure',async()=>{
+ let a=await boot();try{
+  await a.click('[data-page=settings]');a.w.document.querySelector('#teacher-korean-share').value='70';await a.click('[data-action=save-teacher]');
+  const args={factory:a.factory,local:snapshot(a.w.localStorage)};await a.close();a=await boot(args);
+  assert.equal(a.w.testStore.read().settings.teacher.koreanShare,70);
+  const before=JSON.stringify(a.w.testStore.read().items);await a.click('[data-action=teacher-start]');a.input('#teacher-new-count','10');
+  assert.equal(JSON.stringify(a.w.testStore.read().items),before);
+  assert.match(a.w.document.querySelector('#teacher-source-form').textContent,/เกาหลี 70%/);
+  await a.submit('#teacher-source-form');
+  const cards=a.w.testStore.read().session.cards;assert.equal(cards.filter(c=>c.language==='ko').length,7);assert.equal(cards.filter(c=>c.language==='en').length,3);
+  assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
+test('readiness and separate evidence render read-only; summary distinguishes completed activities from repair flags',async()=>{
+ let a=await boot();try{
+  const w=a.w,S=w.FiveStageScheduler,now=Date.now();
+  const c=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap).find(c=>c.exercise.status==='ready');
+  w.testStore.transact(d=>{
+   d.settings.autoAudio=false;d.settings.autoNext=false;
+   d.items[c.id]={...S.blank(),box:2,nextReview:S.date(now),contextDue:S.date(now),lastExposure:now,contextExposure:now,needsWord:true,needsContext:true};
+   d.session=w.FiveStageSession.create([c],d.items,{level:'english_a1',mode:'practice',format:'word'},now);
+   w.FiveStageSession.complete(d,'correct',c.word,now);w.FiveStageSession.next(d);
+  });
+  let args={factory:a.factory,local:snapshot(w.localStorage),hash:'#today'};await a.close();a=await boot(args);
+  const before=JSON.stringify(a.w.testStore.read().items);
+  assert.match(a.w.document.querySelector('#main').textContent,/พร้อมเร็วสุด/);
+  await a.click('[data-page=library]');assert.match(a.w.document.querySelector('#main').textContent,/พร้อมประเมิน/);
+  assert.equal(JSON.stringify(a.w.testStore.read().items),before);
+  await a.click('[data-page=progress]');assert.match(a.w.document.querySelector('#main').textContent,/ผลฝึกแยกประเภท/);
+  assert.equal(JSON.stringify(a.w.testStore.read().items),before);
+  args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#summary'};await a.close();a=await boot(args);
+  const status=a.w.document.querySelector('[data-summary-status]').textContent;
+  assert.ok(status.includes('ทำกิจกรรมครบ 1/1 คำ'));assert.match(status,/คำศัพท์ยังต้องฝึก 1 คำ/);assert.match(status,/ประโยคยังต้องฝึก 1 ประโยค/);
   assert.deepEqual(a.errors,[]);
  }finally{await a.close();}
 });

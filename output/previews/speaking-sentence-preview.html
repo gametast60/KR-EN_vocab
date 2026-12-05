@@ -1,0 +1,86 @@
+<div id="speech-plan-preview" class="viz-dotted-background">
+  <style>
+    #speech-plan-preview { color-scheme: light dark; padding: 12px 0; }
+    #speech-plan-preview .product { --paper: light-dark(#fffdf8,#20221f); --ink: light-dark(#27352d,#e8eee8); --quiet: light-dark(#59665d,#bbc7bd); --line: light-dark(#dce3da,#485047); --accent: light-dark(#315f49,#acd2b4); --onaccent: light-dark(#ffffff,#173b26); background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif; max-width:600px; margin:auto; border:1px solid var(--line); border-radius:22px; padding:24px; }
+    #speech-plan-preview h2 {font-size:24px;margin:6px 0 0;font-weight:600}
+    #speech-plan-preview h3 {font-size:17px;margin:0 0 10px;font-weight:600}
+    #speech-plan-preview p {margin:6px 0}
+    #speech-plan-preview .muted {color:var(--quiet);font-size:14px}
+    #speech-plan-preview .badge {font-size:12px;letter-spacing:.04em;color:var(--accent)}
+    #speech-plan-preview .group {margin-top:22px}
+    #speech-plan-preview .choices {display:flex;flex-wrap:wrap;gap:8px}
+    #speech-plan-preview button,#speech-plan-preview select,#speech-plan-preview input[type=number] {font:inherit;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:8px 12px;max-width:100%;box-sizing:border-box}
+    #speech-plan-preview button[aria-pressed=true],#speech-plan-preview .primary {background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+    #speech-plan-preview button:disabled {opacity:.5}
+    #speech-plan-preview .grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #speech-plan-preview fieldset {border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;margin:0}
+    #speech-plan-preview legend {font-weight:600}
+    #speech-plan-preview .check {display:flex;align-items:center;gap:8px;min-height:44px;flex-wrap:wrap}
+    #speech-plan-preview .check small {margin-left:auto;color:var(--quiet)}
+    #speech-plan-preview input[type=checkbox] {width:18px;height:18px;accent-color:var(--accent)}
+    #speech-plan-preview .summary {background:light-dark(#eef4ed,#2c3a2e);padding:16px;border-radius:14px;margin-top:20px}
+    #speech-plan-preview .wide {width:100%;margin-top:16px}
+    #speech-plan-preview .error {color:light-dark(#a33124,#ffb2a5)}
+    #speech-plan-preview [hidden] {display:none!important}
+    #speech-plan-preview .sentence {font-size:23px;margin:20px 0}
+    #speech-plan-preview .answer {min-height:56px;border-bottom:2px solid var(--line);margin:16px 0}
+    @media(max-width:440px){#speech-plan-preview .product{padding:16px;border-radius:16px}#speech-plan-preview .grid{grid-template-columns:1fr}}
+  </style>
+  <section class="product" aria-label="ตัวอย่างฝึกพูดและประโยค">
+    <span class="badge">UI ทดลอง · จำนวนคำเป็นข้อมูลตัวอย่าง</span>
+    <h2>ฝึกพูดและประโยค</h2>
+    <p class="muted">เลือกชุดที่อยากฝึก · ไม่มีวันนัดแยก</p>
+    <div data-screen="setup">
+      <section class="group"><h3>วันนี้อยากฝึกอะไร?</h3><div class="choices" data-modes>
+        <button type="button" data-mode="word" aria-pressed="false">ศัพท์</button>
+        <button type="button" data-mode="sentence" aria-pressed="false">ประโยค</button>
+        <button type="button" data-mode="both" aria-pressed="true">ทั้งสอง</button>
+      </div></section>
+      <section class="group"><h3>ภาษาและระดับ</h3><div class="grid" data-levels></div></section>
+      <div class="group grid">
+        <label>ลักษณะชุด<select data-kind style="display:block;width:100%"><option value="mixed">ผสม · ซ่อม 60% / ทั่วไป 40%</option><option value="repair">เฉพาะประโยคที่ยังต้องฝึก</option><option value="general">ฝึกทั่วไป</option></select></label>
+        <label>จำนวนคำต่อรอบ<input data-count type="number" min="1" max="200" value="10" style="display:block;width:100%"></label>
+      </div>
+      <div class="choices group" data-counts><button type="button" data-count-value="5">5 คำ</button><button type="button" data-count-value="10">10 คำ</button><button type="button" data-count-value="20">20 คำ</button></div>
+      <section class="summary" aria-live="polite" data-summary></section>
+      <p class="error" role="alert" data-error></p>
+      <button type="button" class="primary wide" data-start>ดูชุดฝึก</button>
+    </div>
+    <div data-screen="confirm" hidden>
+      <section class="summary" data-confirm></section>
+      <p class="muted group">ทบทวนคำ → เรียนประโยค → เกมเรียง → ลองพูด</p>
+      <p class="muted">เกมซ่อมสลับข้ออื่นคั่น · ทำครบไม่ใช่คะแนนออกเสียง</p>
+      <button type="button" class="primary wide" data-demo>ลองหน้าฝึกตัวอย่าง</button>
+      <button type="button" class="wide" data-back>กลับไปปรับชุด</button>
+    </div>
+    <div data-screen="demo" hidden>
+      <p class="badge group" data-step></p><div data-exercise></div>
+      <p class="muted" aria-live="polite" data-feedback></p>
+      <button type="button" class="primary wide" data-next>ต่อไป</button>
+      <button type="button" class="wide" data-back>กลับไปเลือกชุด</button>
+    </div>
+    <p class="muted group">ตัวอย่างนี้ไม่บันทึกประวัติการเรียน ไม่ใช้ไมโครโฟน และไม่เปลี่ยนคิวจริง</p>
+  </section>
+  <script>
+    (() => {
+      const root=document.getElementById('speech-plan-preview');
+      const rows=[['topik1','TOPIK 1','ko',24,18,8],['topik2','TOPIK 2','ko',12,9,3],['english_a1','English A1','en',20,16,6],['english_a2','English A2','en',14,10,2],['english_b1','English B1','en',6,4,1],['english_b2','English B2','en',2,1,0]];
+      let state={mode:'both',kind:'mixed',count:10,levels:['topik1','english_a1']},step=0,tiles=[];
+      const q=s=>root.querySelector(s);
+      function restore(saved){const x=saved?.modelContent;if(!x)return;if(['word','sentence','both'].includes(x.mode))state.mode=x.mode;if(['mixed','repair','general'].includes(x.kind))state.kind=x.kind;if(Number.isInteger(x.count)&&x.count>0&&x.count<=200)state.count=x.count;if(Array.isArray(x.levels))state.levels=x.levels.filter(id=>rows.some(r=>r[0]===id));}
+      restore(window.openai?.widgetState);
+      function save(){window.openai?.setWidgetState?.({modelContent:{...state},privateContent:null})?.catch(()=>{});}
+      function show(name){root.querySelectorAll('[data-screen]').forEach(el=>el.hidden=el.dataset.screen!==name);}
+      function poolSize(r){if(state.mode==='word')return r[3];if(state.kind==='repair')return r[5];if(state.kind==='general')return (state.mode==='both'?r[3]:r[4])-r[5];return state.mode==='both'?r[3]:r[4];}
+      function totals(){const selected=rows.filter(r=>state.levels.includes(r[0]));const sum=n=>selected.reduce((a,r)=>a+r[n],0);const available=selected.reduce((a,r)=>a+poolSize(r),0);const count=Math.min(Math.max(0,state.count||0),available);const repair=state.mode==='word'||state.kind==='general'?0:Math.min(sum(5),state.kind==='repair'?count:Math.ceil(count*.6));const generalAvailable=state.mode==='word'?sum(3):(state.mode==='both'?sum(3):sum(4))-sum(5);const usedRepair=state.kind==='mixed'&&state.mode!=='word'?Math.min(sum(5),repair+Math.max(0,count-repair-generalAvailable)):repair;const sentences=state.mode==='word'?0:state.mode==='sentence'||state.kind==='repair'?count:Math.min(count,state.kind==='general'?sum(4)-sum(5):sum(4));return {selected,available,count,repair:usedRepair,sentences};}
+      function summary(t){return `<h3>ชุดตัวอย่าง ${t.count} คำ</h3><p>${t.selected.map(r=>r[1]).join(' + ')||'ยังไม่ได้เลือกระดับ'}</p><p>ฝึกศัพท์ ${state.mode==='sentence'?0:t.count} คำ · มีประโยค ${t.sentences} คำ</p><p>ยังต้องฝึก ${t.repair} คำ · ทั่วไป ${t.count-t.repair} คำ</p>${state.mode==='both'&&t.count>t.sentences?`<p class="muted">${t.count-t.sentences} คำไม่มีประโยค ฝึกเฉพาะศัพท์</p>`:''}${t.count<state.count?`<p class="muted">มีพร้อม ${t.available} คำ ไม่ดึงจากระดับอื่นมาเติม</p>`:''}`;}
+      function render(){if(state.mode==='word')state.kind='general';q('[data-kind]').value=state.kind;q('[data-kind]').disabled=state.mode==='word';q('[data-count]').value=state.count;root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode)));q('[data-levels]').innerHTML=['ko','en'].map(lang=>`<fieldset><legend><label class="check"><input type="checkbox" data-language="${lang}">${lang==='ko'?'เกาหลี':'อังกฤษ'}</label></legend>${rows.filter(r=>r[2]===lang).map(r=>`<label class="check"><input type="checkbox" data-level="${r[0]}" ${state.levels.includes(r[0])?'checked':''} ${poolSize(r)?'':'disabled'}><span>${r[1]}</span><small>${poolSize(r)} คำ</small></label>`).join('')}</fieldset>`).join('');for(const lang of ['ko','en']){const active=rows.filter(r=>r[2]===lang&&poolSize(r));const chosen=active.filter(r=>state.levels.includes(r[0]));const input=q(`[data-language="${lang}"]`);input.checked=active.length>0&&chosen.length===active.length;input.indeterminate=chosen.length>0&&chosen.length<active.length;input.disabled=!active.length;}
+        const t=totals(),valid=Number.isInteger(state.count)&&state.count>=1&&state.count<=200&&t.count>0;q('[data-summary]').innerHTML=summary(t);q('[data-error]').textContent=!state.levels.length?'เลือกอย่างน้อยหนึ่งระดับ':!Number.isInteger(state.count)||state.count<1||state.count>200?'ใส่จำนวน 1–200 คำ':!t.count?'ไม่มีคำพร้อมในตัวเลือกนี้':'';q('[data-start]').disabled=!valid;q('[data-start]').textContent=`ดูชุดฝึก ${t.count} คำ`;}
+      function demo(){const stages=state.mode==='word'?['word','speak']:state.mode==='sentence'?['learn','order','speak']:['word','learn','order','speak'];const current=stages[step];q('[data-feedback]').textContent='';q('[data-next]').disabled=false;q('[data-next]').textContent=step===stages.length-1?'จบตัวอย่าง':'ต่อไป';q('[data-step]').textContent=`ตัวอย่างเส้นทาง · ${step+1}/${stages.length}`;q('[data-exercise]').innerHTML=current==='word'?'<h3>ฝึกคำศัพท์</h3><p class="sentence" lang="ko">학교</p><p>โรงเรียน</p>':current==='learn'?'<h3>Stage 4 · เรียนประโยค</h3><p class="sentence" lang="ko">저는 학교에 가요.</p><p>ฉันไปโรงเรียน</p><p class="muted">ในแอปจริงจะคั่นด้วยคำอื่นก่อนเกมเรียง</p>':current==='order'?'<h3>Stage 5 · เรียงประโยค</h3><p>ฉันไปโรงเรียน</p><div class="answer" data-answer aria-live="polite"></div><div class="choices">'+['가요.','저는','학교에'].map((word,i)=>`<button type="button" data-tile="${i}">${word}</button>`).join('')+'</div><div class="choices group"><button type="button" data-check>ตรวจคำตอบ</button><button type="button" data-reset>เริ่มเรียงใหม่</button></div>':'<h3>ลองพูดและฟังเทียบ</h3><p class="sentence" lang="ko">'+(state.mode==='word'?'학교':'저는 학교에 가요.')+'</p><div class="choices"><button type="button" data-record>ลองปุ่มอัดเสียง</button><button type="button" data-skip>ข้ามการพูด</button></div><p class="muted">ปุ่มจำลอง ไม่เปิดไมโครโฟน</p>';if(current==='order'){tiles=[];q('[data-next]').disabled=true;}return stages;}
+      root.addEventListener('change',e=>{const el=e.target;if(el.dataset.level){state.levels=state.levels.filter(id=>id!==el.dataset.level);if(el.checked)state.levels.push(el.dataset.level);}else if(el.dataset.language){const list=rows.filter(r=>r[2]===el.dataset.language&&poolSize(r)).map(r=>r[0]);state.levels=state.levels.filter(id=>!list.includes(id));if(el.checked)state.levels.push(...list);}else if(el.matches('[data-kind]'))state.kind=el.value;else if(el.matches('[data-count]'))state.count=Number(el.value);render();save();});
+      root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mode){state.mode=b.dataset.mode;render();save();}else if(b.dataset.countValue){state.count=Number(b.dataset.countValue);render();save();}else if(b.hasAttribute('data-start')){q('[data-confirm]').innerHTML=summary(totals());show('confirm');}else if(b.hasAttribute('data-back')){show('setup');render();}else if(b.hasAttribute('data-demo')){step=0;show('demo');demo();}else if(b.dataset.tile!==undefined){tiles.push(Number(b.dataset.tile));b.disabled=true;q('[data-answer]').textContent=tiles.map(i=>['가요.','저는','학교에'][i]).join(' ');}else if(b.hasAttribute('data-reset')){demo();}else if(b.hasAttribute('data-check')){if(tiles.length<3){q('[data-feedback]').textContent='เลือกให้ครบทุกคำก่อนตรวจ';return;}const pass=tiles.join() === '1,2,0';q('[data-feedback]').textContent=pass?'ผ่านการฝึก · ออกจากกลุ่มยังต้องฝึก (ตัวอย่าง)':'ยังต้องฝึก · เฉลย 저는 학교에 가요. (ตัวอย่าง)';q('[data-next]').disabled=false;}else if(b.hasAttribute('data-record')){q('[data-feedback]').textContent='จำลอง: อัดแล้ว → ฟังเสียงฉัน → ฝึกต่อ';}else if(b.hasAttribute('data-skip')||b.hasAttribute('data-next')){const max=state.mode==='word'?2:state.mode==='sentence'?3:4;if(++step>=max){show('setup');render();}else demo();}});
+      window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState){restore(e.detail.globals.widgetState);show('setup');render();}});
+      render();
+    })();
+  </script>
+</div>

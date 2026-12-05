@@ -25,11 +25,27 @@
       : '';
   }
 
+  function readiness(item, skill = 'word', now = Date.now()) {
+    const at = root.FiveStageScheduler.readyAt(item, now, skill);
+    if (at === null) return '';
+    return at <= now
+      ? 'พร้อมทวนแล้ว'
+      : 'พร้อมประเมิน ' +
+          new Intl.DateTimeFormat('th-TH', {
+            calendar: 'gregory',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          }).format(at);
+  }
   root.VocabularyViewHelpers = Object.freeze({
     labels,
     button,
     heading,
     scoreExplanation,
+    readiness,
     scopeLabel,
     sessionLabel,
   });

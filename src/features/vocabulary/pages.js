@@ -15,6 +15,11 @@
       const groups = reviewLevels(),
         total = groups.reduce((n, g) => n + g.count, 0);
       const waiting = groups.reduce((n, g) => n + g.waiting, 0);
+      const wordReady = allCards().filter((c) => S.eligibility(item(c.id)).reviewReady).length;
+      const contextNeeds = allCards().filter(
+        (c) => c.exercise.status === 'ready' && item(c.id).needsContext,
+      ).length;
+      const firstReady = Math.min(...groups.map((g) => g.firstReady).filter(Boolean));
       const fresh = allCards().some((c) => T.eligibleNew(c, d.items));
       const resume = d.session && d.session.phase !== 'summary';
       const kind = resume ? 'resume' : total ? 'due' : fresh ? 'new' : 'done';
@@ -86,6 +91,10 @@
         total +
         '</strong> คำพร้อมทวน</p><p class="small muted">รวมทุกภาษาและทุกระดับ</p>' +
         breakdown +
+        `<p class="small muted">คำศัพท์พร้อมทวน ${wordReady} คำ · ประโยคยังต้องฝึก ${contextNeeds} ประโยค · ฝึกตามคำศัพท์ ไม่มีนัดแยก</p>` +
+        (Number.isFinite(firstReady)
+          ? `<p class="small muted">รายการที่รอเว้นระยะ พร้อมเร็วสุด ${esc(new Intl.DateTimeFormat('th-TH', { calendar: 'gregory', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(firstReady))}</p>`
+          : '') +
         '<p class="teacher-reason">' +
         reason +
         '</p>' +
@@ -117,9 +126,7 @@
         const readyCards = cards.filter(ready);
         const dates = (c) => {
           const i = item(c.id);
-          return [i.box > 0 && i.nextReview, c.exercise.status === 'ready' && i.contextDue]
-            .filter(Boolean)
-            .sort();
+          return [i.box > 0 && i.nextReview].filter(Boolean).sort();
         };
         const upcoming = cards
           .flatMap(dates)
@@ -130,6 +137,16 @@
           label,
           count: readyCards.length,
           waiting: cards.filter((c) => due(c) && !ready(c)).length,
+          firstReady:
+            Math.min(
+              ...cards
+                .filter((c) => due(c) && !ready(c))
+                .flatMap((c) =>
+                  ['word']
+                    .map((skill) => S.readyAt(item(c.id), Date.now(), skill))
+                    .filter((at) => at !== null),
+                ),
+            ) || null,
           overdue: readyCards.filter((c) => dates(c).some((d) => d < today())).length,
           oldest: readyCards.flatMap(dates).sort()[0] || '',
           upcoming,
@@ -201,6 +218,7 @@
           (_, n) => cards.filter((c) => item(c.id).box === n).length,
         );
       const retention = S.retention(cards.map((c) => item(c.id)));
+      const evidence = S.evidence(cards.map((c) => item(c.id)));
       const events = cards
           .flatMap((c) => item(c.id).history)
           .filter((e) => e.rated && e.skill === 'word'),
@@ -209,12 +227,7 @@
         1,
         ...Array.from(
           { length: 7 },
-          (_, n) =>
-            cards.filter(
-              (c) =>
-                item(c.id).nextReview === S.addDays(Date.now(), n) ||
-                item(c.id).contextDue === S.addDays(Date.now(), n),
-            ).length,
+          (_, n) => cards.filter((c) => item(c.id).nextReview === S.addDays(Date.now(), n)).length,
         ),
       );
       main.innerHTML =
@@ -224,9 +237,7 @@
           { length: 7 },
           (_, n) => {
             const day = S.addDays(Date.now(), n),
-              count = cards.filter(
-                (c) => item(c.id).nextReview === day || item(c.id).contextDue === day,
-              ).length;
+              count = cards.filter((c) => item(c.id).nextReview === day).length;
             return `<div class="trend-row"><span>${n === 0 ? 'วันนี้' : n === 1 ? 'พรุ่งนี้' : day.slice(5)}</span><div class="bar"><span style="width:${(count / max) * 100}%"></span></div><span>${count}</span></div>`;
           },
         ).join(
@@ -238,7 +249,9 @@
             const g = retention[j];
             return `<p class="small">หลังเลื่อน ${j} กล่อง: ${g.tested ? `กลับมาทวนแล้วถูก ${g.correct}/${g.tested} ครั้ง (${Math.round((g.correct / g.tested) * 100)}%)` : 'ยังไม่มีผลทวนครั้งถัดไป'}</p>`;
           })
-          .join('')}<p class="muted small">คะแนนเป็นเกณฑ์ MVP ไม่ใช่เปอร์เซ็นต์ความจำ</p></details></div>`;
+          .join(
+            '',
+          )}<p class="muted small">คะแนนเป็นเกณฑ์ MVP ไม่ใช่เปอร์เซ็นต์ความจำ · ตัวอย่างน้อยยังสรุปประสิทธิภาพไม่ได้</p></details></div><h2 class="section-title">ผลฝึกแยกประเภท</h2><div class="panel"><p>ประโยค: ถูก ${evidence.context.correct}/${evidence.context.tested} ครั้ง</p><p>ฝึกคำและฟังเพิ่มเติม: ถูก ${evidence.practice.correct}/${evidence.practice.tested} ครั้ง</p><p class="small muted">รวมการฝึกซ้ำและการเปิดเฉลย ไม่ใช่คะแนนความจำหรือคะแนนออกเสียง</p></div>`;
     }
 
     function renderSettings() {
@@ -246,10 +259,31 @@
       const teacher = T.settings(data);
       main.innerHTML =
         heading('MAKE IT YOURS', 'ตั้งค่า', '5 Stage · MVP 6.1') +
-        `<section class="settings-group"><h2>The Personal teacher</h2><label class="field">ขอบเขตที่ให้ครูจัดชุด<select id="teacher-scope">${T.scopes.map((scope) => `<option value="${scope}" ${teacher.scope === scope ? 'selected' : ''}>${esc(scopeLabel(scope))}</option>`).join('')}</select></label><label class="field">จำนวนคำที่ต้องการต่อรอบ<input id="teacher-count" type="number" min="1" max="200" value="${teacher.count}"></label><label class="field">เป้าหมายคำใหม่ต่อวัน (เรียนเกินได้)<input id="teacher-new-goal" type="number" min="0" max="200" value="${teacher.newGoal}"></label><p class="small muted">นับรวมคำใหม่ที่เลือกเรียนเอง · เป้าหมายไม่ใช่เพดาน · ตั้ง 0 เพื่อปิดการชวนเรียนใหม่ตามเป้าหมาย ยังเติมคำใหม่ในรอบได้</p>${button('บันทึกการตั้งค่าครู', 'save-teacher', '', 'primary')}</section>` +
+        `<section class="settings-group"><h2>The Personal teacher</h2><label class="field">ขอบเขตที่ให้ครูจัดชุด<select id="teacher-scope">${T.scopes.map((scope) => `<option value="${scope}" ${teacher.scope === scope ? 'selected' : ''}>${esc(scopeLabel(scope))}</option>`).join('')}</select></label><label class="field">จำนวนคำที่ต้องการต่อรอบ<input id="teacher-count" type="number" min="1" max="200" value="${teacher.count}"></label><label class="field">เป้าหมายคำใหม่ต่อวัน (เรียนเกินได้)<input id="teacher-new-goal" type="number" min="0" max="200" value="${teacher.newGoal}"></label><p class="small muted">นับรวมคำใหม่ที่เลือกเรียนเอง · เป้าหมายไม่ใช่เพดาน · ตั้ง 0 เพื่อปิดการชวนเรียนใหม่ตามเป้าหมาย ยังเติมคำใหม่ในรอบได้</p><label class="field">สัดส่วนภาษาเมื่อเลือกทั้งสองภาษา<select id="teacher-korean-share">${[30, 50, 70].map((n) => `<option value="${n}" ${teacher.koreanShare === n ? 'selected' : ''}>เกาหลี ${n}% / อังกฤษ ${100 - n}%</option>`).join('')}</select></label><p class="small muted">คำค้างเก่าก่อน ตามด้วยคำที่ผิดบ่อยในวันนัดเดียวกัน · สัดส่วนเป็นเป้าหมายเมื่อมีคำพร้อมเพียงพอ</p>${button('บันทึกการตั้งค่าครู', 'save-teacher', '', 'primary')}</section>` +
         `<section class="settings-group"><h2 class="section-title">การเรียนและเสียง</h2><label class="field">จำนวนคำต่อรอบ<input id="setting-count" type="number" min="1" max="200" value="${data.settings.count}"></label><label class="field">เตือนเมื่อพรุ่งนี้มีคำทวนตั้งแต่<input id="setting-warning" type="number" min="1" max="9999" value="${data.settings.warning}"></label><label class="check">อ่านเสียงอัตโนมัติ<input id="setting-audio" type="checkbox" ${data.settings.autoAudio ? 'checked' : ''}></label><label class="check">เลื่อนอัตโนมัติเมื่อตอบถูก<input id="setting-next" type="checkbox" ${data.settings.autoNext ? 'checked' : ''}></label>${button('บันทึกการตั้งค่า', 'save-settings', '', 'primary')}</section><section class="settings-group"><h2 class="section-title">คลังคำศัพท์</h2>${button('คำตอบรอตรวจ', 'answer-reports')}${button('เพิ่มคำศัพท์ <span>＋</span>', 'add')}${button(`รายการแก้ไขและส่งออก <span>${Object.keys(data.pending).length}</span>`, 'pending')}${button('ซิงก์และตรวจคลังคำศัพท์ <span>↻</span>', 'sync')}</section><section class="settings-group"><h2 class="section-title">ข้อมูลและแอป</h2>${button('สำรองข้อมูลทั้งหมด <span>↓</span>', 'backup')}${button('กู้คืนจากไฟล์สำรอง <span>↑</span>', 'restore')}${button('อัปเดตแอป <span>↻</span>', 'update')}<p class="muted small section-title">ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้ ควรสำรองก่อนย้ายเครื่องหรือล้างข้อมูลเว็บไซต์</p>${data.migrationNotes.length ? `<details><summary>รายการที่ย้ายไม่ได้ ${data.migrationNotes.length}</summary><p class="small">${data.migrationNotes.map(esc).join('<br>')}</p>${button('สำรองข้อมูลดิบเดิม', 'raw-backup')}</details>` : ''}</section><section class="settings-group"><h2 class="section-title">รีเซ็ตข้อมูล</h2>${button('รีเซ็ตกล่องที่เลือก', 'reset-boxes', '', 'danger')}${button('ล้างรายการยังต้องฝึกของระดับนี้', 'clear-needs', '', 'danger')}${button('คืนค่าความคืบหน้าทั้งหมด', 'reset-all', '', 'danger')}</section>`;
     }
 
+    function summaryStatus(s) {
+      const records = read().speaking?.records || {};
+      const remaining = new Set(
+        s.tasks
+          .slice(s.cursor)
+          .filter((t) => !t.invalidated)
+          .map((t) => t.cardId),
+      );
+      for (const p of s.pendingContext || []) remaining.add(p.cardId);
+      for (const e of s.events) if (e.status === 'skipped') remaining.add(e.cardId);
+      const useful = s.events.filter((e) => !['skipped', 'invalidated'].includes(e.status));
+      const practiced = new Set(useful.map((e) => e.cardId));
+      const finished = s.cards.filter((c) => practiced.has(c.id) && !remaining.has(c.id)).length;
+      const wordNeeds = s.cards.filter((c) => item(c.id).needsWord).length;
+      const contextNeeds = s.cards.filter((c) => item(c.id).needsContext).length;
+      const spoken = s.cards.filter((c) => {
+        const r = records[c.id];
+        return r?.word || r?.sentence;
+      }).length;
+      return `<div class="panel section-title" data-summary-status><p>ทำกิจกรรมครบ ${finished}/${s.cards.length} คำ · ไม่ได้หมายถึงจำได้ทั้งหมด</p><p>คำศัพท์ยังต้องฝึก ${wordNeeds} คำ · ประโยคยังต้องฝึก ${contextNeeds} ประโยค</p><p class="small muted">มีสถานะฝึกพูดแล้ว ${spoken} คำในชุดนี้ · รวมครั้งก่อน ไม่ใช่คะแนนออกเสียง</p></div>`;
+    }
     function renderSummary() {
       const data = read();
       const s = data.session;
@@ -276,7 +310,7 @@
           'จบรอบนี้แล้ว',
           `${esc(sessionLabel(s))} · เริ่มรอบ ${Math.max(1, Math.round((Date.now() - s.startedAt) / 60000))} นาทีที่แล้ว`,
         ) +
-        `<div class="summary-metrics"><div><p class="number">${completed.size}</p><small>คำที่ได้ฝึก</small></div><div><p class="number">${promoted.length}</p><small>เลื่อนกล่อง</small></div><div><p class="number">${needs.size}</p><small>คำที่ติดขัด</small></div></div><p class="small muted section-title">${s.mode === 'mixed' || s.mode === 'new' || s.mode === 'due' ? `คำทวน ${completed.size - newCompleted} คำ · คำใหม่ ${newCompleted} คำ` : 'ฝึกเพิ่มเติม'}</p>${teacherCard(true)}<details class="summary-options"><summary>ตัวเลือกการเรียนอื่น</summary><div class="stack section-title">${needs.size ? button('ฝึกคำที่ยังติดขัด · ' + needs.size + ' คำ', 'retry', '', 'wide quiet') : ''}${s.cursor >= s.tasks.length ? button('ฝึกพูดชุดนี้ · ' + s.cards.length + ' คำ', 'speaking-lesson', '', 'wide quiet') : ''}${button('ฝึกชุดนี้อีกครั้ง', 'replay', '', 'wide quiet')}${button('กลับหน้าวันนี้', 'today', '', 'wide quiet')}</div></details>${
+        `<div class="summary-metrics"><div><p class="number">${completed.size}</p><small>คำที่ได้ฝึก</small></div><div><p class="number">${promoted.length}</p><small>เลื่อนกล่อง</small></div><div><p class="number">${needs.size}</p><small>เคยติดขัดในรอบ</small></div></div><p class="small muted section-title">${s.mode === 'mixed' || s.mode === 'new' || s.mode === 'due' ? `คำทวน ${completed.size - newCompleted} คำ · คำใหม่ ${newCompleted} คำ` : 'ฝึกเพิ่มเติม'}</p>${summaryStatus(s)}${teacherCard(true)}<details class="summary-options"><summary>ตัวเลือกการเรียนอื่น</summary><div class="stack section-title">${needs.size ? button('ฝึกคำที่เคยติดขัด · ' + needs.size + ' คำ', 'retry', '', 'wide quiet') : ''}${s.cursor >= s.tasks.length ? button('ฝึกพูดชุดนี้ · ' + s.cards.length + ' คำ', 'speaking-lesson', '', 'wide quiet') : ''}${button('ฝึกชุดนี้อีกครั้ง', 'replay', '', 'wide quiet')}${button('กลับหน้าวันนี้', 'today', '', 'wide quiet')}</div></details>${
           reviewLevels().some((g) => g.count && !(s.levels || [s.level]).includes(g.level))
             ? `<details class="summary-options"><summary>ระดับอื่นที่ยังพร้อมทวน</summary><div class="panel">${reviewLevels()
                 .filter((g) => g.count && !(s.levels || [s.level]).includes(g.level))
@@ -287,7 +321,7 @@
           .map((c) => {
             const e = tested.find((x) => x.cardId === c.id && x.rated),
               i = item(c.id);
-            return `<li class="word-row" data-exposure="${esc(c.id)}"><div class="grow"><h3 class="gold">${esc(c.displayWord)}</h3><p class="muted small">${esc(c.meaning)}</p><p class="small">${e?.skill === 'word' ? `กล่อง ${e.from} → ${e.to}` : completed.has(c.id) ? 'บันทึกการฝึกแล้ว' : 'ยังไม่ได้ทำ · ไม่เปลี่ยนกล่อง'}${i.nextReview ? ' · ทวน ' + esc(i.nextReview) : ''}</p>${i.contextDue ? `<p class="small ${i.needsContext ? 'error' : 'muted'}">ประโยค: ${i.needsContext ? 'ยังต้องฝึก' : 'นัดฝึก'} ${esc(i.contextDue)}</p>` : ''}${scoreExplanation(e || {})}</div>${button('ดู', 'detail', `data-id="${esc(c.id)}"`, 'quiet')}</li>`;
+            return `<li class="word-row" data-exposure="${esc(c.id)}"><div class="grow"><h3 class="gold">${esc(c.displayWord)}</h3><p class="muted small">${esc(c.meaning)}</p><p class="small">${e?.skill === 'word' ? `กล่อง ${e.from} → ${e.to}` : completed.has(c.id) ? 'บันทึกการฝึกแล้ว' : 'ยังไม่ได้ทำ · ไม่เปลี่ยนกล่อง'}${i.nextReview ? ' · ทวน ' + esc(i.nextReview) : ''}</p>${c.exercise.status === 'ready' ? `<p class="small ${i.needsContext ? 'error' : 'muted'}">ประโยค: ${i.needsContext ? 'ยังต้องฝึก' : 'ฝึกตามคำศัพท์'} · ไม่มีนัดแยก</p>` : ''}<p class="small muted">${esc(root.VocabularyViewHelpers.readiness(i))}</p>${scoreExplanation(e || {})}</div>${button('ดู', 'detail', `data-id="${esc(c.id)}"`, 'quiet')}</li>`;
           })
           .join('')}</ul>`;
     }

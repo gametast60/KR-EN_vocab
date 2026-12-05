@@ -9,6 +9,7 @@
     count: 20,
     newLimit: 5, // Retained for old backups; no longer a cap.
     newGoal: 10,
+    koreanShare: 50,
     reviewDay: null,
     newChoice: { mode: 'mixed', levels: [...levels], single: 'topik1' },
     allocation: { language: 0, ko: 0, en: 0 },
@@ -44,16 +45,7 @@
   }
   function readyDate(card, items, now) {
     const item = items[card.id] || S.blank();
-    return (
-      [
-        S.eligibility(item, now).reviewReady && item.nextReview,
-        card.exercise.status === 'ready' &&
-          S.eligibility(item, now, 'context').reviewReady &&
-          item.contextDue,
-      ]
-        .filter(Boolean)
-        .sort()[0] || ''
-    );
+    return S.eligibility(item, now).reviewReady ? item.nextReview : '';
   }
   function randomFor(seed) {
     let n = 2166136261;
@@ -99,20 +91,39 @@
     }
     return result;
   }
-  function select(cards, items, mode, count, now = Date.now(), random = Math.random) {
+  function recentFailures(item) {
+    return (item?.history || [])
+      .filter((e) => e.rated && e.skill === 'word')
+      .slice(-5)
+      .filter((e) => ['incorrect', 'revealed'].includes(e.status)).length;
+  }
+  function select(
+    cards,
+    items,
+    mode,
+    count,
+    now = Date.now(),
+    random = Math.random,
+    koreanShare = 50,
+  ) {
     const unique = [...new Map(cards.map((c) => [c.id, c])).values()];
     if (mode === 'due') {
       const dates = new Map(unique.map((c) => [c.id, readyDate(c, items, now)]));
       return [...new Set(dates.values())]
         .filter(Boolean)
         .sort()
-        .flatMap((day) =>
-          balanced(
-            unique.filter((c) => dates.get(c.id) === day),
-            count,
-            random,
-          ),
-        )
+        .flatMap((day) => {
+          const rows = unique.filter((c) => dates.get(c.id) === day);
+          const failures = new Map(rows.map((c) => [c.id, recentFailures(items[c.id])]));
+          return [...new Set(failures.values())]
+            .sort((a, b) => b - a)
+            .flatMap((n) => {
+              const group = rows.filter((c) => failures.get(c.id) === n);
+              return koreanShare === 50
+                ? balanced(group, count, random)
+                : allocate(group, items, count, levels, {}, random, koreanShare).cards;
+            });
+        })
         .slice(0, count);
     }
     const pool = mode === 'new' ? unique.filter((c) => !(items[c.id]?.box > 0)) : unique;
@@ -139,10 +150,19 @@
         group = levels.filter((l) => language(l) === lang);
       next.language = (['ko', 'en'].indexOf(lang) + 1) % 2;
       next[lang] = (group.indexOf(card.levelId) + 1) % group.length;
+      next.mixCursor = ((next.mixCursor || 0) + 1) % 10;
     }
     return next;
   }
-  function allocate(cards, items, count, selected, allocation = {}, random = Math.random) {
+  function allocate(
+    cards,
+    items,
+    count,
+    selected,
+    allocation = {},
+    random = Math.random,
+    koreanShare = 50,
+  ) {
     const next = { language: 0, ko: 0, en: 0, ...allocation };
     const unique = [
       ...new Map(cards.filter((c) => selected.includes(c.levelId)).map((c) => [c.id, c])).values(),
@@ -168,8 +188,15 @@
     const chosen = [];
     while (chosen.length < count) {
       let found;
+      const phase = next.mixCursor || 0;
+      const preferred =
+        koreanShare === 50
+          ? next.language
+          : Math.round(((phase + 1) * koreanShare) / 100) > Math.round((phase * koreanShare) / 100)
+            ? 0
+            : 1;
       for (let offset = 0; offset < 2 && !found; offset++) {
-        const lang = ['ko', 'en'][(next.language + offset) % 2];
+        const lang = ['ko', 'en'][(preferred + offset) % 2];
         const group = levels.filter((l) => language(l) === lang);
         for (let i = 0; i < group.length; i++) {
           const level = group[(next[lang] + i) % group.length];
@@ -232,23 +259,15 @@
     const random = randomFor(
       day + ':' + cfg.scope + ':' + Object.values(items).reduce((n, i) => n + i.history.length, 0),
     );
-    const due = select(pool, items, 'due', pool.length, now, random);
+    const due = select(pool, items, 'due', pool.length, now, random, cfg.koreanShare);
     const waiting = pool.filter((c) => {
       const i = items[c.id] || S.blank();
-      return (
-        !readyDate(c, items, now) &&
-        ((i.box > 0 && i.nextReview && i.nextReview <= day) ||
-          (c.exercise.status === 'ready' && i.contextDue && i.contextDue <= day))
-      );
+      return !readyDate(c, items, now) && i.box > 0 && i.nextReview && i.nextReview <= day;
     }).length;
     const newToday = Object.values(items).filter(
       (i) => firstStart(i) && S.date(firstStart(i)) === day,
     ).length;
-    const burden = cards.filter(
-      (c) =>
-        items[c.id]?.nextReview === S.addDays(now, 1) ||
-        (c.exercise.status === 'ready' && items[c.id]?.contextDue === S.addDays(now, 1)),
-    ).length;
+    const burden = cards.filter((c) => items[c.id]?.nextReview === S.addDays(now, 1)).length;
     const available = cards.some((c) => eligibleNew(c, items, now));
     const result = {
       kind: 'done',
