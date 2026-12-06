@@ -131,6 +131,17 @@ fs.mkdirSync(output,{recursive:true});
   await page.getByRole('heading',{name:'เรียนประโยค',exact:true}).waitFor();await page.getByRole('button',{name:'เรียนต่อ',exact:true}).click();
   await page.locator('[data-action=order-check]').waitFor();
   assert.ok(await page.locator('[data-action=order-check]').isDisabled());
+  assert.equal(await page.locator('#nav').isVisible(),false,'study navigation must not cover mobile controls');
+  assert.equal(await page.locator('#mode-switch').isVisible(),false,'subject tabs must not consume mobile study space');
+  for(const [width,height] of [[320,568],[360,640],[390,844],[667,375]]) {
+    await page.setViewportSize({width,height});
+    const tile=page.locator('[data-action=order-add][data-token="0"]');
+    await tile.scrollIntoViewIfNeeded();
+    const bounds=await tile.boundingBox();
+    assert.ok(bounds&&bounds.x>=0&&bounds.x+bounds.width<=width&&bounds.y>=0&&bounds.y+bounds.height<=height,`sentence tile is reachable at ${width}x${height}`);
+    assert.ok(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.matches('[data-action=order-add][data-token="0"]'),{x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2}),`sentence tile is not obscured at ${width}x${height}`);
+  }
+  await page.setViewportSize({width:390,height:844});
   for(const width of [320,390,768]) {
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

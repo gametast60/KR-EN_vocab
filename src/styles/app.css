@@ -489,7 +489,8 @@ details[open] summary:before {
 .settings-group .check input {
   order: 2;
 }
-body.studying #nav {
+body.studying #nav,
+body.vocab-study #nav {
   display: none;
 }
 body.studying #main {
@@ -1111,7 +1112,8 @@ body.vocab-study .app-header {
 body.studying .app-header {
   padding-bottom: 4px;
 }
-body.studying .mode-switch {
+body.studying .mode-switch,
+body.vocab-study .mode-switch {
   display: none;
 }
 @media (max-width: 600px) {
