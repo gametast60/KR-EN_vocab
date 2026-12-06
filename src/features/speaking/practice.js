@@ -5,7 +5,13 @@
   const S = root.FiveStageScheduler,
     P = root.FiveStageSpeaking;
   const defaults = () => ({
-    choices: { mode: 'both', kind: 'mixed', levels: [...root.PersonalTeacher.levels], count: 10 },
+    choices: {
+      mode: 'both',
+      kind: 'mixed',
+      levels: [...root.PersonalTeacher.levels],
+      count: 10,
+      sentenceBatchSize: 3,
+    },
     visits: { word: {}, sentence: {}, both: {} },
     attempts: {},
     session: null,
@@ -17,12 +23,18 @@
   function choices(c) {
     if (
       !c ||
-      !Object.keys(c).every((k) => ['mode', 'kind', 'levels', 'count'].includes(k)) ||
+      !Object.keys(c).every((k) =>
+        ['mode', 'kind', 'levels', 'count', 'sentenceBatchSize'].includes(k),
+      ) ||
       !modes.includes(c.mode) ||
       !kinds.includes(c.kind) ||
       !Number.isInteger(c.count) ||
       c.count < 1 ||
       c.count > 200 ||
+      (c.sentenceBatchSize !== undefined &&
+        (!Number.isInteger(c.sentenceBatchSize) ||
+          c.sentenceBatchSize < 1 ||
+          c.sentenceBatchSize > 200)) ||
       !Array.isArray(c.levels) ||
       !c.levels.length ||
       new Set(c.levels).size !== c.levels.length ||
@@ -244,6 +256,8 @@
     if (kind === 'order') t.ordering = root.SentenceEngine.makeOrder(c.exercise);
     s.tasks.push(t);
   }
+  const usesSentenceBatches = (s) =>
+    ['sentence', 'both'].includes(s.options.mode) && s.options.sentenceBatchSize !== undefined;
   function begin(state, cards, options, source = 'random', now = Date.now()) {
     choices(options);
     const selected =
@@ -271,9 +285,19 @@
       cursor: 0,
       phase: 'question',
     };
-    for (const c of s.cards) if (options.mode !== 'sentence') add(s, c, 'word');
-    for (const c of s.cards)
-      if (options.mode !== 'word' && c.exercise.status === 'ready') add(s, c, 'learn');
+    if (usesSentenceBatches(s)) {
+      for (let i = 0; i < s.cards.length; i += options.sentenceBatchSize) {
+        const batch = s.cards.slice(i, i + options.sentenceBatchSize);
+        if (options.mode === 'both') for (const c of batch) add(s, c, 'word');
+        const sentenceBatch = batch.filter((c) => c.exercise.status === 'ready');
+        for (const c of sentenceBatch) add(s, c, 'learn');
+        for (const c of sentenceBatch) add(s, c, 'order');
+      }
+    } else {
+      for (const c of s.cards) if (options.mode !== 'sentence') add(s, c, 'word');
+      for (const c of s.cards)
+        if (options.mode !== 'word' && c.exercise.status === 'ready') add(s, c, 'learn');
+    }
     p.session = s;
     for (const c of s.cards) p.attempts[c.id] = now;
     return s;
@@ -290,24 +314,26 @@
       t = s.tasks[s.cursor];
     s.cursor++;
     s.phase = 'question';
-    for (const wait of s.pending)
-      if (
-        wait.id !== t.id &&
-        !['skipped', 'unavailable'].includes(t.status) &&
-        !wait.seen.includes(t.id)
-      )
-        wait.seen.push(t.id);
-    const gap = root.FiveStageSession.contextGap(s.cards);
-    let ready = s.pending.filter((p) => p.seen.length >= gap);
-    if (!ready.length && s.cursor >= s.tasks.length && s.pending.length) ready = [s.pending[0]];
-    for (const wait of ready)
-      add(
-        s,
-        s.cards.find((c) => c.id === wait.id),
-        'order',
-        wait.attempt,
-      );
-    s.pending = s.pending.filter((p) => !ready.includes(p));
+    if (!usesSentenceBatches(s)) {
+      for (const wait of s.pending)
+        if (
+          wait.id !== t.id &&
+          !['skipped', 'unavailable'].includes(t.status) &&
+          !wait.seen.includes(t.id)
+        )
+          wait.seen.push(t.id);
+      const gap = root.FiveStageSession.contextGap(s.cards);
+      let ready = s.pending.filter((p) => p.seen.length >= gap);
+      if (!ready.length && s.cursor >= s.tasks.length && s.pending.length) ready = [s.pending[0]];
+      for (const wait of ready)
+        add(
+          s,
+          s.cards.find((c) => c.id === wait.id),
+          'order',
+          wait.attempt,
+        );
+      s.pending = s.pending.filter((p) => !ready.includes(p));
+    }
     if (s.cursor >= s.tasks.length) s.phase = 'summary';
     const c = s.cards.find((c) => c.id === t.id),
       tasks = s.tasks.filter((x) => x.id === t.id);
@@ -344,12 +370,25 @@
     if (!['done', 'skipped', 'unavailable'].includes(status)) throw Error('ผลกิจกรรมไม่ถูกต้อง');
     t.status = status;
     if (status === 'done') {
-      if (t.kind === 'learn') s.pending.push({ id: t.id, attempt: t.attempt, seen: [] });
+      if (t.kind === 'learn') {
+        if (usesSentenceBatches(s)) {
+          if (t.attempt > 0) add(s, c, 'order', t.attempt);
+        } else s.pending.push({ id: t.id, attempt: t.attempt, seen: [] });
+      }
       if (['word', 'sentence'].includes(t.kind) && t.inlineResult !== 'done') {
         const r = state.speaking.records[c.id];
         r[t.kind] = true;
         r[t.kind + 'Count']++;
       }
+    } else if (t.kind === 'learn' && usesSentenceBatches(s)) {
+      const orderIndex = s.tasks.findIndex(
+        (next, index) =>
+          index > s.cursor &&
+          next.id === t.id &&
+          next.kind === 'order' &&
+          next.attempt === t.attempt,
+      );
+      if (orderIndex >= 0) s.tasks.splice(orderIndex, 1);
     }
     next(state);
   }

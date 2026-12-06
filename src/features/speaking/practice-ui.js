@@ -83,6 +83,7 @@
       stop();
       const d = read();
       options ||= JSON.parse(JSON.stringify(d.speaking?.combined?.choices || E.defaults().choices));
+      options.sentenceBatchSize ??= E.defaults().choices.sentenceBatchSize;
       const s = session(),
         old = d.speaking?.session;
       main.innerHTML = `<div class="stack"><p class="eyebrow">LISTEN · ARRANGE · SPEAK</p><h1>ฝึกพูดและประโยค</h1><p class="muted">เลือกชุดที่อยากฝึก · ไม่มีนัดแยก · ไม่เลื่อนกล่องคำศัพท์</p></div>${ongoing(s) ? `<section class="panel stack section-title"><h2>ชุดฝึกที่ค้างไว้</h2><p>ทำแล้ว ${s.cursor}/${s.tasks.length} กิจกรรม</p>${b('เรียนต่อ', 'resume')}</section>` : ''}${ongoing(old) ? `<section class="panel stack section-title"><h2>คิวฝึกพูดเดิม</h2>${b('เรียนต่อคิวเดิม', 'legacy')}</section>` : ''}<form id="combined-setup" class="panel stack section-title"><h2>วันนี้อยากฝึกอะไร?</h2><div class="row">${['word', 'sentence', 'both'].map((m, n) => b(['ศัพท์', 'ประโยค', 'ทั้งสอง'][n], 'mode', false, `data-mode="${m}" aria-pressed="${options.mode === m}" class="${options.mode === m ? 'primary' : ''}"`)).join('')}</div><h2>ภาษาและระดับ</h2>${[
@@ -101,7 +102,7 @@
         )
         .join(
           '',
-        )}<label class="field">ลักษณะชุด<select name="kind"><option value="mixed">ผสม · ซ่อม 60% / ทั่วไป 40%</option><option value="repair">เฉพาะประโยคที่ยังต้องฝึก</option><option value="general">ฝึกทั่วไป</option></select></label><label class="field">จำนวนคำต่อรอบ<input type="number" name="count" min="1" max="200" value="${options.count}"></label><div class="row">${[5, 10, 20].map((n) => b(n + ' คำ', 'count', false, `data-count="${n}"`)).join('')}</div><div id="combined-preview" aria-live="polite"></div><p id="combined-error" class="error" role="alert"></p>${b('เริ่มฝึก', 'start', false, 'class="primary wide"')}</form><p class="small muted">เลือกจากคำที่เคยเริ่มเรียน · เห็นคำตอบแล้ว ต้องเว้นระยะก่อนทวนแบบประเมิน · อัดเสียงข้ามได้ ไม่มีคะแนนออกเสียง</p>${b('กลับหน้าหลัก', 'home')}`;
+        )}<label class="field">ลักษณะชุด<select name="kind"><option value="mixed">ผสม · ซ่อม 60% / ทั่วไป 40%</option><option value="repair">เฉพาะประโยคที่ยังต้องฝึก</option><option value="general">ฝึกทั่วไป</option></select></label><label class="field">จำนวนคำต่อรอบ<input type="number" name="count" min="1" max="200" value="${options.count}"></label><label class="field" data-sentence-batch-field ${options.mode === 'word' ? 'hidden' : ''}>จำนวนคำต่อชุด<input type="number" name="sentenceBatchSize" min="1" max="200" step="1" value="${options.sentenceBatchSize}" ${options.mode === 'word' ? 'disabled' : ''}></label><div class="row">${[5, 10, 20].map((n) => b(n + ' คำ', 'count', false, `data-count="${n}"`)).join('')}</div><div id="combined-preview" aria-live="polite"></div><p id="combined-error" class="error" role="alert"></p>${b('เริ่มฝึก', 'start', false, 'class="primary wide"')}</form><p class="small muted">เลือกจากคำที่เคยเริ่มเรียน · เห็นคำตอบแล้ว ต้องเว้นระยะก่อนทวนแบบประเมิน · อัดเสียงข้ามได้ ไม่มีคะแนนออกเสียง</p>${b('กลับหน้าหลัก', 'home')}`;
       main.querySelector('[name=kind]').value = options.kind;
       refresh();
     }
@@ -111,9 +112,13 @@
       const data = read(),
         catalog = cards();
       options.count = Number(form.elements.count.value);
+      if (options.mode !== 'word')
+        options.sentenceBatchSize = Number(form.elements.sentenceBatchSize.value);
       options.kind = options.mode === 'word' ? 'general' : form.elements.kind.value;
       form.elements.kind.value = options.kind;
       form.elements.kind.disabled = options.mode === 'word';
+      form.elements.sentenceBatchSize.disabled = options.mode === 'word';
+      form.querySelector('[data-sentence-batch-field]').hidden = options.mode === 'word';
       options.levels = [...form.querySelectorAll('[name=practice-level]:checked')].map(
         (el) => el.value,
       );
@@ -214,7 +219,7 @@
       if (
         read().settings.autoAudio &&
         autoAudioKey !== key &&
-        (t.kind === 'learn' || (t.kind === 'order' && s.phase === 'feedback'))
+        (t.kind === 'word' || t.kind === 'learn' || (t.kind === 'order' && s.phase === 'feedback'))
       ) {
         autoAudioKey = key;
         sample(t, c);
@@ -333,6 +338,7 @@
           '<p class="small muted">อัดได้สูงสุด 20 วินาที · ฟังเปรียบเทียบด้วยตัวเอง ไม่มีคะแนนออกเสียง · ออกจากข้อแล้วทิ้งเสียง</p><div id="combined-audio"></div>',
         );
         controls();
+        if (t.kind === 'word') automatic(t, c, s);
       }
     }
     async function action(name, el) {
@@ -502,7 +508,11 @@
       refresh();
     });
     main.addEventListener('input', (e) => {
-      if (e.target.matches('#combined-setup [name=count]')) refresh();
+      if (
+        e.target.matches('#combined-setup [name=count]') ||
+        e.target.matches('#combined-setup [name=sentenceBatchSize]')
+      )
+        refresh();
     });
     main.addEventListener('submit', (e) => {
       if (e.target.id === 'combined-setup') {

@@ -29,6 +29,60 @@ test('selection uses 60/40, selected levels only, shortages and read-only previe
  assert.equal(E.preview(state,cards,{...options,kind:'general',count:20}).cards.length,12);
  cards[9].exercise={status:'unavailable'};assert.equal(E.preview(state,cards,{...options,mode:'sentence',count:20}).cards.length,19);
 });
+test('sentence and both modes batch learning, ordering and words without changing word mode',()=>{
+ const {state,cards,E,P,options}=fixture(10),sentence={...options,mode:'sentence',sentenceBatchSize:3};
+ E.begin(state,cards,sentence,'lesson');let s=state.speaking.combined.session;
+ const expected=[];
+ for(let i=0;i<s.cards.length;i+=3){
+  const batch=s.cards.slice(i,i+3);
+  expected.push(...batch.map(c=>['learn',c.id]),...batch.map(c=>['order',c.id]));
+ }
+ assert.deepEqual(copy(s.tasks.map(t=>[t.kind,t.id])),expected);
+ while(s.phase!=='summary'){
+  if(s.phase==='feedback'){E.next(state);continue;}
+  const t=s.tasks[s.cursor];
+  E.finish(state,t.kind==='learn'?'done':'correct');
+  P.validate(copy(state.speaking));
+ }
+ assert.equal(s.pending.length,0);
+
+ const bothBatch=fixture(4);
+ bothBatch.E.begin(bothBatch.state,bothBatch.cards,{...bothBatch.options,mode:'both',sentenceBatchSize:3},'lesson');
+ const bothSession=bothBatch.state.speaking.combined.session,bothExpected=[];
+ for(let i=0;i<bothSession.cards.length;i+=3){
+  const batch=bothSession.cards.slice(i,i+3);
+  bothExpected.push(...batch.map(c=>['word',c.id]),...batch.map(c=>['learn',c.id]),...batch.map(c=>['order',c.id]));
+ }
+ assert.deepEqual(copy(bothSession.tasks.map(t=>[t.kind,t.id])),bothExpected);
+
+ const bothLegacy=fixture(3);
+ bothLegacy.E.begin(bothLegacy.state,bothLegacy.cards,bothLegacy.options,'lesson');
+ assert.deepEqual(copy(bothLegacy.state.speaking.combined.session.tasks.map(t=>t.kind)),
+  ['word','word','word','learn','learn','learn']);
+ const word=fixture(3);
+ word.E.begin(word.state,word.cards,{...word.options,mode:'word',sentenceBatchSize:3},'lesson');
+ assert.deepEqual(copy(word.state.speaking.combined.session.tasks.map(t=>t.kind)),['word','word','word']);
+});
+test('sentence batches omit skipped stages and keep failed-stage repairs bounded',()=>{
+ const skipped=fixture(1);
+ skipped.E.begin(skipped.state,skipped.cards,{...skipped.options,mode:'sentence',sentenceBatchSize:3},'lesson');
+ skipped.E.finish(skipped.state,'skipped');
+ assert.equal(skipped.state.speaking.combined.session.phase,'summary');
+ assert.equal(skipped.state.speaking.combined.session.tasks.some(t=>t.kind==='order'),false);
+
+ const repair=fixture(1);
+ repair.E.begin(repair.state,repair.cards,{...repair.options,mode:'sentence',sentenceBatchSize:3},'lesson');
+ const s=repair.state.speaking.combined.session;
+ repair.E.finish(repair.state,'done');
+ repair.E.finish(repair.state,'incorrect',1000);
+ repair.E.next(repair.state);
+ assert.equal(s.tasks[s.cursor].kind,'learn');
+ repair.E.finish(repair.state,'done');
+ repair.E.finish(repair.state,'correct',2000);
+ repair.E.next(repair.state);
+ assert.equal(s.phase,'summary');
+ assert.deepEqual(copy(s.tasks.filter(t=>t.kind==='order').map(t=>t.attempt)),[0,1]);
+});
 test('combined session spaces games, persists tokens, updates shared flags and never changes word schedules',()=>{
  const {w,state,cards,E,P,options}=fixture(3);const original=copy(state.items);E.begin(state,cards,options);
  let s=state.speaking.combined.session,steps=0;

@@ -446,6 +446,53 @@ test('combined selector is read-only, scoped, permits due-word practice and pres
  }finally{await a.close();}
 });
 
+test('sentence and both modes expose batch size and queue each word group through Stage 5',async()=>{
+ let a=await boot();try{
+  const w=a.w,cards=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap).filter(c=>c.exercise.status==='ready').slice(0,4);
+  assert.equal(cards.length,4);
+  w.testStore.transact(d=>{for(const c of cards)d.items[c.id]={...w.FiveStageScheduler.blank(),box:2,nextReview:'2000-01-01'};});
+  const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);
+  const doc=a.w.document;
+  await a.click('[data-practice=mode][data-mode=word]');
+  assert.equal(doc.querySelector('[name=sentenceBatchSize]').closest('label').hidden,true);
+  await a.click('[data-practice=mode][data-mode=sentence]');
+  assert.equal(doc.querySelector('[name=sentenceBatchSize]').value,'3');
+  assert.equal(doc.querySelector('[name=sentenceBatchSize]').closest('label').hidden,false);
+  await a.click('[data-practice=mode][data-mode=both]');
+  assert.equal(doc.querySelector('[name=sentenceBatchSize]').disabled,false);
+  for(const el of doc.querySelectorAll('[name=practice-level]'))el.checked=el.value==='english_a1';
+  doc.querySelector('[name=practice-level][value=english_a1]').dispatchEvent(new a.w.Event('change',{bubbles:true}));
+  doc.querySelector('[name=kind]').value='general';doc.querySelector('[name=kind]').dispatchEvent(new a.w.Event('change',{bubbles:true}));
+  a.input('#combined-setup [name=count]','4');
+  await a.click('[data-practice=start]');
+  const s=a.w.testStore.read().speaking.combined.session,expected=[];
+  assert.equal(s.options.mode,'both');
+  assert.equal(s.options.sentenceBatchSize,3);
+  for(let i=0;i<s.cards.length;i+=3){
+   const batch=s.cards.slice(i,i+3);
+   expected.push(...batch.map(c=>['word',c.id]),...batch.map(c=>['learn',c.id]),...batch.map(c=>['order',c.id]));
+  }
+  assert.deepEqual(Array.from(s.tasks,t=>[t.kind,t.id]),expected);
+  assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
+test('word and both modes auto-read each word when auto audio is enabled',async()=>{
+ for(const mode of ['word','both']){
+  let a=await boot();try{
+   const w=a.w,card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap).find(c=>c.exercise.status==='ready');
+   w.testStore.transact(d=>{
+    d.settings.autoAudio=true;
+    w.SpeakingPractice.begin(d,[card],{mode,kind:'general',levels:['english_a1'],count:1,sentenceBatchSize:3},'lesson');
+   });
+   const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);
+   const spoken=installSpeakingSpeech(a);await a.click('[data-practice=resume]');
+   assert.equal(spoken.length,1);assert.equal(spoken[0].text,card.displayWord);
+   assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+ }
+});
+
 test('update errors stay visible with retry and close actions in settings',async()=>{
   const a=await boot();try{
     await a.click('[data-page=settings]');await a.click('[data-action=update]');
