@@ -13,7 +13,10 @@
       preview = null,
       lesson = null,
       exposed = null,
-      confirm = false;
+      confirm = false,
+      autoAudioKey = null,
+      voiceBusy = false,
+      inlineTask = null;
     let audio = { state: 'idle', hasAudio: false, elapsed: 0, error: '' };
     const recorder = root.FiveStageRecorder.create((info) => {
       audio = info;
@@ -22,14 +25,36 @@
     const busy = () => ['requesting', 'recording', 'stopping'].includes(audio.state);
     const session = () => read().speaking?.combined?.session;
     const ongoing = (s) => s && s.cursor < s.tasks.length;
+    const locked = new Set();
+    A.onBusyChange((value) => {
+      voiceBusy = value;
+      if (view !== 'exercise') return;
+      if (value)
+        main
+          .querySelectorAll('[data-practice]:not(:disabled):not([data-practice="home"])')
+          .forEach((el) => {
+            locked.add(el);
+            el.disabled = true;
+          });
+      else {
+        for (const el of locked) el.disabled = false;
+        locked.clear();
+      }
+      const status = main.querySelector('#combined-audio-status');
+      if (status) status.textContent = value ? 'กำลังอ่านออกเสียง · ปุ่มจะใช้ได้เมื่ออ่านจบ' : '';
+    });
     function stop() {
+      inlineTask = null;
       recorder.clear();
       A.stop();
       exposed = null;
+      autoAudioKey = null;
     }
     function leave() {
       stop();
       view = 'home';
+      document.body.classList.remove('vocab-study');
+      main.classList.remove('sentence-study');
       lesson = null;
       confirm = false;
     }
@@ -52,6 +77,8 @@
       start(true);
     }
     function home() {
+      document.body.classList.remove('vocab-study');
+      main.classList.remove('sentence-study');
       view = 'home';
       stop();
       const d = read();
@@ -160,22 +187,44 @@
       return { s, t, c };
     }
     function sample(t, c) {
+      if (t.kind === 'order' && current().s?.phase !== 'feedback') return;
+      recorder.pausePlayback();
+      const parts =
+        t.kind === 'learn'
+          ? root.VocabularyViewHelpers.sentenceAudio(c, 4)
+          : t.kind === 'word'
+            ? [{ text: c.displayWord, lang: c.language === 'en' ? 'en-US' : 'ko-KR' }]
+            : root.VocabularyViewHelpers.sentenceAudio(c, 5);
+      let failed = false;
       A.play(
-        [
-          {
-            text: t.kind === 'word' ? c.displayWord : c.exercise.sentence,
-            lang: c.language === 'en' ? 'en-US' : 'ko-KR',
-          },
-        ],
-        () => {},
-        () => notify('ยังเล่นเสียงไม่ได้ ตรวจเสียงภาษานี้ในอุปกรณ์'),
+        parts,
+        () => {
+          if (failed) {
+            const status = main.querySelector('#combined-audio-status');
+            if (status) status.textContent = 'ยังเล่นเสียงไม่ได้ คุณเรียนต่อได้หรือกดฟังอีกครั้ง';
+          }
+        },
+        () => {
+          failed = true;
+        },
       );
+    }
+    function automatic(t, c, s) {
+      const key = t.key + ':' + s.phase;
+      if (
+        read().settings.autoAudio &&
+        autoAudioKey !== key &&
+        (t.kind === 'learn' || (t.kind === 'order' && s.phase === 'feedback'))
+      ) {
+        autoAudioKey = key;
+        sample(t, c);
+      }
     }
     function controls() {
       if (view !== 'exercise') return;
       const el = main.querySelector('#combined-audio');
       if (!el) return;
-      el.innerHTML = `<p role="status">${esc(audio.error || (audio.state === 'recording' ? `กำลังอัด ${audio.elapsed} วินาที` : audio.hasAudio ? 'อัดแล้ว · ฟังเทียบได้' : 'พร้อมลองพูด'))}</p><div class="speaking-actions">${b('ฟังตัวอย่าง', 'sample', busy())}${b(audio.hasAudio ? 'อัดใหม่' : 'เริ่มอัดเสียง', 'record', busy())}${audio.state === 'recording' ? b('หยุดอัด', 'stop') : ''}${b('ฟังเสียงฉัน', 'play', !audio.hasAudio || busy())}${b('ฝึกต่อ', 'spoken', !audio.hasAudio || busy())}${b('ข้ามการพูด', 'skip')}</div>`;
+      el.innerHTML = `<p role="status">${esc(audio.error || (audio.state === 'recording' ? `กำลังอัด ${audio.elapsed} วินาที` : audio.hasAudio ? 'อัดแล้ว · ฟังเทียบได้' : 'พร้อมลองพูด'))}</p><div class="speaking-actions">${b('ฟังตัวอย่าง', 'sample', busy())}${b(audio.hasAudio ? 'อัดใหม่' : 'เริ่มอัดเสียง', 'record', busy(), `class="${audio.hasAudio ? 'record-again' : 'record-start'}"`)}${audio.state === 'recording' ? b('หยุดอัด', 'stop', false, 'class="record-stop"') : ''}${b('ฟังเสียงฉัน', 'play', !audio.hasAudio || busy(), 'class="record-playback"')}${b('บันทึกการฝึกและไปต่อ', 'spoken', !audio.hasAudio || busy())}${b('ข้ามการฝึกพูด', 'skip')}</div>`;
     }
     function exercise() {
       let { s, t, c } = current();
@@ -184,10 +233,27 @@
         return;
       }
       if (s.phase === 'summary' || !t) {
+        document.body.classList.remove('vocab-study');
+        main.classList.remove('sentence-study');
         stop();
         const word = s.tasks.filter((t) => t.kind === 'word' && t.status === 'done').length,
-          sentence = s.tasks.filter((t) => t.kind === 'sentence' && t.status === 'done').length;
+          sentence = new Set(
+            s.tasks
+              .filter(
+                (t) =>
+                  (t.kind === 'order' && t.inlineResult === 'done') ||
+                  (t.kind === 'sentence' && t.status === 'done'),
+              )
+              .map((t) => t.id + ':' + t.attempt),
+          ).size;
         main.innerHTML = `<section class="panel stack"><h1>จบชุดฝึกแล้ว</h1><p>ฝึกพูดศัพท์ ${word} ครั้ง · ฝึกพูดประโยค ${sentence} ครั้ง</p><p>เรียงผ่าน ${new Set(s.tasks.filter((t) => t.kind === 'order' && t.status === 'correct').map((t) => t.id)).size} ประโยค · ยังต้องฝึก ${s.cards.filter((c) => read().items[c.id]?.needsContext).length} ประโยค</p><p class="muted">ผ่านกิจกรรม ไม่ใช่คะแนนความจำหรือการออกเสียง · เสียงอัดไม่ถูกเก็บ</p>${b('เลือกชุดใหม่', 'choose')}${b('กลับหน้าหลัก', 'home')}</section>`;
+        return;
+      }
+      // Old saved rounds may still contain separate speech tasks. Keep their
+      // history, but do not ask for another recording at the end of the queue.
+      if (t.kind === 'sentence') {
+        save((d) => E.finish(d, t.inlineResult || 'skipped'));
+        exercise();
         return;
       }
       const live = cards().find((x) => x.id === c.id);
@@ -210,27 +276,67 @@
         });
         exposed = t.key;
       }
-      main.innerHTML = `<div class="row between"><p class="eyebrow">${esc(labels[c.levelId])} · กิจกรรม ${s.cursor + 1}/${s.tasks.length}</p>${b('พัก / กลับหน้าหลัก', 'home')}</div><h1>${{ word: 'ฝึกพูดศัพท์', learn: 'Stage 4 · เรียนประโยค', order: 'Stage 5 · เรียงประโยค', sentence: 'ฝึกพูดประโยค' }[t.kind]}</h1><div id="combined-exercise" class="panel stack section-title"></div>`;
+      const feedback = s.phase === 'feedback',
+        stage = t.kind === 'learn' ? 4 : t.kind === 'order' ? 5 : null;
+      main.classList.toggle('sentence-study', stage === 5);
+      document.body.classList.toggle('vocab-study', !!stage);
+      const pending = [...s.tasks.slice(s.cursor + (feedback ? 1 : 0)), ...s.pending],
+        remaining = new Set(pending.map((t) => t.id)),
+        finished = s.cards.filter((c) => !remaining.has(c.id)).length;
+      main.innerHTML = `<div class="study-head"><div><p class="eyebrow">${esc(labels[c.levelId])} · ฝึกพูดและประโยค</p><p class="small muted">เรียนครบแล้ว ${finished}/${s.cards.length} คำ</p></div><div class="study-tools">${b('พัก', 'home', false, 'class="quiet"')}</div></div><div class="study-progress" role="progressbar" aria-label="คำที่เรียนครบแล้วในรอบนี้" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${(finished / s.cards.length) * 100}%"></span></div><p class="small muted study-retry" role="status">รอฝึกซ้ำ ${new Set(pending.filter((t) => t.attempt > 0).map((t) => t.id)).size} คำ</p><div class="study-label"><h1>${{ word: 'ฝึกพูดศัพท์', learn: 'Stage 4 · เรียนประโยค', order: 'Stage 5 · เรียงประโยค', sentence: 'ฝึกพูดประโยค' }[t.kind]}</h1>${stage ? '<span class="badge">Stage ' + stage + '</span>' : ''}</div><p class="study-context muted small">ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ</p><section id="combined-exercise" class="panel study-card"></section><p id="combined-audio-status" class="muted small" role="status"></p>`;
       const area = main.querySelector('#combined-exercise');
+      if (stage) area.innerHTML = root.VocabularyViewHelpers.sentenceContent(c, stage, feedback);
       if (t.kind === 'order') {
-        if (s.phase === 'feedback') {
-          area.innerHTML = `<h2>${t.status === 'correct' ? 'ผ่านการฝึกประโยค' : 'ประโยคยังต้องฝึก'}</h2><p class="sentence" lang="${c.language}">${esc(c.exercise.sentence)}</p><p>${esc(c.exercise.translation)}</p><p class="muted">ไม่เปลี่ยนกล่องหรือวันทวนคำศัพท์</p>${b('ต่อไป', 'next')}`;
+        if (feedback) {
+          const title = { correct: 'ถูกต้อง', incorrect: 'ยังต้องฝึก', revealed: 'เปิดเฉลยแล้ว' }[
+            t.status
+          ];
+          main.insertAdjacentHTML(
+            'beforeend',
+            `<section class="feedback ${t.status}" role="status"><h3 class="${t.status === 'correct' ? 'success' : 'error'}">${title}</h3><p class="answer" lang="${c.language}">${esc(c.exercise.sentence)}</p><p>${esc(c.meaning)}</p><p class="small">${t.status === 'correct' ? 'ผ่านการฝึกประโยคในรอบนี้' : 'ประโยคยังต้องฝึก'} · ไม่เปลี่ยนกล่องหรือวันทวนคำศัพท์</p></section><div class="study-footer">${b('ฟังคำตอบ', 'sample', false, 'class="quiet"')}${b(t.status === 'correct' ? 'คำถัดไป' : 'ฝึกต่อ', 'next', false, 'class="primary"')}</div>`,
+          );
+          const queued = s.tasks
+            .slice(s.cursor + 1)
+            .find((x) => x.id === t.id && x.kind === 'sentence' && x.attempt === t.attempt);
+          if (
+            ['correct', 'incorrect'].includes(t.status) &&
+            !t.inlineResult &&
+            !queued?.inlineResult
+          )
+            main.insertAdjacentHTML(
+              'beforeend',
+              b('ฝึกพูดประโยคนี้', 'inline-open', false, 'class="primary wide section-title"') +
+                '<section id="combined-inline" class="section-title"></section>',
+            );
+          automatic(t, c, s);
           return;
         }
-        const o = t.ordering;
-        area.innerHTML = `<p>${esc(c.exercise.translation || 'เรียงให้ตรงประโยคที่เรียน')}</p><div class="row" aria-live="polite">${o.selected.map((i) => b(esc(c.exercise.tokens[i]), 'remove', false, `data-token="${i}"`)).join('') || '<p class="muted">เลือกคำด้านล่าง</p>'}</div><div class="row">${o.order.map((i) => b(esc(c.exercise.tokens[i]), 'tile', o.selected.includes(i), `data-token="${i}"`)).join('')}</div>${b('ตรวจคำตอบ', 'check', o.selected.length !== o.order.length)}${b('เรียงใหม่', 'reset')}${b('ดูเฉลย', 'reveal')}${b('ข้ามข้อนี้', 'skip')}`;
+        main.insertAdjacentHTML(
+          'beforeend',
+          root.VocabularyViewHelpers.sentenceTiles(c, t.ordering, b),
+        );
         return;
       }
-      area.innerHTML = `<p class="${t.kind === 'word' ? 'word' : 'sentence'}" lang="${c.language}">${esc(t.kind === 'word' ? c.displayWord : c.exercise.sentence)}</p><p>${esc(t.kind === 'word' ? c.meaning : c.exercise.translation)}</p>`;
       if (t.kind === 'learn') {
-        area.innerHTML += `<p class="small muted">เกมเรียงจะตามมาหลังคั่นด้วยคำอื่นเมื่อมีคำพอ</p>${b('ฟังตัวอย่าง', 'sample')}${b('เรียนต่อ', 'learned')}${b('ข้าม', 'skip')}`;
+        main.insertAdjacentHTML(
+          'beforeend',
+          '<div class="study-footer">' +
+            b('ฟังอีกครั้ง', 'sample', false, 'class="quiet"') +
+            b('เรียนต่อ', 'learned', false, 'class="primary"') +
+            '</div>',
+        );
+        automatic(t, c, s);
       } else {
-        area.innerHTML +=
-          '<p class="small muted">อัดได้ไม่เกิน 20 วินาที · เปลี่ยนข้อแล้วทิ้งเสียง</p><div id="combined-audio"></div>';
+        area.innerHTML = `<p class="${t.kind === 'word' ? 'word' : 'sentence'}" lang="${c.language}">${esc(t.kind === 'word' ? c.displayWord : c.exercise.sentence)}</p><p>${esc(t.kind === 'word' ? c.meaning : c.exercise.translation)}</p>`;
+        main.insertAdjacentHTML(
+          'beforeend',
+          '<p class="small muted">อัดได้สูงสุด 20 วินาที · ฟังเปรียบเทียบด้วยตัวเอง ไม่มีคะแนนออกเสียง · ออกจากข้อแล้วทิ้งเสียง</p><div id="combined-audio"></div>',
+        );
         controls();
       }
     }
     async function action(name, el) {
+      if (voiceBusy && name !== 'home') return;
       if (name === 'home') {
         leave();
         go('today');
@@ -293,18 +399,53 @@
         exercise();
         return;
       }
+      if (name === 'inline-open' && s.phase === 'feedback') {
+        A.stop();
+        inlineTask = t.key;
+        main.querySelector('.study-footer').hidden = true;
+        main.querySelector('[data-practice="inline-open"]').hidden = true;
+        main.querySelector('#combined-inline').innerHTML =
+          '<h3>ลองพูดประโยคนี้</h3><p class="small muted">อัดได้สูงสุด 20 วินาที · ฟังเปรียบเทียบด้วยตัวเอง ไม่มีคะแนนออกเสียง</p><div id="combined-audio"></div>' +
+          b('กลับ', 'inline-back');
+        controls();
+        return;
+      }
+      if (name === 'inline-back') {
+        inlineTask = null;
+        recorder.clear();
+        A.stop();
+        exercise();
+        return;
+      }
+      if (
+        inlineTask === t.key &&
+        s.phase === 'feedback' &&
+        (name === 'skip' || (name === 'spoken' && recorder.hasAudio() && !busy()))
+      ) {
+        save((d) => {
+          E.inlineSpeech(d, name === 'spoken' ? 'done' : 'skipped');
+          E.next(d);
+        });
+        stop();
+        exercise();
+        return;
+      }
       if (name === 'next' && s.phase === 'feedback') {
         save(E.next);
         stop();
         exercise();
         return;
       }
-      if (s.phase !== 'question') return;
-      if (name === 'sample' && t.kind !== 'order') {
+      if (name === 'sample' && (t.kind !== 'order' || s.phase === 'feedback')) {
         sample(t, c);
         return;
       }
-      if (name === 'record' && ['word', 'sentence'].includes(t.kind) && !busy()) {
+      if (s.phase !== 'question' && inlineTask !== t.key) return;
+      if (
+        name === 'record' &&
+        (['word', 'sentence'].includes(t.kind) || inlineTask === t.key) &&
+        !busy()
+      ) {
         A.stop();
         await recorder.start(20);
         return;

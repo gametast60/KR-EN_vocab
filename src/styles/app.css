@@ -861,7 +861,7 @@ body.vocab-study .app-header {
   .vocab-study .study-label {
     margin: 0;
   }
-  .vocab-study .study-label h2 {
+  .vocab-study .study-label :is(h1, h2) {
     font-size: 18px;
   }
   .vocab-study .study-context {
@@ -900,6 +900,7 @@ body.vocab-study .app-header {
     line-height: 1.5;
   }
   .vocab-study #audio-status:empty,
+  .vocab-study #combined-audio-status:empty,
   .vocab-study #answer-error:empty {
     display: none;
   }
@@ -967,7 +968,7 @@ body.vocab-study .app-header {
   .vocab-study.study-compact .study-head .eyebrow {
     display: none;
   }
-  .vocab-study.study-compact .study-label h2 {
+  .vocab-study.study-compact .study-label :is(h1, h2) {
     font-size: 16px;
   }
   .vocab-study.study-compact .study-card {

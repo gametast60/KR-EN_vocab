@@ -8,6 +8,19 @@ function fixture(n=20){
  return {w,state,cards,E:w.SpeakingPractice,P:w.FiveStageSpeaking,options:{mode:'both',kind:'mixed',count:10,levels:['english_a1']}};
 }
 const copy=x=>JSON.parse(JSON.stringify(x));
+test('inline speech persists once without appending a recording or changing repair status',()=>{
+ for(const status of ['done','skipped']){
+  const {state,cards,E,P,options}=fixture(1);E.begin(state,cards,{...options,mode:'sentence'});
+  E.finish(state,'done');E.finish(state,'incorrect');
+  E.inlineSpeech(state,status);E.inlineSpeech(state,status);
+  state.speaking=copy(state.speaking);P.validate(state.speaking);
+  assert.equal(state.speaking.records[cards[0].id].sentenceCount,status==='done'?1:0);
+  E.next(state);const t=state.speaking.combined.session.tasks[state.speaking.combined.session.cursor];
+  assert.equal(t.kind,'learn');assert.equal(state.speaking.combined.session.tasks.some(t=>t.kind==='sentence'),false);
+  assert.equal(state.speaking.records[cards[0].id].sentenceCount,status==='done'?1:0);
+  assert.equal(state.items[cards[0].id].needsContext,true);
+ }
+});
 test('selection uses 60/40, selected levels only, shortages and read-only previews',()=>{
  const {state,cards,E,options}=fixture();for(const c of cards.slice(0,8))state.items[c.id].needsContext=true;
  const before=JSON.stringify(state),p=E.preview(state,cards,options);assert.equal(p.cards.length,10);assert.equal(p.repair,6);assert.equal(new Set(p.cards.map(c=>c.id)).size,10);assert.equal(JSON.stringify(state),before);

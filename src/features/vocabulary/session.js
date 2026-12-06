@@ -33,12 +33,14 @@
     });
     if (stage === 4) session.tasks.at(-1).spacedContext = true;
   }
+  const contextGap = (cards) =>
+    Math.min(
+      Math.max(0, new Set(cards.map((c) => c.id)).size - 1),
+      Math.max(2, Math.min(5, Math.ceil(cards.length * 0.2))),
+    );
   function releaseContext(session, drain = false) {
     const pending = session.pendingContext || [];
-    const gap = Math.min(
-      Math.max(0, new Set(session.cards.map((c) => c.id)).size - 1),
-      Math.max(2, Math.min(5, Math.ceil(session.cards.length * 0.2))),
-    );
+    const gap = contextGap(session.cards);
     const ready = pending.filter((p) => p.seen.length >= gap);
     // Drain one oldest waiting question only when no ordinary task remains.
     if (!ready.length && (drain || session.cursor >= session.tasks.length) && pending.length)
@@ -397,6 +399,7 @@
       if (session.tasks[i].cardId === cardId) session.tasks[i].invalidated = true;
   }
   root.FiveStageSession = Object.freeze({
+    contextGap,
     create,
     complete,
     next,

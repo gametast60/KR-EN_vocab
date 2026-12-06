@@ -359,8 +359,46 @@ test('combined lesson picker confirms replacement and resumes saved ordering aft
   assert.deepEqual(Array.from(current.tasks[current.cursor].ordering.selected),[0]);assert.deepEqual(Array.from(current.tasks[current.cursor].ordering.order),Array.from(t.ordering.order));
   for(let i=1;i<t.ordering.order.length;i++)await a.click('[data-practice=tile][data-token="'+i+'"]');
   await a.click('[data-practice=check]');assert.match(a.w.document.querySelector('main').textContent,/ผ่านการฝึกประโยค/);
-  await a.click('[data-practice=next]');await a.click('[data-practice=skip]');assert.match(a.w.document.querySelector('h1').textContent,/จบชุด/);
+  assert.ok(a.w.document.querySelector('[data-practice=inline-open]'));await a.click('[data-practice=next]');assert.match(a.w.document.querySelector('h1').textContent,/จบชุด/);
   const d=a.w.testStore.read();assert.equal(d.items[current.cards[0].id].needsContext,false);assert.equal(d.speaking.records[current.cards[0].id].sentenceCount,0);assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
+test('combined sentence stages share tiles and auto speech, unlock on errors and avoid duplicate inline recording',async()=>{
+ for(const autoAudio of [true,false]){
+  let a=await boot();try{
+   const w=a.w,card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap).find(c=>c.exercise.status==='ready');
+   w.testStore.transact(d=>{d.settings.autoAudio=autoAudio;w.SpeakingPractice.begin(d,[card],{mode:'sentence',kind:'general',count:1,levels:['english_a1']},'lesson');});
+   const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);
+   const spoken=installSpeakingSpeech(a),doc=a.w.document;await a.click('[data-practice=resume]');
+   assert.ok(doc.body.classList.contains('vocab-study'));
+   assert.equal(spoken.length,autoAudio?1:0);
+   if(autoAudio){assert.equal(spoken[0].text,card.displayWord);assert.equal(doc.querySelector('[data-practice=learned]').disabled,true);spoken[0].onend();assert.equal(spoken[1].text,card.exercise.sentence);spoken[1].onend();}
+   assert.equal(doc.querySelector('[data-practice=learned]').disabled,false);await a.click('[data-practice=learned]');
+   const before=spoken.length;assert.ok(doc.querySelector('.sentence-bank'));assert.equal(doc.querySelector('[data-practice=sample]'),null);
+   for(let i=0;i<card.exercise.tokens.length;i++)await a.click('[data-practice=tile][data-token="'+i+'"]');
+   assert.equal(spoken.length,before);assert.equal(doc.querySelectorAll('.sentence-bank .sentence-token').length,0);
+   await a.click('[data-practice=check]');assert.equal(a.w.testStore.read().speaking.combined.session.phase,'feedback');
+   if(autoAudio){assert.equal(spoken.at(-1).text,card.exercise.sentence);assert.equal(doc.querySelector('[data-practice=next]').disabled,true);spoken.at(-1).onerror({error:'synthesis-failed'});}
+   assert.equal(doc.querySelector('[data-practice=next]').disabled,false);
+   await a.click('[data-practice=inline-open]');const mic=installSpeakingMic(a);await a.click('[data-practice=record]');await a.click('[data-practice=stop]');await a.click('[data-practice=spoken]');
+   const d=a.w.testStore.read();assert.equal(d.speaking.combined.session.phase,'summary');assert.equal(d.speaking.records[card.id].sentenceCount,1);assert.equal(d.items[card.id].needsContext,false);assert.equal(mic.revoked,1);assert.deepEqual(a.errors,[]);
+   assert.equal(doc.body.classList.contains('vocab-study'),false);
+  }finally{await a.close();}
+ }
+});
+
+test('saved legacy sentence queue resumes without a separate recording at the end',async()=>{
+ let a=await boot();try{
+  const w=a.w,card=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap).find(c=>c.exercise.status==='ready');
+  w.testStore.transact(d=>{
+   d.settings.autoAudio=false;w.SpeakingPractice.begin(d,[card],{mode:'sentence',kind:'general',count:1,levels:['english_a1']},'lesson');
+   w.SpeakingPractice.finish(d,'done');w.SpeakingPractice.finish(d,'correct');
+   const s=d.speaking.combined.session;s.tasks.push({key:s.id+':legacy',id:card.id,kind:'sentence',attempt:0,status:'pending'});
+   w.SpeakingPractice.next(d);
+  });
+  const before=JSON.stringify(w.testStore.read().items[card.id].history),args={factory:a.factory,local:snapshot(w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);
+  await a.click('[data-practice=resume]');const d=a.w.testStore.read();assert.equal(d.speaking.combined.session.phase,'summary');assert.equal(d.speaking.records[card.id].sentenceCount,0);assert.equal(JSON.stringify(d.items[card.id].history),before);assert.equal(a.w.document.querySelector('[data-practice=record]'),null);assert.deepEqual(a.errors,[]);
  }finally{await a.close();}
 });
 
@@ -382,10 +420,12 @@ test('combined lesson uses exact cards, keeps SRS and disposes recording on navi
   const lesson=a.w.testStore.read().session,word=lesson.cards[0],before=a.w.testStore.read().items[word.id]||a.w.FiveStageScheduler.blank();
   await a.click('[data-action=speaking-lesson]');await a.click('[data-speaking=lesson-both]');
   assert.deepEqual(Array.from(a.w.testStore.read().speaking.combined.session.cards,c=>c.id),Array.from(lesson.cards,c=>c.id));
-  const spoken=installSpeakingSpeech(a);await a.click('[data-practice=sample]');assert.equal(spoken[0].text,word.displayWord);
+  const spoken=installSpeakingSpeech(a);await a.click('[data-practice=sample]');assert.equal(spoken[0].text,word.displayWord);spoken[0].onend();
   const mic=installSpeakingMic(a);await a.click('[data-practice=record]');await a.click('[data-practice=stop]');await a.click('[data-practice=spoken]');assert.equal(mic.stopped,1);assert.equal(mic.revoked,1);
-  assert.match(a.w.document.querySelector('h1').textContent,/Stage 4/);await a.click('[data-practice=learned]');await a.click('[data-practice=reveal]');
-  assert.equal(a.w.testStore.read().items[word.id].needsContext,true);await a.click('[data-practice=next]');
+  assert.match(a.w.document.querySelector('h1').textContent,/Stage 4/);if(spoken.length>1){spoken[1].onend();spoken[2].onend();}await a.click('[data-practice=learned]');
+  for(let i=word.exercise.tokens.length-1;i>=0;i--)await a.click('[data-practice=tile][data-token="'+i+'"]');
+  await a.click('[data-practice=check]');if(spoken.length>3)spoken[3].onend();
+  assert.equal(a.w.testStore.read().items[word.id].needsContext,true);await a.click('[data-practice=inline-open]');
   await a.click('[data-practice=record]');await a.click('[data-practice=stop]');await a.click('[data-practice=home]');assert.equal(mic.revoked,2);assert.equal(mic.stopped,2);
   const d=a.w.testStore.read();for(const key of ['box','nextReview','contextDue'])assert.equal(d.items[word.id][key],before[key]);assert.ok(!JSON.stringify(a.w.testStore.backup()).includes('blob:temporary-speaking'));assert.deepEqual(a.errors,[]);
  }finally{await a.close();}

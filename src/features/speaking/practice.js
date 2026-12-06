@@ -151,8 +151,21 @@
     if (
       !allowed(p, ['choices', 'visits', 'attempts', 'session']) ||
       !allowed(s, ['id', 'source', 'options', 'cards', 'tasks', 'pending', 'cursor', 'phase']) ||
-      !s.tasks.every((t) =>
-        allowed(t, ['key', 'id', 'kind', 'attempt', 'status', 'ordering', 'exposed']),
+      !s.tasks.every(
+        (t) =>
+          allowed(t, [
+            'key',
+            'id',
+            'kind',
+            'attempt',
+            'status',
+            'ordering',
+            'exposed',
+            'inlineResult',
+          ]) &&
+          (t.inlineResult === undefined ||
+            (['sentence', 'order'].includes(t.kind) &&
+              ['done', 'skipped'].includes(t.inlineResult))),
       )
     )
       throw Error('ฟิลด์ชุดฝึกไม่รองรับ');
@@ -284,7 +297,7 @@
         !wait.seen.includes(t.id)
       )
         wait.seen.push(t.id);
-    const gap = Math.min(2, s.cards.length - 1);
+    const gap = root.FiveStageSession.contextGap(s.cards);
     let ready = s.pending.filter((p) => p.seen.length >= gap);
     if (!ready.length && s.cursor >= s.tasks.length && s.pending.length) ready = [s.pending[0]];
     for (const wait of ready)
@@ -325,7 +338,6 @@
       });
       t.status = status;
       s.phase = 'feedback';
-      add(s, c, 'sentence', t.attempt);
       if (status !== 'correct' && t.attempt < 2) add(s, c, 'learn', t.attempt + 1);
       return;
     }
@@ -333,7 +345,7 @@
     t.status = status;
     if (status === 'done') {
       if (t.kind === 'learn') s.pending.push({ id: t.id, attempt: t.attempt, seen: [] });
-      if (['word', 'sentence'].includes(t.kind)) {
+      if (['word', 'sentence'].includes(t.kind) && t.inlineResult !== 'done') {
         const r = state.speaking.records[c.id];
         r[t.kind] = true;
         r[t.kind + 'Count']++;
@@ -341,7 +353,35 @@
     }
     next(state);
   }
+  function inlineSpeech(state, status, now = Date.now()) {
+    const s = state.speaking.combined.session,
+      t = s.tasks[s.cursor];
+    if (
+      s.phase !== 'feedback' ||
+      t?.kind !== 'order' ||
+      !['correct', 'incorrect'].includes(t.status) ||
+      !['done', 'skipped'].includes(status)
+    )
+      return;
+    const queued = s.tasks
+      .slice(s.cursor + 1)
+      .find((x) => x.id === t.id && x.kind === 'sentence' && x.attempt === t.attempt);
+    if (t.inlineResult || queued?.inlineResult) return;
+    t.inlineResult = status;
+    if (queued) queued.inlineResult = status;
+    if (status === 'done') {
+      const r = state.speaking.records[t.id];
+      r.sentence = true;
+      r.sentenceCount++;
+      expose(
+        state,
+        s.cards.find((c) => c.id === t.id),
+        now,
+      );
+    }
+  }
   root.SpeakingPractice = {
+    inlineSpeech,
     defaults,
     validate,
     choices,

@@ -387,12 +387,7 @@
     const lang = c.language === 'en' ? 'en-US' : 'ko-KR';
     let texts;
     if (s.phase === 'question' && t.stage === 3) texts = [{ text: c.meaning, lang: 'th-TH' }];
-    else if (t.stage === 4)
-      texts = [c.displayWord, c.exercise.sentence].map((text) => ({
-        text,
-        lang,
-      }));
-    else if (t.stage === 5) texts = [c.exercise.sentence].map((text) => ({ text, lang }));
+    else if ([4, 5].includes(t.stage)) texts = VocabularyViewHelpers.sentenceAudio(c, t.stage);
     else if (t.stage === 2)
       texts = [
         { text: c.displayWord, lang },
