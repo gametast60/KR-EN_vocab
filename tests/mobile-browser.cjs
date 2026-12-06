@@ -140,6 +140,16 @@ fs.mkdirSync(output,{recursive:true});
     const bounds=await tile.boundingBox();
     assert.ok(bounds&&bounds.x>=0&&bounds.x+bounds.width<=width&&bounds.y>=0&&bounds.y+bounds.height<=height,`sentence tile is reachable at ${width}x${height}`);
     assert.ok(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.matches('[data-action=order-add][data-token="0"]'),{x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2}),`sentence tile is not obscured at ${width}x${height}`);
+    const check=page.locator('[data-action=order-check]');
+    await check.scrollIntoViewIfNeeded();
+    const checkBounds=await check.boundingBox();
+    assert.ok(checkBounds&&checkBounds.x>=0&&checkBounds.x+checkBounds.width<=width&&checkBounds.y>=0&&checkBounds.y+checkBounds.height<=height,`sentence action is reachable at ${width}x${height}`);
+    assert.ok(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.matches('[data-action=order-check]'),{x:checkBounds.x+checkBounds.width/2,y:checkBounds.y+checkBounds.height/2}),`sentence action is not obscured at ${width}x${height}`);
+    if(width===320) {
+      await tile.click();
+      await page.locator('[data-action=order-remove][data-token="0"]').waitFor();
+      await page.locator('[data-action=order-remove][data-token="0"]').click();
+    }
   }
   await page.setViewportSize({width:390,height:844});
   for(const width of [320,390,768]) {
