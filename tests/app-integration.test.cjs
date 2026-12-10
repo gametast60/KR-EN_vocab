@@ -291,6 +291,9 @@ test('incorrect ordering offers the correct sentence for speaking and preserves 
     const spoken=installSpeakingSpeech(a),mic=installSpeakingMic(a);
     await a.click('[data-action=inline-open]');await a.click('[data-action=inline-sample]');
     assert.equal(spoken.length,1);assert.equal(spoken[0].text,card.exercise.sentence);
+    assert.equal(a.w.document.querySelector('[data-action=inline-sample]').disabled,false);
+    await a.click('[data-action=inline-sample]');assert.equal(spoken.length,2);
+    spoken[0].onend();assert.equal(a.w.document.querySelector('[data-action=inline-record]').disabled,true);
     a.w.FiveStageAudio.stop();
     await a.click('[data-action=inline-record]');await a.click('[data-action=inline-stop]');await a.click('[data-action=inline-save]');
     const after=a.w.testStore.read();
@@ -333,7 +336,8 @@ test('delayed context remains unfinished in UI and survives IndexedDB reload',as
     });
     const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#study'};
     await a.close();a=await boot(args);
-    assert.equal(a.w.testStore.read().session.pendingContext.length,1);
+    assert.equal(a.w.testStore.read().session.tasks.filter(t=>t.stage===5).length,1);
+    assert.equal(a.w.testStore.read().session.batches.phase,'context');
     assert.equal(a.w.document.querySelector('[role=progressbar]').getAttribute('aria-valuenow'),'0');
     await a.click('[data-action=next]');
     assert.equal(a.w.testStore.read().session.tasks[a.w.testStore.read().session.cursor].stage,4);
@@ -373,7 +377,13 @@ test('combined sentence stages share tiles and auto speech, unlock on errors and
    const spoken=installSpeakingSpeech(a),doc=a.w.document;await a.click('[data-practice=resume]');
    assert.ok(doc.body.classList.contains('vocab-study'));
    assert.equal(spoken.length,autoAudio?1:0);
-   if(autoAudio){assert.equal(spoken[0].text,card.displayWord);assert.equal(doc.querySelector('[data-practice=learned]').disabled,true);spoken[0].onend();assert.equal(spoken[1].text,card.exercise.sentence);spoken[1].onend();}
+   if(autoAudio){
+    assert.equal(spoken[0].text,card.displayWord);assert.equal(doc.querySelector('[data-practice=learned]').disabled,true);
+    assert.equal(doc.querySelector('[data-practice=sample]').disabled,false);
+    await a.click('[data-practice=sample]');assert.equal(spoken.length,2);
+    spoken[0].onstart();spoken[0].onend();assert.equal(doc.querySelector('[data-practice=learned]').disabled,true);
+    spoken.at(-1).onend();assert.equal(spoken.at(-1).text,card.exercise.sentence);spoken.at(-1).onend();
+   }
    assert.equal(doc.querySelector('[data-practice=learned]').disabled,false);await a.click('[data-practice=learned]');
    const before=spoken.length;assert.ok(doc.querySelector('.sentence-bank'));assert.equal(doc.querySelector('[data-practice=sample]'),null);
    for(let i=0;i<card.exercise.tokens.length;i++)await a.click('[data-practice=tile][data-token="'+i+'"]');
@@ -486,8 +496,16 @@ test('word and both modes auto-read each word when auto audio is enabled',async(
     w.SpeakingPractice.begin(d,[card],{mode,kind:'general',levels:['english_a1'],count:1,sentenceBatchSize:3},'lesson');
    });
    const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);
-   const spoken=installSpeakingSpeech(a);await a.click('[data-practice=resume]');
+   const spoken=installSpeakingSpeech(a),timers=captureSpeechStartTimers(a.w);await a.click('[data-practice=resume]');
    assert.equal(spoken.length,1);assert.equal(spoken[0].text,card.displayWord);
+   const before=JSON.stringify(a.w.testStore.read().speaking.combined.session);
+   assert.equal(a.w.document.querySelector('[data-practice=sample]').disabled,false);
+   await a.click('[data-practice=sample]');assert.equal(spoken.length,2);
+   spoken[0].onend();assert.equal(a.w.document.querySelector('[data-practice=record]').disabled,true);
+   timers.at(-1)();assert.equal(a.w.document.querySelector('[data-practice=record]').disabled,false);
+   assert.equal(a.w.document.querySelector('[data-practice=spoken]').disabled,true,'recording is still required');
+   assert.equal(JSON.stringify(a.w.testStore.read().speaking.combined.session),before);
+   assert.match(a.w.document.querySelector('#combined-audio-status').textContent,/ยังเล่นเสียงไม่ได้/);
    assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
  }
@@ -514,7 +532,12 @@ test('speech locks study controls and Enter until all parts finish, and releases
     a.w.speechSynthesis={speak:u=>spoken.push(u),cancel:()=>{}};
     await startPractice(a);
     const doc=a.w.document,revision=a.w.testStore.read().revision;
-    for(const action of ['speak','skip','reveal','pause','study-menu'])assert.equal(doc.querySelector('[data-action='+action+']').disabled,true,action);
+    for(const action of ['skip','reveal','pause','study-menu'])assert.equal(doc.querySelector('[data-action='+action+']').disabled,true,action);
+    assert.equal(doc.querySelector('[data-action=speak]').disabled,false);
+    const staleReplay=spoken.at(-1),count=spoken.length;
+    await a.click('[data-action=speak]');assert.equal(spoken.length,count+1);
+    staleReplay.onstart();staleReplay.onend();staleReplay.onerror();
+    assert.equal(doc.querySelector('[data-action=skip]').disabled,true);
     a.input('#answer','bank');await a.submit('#answer-form');
     doc.querySelector('[data-action=skip]').dispatchEvent(new a.w.MouseEvent('click',{bubbles:true}));
     assert.equal(a.w.testStore.read().revision,revision);
@@ -549,7 +572,8 @@ test('stage 2 locks reveal and continue throughout automatic speech and replay, 
     await a.click('[data-action=learned]');
     const doc=a.w.document;
     const locked=(action,value)=>{
-      for(const name of ['speak',action,'pause','study-menu'])assert.equal(doc.querySelector('[data-action='+name+']').disabled,value,name);
+      assert.equal(doc.querySelector('[data-action=speak]').disabled,false);
+      for(const name of [action,'pause','study-menu'])assert.equal(doc.querySelector('[data-action='+name+']').disabled,value,name);
     };
     locked('recognition',true);
     const revision=a.w.testStore.read().revision;
@@ -573,6 +597,61 @@ async function startPractice(a,query='bank (money)'){
   const checkbox=a.w.document.querySelector('[data-select]');checkbox.checked=true;checkbox.dispatchEvent(new a.w.Event('change',{bubbles:true}));
   await a.click('[data-action=selected-practice]');await a.submit('#setup-form');assert.ok(a.w.document.querySelector('#answer'));
 }
+
+function captureSpeechStartTimers(w){
+  const timers=[],original=w.setTimeout.bind(w);
+  w.setTimeout=(fn,delay,...args)=>{
+    if(delay===3000){timers.push(fn);return original(()=>{},60000);}
+    return original(fn,delay,...args);
+  };
+  return timers;
+}
+
+test('silent automatic speech unlocks study after its start deadline without changing the answer or queue',async()=>{
+  const a=await boot();try{
+    const spoken=installSpeakingSpeech(a),timers=captureSpeechStartTimers(a.w);
+    await startPractice(a);
+    const doc=a.w.document,before=JSON.stringify(a.w.testStore.read().session);
+    a.input('#answer','my draft');
+    const revision=a.w.testStore.read().revision;
+    assert.equal(doc.querySelector('[data-action=speak]').disabled,false);
+    assert.equal(doc.querySelector('[type=submit].primary').disabled,true);
+    timers.at(-1)();spoken.at(-1).onstart();spoken.at(-1).onend();
+    assert.equal(doc.querySelector('[data-action=skip]').disabled,false);
+    assert.equal(doc.querySelector('#answer-form [type=submit]').disabled,false);
+    assert.equal(doc.querySelector('#answer').value,'my draft');
+    assert.equal(a.w.testStore.read().revision,revision);
+    assert.equal(JSON.stringify(a.w.testStore.read().session),before);
+    assert.match(doc.querySelector('#audio-status').textContent,/ยังเล่นเสียงไม่ได้/);
+    await a.click('[data-action=speak]');assert.equal(spoken.length,2);
+    assert.equal(doc.querySelector('[data-action=skip]').disabled,true);
+    a.w.dispatchEvent(new a.w.Event('pagehide'));timers.at(-1)();spoken.at(-1).onstart();
+    assert.equal(doc.querySelector('[data-action=skip]').disabled,false);
+    assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+});
+
+test('dictionary and grammar listen buttons replay while other controls remain locked and recover from silence',async()=>{
+  for(const grammar of [false,true]){
+    const a=await boot({hash:grammar?'#grammar-lesson/ko.stem.basic':'#library'});try{
+      if(grammar)await a.click('[data-g-action=learn]');
+      else {a.input('#search','bank (money)');await a.click('[data-action=detail]');}
+      const doc=a.w.document,spoken=installSpeakingSpeech(a),timers=captureSpeechStartTimers(a.w);
+      const selectors=grammar?['[data-g-action=read-example]']:['[data-action=detail-speak]','[data-action=sentence-speak]'];
+      const other=grammar?'[data-g-action=learn-next]':'[data-action=edit]';
+      const before=JSON.stringify(a.w.testStore.read().items);
+      for(const selector of selectors){
+        await a.click(selector);const stale=spoken.at(-1),count=spoken.length;
+        assert.equal(doc.querySelector(selector).disabled,false);
+        assert.equal(doc.querySelector(other).disabled,true);
+        await a.click(selector);assert.equal(spoken.length,count+1);
+        stale.onstart();stale.onend();stale.onerror();assert.equal(doc.querySelector(other).disabled,true);
+        timers.at(-1)();assert.equal(doc.querySelector(other).disabled,false);
+      }
+      assert.equal(JSON.stringify(a.w.testStore.read().items),before);assert.deepEqual(a.errors,[]);
+    }finally{await a.close();}
+  }
+});
 
 test('deferred dialog close keeps the first study audio alive; cancelling a dialog stops audio',async()=>{
   const a=await boot();try{

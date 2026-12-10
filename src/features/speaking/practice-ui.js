@@ -31,7 +31,9 @@
       if (view !== 'exercise') return;
       if (value)
         main
-          .querySelectorAll('[data-practice]:not(:disabled):not([data-practice="home"])')
+          .querySelectorAll(
+            '[data-practice]:not(:disabled):not([data-practice="home"]):not([data-practice="sample"]):not([data-practice="play"])',
+          )
           .forEach((el) => {
             locked.add(el);
             el.disabled = true;
@@ -41,7 +43,7 @@
         locked.clear();
       }
       const status = main.querySelector('#combined-audio-status');
-      if (status) status.textContent = value ? 'กำลังอ่านออกเสียง · ปุ่มจะใช้ได้เมื่ออ่านจบ' : '';
+      if (status) status.textContent = value ? 'กำลังอ่านออกเสียง · กดฟังซ้ำเพื่อเริ่มใหม่ได้' : '';
     });
     function stop() {
       inlineTask = null;
@@ -342,7 +344,7 @@
       }
     }
     async function action(name, el) {
-      if (voiceBusy && name !== 'home') return;
+      if (voiceBusy && !['home', 'sample', 'play'].includes(name)) return;
       if (name === 'home') {
         leave();
         go('today');

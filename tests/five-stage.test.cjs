@@ -8,10 +8,11 @@ const card=(word='bank',level='english_a1',sentence=false)=>({id:Store.id(level,
 function memory(seed={}){const map=new Map(Object.entries(seed));return {get length(){return map.size;},key:n=>[...map.keys()][n],getItem:k=>map.get(k)??null,setItem(k,v){map.set(k,String(v));}};}
 function json(value){return JSON.parse(JSON.stringify(value));}
 
-function spacedRound(count,format='adaptive') {
+function spacedRound(count,format='adaptive',legacy=true) {
   const state=Store.defaults();
   state.settings.level='english_a1';
   state.session=Session.create(Array.from({length:count},(_,i)=>card('word'+i,'english_a1',true)),state.items,{level:'english_a1',mode:'new',format},at(1));
+  if(legacy) delete state.session.batches;
   return state;
 }
 function step(state,status) {
@@ -111,51 +112,6 @@ test('three-word round spaces context questions and preserves append order',()=>
   assert.equal(new Set(state.session.tasks.map(t=>t.id)).size,state.session.tasks.length);
   for(const c of state.session.cards)assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);
 });
-test('ten-word context practice alternates short batches without changing either word order',()=>{
-  let state=spacedRound(10);
-  for(let i=0;i<10;i++)step(state);
-  const order=[];
-  while(state.session.phase!=='summary') {
-    assert.ok(order.length<30);
-    order.push(step(state));
-    // Persist and resume at every boundary, including between the two sentence questions.
-    state=Store.validate(json(state));
-  }
-  assert.deepEqual(order.slice(0,6).map(x=>[state.session.cards.findIndex(c=>c.id===x[0]),x[1]]),
-    [[0,4],[1,4],[2,4],[0,5],[1,5],[3,4]]);
-  for(const stage of [4,5])
-    assert.deepEqual(order.filter(x=>x[1]===stage).map(x=>x[0]),state.session.cards.map(c=>c.id));
-  let run4=0,run5=0;
-  for(let i=0;i<order.length;i++) {
-    run4=order[i][1]===4?run4+1:0;
-    run5=order[i][1]===5?run5+1:0;
-    assert.ok(run4<=3);
-    if(order.slice(i+1).some(x=>x[1]===4))assert.ok(run5<=2);
-  }
-  assert.equal(new Set(state.session.tasks.map(t=>t.id)).size,state.session.tasks.length);
-  for(const c of state.session.cards)assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);
-});
-
-test('interleaved context keeps scaled distinct-word gaps and finishes retries',()=>{
-  for(const count of [1,2,5,10,11,20,30]) {
-    const state=spacedRound(count),order=[];
-    while(state.session.phase!=='summary') {
-      assert.ok(order.length<count*10);
-      const t=state.session.tasks[state.session.cursor];
-      const pending=state.session.tasks.slice(state.session.cursor+1);
-      if(t.stage===5 && pending.some(x=>x.stage===4)) {
-        const learned=order.findLastIndex(x=>x[0]===t.cardId && x[1]===4);
-        const intervening=new Set(order.slice(learned+1).filter(x=>x[0]!==t.cardId).map(x=>x[0]));
-        assert.ok(intervening.size>=Math.min(count-1,Math.max(2,Math.min(5,Math.ceil(count*.2)))));
-      }
-      order.push(step(state,t.stage===5 && t.attempt===0?'incorrect':undefined));
-    }
-    for(const c of state.session.cards)
-      assert.deepEqual(order.filter(x=>x[0]===c.id).map(x=>x[1]),[3,4,5,4,5]);
-    assert.equal(new Set(state.session.tasks.map(t=>t.id)).size,state.session.tasks.length);
-  }
-});
-
 test('gap scales with round size and counts distinct completed words only',()=>{
   for(const [count,gap] of [[1,0],[2,1],[5,2],[10,2],[11,3],[20,4],[30,5]]) {
     const state=spacedRound(count);
@@ -359,5 +315,77 @@ test('sentence repair clears on success, survives skip, stays bounded and keeps 
   const i=state.items[c.id];assert.equal(i.needsContext,final!=='correct');
   assert.equal(i.box,4);assert.equal(i.nextReview,'2026-12-01');assert.equal(i.contextDue,'2026-10-01');assert.equal(i.contextStep,3);assert.equal(i.contextRatedDay,'2026-10-01');
   assert.ok(i.history.every(e=>!e.rated));
+ }
+});
+
+function batchRound(count){return spacedRound(count,'adaptive',false);}
+function runBatches(state,wrong=[],failAgain=false){
+ const out=[];let turns=0;
+ while(state.session.phase!=='summary'){
+  assert.ok(turns++<5000,'round terminates');
+  const t=state.session.tasks[state.session.cursor];
+  out.push([Number(t.cardId.split('word')[1]),t.stage]);
+  const status=t.invalidated?'invalidated':t.stage===3&&(failAgain||t.attempt===0&&wrong.includes(Number(t.cardId.split('word')[1])))?'incorrect':t.stage===5&&failAgain?'revealed':undefined;
+  Session.complete(state,status||([1,4].includes(t.stage)?'learned':t.stage===2?'known':'correct'),'answer',at(1));
+  // Resume at both persisted feedback and question boundaries.
+  if(state.session.cards.length<=30||turns%50===0)state=Store.validate(json(state));Session.next(state);if(state.session.cards.length<=30||turns%50===0)state=Store.validate(json(state));
+ }
+ return {state,out};
+}
+function grouped(ids,stages){const out=[];for(let i=0;i<ids.length;i+=3)for(const stage of stages)for(const id of ids.slice(i,i+3))out.push([id,stage]);return out;}
+test('adaptive batches separate review, correct sentences, all repair learning, then repair tests',()=>{
+ for(const count of [1,2,3,4,5,6,8,11,30,200]){
+  const ids=Array.from({length:count},(_,i)=>i);
+  for(const wrong of [[],ids,[count-1],ids.filter(i=>i>=6),ids.filter(i=>i%2)]){
+   const good=ids.filter(i=>!wrong.includes(i));const {state,out}=runBatches(batchRound(count),wrong);
+   assert.deepEqual(out,[...ids.map(i=>[i,3]),...grouped(good,[4,5]),...grouped(wrong,[1,2]),...grouped(wrong,[3,4,5])]);
+   assert.equal(new Set(state.session.tasks.map(t=>t.id)).size,state.session.tasks.length);
+   for(const item of Object.values(state.items)){assert.equal(item.history.filter(e=>e.rated).length,1);assert.equal(item.box,1);}
+  }
+ }
+});
+test('adaptive repeated word and sentence failures stay bounded and preserve SRS',()=>{
+ for(const wrong of [true,false]){
+  const state=batchRound(8);if(!wrong)for(let i=0;i<8;i++)step(state);
+  const result=runBatches(state,[],true).state;
+  for(const c of result.session.cards){const events=result.session.events.filter(e=>e.cardId===c.id);
+   assert.equal(events.filter(e=>e.stage===(wrong?3:5)).length,3);
+   assert.deepEqual(events.map(e=>e.stage),wrong?[3,1,2,3,1,2,3]:[3,4,5,4,5,4,5]);
+   assert.equal(result.items[c.id].history.filter(e=>e.rated).length,1);
+   assert.equal(result.items[c.id].box,1);
+  }
+ }
+});
+test('adaptive skips, unavailable sentences and invalidation finish without inventing practice',()=>{
+ const state=batchRound(5);state.session.cards[1].exercise.status='unavailable';
+ step(state,'skipped');step(state);step(state);step(state);step(state);
+ assert.equal(state.session.tasks[state.session.cursor].stage,4);
+ step(state,'skipped');Session.invalidate(state,state.session.cards[3].id);
+ const {state:done}=runBatches(state);
+ for(const index of [0,1,2,3])assert.equal(done.session.events.some(e=>e.cardId===done.session.cards[index].id&&e.stage===5),false);
+ assert.equal(done.session.events.filter(e=>e.stage===5).length,1);
+});
+test('adaptive batch backup validates active IDs and preserves previous histories',()=>{
+ const state=batchRound(4);step(state);const old=json(state.items);const saved=Store.validate(json(state));
+ assert.deepEqual(json(saved.items),old);
+ for(const batches of [{phase:'bad',active:[]},{phase:'context',active:['missing']},{phase:'context',active:[saved.session.tasks[0].id,saved.session.tasks[0].id]}])assert.throws(()=>Store.validate({...json(saved),session:{...json(saved.session),batches}}));
+});
+
+test('batch scheduling preserves legacy per-word SRS results and old history in every study mode',()=>{
+ for(const mode of ['due','new','mixed','practice','needs']){
+  const results=[];
+  for(const legacy of [false,true]){
+   const state=batchRound(7),cards=state.session.cards;
+   for(const c of cards)state.items[c.id]=S.assess(S.blank(),event('old-'+c.id,1));
+   state.session=Session.create(cards,state.items,{level:'english_a1',mode,format:'adaptive',newIds:[cards[0].id]},at(5));
+   if(legacy)delete state.session.batches;
+   let n=0;while(state.session.phase!=='summary'){
+    assert.ok(n++<300);const t=state.session.tasks[state.session.cursor];
+    const status=[1,4].includes(t.stage)?'learned':t.stage===2?'known':t.attempt===0&&t.cardId===cards[6].id?'incorrect':'correct';
+    Session.complete(state,status,'answer',at(5));Session.next(state);
+   }
+   results.push(JSON.parse(JSON.stringify(state.items,(key,value)=>key==='id'?undefined:value)));
+  }
+  assert.deepEqual(results[0],results[1],mode);
  }
 });

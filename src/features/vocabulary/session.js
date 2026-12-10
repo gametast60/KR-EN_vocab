@@ -31,7 +31,7 @@
       attempt,
       skill: stage === 4 || stage === 5 ? 'context' : 'word',
     });
-    if (stage === 4) session.tasks.at(-1).spacedContext = true;
+    if (stage === 4 && !session.batches) session.tasks.at(-1).spacedContext = true;
   }
   const contextGap = (cards) =>
     Math.min(
@@ -57,27 +57,64 @@
     }
     session.pendingContext = pending.filter((p) => !ready.includes(p));
   }
-  function interleaveContext(session) {
-    const start = session.cursor;
-    let recentQuestions = 0;
-    for (let i = session.events.length - 1; i >= 0 && session.events[i].stage === 5; i--)
-      recentQuestions++;
-    const wanted = recentQuestions >= 2 ? 4 : 5;
-    // Only mix the sentence-practice block. Word work and legacy pairs keep their order.
-    // Stage 5 enters this block only after releaseContext has satisfied the existing gap.
-    for (let i = start; i < session.tasks.length; i++) {
-      const task = session.tasks[i];
-      if (!task.spacedContext || task.invalidated || ![4, 5].includes(task.stage)) return;
-      if (task.stage === wanted) {
-        if (i > start) session.tasks.splice(start, 0, session.tasks.splice(i, 1)[0]);
-        return;
+  // Tasks still append when created. Only unfinished work is selected into batches;
+  // completed tasks, event IDs and assessment flags never change.
+  function selectBatch(session) {
+    const b = session.batches;
+    const remaining = session.tasks.slice(session.cursor);
+    b.active = b.active.filter((id) => remaining.some((t) => t.id === id));
+    if (!b.active.length) {
+      if (b.phase === 'review') {
+        const review = remaining.filter((t) => t.stage === 3 && t.attempt === 0);
+        if (review.length) b.active = review.map((t) => t.id);
+        else b.phase = 'context';
       }
+      // Finish all 1–2 batches before starting any repair 3–4–5 batch.
+      if (!b.active.length) {
+        const stages = { context: 4, learn: 1, repair: 3 };
+        for (let turn = 0; turn < 3; turn++) {
+          const group = remaining
+            .filter(
+              (t) =>
+                t.stage === stages[b.phase] &&
+                (b.phase !== 'repair' ||
+                  session.tasks
+                    .slice(0, session.cursor)
+                    .some(
+                      (prior) =>
+                        prior.stage === 2 &&
+                        prior.cardId === t.cardId &&
+                        prior.attempt === t.attempt,
+                    )),
+            )
+            .slice(0, 3);
+          if (group.length) {
+            b.active = group.map((t) => t.id);
+            if (b.phase === 'learn')
+              for (const t of group) {
+                const recognition = remaining.find(
+                  (r) => r.stage === 2 && r.cardId === t.cardId && r.attempt === t.attempt,
+                );
+                if (recognition) b.active.push(recognition.id);
+              }
+            break;
+          }
+          b.phase = { context: 'learn', learn: 'repair', repair: 'context' }[b.phase];
+        }
+      }
+    }
+    const selected = remaining
+      .filter((t) => b.active.includes(t.id))
+      .sort((a, c) => a.stage - c.stage)[0];
+    if (selected) {
+      const index = session.tasks.indexOf(selected);
+      session.tasks.splice(session.cursor, 0, session.tasks.splice(index, 1)[0]);
     }
   }
   // Keep task IDs and completed history intact, including saved rounds from older versions.
   function upgradeWordSpacing(state) {
     const s = state.session;
-    if (!s || s.wordSpacingVersion === 1) return;
+    if (!s || s.batches || s.wordSpacingVersion === 1) return;
     const previous = new Map();
     for (const t of s.tasks) {
       const key = `${t.cardId}:${t.attempt || 0}`;
@@ -176,6 +213,7 @@
       suspended: false,
     };
     if (options.levels) session.levels = [...options.levels];
+    if (session.format === 'adaptive') session.batches = { phase: 'review', active: [] };
     if (options.teacher) session.teacher = true;
     if (options.mode === 'mixed')
       for (const card of session.cards)
@@ -244,8 +282,10 @@
         at: now,
         rated: false,
       });
-      // Older saved tasks already have their Stage 5 queued; keep that queue intact.
-      if (task.stage === 4 && task.spacedContext && status !== 'skipped') {
+      if (task.stage === 4 && session.batches && status !== 'skipped') {
+        add(session, card, 5, false, task.attempt);
+        session.batches.active.push(session.tasks.at(-1).id);
+      } else if (task.stage === 4 && task.spacedContext && status !== 'skipped') {
         (session.pendingContext ||= []).push({ cardId: card.id, attempt: task.attempt, seen: [] });
       }
     } else if (task.stage === 2) {
@@ -280,19 +320,21 @@
             const learned = session.tasks.at(-1);
             add(session, card, 2, false, task.attempt + 1);
             const recognition = session.tasks.at(-1);
-            recognition.wordSpacing = {
-              after: learned.id,
-              started: false,
-              seen: [],
-              released: false,
-            };
+            if (!session.batches)
+              recognition.wordSpacing = {
+                after: learned.id,
+                started: false,
+                seen: [],
+                released: false,
+              };
             add(session, card, 3, false, task.attempt + 1);
-            session.tasks.at(-1).wordSpacing = {
-              after: recognition.id,
-              started: false,
-              seen: [],
-              released: false,
-            };
+            if (!session.batches)
+              session.tasks.at(-1).wordSpacing = {
+                after: recognition.id,
+                started: false,
+                seen: [],
+                released: false,
+              };
           }
           if (task.stage === 5) {
             add(session, card, 4, false, task.attempt + 1);
@@ -307,6 +349,8 @@
         ) {
           session.contextStarted.push(card.id);
           add(session, card, 4);
+          if (session.batches?.phase === 'repair')
+            session.batches.active.push(session.tasks.at(-1).id);
         }
       }
     }
@@ -361,9 +405,13 @@
         if (p.cardId !== task.cardId && !p.seen.includes(task.cardId)) p.seen.push(task.cardId);
     }
     session.cursor++;
-    releaseContext(session);
-    releaseWords(session);
-    interleaveContext(session);
+    if (session.batches) selectBatch(session);
+    else {
+      // Saved rounds without batch metadata and the standalone word/sentence
+      // formats retain their append-and-spacing rules.
+      releaseContext(session);
+      releaseWords(session);
+    }
     session.phase = session.cursor >= session.tasks.length ? 'summary' : 'question';
     root.PersonalTeacher?.finished(state);
     session.draft = '';

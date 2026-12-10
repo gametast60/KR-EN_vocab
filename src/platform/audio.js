@@ -46,7 +46,8 @@
       const u = new root.SpeechSynthesisUtterance(part.text);
       u.lang = part.lang;
       u.rate = 0.9;
-      let settled = false;
+      let settled = false,
+        started = false;
       const end = () => {
         if (settled || token !== generation) return;
         settled = true;
@@ -60,18 +61,24 @@
         failed();
         end();
       };
-      // Some speech engines never deliver an end/error event. Release the UI
-      // only after cancelling stalled speech, with ample time for long text.
-      watchdog = root.setTimeout?.(
-        () => {
-          if (settled || token !== generation) return;
-          settled = true;
-          stop();
-          failed();
-          done();
-        },
-        Math.max(15000, part.text.length * 1000),
-      );
+      const timeout = () => {
+        if (settled || token !== generation) return;
+        settled = true;
+        stop();
+        failed();
+        done();
+      };
+      u.onstart = () => {
+        if (started || settled || token !== generation) return;
+        started = true;
+        root.clearTimeout?.(watchdog);
+        // Allow long speech to finish, but still recover if its end event is lost.
+        watchdog = root.setTimeout?.(timeout, Math.max(15000, part.text.length * 1000));
+      };
+      // A queued utterance may never start. Do not lock the UI for its full length.
+      watchdog = root.setTimeout?.(() => {
+        if (!started) timeout();
+      }, 3000);
       try {
         root.speechSynthesis.speak(u);
       } catch (_) {

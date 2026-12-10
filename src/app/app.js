@@ -38,11 +38,15 @@
     exposureTimer = null;
   const exposureBuffer = new Set();
   const speechLockedControls = new Set();
+  const speechReplaySelector =
+    '[data-action="speak"],[data-action="detail-speak"],[data-action="sentence-speak"],' +
+    '[data-action="inline-sample"],[data-action="inline-play"],[data-g-action="read-example"]';
   Audio.onBusyChange((busy) => {
     speechBusy = busy;
     if (page === 'speaking') return;
     if (busy) {
       document.querySelectorAll('button:not(:disabled),select:not(:disabled)').forEach((el) => {
+        if (el.matches(speechReplaySelector)) return;
         speechLockedControls.add(el);
         el.disabled = true;
       });
@@ -52,14 +56,19 @@
     }
     const status = $('audio-status');
     if (status) {
-      status.textContent = busy ? 'กำลังอ่านออกเสียง · ปุ่มจะใช้ได้เมื่ออ่านจบ' : '';
+      status.textContent = busy ? 'กำลังอ่านออกเสียง · กดฟังซ้ำเพื่อเริ่มใหม่ได้' : '';
     }
   });
   // Capture also blocks keyboard submission and synthetic clicks on locked actions.
   document.addEventListener(
     'click',
     (event) => {
-      if (speechBusy && page !== 'speaking' && event.target.closest('button,a,select')) {
+      if (
+        speechBusy &&
+        page !== 'speaking' &&
+        event.target.closest('button,a,select') &&
+        !event.target.closest(speechReplaySelector)
+      ) {
         event.preventDefault();
         event.stopImmediatePropagation();
       }

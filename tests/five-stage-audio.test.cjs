@@ -23,3 +23,53 @@ test('stalled speech is cancelled and releases controls once',()=>{
   timeout();spoken[0].onend();spoken[0].onerror();
   assert.deepEqual(states,[false,true,false]);assert.equal(done,1);assert.equal(failed,1);assert.equal(cancels,2);
 });
+
+function timedAudio(){
+  let id=0,cancels=0;const timers=new Map(),spoken=[],states=[];
+  const window={
+    setTimeout:(fn,delay)=>{timers.set(++id,{fn,delay});return id;},
+    clearTimeout:id=>timers.delete(id),
+    SpeechSynthesisUtterance:function(text){this.text=text;},
+    speechSynthesis:{speak:u=>spoken.push(u),cancel:()=>cancels++},
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../src/platform/audio.js'),'utf8'),{window});
+  window.FiveStageAudio.onBusyChange(value=>states.push(value));
+  return {audio:window.FiveStageAudio,timers,spoken,states,get cancels(){return cancels;}};
+}
+
+test('speech that never starts cancels after three seconds and ignores late events',()=>{
+  const a=timedAudio();let done=0,failed=0;
+  a.audio.play([{text:'a long sentence '.repeat(20)}],()=>done++,()=>failed++);
+  const timer=[...a.timers.values()][0];assert.equal(timer.delay,3000);
+  timer.fn();a.spoken[0].onstart();a.spoken[0].onend();a.spoken[0].onerror();timer.fn();
+  assert.deepEqual(a.states,[false,true,false]);assert.equal(a.timers.size,0);
+  assert.equal(done,1);assert.equal(failed,1);assert.equal(a.cancels,2);
+});
+
+test('started speech gets a separate completion deadline and each part must start',()=>{
+  const a=timedAudio();let done=0,failed=0;
+  a.audio.play([{text:'long sentence '.repeat(10)},{text:'second part'}],()=>done++,()=>failed++);
+  const startTimer=[...a.timers.values()][0];a.spoken[0].onstart();
+  const finishTimer=[...a.timers.values()][0];assert.equal(finishTimer.delay,140000);
+  startTimer.fn();a.spoken[0].onstart();assert.equal(a.states.at(-1),true);
+  assert.equal([...a.timers.values()][0],finishTimer);
+  a.spoken[0].onend();assert.equal(a.spoken.length,2);
+  finishTimer.fn();assert.equal(a.states.at(-1),true);
+  const nextTimer=[...a.timers.values()][0];assert.equal(nextTimer.delay,3000);
+  a.spoken[1].onstart();nextTimer.fn();assert.equal(a.states.at(-1),true);
+  [...a.timers.values()][0].fn();
+  assert.equal(a.states.at(-1),false);assert.equal(done,1);assert.equal(failed,1);
+});
+
+test('replay and stop discard old start and finish deadlines',()=>{
+  const a=timedAudio();let done=0,failed=0;
+  a.audio.play([{text:'old'}],()=>done++,()=>failed++);
+  const oldStart=[...a.timers.values()][0];a.spoken[0].onstart();
+  const oldFinish=[...a.timers.values()][0];
+  a.audio.play([{text:'new'}],()=>done++,()=>failed++);
+  oldStart.fn();oldFinish.fn();a.spoken[0].onstart();a.spoken[0].onend();
+  assert.equal(a.states.at(-1),true);assert.equal(a.timers.size,1);
+  const pending=[...a.timers.values()][0];a.audio.stop();pending.fn();
+  a.spoken[1].onstart();a.spoken[1].onend();
+  assert.equal(a.timers.size,0);assert.equal(done,0);assert.equal(failed,0);
+});

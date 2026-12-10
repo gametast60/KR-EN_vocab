@@ -298,6 +298,18 @@
         )
           throw Error('ข้อมูลลำดับคำในประโยคไม่ถูกต้อง');
       }
+      if (s.batches !== undefined) {
+        const b = s.batches;
+        if (
+          s.format !== 'adaptive' ||
+          !b ||
+          !['review', 'context', 'learn', 'repair'].includes(b.phase) ||
+          !Array.isArray(b.active) ||
+          new Set(b.active).size !== b.active.length ||
+          !b.active.every((id) => s.tasks.some((t) => t.id === id))
+        )
+          throw Error('ข้อมูลชุดเรียนไม่ถูกต้อง');
+      }
       if (
         s.pendingContext !== undefined &&
         (!Array.isArray(s.pendingContext) ||
