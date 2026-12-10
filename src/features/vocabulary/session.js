@@ -57,50 +57,56 @@
     }
     session.pendingContext = pending.filter((p) => !ready.includes(p));
   }
-  // Tasks still append when created. Only unfinished work is selected into batches;
-  // completed tasks, event IDs and assessment flags never change.
+  const batchState = () => ({ version: 2, phase: 'review', active: [], round: [] });
+  // Snapshot each round before selecting groups of three. Newly appended failures
+  // cannot enter that snapshot, so they wait until every group in the round ends.
   function selectBatch(session) {
+    // Upgrade the previous batch format only at a next-question boundary. Never
+    // recreate tasks or change completed history, feedback, drafts or assessment.
+    if (session.batches.version !== 2) session.batches = batchState();
     const b = session.batches;
     const remaining = session.tasks.slice(session.cursor);
-    b.active = b.active.filter((id) => remaining.some((t) => t.id === id));
+    const outstanding = new Set(remaining.map((t) => t.id));
+    b.active = b.active.filter((id) => outstanding.has(id));
+    b.round = b.round.filter((id) => outstanding.has(id));
+    if (!b.active.length && b.phase === 'review') {
+      b.active = remaining.filter((t) => t.stage === 3 && t.attempt === 0).map((t) => t.id);
+      if (!b.active.length) b.phase = 'green';
+    }
     if (!b.active.length) {
-      if (b.phase === 'review') {
-        const review = remaining.filter((t) => t.stage === 3 && t.attempt === 0);
-        if (review.length) b.active = review.map((t) => t.id);
-        else b.phase = 'context';
+      const firstResults = new Map();
+      for (const e of session.events)
+        if (e.stage === 3 && !firstResults.has(e.cardId)) firstResults.set(e.cardId, e.status);
+      const isGreen = (t) => firstResults.get(t.cardId) === 'correct';
+      const eligible = (t) => {
+        if (b.phase === 'green') return [4, 5].includes(t.stage) && isGreen(t);
+        if (b.phase === 'black') return [4, 5].includes(t.stage) && !isGreen(t);
+        return t.stage <= 3 && (b.phase === 'yellow' ? t.attempt === 1 : t.attempt > 1);
+      };
+      while (!b.round.length) {
+        const seen = new Set();
+        for (const t of remaining.filter(eligible)) {
+          const key = t.cardId + ':' + t.attempt;
+          if (!seen.has(key)) {
+            seen.add(key);
+            b.round.push(t.id);
+          }
+        }
+        if (b.round.length || b.phase === 'black') break;
+        b.phase = { green: 'yellow', yellow: 'red', red: 'black' }[b.phase];
       }
-      // Finish all 1–2 batches before starting any repair 3–4–5 batch.
-      if (!b.active.length) {
-        const stages = { context: 4, learn: 1, repair: 3 };
-        for (let turn = 0; turn < 3; turn++) {
-          const group = remaining
+      for (const id of b.round.splice(0, 3)) {
+        const first = remaining.find((t) => t.id === id);
+        b.active.push(
+          ...remaining
             .filter(
               (t) =>
-                t.stage === stages[b.phase] &&
-                (b.phase !== 'repair' ||
-                  session.tasks
-                    .slice(0, session.cursor)
-                    .some(
-                      (prior) =>
-                        prior.stage === 2 &&
-                        prior.cardId === t.cardId &&
-                        prior.attempt === t.attempt,
-                    )),
+                t.cardId === first.cardId &&
+                t.attempt === first.attempt &&
+                (first.stage <= 3 ? t.stage <= 3 : t.stage >= 4),
             )
-            .slice(0, 3);
-          if (group.length) {
-            b.active = group.map((t) => t.id);
-            if (b.phase === 'learn')
-              for (const t of group) {
-                const recognition = remaining.find(
-                  (r) => r.stage === 2 && r.cardId === t.cardId && r.attempt === t.attempt,
-                );
-                if (recognition) b.active.push(recognition.id);
-              }
-            break;
-          }
-          b.phase = { context: 'learn', learn: 'repair', repair: 'context' }[b.phase];
-        }
+            .map((t) => t.id),
+        );
       }
     }
     const selected = remaining
@@ -213,7 +219,7 @@
       suspended: false,
     };
     if (options.levels) session.levels = [...options.levels];
-    if (session.format === 'adaptive') session.batches = { phase: 'review', active: [] };
+    if (session.format === 'adaptive') session.batches = batchState();
     if (options.teacher) session.teacher = true;
     if (options.mode === 'mixed')
       for (const card of session.cards)
@@ -314,7 +320,7 @@
       state.items[card.id] = S.assess(previous, event);
       session.events.push(state.items[card.id].history.at(-1));
       if (!['skipped', 'invalidated'].includes(status)) {
-        if (status !== 'correct' && task.attempt < 2 && task.stage !== 6) {
+        if (status !== 'correct' && (session.batches || task.attempt < 2) && task.stage !== 6) {
           if (task.stage === 3) {
             add(session, card, 1, false, task.attempt + 1);
             const learned = session.tasks.at(-1);
@@ -349,7 +355,7 @@
         ) {
           session.contextStarted.push(card.id);
           add(session, card, 4);
-          if (session.batches?.phase === 'repair')
+          if (session.batches && task.attempt > 0)
             session.batches.active.push(session.tasks.at(-1).id);
         }
       }

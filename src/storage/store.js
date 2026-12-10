@@ -300,13 +300,20 @@
       }
       if (s.batches !== undefined) {
         const b = s.batches;
+        const validIds = (ids) =>
+          Array.isArray(ids) &&
+          new Set(ids).size === ids.length &&
+          ids.every((id) => s.tasks.some((t) => t.id === id));
         if (
           s.format !== 'adaptive' ||
           !b ||
-          !['review', 'context', 'learn', 'repair'].includes(b.phase) ||
-          !Array.isArray(b.active) ||
-          new Set(b.active).size !== b.active.length ||
-          !b.active.every((id) => s.tasks.some((t) => t.id === id))
+          !validIds(b.active) ||
+          (b.version === undefined
+            ? !['review', 'context', 'learn', 'repair'].includes(b.phase)
+            : b.version !== 2 ||
+              !['review', 'green', 'yellow', 'red', 'black'].includes(b.phase) ||
+              !validIds(b.round) ||
+              b.round.some((id) => b.active.includes(id)))
         )
           throw Error('ข้อมูลชุดเรียนไม่ถูกต้อง');
       }

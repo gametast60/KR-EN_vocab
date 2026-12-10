@@ -337,7 +337,7 @@ test('delayed context remains unfinished in UI and survives IndexedDB reload',as
     const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#study'};
     await a.close();a=await boot(args);
     assert.equal(a.w.testStore.read().session.tasks.filter(t=>t.stage===5).length,1);
-    assert.equal(a.w.testStore.read().session.batches.phase,'context');
+    assert.equal(a.w.testStore.read().session.batches.phase,'green');
     assert.equal(a.w.document.querySelector('[role=progressbar]').getAttribute('aria-valuenow'),'0');
     await a.click('[data-action=next]');
     assert.equal(a.w.testStore.read().session.tasks[a.w.testStore.read().session.cursor].stage,4);
@@ -998,5 +998,35 @@ test('legacy speaking queue remains available beside new selector and resumes wi
   const saved=JSON.stringify(w.testStore.read().speaking.session),args={factory:a.factory,local:snapshot(w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);
   assert.equal(JSON.stringify(a.w.testStore.read().speaking.session),saved);await a.click('[data-practice=legacy]');assert.ok(a.w.document.querySelector('[data-speaking=record]'));
   await a.click('[data-speaking=skip]');assert.equal(a.w.testStore.read().speaking.session.cursor,1);assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
+test('colored repair rounds resume from IndexedDB through green, yellow, red and black',async()=>{
+ let a=await boot();try{
+  const w=a.w,built=w.VocabularyCatalog.build(w),cards=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],built.images,built.exercises).filter(c=>c.exercise.status==='ready').slice(0,4);
+  w.testStore.transact(d=>{d.settings.autoAudio=false;d.settings.autoNext=false;d.session=w.FiveStageSession.create(cards,d.items,{level:'english_a1',mode:'new'},Date.now());});
+  const restored=new Set();let turns=0;
+  while(a.w.testStore.read().session.phase!=='summary'){
+   assert.ok(turns++<150);const before=a.w.testStore.read().session;
+   const color=before.batches.phase;
+   if(color!=='review'&&!restored.has(color)){
+    restored.add(color);const current=before.tasks[before.cursor];
+    const previousItems=JSON.parse(JSON.stringify(a.w.testStore.read().items));
+    const durable=(value)=>JSON.stringify(value,(key,v)=>['lastExposure','contextExposure'].includes(key)?undefined:v);
+    const expected=durable({events:before.events,batches:before.batches,items:previousItems,id:current.id});
+    const args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#study'};await a.close();a=await boot(args);
+    const loaded=a.w.testStore.read(),s=loaded.session;
+    assert.equal(durable({events:s.events,batches:s.batches,items:loaded.items,id:s.tasks[s.cursor].id}),expected);
+    // Showing the Stage 1/4 answer again is a real exposure, not a lost-history change.
+    for(const [id,item] of Object.entries(previousItems))for(const field of ['lastExposure','contextExposure'])assert.ok(loaded.items[id][field]>=item[field]);
+    assert.ok(a.w.document.querySelector('[role=progressbar]'));
+   }
+   a.w.testStore.transact(d=>{
+    const t=d.session.tasks[d.session.cursor],i=cards.findIndex(c=>c.id===t.cardId);
+    const status=t.stage===3&&i>0&&t.attempt<2?'incorrect':t.stage===5&&t.attempt===0?'incorrect':[1,4].includes(t.stage)?'learned':t.stage===2?'known':'correct';
+    a.w.FiveStageSession.complete(d,status,'answer',Date.now());a.w.FiveStageSession.next(d);
+   });
+  }
+  assert.deepEqual([...restored],['green','yellow','red','black']);assert.deepEqual(a.errors,[]);
  }finally{await a.close();}
 });

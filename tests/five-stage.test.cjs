@@ -255,7 +255,7 @@ test('adaptive rounds test first, repair failures, and never enroll free listeni
 test('adaptive sessions always start with words, ignoring retained sentence dates',()=>{const c=card('bank','english_a1',true);for(const [record,expected]of [[{...S.blank(),box:3,nextReview:'2026-12-01',contextDue:'2026-11-01'},3],[{...S.blank(),box:2,nextReview:'2026-11-01',contextDue:'2026-11-01'},3]]){const session=Session.create([c],{[c.id]:record},{level:'english_a1',mode:'due'},at(1));assert.equal(session.tasks[0].stage,expected);}});
 test('learned-word and context results commit once and resume feedback without repetition',()=>{const c=card('bank','english_a1',true),store=Store.create(memory(),at(1));store.transact(d=>{d.settings.level='english_a1';d.session=Session.create([c],d.items,{level:'english_a1',mode:'new'},at(1));});store.transact(d=>Session.complete(d,'correct','bank',at(1)));assert.deepEqual(json(store.read().session.tasks.map(t=>t.stage)),[3,4]);const recovered=store.preview(store.backup());assert.equal(recovered.session.phase,'feedback');Session.complete(recovered,'correct','bank',at(1));assert.equal(recovered.items[c.id].history.length,1);Session.next(recovered);Session.complete(recovered,'learned','',at(1));Session.next(recovered);Session.complete(recovered,'correct','banks',at(1));assert.equal(recovered.items[c.id].box,1);assert.equal(recovered.items[c.id].history.at(-1).rated,false);});
 test('content editing invalidates outstanding tasks including learning stages',()=>{const c=card(),state=Store.defaults();state.session=Session.create([c],state.items,{level:'english_a1',mode:'new'},at(1));Session.complete(state,'incorrect','x',at(1));Session.next(state);Session.invalidate(state,c.id);const before=JSON.stringify(state.items[c.id]);Session.complete(state,'invalidated','',at(2));assert.equal(JSON.stringify(state.items[c.id]),before);assert.equal(state.session.events.at(-1).status,'invalidated');assert.ok(state.session.tasks.slice(1).every(t=>t.invalidated));});
-test('complete repair round terminates and cannot loop forever or promote again',()=>{const c=card(),state=Store.defaults();state.session=Session.create([c],state.items,{level:'english_a1',mode:'new'},at(1));let attempts=0;while(state.session.phase!=='summary'&&attempts++<30){const task=state.session.tasks[state.session.cursor];Session.complete(state,task.stage===1?'learned':task.stage===2?'unknown':'incorrect','x',at(1));Session.next(state);}assert.ok(attempts<30);assert.equal(state.items[c.id].box,1);assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);});
+test('legacy unbatched repair retains its saved bounded rules without promoting again',()=>{const c=card(),state=Store.defaults();state.session=Session.create([c],state.items,{level:'english_a1',mode:'new'},at(1));delete state.session.batches;let attempts=0;while(state.session.phase!=='summary'&&attempts++<30){const task=state.session.tasks[state.session.cursor];Session.complete(state,task.stage===1?'learned':task.stage===2?'unknown':'incorrect','x',at(1));Session.next(state);}assert.ok(attempts<30);assert.equal(state.items[c.id].box,1);assert.equal(state.items[c.id].history.filter(e=>e.rated).length,1);});
 test('reporting a faulty assessed question during feedback removes its penalty without erasing older history',()=>{const c=card(),state=Store.defaults();state.items[c.id]={...S.blank(),box:4,nextReview:'2026-11-01'};state.session=Session.create([c],state.items,{level:'english_a1',mode:'due'},at(1));Session.complete(state,'incorrect','bad',at(1));assert.equal(state.items[c.id].box,1);Session.invalidate(state,c.id);assert.equal(state.items[c.id].box,4);assert.equal(state.items[c.id].nextReview,'2026-11-01');assert.equal(state.session.events[0].status,'invalidated');assert.equal(state.items[c.id].history[0].rated,false);});
 test('retention analytics group later cold recall by previous box jump, excluding practice',()=>{let i=S.assess(S.blank(),event('a',1));i=S.assess(i,event('b',2));i=S.assess(i,event('practice',3,{assess:false}));i=S.assess(i,event('c',10,{status:'incorrect'}));const groups=S.retention([i]);assert.deepEqual(json(groups[1]),{tested:1,correct:1});assert.deepEqual(json(groups[2]),{tested:1,correct:0});assert.equal(groups[3].tested,0);});
 test('recovery can validate a backup without opening corrupt primary storage; future formats fail closed',()=>{const payload={format:'five-stage',version:1,data:json(Store.defaults())};assert.equal(Store.preview(payload).version,1);assert.throws(()=>Store.preview({...payload,version:9}));assert.throws(()=>Store.preview({backupFormat:9,localStorage:{}}));});
@@ -325,7 +325,7 @@ function runBatches(state,wrong=[],failAgain=false){
   assert.ok(turns++<5000,'round terminates');
   const t=state.session.tasks[state.session.cursor];
   out.push([Number(t.cardId.split('word')[1]),t.stage]);
-  const status=t.invalidated?'invalidated':t.stage===3&&(failAgain||t.attempt===0&&wrong.includes(Number(t.cardId.split('word')[1])))?'incorrect':t.stage===5&&failAgain?'revealed':undefined;
+  const status=t.invalidated?'invalidated':t.stage===3&&(failAgain&&t.attempt<5||t.attempt===0&&wrong.includes(Number(t.cardId.split('word')[1])))?'incorrect':t.stage===5&&failAgain&&t.attempt<5?'revealed':undefined;
   Session.complete(state,status||([1,4].includes(t.stage)?'learned':t.stage===2?'known':'correct'),'answer',at(1));
   // Resume at both persisted feedback and question boundaries.
   if(state.session.cards.length<=30||turns%50===0)state=Store.validate(json(state));Session.next(state);if(state.session.cards.length<=30||turns%50===0)state=Store.validate(json(state));
@@ -333,24 +333,24 @@ function runBatches(state,wrong=[],failAgain=false){
  return {state,out};
 }
 function grouped(ids,stages){const out=[];for(let i=0;i<ids.length;i+=3)for(const stage of stages)for(const id of ids.slice(i,i+3))out.push([id,stage]);return out;}
-test('adaptive batches separate review, correct sentences, all repair learning, then repair tests',()=>{
+test('adaptive batches finish each yellow group through sentences before starting the next group',()=>{
  for(const count of [1,2,3,4,5,6,8,11,30,200]){
   const ids=Array.from({length:count},(_,i)=>i);
   for(const wrong of [[],ids,[count-1],ids.filter(i=>i>=6),ids.filter(i=>i%2)]){
    const good=ids.filter(i=>!wrong.includes(i));const {state,out}=runBatches(batchRound(count),wrong);
-   assert.deepEqual(out,[...ids.map(i=>[i,3]),...grouped(good,[4,5]),...grouped(wrong,[1,2]),...grouped(wrong,[3,4,5])]);
+   assert.deepEqual(out,[...ids.map(i=>[i,3]),...grouped(good,[4,5]),...grouped(wrong,[1,2,3,4,5])]);
    assert.equal(new Set(state.session.tasks.map(t=>t.id)).size,state.session.tasks.length);
    for(const item of Object.values(state.items)){assert.equal(item.history.filter(e=>e.rated).length,1);assert.equal(item.box,1);}
   }
  }
 });
-test('adaptive repeated word and sentence failures stay bounded and preserve SRS',()=>{
+test('adaptive repeats word and sentence failures past five attempts until success without changing SRS',()=>{
  for(const wrong of [true,false]){
   const state=batchRound(8);if(!wrong)for(let i=0;i<8;i++)step(state);
   const result=runBatches(state,[],true).state;
   for(const c of result.session.cards){const events=result.session.events.filter(e=>e.cardId===c.id);
-   assert.equal(events.filter(e=>e.stage===(wrong?3:5)).length,3);
-   assert.deepEqual(events.map(e=>e.stage),wrong?[3,1,2,3,1,2,3]:[3,4,5,4,5,4,5]);
+   assert.equal(events.filter(e=>e.stage===(wrong?3:5)).length,6);
+   assert.deepEqual(events.map(e=>e.stage),[3,...(wrong?Array.from({length:5},()=>[1,2,3]).flat():[]),...Array.from({length:6},()=>[4,5]).flat()]);
    assert.equal(result.items[c.id].history.filter(e=>e.rated).length,1);
    assert.equal(result.items[c.id].box,1);
   }
@@ -388,4 +388,87 @@ test('batch scheduling preserves legacy per-word SRS results and old history in 
   }
   assert.deepEqual(results[0],results[1],mode);
  }
+});
+
+function scriptedBatches(state, decide) {
+ const out=[],phases=[];let turns=0;
+ while(state.session.phase!=='summary'){
+  assert.ok(turns++<2000);
+  const t=state.session.tasks[state.session.cursor],index=state.session.cards.findIndex(c=>c.id===t.cardId);
+  out.push([index,t.stage]);phases.push(state.session.batches.phase);
+  const status=t.invalidated?'invalidated':decide(t,index)||([1,4].includes(t.stage)?'learned':t.stage===2?'known':'correct');
+  Session.complete(state,status,'answer',at(1));
+  const feedback=json(state);state=Store.validate(feedback);
+  Session.complete(state,status,'answer',at(1));assert.deepEqual(json(state),feedback,'feedback cannot commit twice');
+  Session.next(state);state=Store.validate(json(state));
+ }
+ return {state,out,phases};
+}
+test('green finishes before yellow; red rounds finish before pooled black sentence repairs',()=>{
+ const {state,out,phases}=scriptedBatches(batchRound(11),(t,i)=>{
+  if(t.stage===3 && ((t.attempt===0&&i>=6)||(i===7&&t.attempt<5)||(i===9&&t.attempt<3)))return 'incorrect';
+  if(t.stage===5 && [2,8,9].includes(i)&&t.attempt<2)return 'incorrect';
+ });
+ assert.deepEqual(out,[
+  ...Array.from({length:11},(_,i)=>[i,3]),
+  ...grouped([0,1,2,3,4,5],[4,5]),...grouped([2],[4,5]),...grouped([2],[4,5]),
+  ...grouped([6,7,8],[1,2,3]),...grouped([6,8],[4,5]),
+  ...grouped([9,10],[1,2,3]),...grouped([10],[4,5]),
+  ...grouped([7,9],[1,2,3]),...grouped([7,9],[1,2,3]),...grouped([9],[4,5]),
+  ...grouped([7],[1,2,3]),...grouped([7],[1,2,3,4,5]),
+  ...grouped([8,9],[4,5]),...grouped([8,9],[4,5]),
+ ]);
+ assert.deepEqual([...new Set(phases)],['review','green','yellow','red','black']);
+ for(const c of state.session.cards){
+  const item=state.items[c.id];assert.equal(item.history.filter(e=>e.rated).length,1);
+  assert.equal(item.needsWord,state.session.cards.indexOf(c)>=6,'practice preserves the original cold-recall repair flag');assert.equal(item.needsContext,false);
+ }
+});
+test('every color snapshots all groups before retrying, including one and two word tails',()=>{
+ for(const count of [4,5,7,8])for(const kind of ['green','red','black']){
+  const ids=Array.from({length:count},(_,i)=>i);
+  const {out}=scriptedBatches(batchRound(count),(t)=>{
+   if(t.stage===3 && kind!=='green' && t.attempt<(kind==='red'?2:1))return 'incorrect';
+   if(t.stage===5 && kind!=='red' && t.attempt<1)return 'revealed';
+  });
+  const expected=[...ids.map(i=>[i,3])];
+  if(kind==='green')expected.push(...grouped(ids,[4,5]),...grouped(ids,[4,5]));
+  if(kind==='red')expected.push(...grouped(ids,[1,2,3]),...grouped(ids,[1,2,3,4,5]));
+  if(kind==='black')expected.push(...grouped(ids,[1,2,3,4,5]),...grouped(ids,[4,5]));
+  assert.deepEqual(out,expected,kind+' '+count);
+ }
+});
+test('old batch metadata upgrades at a boundary without replacing tasks, drafts or history',()=>{
+ for(const phase of ['review','context','learn','repair'])for(const feedback of [false,true]){
+  let state=batchRound(4);
+  if(phase!=='review')for(let i=0;i<4;i++)step(state,phase==='context'?'correct':'incorrect');
+  if(phase==='repair'){step(state);step(state);step(state);step(state);step(state);step(state);}
+  state.session.batches={phase,active:[]};state.session.draft='saved draft';
+  state=Store.validate(json(state));
+  if(feedback)Session.complete(state,[1,4].includes(state.session.tasks[state.session.cursor].stage)?'learned':'correct','answer',at(1));
+  const before=json(state),ids=state.session.tasks.map(t=>t.id),events=json(state.session.events);
+  state=Store.validate(json(state));assert.deepEqual(json(state),before);
+  if(!feedback)Session.complete(state,[1,4].includes(state.session.tasks[state.session.cursor].stage)?'learned':'correct','answer',at(1));
+  Session.next(state);assert.equal(state.session.batches.version,2);
+  assert.deepEqual(json(state.session.events.slice(0,events.length)),events);
+  for(const id of ids)assert.equal(state.session.tasks.filter(t=>t.id===id).length,1);
+  const {state:done}=scriptedBatches(state,()=>undefined);
+  assert.equal(new Set(done.session.tasks.map(t=>t.id)).size,done.session.tasks.length);
+ }
+});
+test('new batch metadata rejects corrupt rounds and unknown versions without resetting data',()=>{
+ const state=batchRound(4),id=state.session.tasks[0].id;
+ for(const change of [{version:3},{round:['missing']},{round:[id,id]},{active:[id],round:[id]},{phase:'learn'}]){
+  const data=json(state);Object.assign(data.session.batches,change);
+  assert.throws(()=>Store.validate(data));assert.equal(state.session.tasks.length,4);
+ }
+});
+
+test('approved alternative stays neutral and enters yellow target repair rather than green',()=>{
+ const state=batchRound(4),id=state.session.cards[0].id;
+ state.items[id]={...S.blank(),box:4,nextReview:'2026-12-01'};
+ const {state:done,out}=scriptedBatches(state,(t,i)=>i===0&&t.stage===3&&t.attempt===0?'alternative':undefined);
+ assert.deepEqual(out,[...Array.from({length:4},(_,i)=>[i,3]),...grouped([1,2,3],[4,5]),...grouped([0],[1,2,3,4,5])]);
+ assert.equal(done.items[id].box,4);assert.equal(done.items[id].nextReview,'2026-12-01');
+ assert.ok(done.items[id].history.every(e=>!e.rated));assert.equal(done.items[id].history[0].status,'alternative');
 });
