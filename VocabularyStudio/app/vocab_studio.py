@@ -16,6 +16,8 @@ from vocab_prompt_builder import ROOT, FILES, make_outputs, parse_entries
 from vocab_studio_data import Repository, parse_map, positions, undo_latest, digest, write_atomic
 from vocab_language_exchange import build_request, parse_response, REASONS, shared_image_candidates
 from studio_review import meaning_choices, answer_preview, saved_batches, maps_for_ids
+from quick_image_review import QuickImageReview
+from quick_review_data import recover as recover_quick_deletions
 
 CUTTER_PATH = ROOT / 'VocabularyStudio/app/cutter.py'
 spec = importlib.util.spec_from_file_location('studio_cutter', CUTTER_PATH)
@@ -26,6 +28,7 @@ spec.loader.exec_module(cutter_module)
 class Studio:
     def __init__(self, root, workspace=ROOT):
         self.root, self.workspace = root, Path(workspace)
+        recover_quick_deletions(self.workspace)
         recover_images(self.workspace)
         self.pending_image_id=None
         self.repo = Repository(self.workspace)
@@ -49,9 +52,17 @@ class Studio:
         self.build_queue()
         self.refresh_queue()
         self.refresh_batches()
+        self.quick_review = QuickImageReview(self.tabs, self.workspace)
+        self.quick_review.bind('<<QuickImagesChanged>>', lambda _: (self.refresh_queue(), self.refresh_batches()))
+        self.tabs.add(self.quick_review, text='5 ตรวจรูปไว')
+        self.tabs.bind('<<NotebookTabChanged>>', self.open_quick_review, add='+')
         root.bind_all('<Button-3>', self.clipboard_menu, add='+')
         root.protocol('WM_DELETE_WINDOW', self.close)
         if pending_batch(self.workspace):self.root.after_idle(lambda:self.guarded(self.resume_images))
+
+    def open_quick_review(self, event=None):
+        if self.tabs.select() == str(self.quick_review):
+            self.quick_review.run(self.quick_review.reload)
 
     def guarded(self, action):
         try:

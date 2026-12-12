@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "confirmed": {
+    "topik1:마음": "5a6aac77af7d1a74c9bfa4140b3892dff80202f6ec44000a1352a8a0a51f7fd0",
+    "topik1:마지막": "e2bd2eb3b852e1031a22602aa450847d10698e1546f100ddd1f13483c6710b45",
+    "topik1:마치다": "136e53707dd718467e040d33fd79e0314e94286f038ffd964b8b87138ea03f37",
+    "topik1:마흔": "b1a873adff9e4f60578055e5c27668f4930bd2ee3ac17306d0c37bbd6a12216f",
+    "topik1:막히다": "24e1b9eba33901ba13d7680593095229f7b1bf4d125500ce8e8505c18984b905",
+    "topik1:만": "f19d6da73cd58bdc26dbd2678fd6fd35e18f8d4678b58ef7f5bd261f796d0669",
+    "topik1:만나다": "e9c4e84f6d743887a6cc2ed5b0fa8dd6cf67dfe048dd786f535bffd2f0c64741",
+    "topik1:만두": "382fddbac8e40bf017a70ee8654d58a7241a02bb39dd283f175dd7645b729f9b",
+    "topik1:만들다": "a73d87b0d84b0df551fe487a95cf17d01bde9ad24267686600346e9fffab1115",
+    "topik1:만일": "25f6fa8479adc9bb44449517f25733075c13a89ac889cb0becbcf761de72d4e8",
+    "topik1:만지다": "37a21ecd52e857a56c2b3d3d863cbdac870efdc44d3d405eadff3b17fd162943",
+    "topik1:만화": "90efae118431021eee939dc4540627bd7add0b373e9beab5cbf81446327ef847",
+    "topik1:많다": "2473002c4bcf016519ced3c7a6bf63764b95a31c4f1c0b2adf3444910712b63e",
+    "topik1:많이": "1c5e0fe452fb7083926258eaf1169db75a81100a99565fb797f9822183052e67",
+    "topik1:말": "f81bc2ae0b488c87bc01b9690235665272d463b115438ae84a42636811f1b510",
+    "topik1:말씀": "0c09c3757df19d0419ba44fcc21d165d1aec991dfa2faa904692888c86106ca1",
+    "topik1:말씀하다": "0ba7647c3593feba416adb8be7c136268db7105052c3c307bf87301248d465c9",
+    "topik1:말하기": "931ab0fe9bd7bb95c53071ce9ae52a1c3d587009d7cbb10f9684c8d51327f3ff",
+    "topik1:말하다": "103c2fccba29fe12fa357eee0311a2c8ffb2f16a09043ebc4d739ca4b7cdf1e5",
+    "topik1:맑다": "fbb87c77e3ef80b2b7dfc9a51ad877433687c7ffe000fe69191a2f15e53dd219",
+    "topik1:맛": "d351739df737f69afd950a2c657bd2010fe59ba17e5c8b4b7813b1aa7f747812",
+    "topik1:맛없다": "dab572eaa7679d845488cf6cc69a4f5423dbda00ae712f2dc6974c5590e3ee17",
+    "topik1:맛있다": "d3a04794aaf7f17ac68e77ab6e45d147990528734d61b1924b2a2d548a8c2d5f",
+    "topik1:맞다": "4aab004cc3ece15dc9fad3a4a2e2b18554ed6431d201d388f15dfa6c1fdece3c",
+    "topik1:맞습니다": "6df3549d944fc17f49ef295c15651c8d0b9d46073e5f200b6f98acefbc34f4d2",
+    "topik1:맞아요": "dca305f488fb71920e1b6e7592e6fb52dae4254d4c4184b472b14a89a6f5af7f",
+    "topik1:맞은편": "d59337c6ca927b019b429a29bac78031e10b904a46aca71f3a78d908a5968cc5"
+  },
+  "view": {
+    "level": "topik1",
+    "group": "ล่าสุดจากคลัง (ช่วงรูปใหม่และคำถัดไป)",
+    "filter": "รอตรวจ",
+    "page_size": "25",
+    "card_size": "เล็ก",
+    "page": 0,
+    "anchor": "말하기"
+  }
+}

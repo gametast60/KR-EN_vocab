@@ -66,12 +66,13 @@ def properties(raw):
     return fields, data
 
 
-def patch_object(raw, changes):
+def patch_object(raw, changes, *, allow_image_removal=False):
     # Remove obsolete answer metadata when the sentence is edited but not reviewed.
     for key, value in changes.items():
         if value is not REMOVE:
             continue
-        if key not in {'sentenceAnswer', 'sentenceOccurrence', 'sentenceAcceptedAnswers'}:
+        if key not in {'sentenceAnswer', 'sentenceOccurrence', 'sentenceAcceptedAnswers'} and not (
+                allow_image_removal and key in {'imageId', 'imageExtension'}):
             raise ValueError('ไม่อนุญาตลบฟิลด์นี้')
         fields, _ = properties(raw)
         keys = list(fields)
