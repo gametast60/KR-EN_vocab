@@ -104,7 +104,7 @@ assert.equal(
           window[VocabularyCatalog.levels.english_a1],
           built.images,
           built.exercises,
-        ).find((c) => c.word === 'bank (money)');
+        ).find((c) => c.word === 'banana');
         d.items[card.id] = {
           ...FiveStageScheduler.blank(),
           box: 3,

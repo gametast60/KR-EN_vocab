@@ -72,7 +72,7 @@
       A.play(
         [
           {
-            text: t.kind === 'word' ? c.displayWord : c.exercise.sentence,
+            text: t.kind === 'word' ? c.headword || c.displayWord : c.exercise.sentence,
             lang: c.language === 'en' ? 'en-US' : 'ko-KR',
           },
         ],

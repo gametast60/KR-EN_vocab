@@ -592,7 +592,7 @@ test('stage 2 locks reveal and continue throughout automatic speech and replay, 
     assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
 });
-async function startPractice(a,query='bank (money)'){
+async function startPractice(a,query='bank (A1)'){
   await a.click('[data-page=library]');a.input('#search',query);
   const checkbox=a.w.document.querySelector('[data-select]');checkbox.checked=true;checkbox.dispatchEvent(new a.w.Event('change',{bubbles:true}));
   await a.click('[data-action=selected-practice]');await a.submit('#setup-form');assert.ok(a.w.document.querySelector('#answer'));
@@ -635,7 +635,7 @@ test('dictionary and grammar listen buttons replay while other controls remain l
   for(const grammar of [false,true]){
     const a=await boot({hash:grammar?'#grammar-lesson/ko.stem.basic':'#library'});try{
       if(grammar)await a.click('[data-g-action=learn]');
-      else {a.input('#search','bank (money)');await a.click('[data-action=detail]');}
+      else {a.input('#search','bank (A1)');await a.click('[data-action=detail]');}
       const doc=a.w.document,spoken=installSpeakingSpeech(a),timers=captureSpeechStartTimers(a.w);
       const selectors=grammar?['[data-g-action=read-example]']:['[data-action=detail-speak]','[data-action=sentence-speak]'];
       const other=grammar?'[data-g-action=learn-next]':'[data-action=edit]';
@@ -749,7 +749,7 @@ for(const id of courseIds)test(id+' workflow resumes reading and guided choices,
 test('dictionary is read-only; typing does not transact; draft survives reload and pause',async()=>{
   let a=await boot();try{
     const revision=a.w.testStore.read().revision;
-    await a.click('[data-page=library]');a.input('#search','bank (money)');await a.click('[data-action=detail]');
+    await a.click('[data-page=library]');a.input('#search','bank (A1)');await a.click('[data-action=detail]');
     assert.equal(a.w.testStore.read().revision,revision);await a.click('[data-action=close-dialog]');
     await startPractice(a);const before=a.w.testStore.read().revision;
     a.input('#answer','ban');a.input('#answer','bank');assert.equal(a.w.testStore.read().revision,before);
@@ -768,7 +768,7 @@ test('page-hide durably saves the latest draft even if sessionStorage is not res
 });
 test('reviewed alternative answers render neutral feedback, and unreviewed disputes are inspectable',async()=>{
   const a=await boot();try{
-    await a.click('[data-page=library]');a.input('#search','bank (money)');await a.click('[data-action=detail]');await a.click('[data-action=edit]');
+    await a.click('[data-page=library]');a.input('#search','bank (A1)');await a.click('[data-action=detail]');await a.click('[data-action=edit]');
     a.input('[name=wordAcceptedAnswers]','target-alias\nsecond-alias');a.input('[name=wordAlternatives]','other-word');await a.submit('#edit-form');
     await startPractice(a);a.input('#answer','other-word');await a.submit('#answer-form');assert.ok(a.w.document.querySelector('.feedback.alternative'));assert.match(a.w.document.querySelector('.feedback').textContent,/ไม่เพิ่มหรือลดกล่อง/);
     // New practice round replaces the existing round through the existing confirmation.
@@ -1028,5 +1028,31 @@ test('colored repair rounds resume from IndexedDB through green, yellow, red and
    });
   }
   assert.deepEqual([...restored],['green','yellow','red','black']);assert.deepEqual(a.errors,[]);
+ }finally{await a.close();}
+});
+
+test('run badges distinguish levels without changing study state or speaking the level',async()=>{
+ const spoken=[],a=await boot({hash:'#library',spoken});try{
+  const w=a.w,doc=w.document;
+  const id='english_a2|'+encodeURIComponent('run (A2)');
+  w.testStore.transact(d=>{d.items[id]={...w.FiveStageScheduler.blank(),box:3,nextReview:'2099-01-01'};});
+  const before=JSON.stringify(w.testStore.read().items[id]);
+  a.input('#search','run');
+  const card=(level)=>'[data-action=detail][data-id="english_'+level+'|'+encodeURIComponent('run ('+level.toUpperCase()+')')+'"]';
+  assert.equal(doc.querySelector(card('a1')+' .word-name').textContent,'run (A1)');
+  await a.click(card('a1'));
+  assert.ok(doc.querySelector('dialog img').getAttribute('src').endsWith('/0377.webp'));
+  await a.click('[data-action=close-dialog]');
+  doc.querySelector('#level').value='english_a2';
+  doc.querySelector('#level').dispatchEvent(new w.Event('change',{bubbles:true}));
+  a.input('#search','run');
+  assert.equal(doc.querySelector(card('a2')+' .word-name').textContent,'run (A2)');
+  await a.click(card('a2'));
+  assert.match(doc.querySelector('dialog').textContent,/We went for a run before breakfast\./);
+  assert.ok(doc.querySelector('dialog img').getAttribute('src').endsWith('/0377.webp'));
+  await a.click('[data-action=detail-speak]');
+  assert.equal(spoken.at(-1).text,'run');
+  assert.equal(JSON.stringify(w.testStore.read().items[id]),before);
+  assert.deepEqual(a.errors,[]);
  }finally{await a.close();}
 });

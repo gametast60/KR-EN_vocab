@@ -21,7 +21,11 @@
             (library.language === 'current' && c.levelId === data.settings.level) ||
             (library.language === 'ko' && c.language === 'ko') ||
             (library.language === 'en' && c.language === 'en')) &&
-          (!query || `${c.word} ${c.meaning}`.normalize('NFC').toLowerCase().includes(query)) &&
+          (!query ||
+            `${c.word} ${c.displayWord} ${c.meaning}`
+              .normalize('NFC')
+              .toLowerCase()
+              .includes(query)) &&
           (library.box === 'all' || i.box === Number(library.box)) &&
           (library.status === 'all' ||
             (library.status === 'due' && due(c)) ||

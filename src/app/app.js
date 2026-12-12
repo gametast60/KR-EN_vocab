@@ -399,12 +399,12 @@
     else if ([4, 5].includes(t.stage)) texts = VocabularyViewHelpers.sentenceAudio(c, t.stage);
     else if (t.stage === 2)
       texts = [
-        { text: c.displayWord, lang },
+        { text: c.headword || c.displayWord, lang },
         ...(s.recognition ? [{ text: c.meaning, lang: 'th-TH' }] : []),
       ];
     else
       texts = [
-        { text: c.displayWord, lang },
+        { text: c.headword || c.displayWord, lang },
         ...(t.stage === 6 ? [] : [{ text: c.meaning, lang: 'th-TH' }]),
       ];
     let failed = false;
@@ -915,7 +915,7 @@
     'detail-speak': (b) => {
       const c = catalog.find((c) => c.id === b.dataset.id);
       Audio.play(
-        [{ text: c.displayWord, lang: c.language === 'en' ? 'en-US' : 'ko-KR' }],
+        [{ text: c.headword || c.displayWord, lang: c.language === 'en' ? 'en-US' : 'ko-KR' }],
         () => {},
         () => notify('ยังเล่นเสียงไม่ได้'),
       );

@@ -20,6 +20,10 @@
         continue;
       const picture = pictures.get(item.word);
       const validImage = picture && picture.binding.sourceMeaning === item.meaning;
+      // Use the stored name on screen, but pronounce and accept the bare English word.
+      const taggedHeadword = levelId.startsWith('english_')
+        ? item.word.match(/^(.*?)\s+\((?:A1|A2|B1|B2)\)/)?.[1]
+        : null;
       cards.push({
         id: item._id || `${levelId}|${encodeURIComponent(item.word)}`,
         imageId: validImage ? picture.image.id : null,
@@ -28,7 +32,8 @@
         wordAlternatives: item.wordAlternatives || [],
         meaning: item.meaning,
         word: item.word,
-        displayWord: item.displayWord || item.word,
+        displayWord: taggedHeadword ? item.word : item.displayWord || item.word,
+        headword: item.displayWord || taggedHeadword || item.word,
         levelId,
         language: levelId.startsWith('english_') ? 'en' : 'ko',
         exercise: root.SentenceEngine.createExercise(levelId, item.word, vocabulary, records),
@@ -51,7 +56,7 @@
     if (!normalized) return { status: 'empty' };
     const matches = (value) =>
       normalized === root.SentenceEngine.normalizeAnswer(withoutNotes(value), card.language);
-    if ([card.displayWord, ...(card.wordAcceptedAnswers || [])].some(matches))
+    if ([card.headword || card.displayWord, ...(card.wordAcceptedAnswers || [])].some(matches))
       return { status: 'correct' };
     if ((card.wordAlternatives || []).some(matches)) return { status: 'alternative' };
     return { status: 'incorrect' };

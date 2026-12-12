@@ -52,7 +52,9 @@
   function sentenceAudio(card, stage) {
     const lang = card.language === 'en' ? 'en-US' : 'ko-KR';
     return (
-      stage === 4 ? [card.displayWord, card.exercise.sentence] : [card.exercise.sentence]
+      stage === 4
+        ? [card.headword || card.displayWord, card.exercise.sentence]
+        : [card.exercise.sentence]
     ).map((text) => ({ text, lang }));
   }
   function sentenceTiles(card, ordering, control) {

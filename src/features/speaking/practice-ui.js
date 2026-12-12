@@ -200,7 +200,7 @@
         t.kind === 'learn'
           ? root.VocabularyViewHelpers.sentenceAudio(c, 4)
           : t.kind === 'word'
-            ? [{ text: c.displayWord, lang: c.language === 'en' ? 'en-US' : 'ko-KR' }]
+            ? [{ text: c.headword || c.displayWord, lang: c.language === 'en' ? 'en-US' : 'ko-KR' }]
             : root.VocabularyViewHelpers.sentenceAudio(c, 5);
       let failed = false;
       A.play(
