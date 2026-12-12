@@ -17,6 +17,7 @@ from vocab_studio_data import Repository, parse_map, positions, undo_latest, dig
 from vocab_language_exchange import build_request, parse_response, REASONS, shared_image_candidates
 from studio_review import meaning_choices, answer_preview, saved_batches, maps_for_ids
 from quick_image_review import QuickImageReview
+from shared_image_review import SharedImageReview
 from quick_review_data import recover as recover_quick_deletions
 
 CUTTER_PATH = ROOT / 'VocabularyStudio/app/cutter.py'
@@ -53,6 +54,9 @@ class Studio:
         self.refresh_queue()
         self.refresh_batches()
         self.quick_review = QuickImageReview(self.tabs, self.workspace)
+        self.shared_button = ttk.Button(self.quick_review.level_box.master, text='รูปใช้ร่วมกัน',
+                                        command=lambda: self.quick_review.run(lambda: SharedImageReview(self.quick_review)))
+        self.shared_button.pack(side='right', padx=6)
         self.quick_review.bind('<<QuickImagesChanged>>', lambda _: (self.refresh_queue(), self.refresh_batches()))
         self.tabs.add(self.quick_review, text='5 ตรวจรูปไว')
         self.tabs.bind('<<NotebookTabChanged>>', self.open_quick_review, add='+')

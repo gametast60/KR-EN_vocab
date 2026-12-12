@@ -9,7 +9,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'VocabularyStudio/app'))
-from quick_image_review import catalog_rows, review_groups, read_picture, QuickImageReview
+from quick_image_review import catalog_rows, review_groups, read_picture, parse_range, range_indexes
 from vocab_studio_data import FILES
 
 
@@ -32,8 +32,26 @@ class QuickImageReviewTests(unittest.TestCase):
                 dict(word='next'), dict(word='later')]
         groups = review_groups(rows, [dict(ids=['0100'], label='เก่า')])
         self.assertIn('ล่าสุดจากคลัง', groups[0][0])
-        self.assertEqual(groups[0][1], [1, 2, 3, 4, 5])
+        # Fill the requested window across the boundary of the previous batch.
+        self.assertEqual(groups[0][1], [0, 1, 2, 3, 4, 5])
+        self.assertEqual(review_groups(rows, [], 3)[0][1], [1, 2, 3, 4])
         self.assertEqual(groups[-1][1], list(range(7)))
+
+    def test_latest_counts_distinct_ids_and_excludes_older_backfills(self):
+        rows = [dict(imageId=f'{i:04}') for i in [581, 480, 581, *range(481, 581)]]
+        for limit in (25, 30, 50, 80, 100):
+            indexes = review_groups(rows, [], limit)[0][1]
+            self.assertEqual(indexes, [0, 2, *range(len(rows)-limit+1, len(rows))])
+            self.assertEqual(len({rows[i]['imageId'] for i in indexes}), limit)
+
+    def test_range_is_inclusive_in_source_order(self):
+        rows = [dict(imageId=f'{i:04}') for i in [581, 551, 552, 552, 582, 560]] + [{}]
+        for text in ('0552-0581', ' 0552 – 0581 '):
+            self.assertEqual(range_indexes(rows, parse_range(text)), [0, 2, 3, 5])
+        self.assertEqual(range_indexes(rows, parse_range('0552')), [2, 3])
+        for text in ('0581-0552', '0552-', 'abc', '1-2-3'):
+            with self.assertRaises(ValueError):
+                parse_range(text)
 
     def test_saved_batch_priority_and_fallback_without_history(self):
         rows = [dict(word='one', imageId='0001'), dict(word='two', imageId='0002')]

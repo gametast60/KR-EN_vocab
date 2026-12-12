@@ -53,7 +53,7 @@ class ReviewState:
         self.root = Path(root)
         self.path = self.root / STATE
         self.original = content(self.path)
-        self.data = json.loads(self.original) if self.original else {'version': 1, 'confirmed': {}, 'view': {}}
+        self.data = json.loads(self.original) if self.original is not None else {'version': 1, 'confirmed': {}, 'view': {}}
         if self.data.get('version') != 1 or not isinstance(self.data.get('confirmed'), dict) or not isinstance(self.data.get('view'), dict):
             raise ValueError('สถานะตรวจรูปไม่ถูกต้อง กรุณาเก็บไฟล์เดิมไว้ตรวจ ไม่รีเซ็ตอัตโนมัติ')
 
@@ -65,9 +65,12 @@ class ReviewState:
             write_atomic(self.path, data)
         self.original, self.data = data, value
 
-    def confirm(self, level, rows, expected):
-        repo = Repository(self.root)
+    def confirm(self, level, rows, expected, repo=None, view=None):
+        repo = repo or Repository(self.root)
+        repo.ensure_current()
         value = json.loads(json.dumps(self.data))
+        if view is not None:
+            value['view'] = view
         count = 0
         for row in rows:
             key = level + ':' + row['word']
@@ -145,7 +148,8 @@ def deletion_plan(root, level, word, all_shared=False):
     selected = shared if all_shared else [(level, word)]
     delete_file = all_shared or len(shared) == 1
     pending = json.loads(repo.pending_bytes or b'null')
-    if pending and any(e.get('image_id') == image_id for e in pending.get('entries', [])):
+    if pending and (path.relative_to(root).as_posix() in pending.get('images', {}) or
+                    any(e.get('image_id') == image_id for e in pending.get('entries', []))):
         raise ValueError('รูปนี้อยู่ในชุดนำเข้าที่ยังไม่จบ กรุณาบันทึกชุดนั้นก่อนลบ')
     edits, changes = {}, {}
     for l, w in selected:
@@ -160,7 +164,7 @@ def deletion_plan(root, level, word, all_shared=False):
         changes[name] = (b'\xef\xbb\xbf' if original.startswith(b'\xef\xbb\xbf') else b'') + source.encode('utf-8')
     keys = {l + ':' + w for l, w in selected}
     queue = json.loads(repo.queue_bytes or b'[]')
-    remaining = [q for q in queue if not (q.get('key') in keys or delete_file and q.get('imageId') == image_id)]
+    remaining = [q for q in queue if not (q.get('imageId') == image_id and (delete_file or q.get('key') in keys))]
     if remaining != queue:
         changes[repo.queue_path] = encoded(remaining)
     # Only the chosen physical file is removed; other extensions are not guessed.

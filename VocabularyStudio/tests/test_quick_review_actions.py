@@ -110,6 +110,43 @@ class QuickReviewActions(unittest.TestCase):
             with self.assertRaises(ValueError): deletion_plan(self.root,'topik1','w4')
         self.assertTrue((self.root/'visual/images/0005.webp').exists())
 
+    def test_latest_and_range_have_independent_paging_and_status(self):
+        rows = [dict(word=f'w{i}', meaning='คำ', imageId=f'{i:04}') for i in range(470, 582)]
+        (self.root/FILES['topik1']).write_text('var flashVocabData1 = '+json.dumps(rows)+';', encoding='utf-8')
+        images = self.root/'visual/images'
+        for row in rows:
+            shutil.copyfile(images/'0001.webp', images/(row['imageId']+'.webp'))
+        window = tk.Tk()
+        window.withdraw()
+        try:
+            view = QuickImageReview(window, self.root)
+            view.reload()
+            self.assertEqual(len(view.indexes), 25)
+            view.page_size.set('50')
+            view.latest_limit.set('100')
+            view.change_limit()
+            self.assertEqual(view.page_indexes, list(range(12, 62)))
+            view.move(1)
+            self.assertEqual(view.page_indexes, list(range(62, 112)))
+            view.latest_limit.set('25')
+            view.change_limit()
+            view.range_entry.insert(0, '0552–0581')
+            view.search_range()
+            self.assertEqual(view.page_indexes, list(range(82, 112)))
+            view.confirm([82])
+            view.select_group()
+            self.assertIn('29/30', view.counter.cget('text'))
+            view.filter.set('ยืนยันแล้ว')
+            view.select_group()
+            self.assertEqual(view.page_indexes, [82])
+            view.filter.set('ทั้งหมด')
+            view.select_group()
+            self.assertEqual(len(view.page_indexes), 30)
+            view.clear_range()
+            self.assertEqual(view.page_indexes, list(range(87, 112)))
+        finally:
+            window.destroy()
+
     def test_grid_confirms_only_current_page_without_reordering_and_resumes(self):
         window=tk.Tk();window.geometry('1200x800')
         try:
