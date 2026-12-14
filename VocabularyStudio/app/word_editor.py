@@ -2,6 +2,7 @@
 import json
 import tkinter as tk
 from tkinter import ttk, messagebox
+from studio_widgets import StudioButton
 
 from quick_review_data import fingerprint, picture_path, encoded
 from vocab_studio_data import REMOVE, patch_object
@@ -117,8 +118,8 @@ class WordEditor(tk.Toplevel):
                   'แก้เฉพาะประโยคหรือคำแปลจะคงสถานะตรวจรูปเดิม').pack(anchor='w', padx=16)
         bar = ttk.Frame(self, padding=12)
         bar.pack(fill='x')
-        ttk.Button(bar, text='บันทึก', command=self.save).pack(side='right')
-        ttk.Button(bar, text='ยกเลิก', command=self.cancel).pack(side='right', padx=8)
+        StudioButton(bar, text='บันทึก', command=self.save).pack(side='right')
+        StudioButton(bar, text='ยกเลิก', command=self.cancel).pack(side='right', padx=8)
         self.protocol('WM_DELETE_WINDOW', self.cancel)
         self.bind('<Escape>', lambda _: self.cancel())
         self.bind('<Control-s>', lambda _: self.save())

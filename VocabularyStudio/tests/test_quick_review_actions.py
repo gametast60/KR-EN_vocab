@@ -13,6 +13,11 @@ sys.path.insert(0, str(ROOT / 'VocabularyStudio/app'))
 import quick_review_data as backend
 from quick_review_data import ReviewState, fingerprint, deletion_plan, apply_delete, undo_delete, recover, history
 from quick_image_review import QuickImageReview
+from quick_image_review import read_picture as read_quick_picture
+from shared_image_review import SharedImageReview
+from shared_image_review import read_picture as read_shared_picture
+from studio_widgets import StudioButton
+from tkinter import ttk
 from vocab_studio_data import Repository, FILES
 
 
@@ -133,9 +138,14 @@ class QuickReviewActions(unittest.TestCase):
             view.range_entry.insert(0, '0552–0581')
             view.search_range()
             self.assertEqual(view.page_indexes, list(range(82, 112)))
-            view.confirm([82])
-            view.select_group()
+            image_path = images/'0552.webp'
+            original_picture = image_path.read_bytes()
+            view.cards[82]['confirm'].invoke()
+            self.assertEqual(view.status(82), 'ยืนยันแล้ว')
+            self.assertNotIn(82, view.page_indexes)
+            self.assertNotIn(82, view.cards)
             self.assertIn('29/30', view.counter.cget('text'))
+            self.assertEqual(image_path.read_bytes(), original_picture)
             view.filter.set('ยืนยันแล้ว')
             view.select_group()
             self.assertEqual(view.page_indexes, [82])
@@ -147,11 +157,109 @@ class QuickReviewActions(unittest.TestCase):
         finally:
             window.destroy()
 
+    def test_pending_bulk_confirmation_refills_page_and_clamps_last_page(self):
+        window = tk.Tk()
+        window.withdraw()
+        try:
+            view = QuickImageReview(window, self.root); view.reload()
+            view.batch_box.current(len(view.groups)-1); view.select_group()
+            view.move(1)
+            self.assertEqual(view.position, 1)
+            view.confirm_page()
+            self.assertEqual(view.position, 0)
+            self.assertEqual(view.page_indexes, list(range(25)))
+            view.confirm_page()
+            self.assertEqual(view.page_indexes, [])
+            self.assertEqual(len(ReviewState(self.root).data['confirmed']), 30)
+            self.assertTrue((self.root/'visual/images/0030.webp').is_file())
+        finally:
+            window.destroy()
+
+    def test_mouse_wheel_scrolls_grid_gap_canvas_and_card(self):
+        window = tk.Tk()
+        window.geometry('640x560')
+        try:
+            view = QuickImageReview(window, self.root)
+            view.pack(fill='both', expand=True); view.reload(); window.update()
+            # Let the pending resize/reflow finish before dispatching wheel events.
+            resized = tk.BooleanVar(master=window)
+            window.after(200, resized.set, True)
+            window.wait_variable(resized)
+            window.update_idletasks()
+            self.assertLess(view.canvas.yview()[1], 1)
+            for widget in (view.grid_frame, view.canvas, view.cards[view.page_indexes[0]]['image']):
+                view.canvas.yview_moveto(0)
+                widget.event_generate('<MouseWheel>', delta=-120, x=0, y=0)
+                window.update()
+                self.assertGreater(view.canvas.yview()[0], 0, str(widget))
+        finally:
+            window.destroy()
+
+    def test_loading_progress_is_visible_during_grid_and_shared_image_reads(self):
+        window = tk.Tk()
+        try:
+            view = QuickImageReview(window, self.root)
+            view.pack(fill='both', expand=True)
+            meter = view.loading
+            def observe_grid(*args):
+                self.assertEqual(meter.panel.winfo_manager(), 'place')
+                value = int(float(meter.bar.cget('value')))
+                seen.append(value)
+                return read_quick_picture(*args)
+            seen = []
+            with patch('quick_image_review.read_picture', side_effect=observe_grid):
+                view.reload()
+            self.assertEqual(seen, list(range(25)))
+            self.assertEqual(int(float(meter.bar.cget('value'))), 25)
+            self.assertEqual(meter.panel.winfo_manager(), '')
+            with patch('quick_image_review.read_picture', side_effect=OSError('test read failed')):
+                with self.assertRaises(OSError):
+                    view.show()
+            self.assertEqual(meter.panel.winfo_manager(), '')
+
+            shared = SharedImageReview(view)
+            def observe_shared(*args):
+                self.assertEqual(shared.loading.panel.winfo_manager(), 'place')
+                self.assertEqual(int(float(shared.loading.bar.cget('value'))), 1)
+                return read_shared_picture(*args)
+            with patch('shared_image_review.read_picture', side_effect=observe_shared) as reader:
+                shared.reload()
+            self.assertEqual(reader.call_count, 1)
+            self.assertEqual(shared.loading.panel.winfo_manager(), '')
+            self.assertEqual(shared.bulk.cget('style'), 'Confirm.Studio.TButton')
+            shared.destroy()
+        finally:
+            window.destroy()
+
+    def test_enabled_buttons_have_hover_color_and_hand_disabled_do_not(self):
+        window = tk.Tk()
+        try:
+            for emphasis in (False, True):
+                button = StudioButton(window, text='test', emphasis=emphasis)
+                button.pack()
+                window.update_idletasks()
+                style = ttk.Style(window)
+                name = button.cget('style')
+                self.assertNotEqual(style.lookup(name, 'background'),
+                                    style.lookup(name, 'background', ['active']))
+                self.assertEqual(style.lookup(name, 'background', ['disabled', 'active']),
+                                 style.lookup(name, 'background', ['disabled']))
+                button.event_generate('<Enter>')
+                self.assertEqual(str(button.cget('cursor')), 'hand2')
+                button.configure(state='disabled')
+                self.assertEqual(str(button.cget('cursor')), '')
+                button.configure(state='normal')
+                button.event_generate('<Leave>')
+                self.assertEqual(str(button.cget('cursor')), '')
+        finally:
+            window.destroy()
+
     def test_grid_confirms_only_current_page_without_reordering_and_resumes(self):
         window=tk.Tk();window.geometry('1200x800')
         try:
             view=QuickImageReview(window,self.root);view.pack(fill='both',expand=True);view.reload();window.update()
             view.batch_box.current(len(view.groups)-1);view.select_group();window.update()
+            view.filter.set('ทั้งหมด'); view.select_group(); window.update()
             original=list(view.page_indexes)
             view.confirm([original[0]])
             self.assertEqual(view.page_indexes,original)

@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+from studio_widgets import StudioButton
 from PIL import Image, ImageTk
 from pathlib import Path
 import io, zipfile, threading, queue, re, csv, json, os, subprocess, sys
@@ -17,13 +18,13 @@ class Cutter:
         self.columns=tk.IntVar(value=5);self.rows=tk.IntVar(value=5);self.size=tk.IntVar(value=256)
         self.transparent=tk.BooleanVar(value=True);self.start=tk.StringVar(value=self.load_start())
         top=ttk.Frame(parent,padding=8);top.pack(fill='x')
-        ttk.Button(top,text='Open Image',command=self.open_image).pack(side='left',padx=2)
-        self.clear_btn=ttk.Button(top,text='Clear Image',command=self.clear_image);self.clear_btn.pack(side='left',padx=2)
+        StudioButton(top,text='Open Image',command=self.open_image).pack(side='left',padx=2)
+        self.clear_btn=StudioButton(top,text='Clear Image',command=self.clear_image);self.clear_btn.pack(side='left',padx=2)
         for label,var,width in [('Columns',self.columns,3),('Rows',self.rows,3),('Size',self.size,5)]:
             ttk.Label(top,text=label).pack(side='left',padx=(10,2));ttk.Entry(top,textvariable=var,width=width).pack(side='left')
-        ttk.Button(top,text='หาแนวตัดอัตโนมัติ',command=self.auto_grid).pack(side='left',padx=12)
+        StudioButton(top,text='หาแนวตัดอัตโนมัติ',command=self.auto_grid).pack(side='left',padx=12)
         ttk.Checkbutton(top,text='Transparent outside card',variable=self.transparent).pack(side='left',padx=8)
-        self.export_btn=ttk.Button(top,text='บันทึกภาพและไปตรวจคำศัพท์' if prepare_direct else 'Export ZIP',command=self.export);self.export_btn.pack(side='right',padx=8)
+        self.export_btn=StudioButton(top,text='บันทึกภาพและไปตรวจคำศัพท์' if prepare_direct else 'Export ZIP',command=self.export);self.export_btn.pack(side='right',padx=8)
         middle=ttk.Frame(parent,padding=6);middle.pack(fill='both',expand=True)
         self.canvas=tk.Canvas(middle,bg='#42464b',highlightthickness=0);self.canvas.pack(side='left',fill='both',expand=True)
         sidebar=ttk.Frame(middle,padding=9);sidebar.pack(side='right',fill='y')
@@ -32,8 +33,8 @@ class Cutter:
         ttk.Label(sidebar,text='PASTE ORIGINAL GEMINI VOCAB LIST',font=('Arial',9,'bold')).pack(anchor='w')
         ttk.Label(sidebar,text='1. 가게 / ร้านค้า — NOUN — scene',foreground='#555').pack(anchor='w')
         row=ttk.Frame(sidebar);row.pack(fill='x',pady=5)
-        ttk.Button(row,text='Paste Clipboard',command=self.paste).pack(side='left')
-        ttk.Button(row,text='Clear List',command=lambda:self.words.delete('1.0','end')).pack(side='left',padx=4)
+        StudioButton(row,text='Paste Clipboard',command=self.paste).pack(side='left')
+        StudioButton(row,text='Clear List',command=lambda:self.words.delete('1.0','end')).pack(side='left',padx=4)
         sf=ttk.Frame(sidebar);sf.pack(fill='both',expand=True)
         self.words=tk.Text(sf,width=34,height=27,wrap='word',undo=True);self.words.pack(side='left',fill='both',expand=True)
         sb=ttk.Scrollbar(sf,command=self.words.yview);sb.pack(side='right',fill='y');self.words.configure(yscrollcommand=sb.set)
@@ -43,7 +44,7 @@ class Cutter:
         self.phase=tk.StringVar(value='Ready');ttk.Label(bottom,textvariable=self.phase,width=32).pack(side='left')
         self.progress=tk.DoubleVar(value=0);ttk.Progressbar(bottom,variable=self.progress,maximum=100).pack(side='left',fill='x',expand=True,padx=8)
         self.pct=tk.StringVar(value='0%');ttk.Label(bottom,textvariable=self.pct,width=6).pack(side='left')
-        self.openfolder=ttk.Button(bottom,text='Open Folder',command=self.open_folder,state='disabled');self.openfolder.pack(side='left',padx=8)
+        self.openfolder=StudioButton(bottom,text='Open Folder',command=self.open_folder,state='disabled');self.openfolder.pack(side='left',padx=8)
         self.canvas.bind('<Configure>',lambda _ : self.draw())
         self.canvas.bind('<ButtonPress-1>',self.on_down);self.canvas.bind('<B1-Motion>',self.on_drag);self.canvas.bind('<ButtonRelease-1>',self.on_up)
     def load_start(self):

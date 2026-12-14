@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, messagebox
+from studio_widgets import StudioButton
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = {
@@ -121,9 +122,9 @@ class Builder:
         bar.pack(fill='x')
         self.level = tk.StringVar(value='topik1')
         ttk.Combobox(bar, textvariable=self.level, values=list(FILES), state='readonly', width=14).pack(side='left')
-        ttk.Button(bar, text='โหลด 25 คำที่ยังไม่มีภาพ', command=self.next_batch).pack(side='left', padx=6)
-        ttk.Button(bar, text='วางโค้ดจากคลิปบอร์ด', command=self.paste).pack(side='left')
-        ttk.Button(bar, text='สร้างพรอมป์ต์', command=self.build).pack(side='left', padx=6)
+        StudioButton(bar, text='โหลด 25 คำที่ยังไม่มีภาพ', command=self.next_batch).pack(side='left', padx=6)
+        StudioButton(bar, text='วางโค้ดจากคลิปบอร์ด', command=self.paste).pack(side='left')
+        StudioButton(bar, text='สร้างพรอมป์ต์', command=self.build).pack(side='left', padx=6)
         self.status = tk.StringVar(value='วางโค้ด หรือโหลดจากคลัง → สร้างพรอมป์ต์ → คัดลอกไป Gemini / Cutter')
         ttk.Label(root, textvariable=self.status, padding=8, wraplength=1050).pack(fill='x')
         self.tabs = ttk.Notebook(root)
@@ -132,7 +133,7 @@ class Builder:
         for name in ('โค้ดต้นฉบับ', 'พรอมป์ต์ Gemini', 'รายการ Cutter', 'อังกฤษที่อาจตรงกัน'):
             frame = ttk.Frame(self.tabs)
             self.tabs.add(frame, text=name)
-            ttk.Button(frame, text='คัดลอกทั้งหมด', command=lambda key=name: self.copy(key)).pack(anchor='e', pady=5)
+            StudioButton(frame, text='คัดลอกทั้งหมด', command=lambda key=name: self.copy(key)).pack(anchor='e', pady=5)
             text = tk.Text(frame, wrap='word', undo=True, font=('Tahoma', 11))
             scrollbar = ttk.Scrollbar(frame, command=text.yview)
             scrollbar.pack(side='right', fill='y')

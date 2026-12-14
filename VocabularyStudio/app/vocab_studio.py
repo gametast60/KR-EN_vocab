@@ -11,6 +11,7 @@ from image_export import PENDING, pending_batch, occupied_ids, next_range, recov
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+from studio_widgets import StudioButton, StudioNotebook
 from PIL import Image, ImageTk
 from vocab_prompt_builder import ROOT, FILES, make_outputs, parse_entries
 from vocab_studio_data import Repository, parse_map, positions, undo_latest, digest, write_atomic
@@ -40,7 +41,7 @@ class Studio:
         root.geometry(f'{min(1280,root.winfo_screenwidth()-60)}x{min(880,root.winfo_screenheight()-100)}')
         self.status = tk.StringVar(value='เลือกคำ → ตัดภาพ → ตรวจตัวอย่างโจทย์ → เลือกคำที่ใช้ภาพร่วมกัน')
         ttk.Label(root, textvariable=self.status, padding=8).pack(fill='x')
-        self.tabs = ttk.Notebook(root);self.tabs.pack(fill='both', expand=True)
+        self.tabs = StudioNotebook(root);self.tabs.pack(fill='both', expand=True)
         self.prepare_tab = ttk.Frame(self.tabs);self.cutter_tab = ttk.Frame(self.tabs)
         self.review_tab = ttk.Frame(self.tabs);self.queue_tab = ttk.Frame(self.tabs)
         for frame, label in [(self.prepare_tab,'1 เตรียมคำ / พรอมป์ต์'),(self.cutter_tab,'2 ตัดภาพ'),
@@ -54,7 +55,7 @@ class Studio:
         self.refresh_queue()
         self.refresh_batches()
         self.quick_review = QuickImageReview(self.tabs, self.workspace)
-        self.shared_button = ttk.Button(self.quick_review.level_box.master, text='รูปใช้ร่วมกัน',
+        self.shared_button = StudioButton(self.quick_review.level_box.master, text='รูปใช้ร่วมกัน',
                                         command=lambda: self.quick_review.run(lambda: SharedImageReview(self.quick_review)))
         self.shared_button.pack(side='right', padx=6)
         self.quick_review.bind('<<QuickImagesChanged>>', lambda _: (self.refresh_queue(), self.refresh_batches()))
@@ -78,7 +79,7 @@ class Studio:
             messagebox.showerror('ตรวจข้อมูล',str(exc),parent=self.root)
 
     def button(self, parent, label, action):
-        ttk.Button(parent,text=label,command=lambda:self.guarded(action)).pack(side='left',padx=3,pady=5)
+        StudioButton(parent,text=label,command=lambda:self.guarded(action)).pack(side='left',padx=3,pady=5)
 
     def build_prepare(self):
         bar=ttk.Frame(self.prepare_tab);bar.pack(fill='x')
@@ -247,8 +248,8 @@ class Studio:
         def go(tab):
             self.tabs.select(tab);panel.destroy()
         row=ttk.Frame(panel,padding=15);row.pack()
-        ttk.Button(row,text='เริ่มชุดใหม่ → หน้า 1',command=lambda:go(self.prepare_tab)).pack(side='left',padx=8)
-        ttk.Button(row,text=f'ทำคิวงานต่อ → หน้า 4 ({count} งานค้าง)',command=lambda:go(self.queue_tab)).pack(side='left',padx=8)
+        StudioButton(row,text='เริ่มชุดใหม่ → หน้า 1',command=lambda:go(self.prepare_tab)).pack(side='left',padx=8)
+        StudioButton(row,text=f'ทำคิวงานต่อ → หน้า 4 ({count} งานค้าง)',command=lambda:go(self.queue_tab)).pack(side='left',padx=8)
         panel.update_idletasks()
         panel.geometry(f'+{self.root.winfo_rootx()+max(0,(self.root.winfo_width()-panel.winfo_width())//2)}+{self.root.winfo_rooty()+max(0,(self.root.winfo_height()-panel.winfo_height())//2)}')
         panel.grab_set()
@@ -353,9 +354,9 @@ class Studio:
                     else:result.append(image_id)
                 choice['ids']=result
             panel.destroy()
-        ttk.Button(buttons,text='ใช้เลขว่างชุดใหม่ (แนะนำ)',command=lambda:choose(False)).pack(side='left',padx=6)
-        ttk.Button(buttons,text='แทนที่เฉพาะภาพที่เลือก',command=lambda:choose(True)).pack(side='left',padx=6)
-        ttk.Button(buttons,text='ยกเลิก',command=panel.destroy).pack(side='right')
+        StudioButton(buttons,text='ใช้เลขว่างชุดใหม่ (แนะนำ)',command=lambda:choose(False)).pack(side='left',padx=6)
+        StudioButton(buttons,text='แทนที่เฉพาะภาพที่เลือก',command=lambda:choose(True)).pack(side='left',padx=6)
+        StudioButton(buttons,text='ยกเลิก',command=panel.destroy).pack(side='right')
         def bind_wheel(widget):
             widget.bind('<MouseWheel>',lambda e:(area.yview_scroll(-int(e.delta/120),'units'),'break')[1])
             for child in widget.winfo_children():bind_wheel(child)
@@ -550,8 +551,8 @@ class Studio:
             row['ko' if level.startswith('topik') else 'en']=level+':'+word
             self.entries.extend(self.repo.prepare([row],level));self.current=len(self.entries)-1
             popup.destroy();self.render()
-        ttk.Button(popup,text='ค้นคำ/ความหมาย',command=search).pack(pady=4)
-        ttk.Button(popup,text='เพิ่มรายการที่เลือกให้ตรวจ (ยังไม่ผูกอัตโนมัติ)',command=add).pack(pady=4)
+        StudioButton(popup,text='ค้นคำ/ความหมาย',command=search).pack(pady=4)
+        StudioButton(popup,text='เพิ่มรายการที่เลือกให้ตรวจ (ยังไม่ผูกอัตโนมัติ)',command=add).pack(pady=4)
         matches=self.repo.candidates(source)
         for l,w,m in matches:box.insert('end',f'{l}:{w} / {m}')
 

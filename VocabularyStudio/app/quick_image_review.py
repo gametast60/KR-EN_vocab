@@ -2,6 +2,7 @@
 import re
 import tkinter as tk
 from tkinter import ttk, messagebox
+from studio_widgets import StudioButton, ImageLoading
 from pathlib import Path
 from PIL import Image, ImageTk, UnidentifiedImageError
 from vocab_studio_data import Repository, FILES
@@ -106,7 +107,7 @@ class QuickImageReview(ttk.Frame):
         self.batch_box = ttk.Combobox(bar, state='readonly', width=40)
         self.batch_box.pack(side='left', padx=6, fill='x', expand=True)
         self.batch_box.bind('<<ComboboxSelected>>', lambda _: self.run(self.change_group))
-        ttk.Button(bar, text='โหลดล่าสุด', command=lambda: self.run(lambda: self.reload(reset=True))).pack(side='left')
+        StudioButton(bar, text='โหลดล่าสุด', command=lambda: self.run(lambda: self.reload(reset=True))).pack(side='left')
         options = ttk.Frame(self, padding=6); options.pack(fill='x')
         ttk.Label(options, text='รูปล่าสุด').pack(side='left')
         self.limit_box = ttk.Combobox(options, textvariable=self.latest_limit, values=LIMITS, state='readonly', width=5)
@@ -119,22 +120,22 @@ class QuickImageReview(ttk.Frame):
             box = ttk.Combobox(options, textvariable=variable, values=values, state='readonly', width=width)
             box.pack(side='left')
             box.bind('<<ComboboxSelected>>', lambda _, v=variable: self.run(self.layout_change if v is self.card_size else self.select_group))
-        ttk.Button(options, text='ย้อนกลับการลบล่าสุด', command=lambda: self.run(self.undo)).pack(side='right')
+        StudioButton(options, text='ย้อนกลับการลบล่าสุด', command=lambda: self.run(self.undo)).pack(side='right')
         search = ttk.Frame(self, padding=(6, 0)); search.pack(fill='x')
         ttk.Label(search, text='รหัสรูปทั้งระดับ').pack(side='left')
         self.range_entry = ttk.Entry(search, width=17)
         self.range_entry.pack(side='left', padx=5)
         self.range_entry.bind('<Return>', lambda _: self.run(self.search_range))
         self.range_entry.bind('<Escape>', lambda _: self.run(self.clear_range))
-        ttk.Button(search, text='ค้นหา', command=lambda: self.run(self.search_range)).pack(side='left')
-        ttk.Button(search, text='ล้างช่วง', command=lambda: self.run(self.clear_range)).pack(side='left', padx=5)
+        StudioButton(search, text='ค้นหา', command=lambda: self.run(self.search_range)).pack(side='left')
+        StudioButton(search, text='ล้างช่วง', command=lambda: self.run(self.clear_range)).pack(side='left', padx=5)
         self.range_hint = ttk.Label(search, text='เช่น 0552 หรือ 0552–0581')
         self.range_hint.pack(side='left')
         nav = ttk.Frame(self, padding=6); nav.pack(fill='x')
-        self.previous = ttk.Button(nav, text='ก่อนหน้า', command=lambda: self.run(lambda: self.move(-1))); self.previous.pack(side='left')
-        self.next = ttk.Button(nav, text='ถัดไป', command=lambda: self.run(lambda: self.move(1))); self.next.pack(side='left', padx=6)
+        self.previous = StudioButton(nav, text='ก่อนหน้า', command=lambda: self.run(lambda: self.move(-1))); self.previous.pack(side='left')
+        self.next = StudioButton(nav, text='ถัดไป', command=lambda: self.run(lambda: self.move(1))); self.next.pack(side='left', padx=6)
         self.counter = ttk.Label(nav); self.counter.pack(side='left', padx=10)
-        self.confirm_all = ttk.Button(nav, command=lambda: self.run(self.confirm_page)); self.confirm_all.pack(side='right')
+        self.confirm_all = StudioButton(nav, command=lambda: self.run(self.confirm_page)); self.confirm_all.pack(side='right')
         self.notice = ttk.Label(self, text='ยืนยันชุดนี้ครอบคลุมการ์ดทั้งหมดในหน้านี้ รวมส่วนที่เลื่อนลงไปดู', padding=6)
         self.notice.pack(fill='x')
         area = ttk.Frame(self); area.pack(fill='both', expand=True)
@@ -146,8 +147,21 @@ class QuickImageReview(ttk.Frame):
         self.grid_window = self.canvas.create_window(0, 0, anchor='nw', window=self.grid_frame)
         self.grid_frame.bind('<Configure>', lambda _: self.canvas.configure(scrollregion=self.canvas.bbox('all')))
         self.canvas.bind('<Configure>', self.resize)
-        self.bind_class('QuickReviewWheel', '<MouseWheel>', lambda e: self.canvas.yview_scroll(-int(e.delta / 120), 'units'))
+        self.bind_class('QuickReviewWheel', '<MouseWheel>', self.scroll_cards)
+        self.tag_scroll_area(area)
         self.resize_job = None
+        self.loading = ImageLoading(self)
+
+    def tag_scroll_area(self, widget):
+        tags = widget.bindtags()
+        if 'QuickReviewWheel' not in tags:
+            widget.bindtags(('QuickReviewWheel',) + tags)
+        for child in widget.winfo_children():
+            self.tag_scroll_area(child)
+
+    def scroll_cards(self, event):
+        self.canvas.yview_scroll(-int(event.delta / 120), 'units')
+        return 'break'
 
     @property
     def level_key(self):
@@ -160,6 +174,10 @@ class QuickImageReview(ttk.Frame):
             messagebox.showerror('ตรวจรูปไว', str(exc), parent=self)
 
     def reload(self, reset=False):
+        with self.loading.task('กำลังอ่านรายการรูป'):
+            self.load_review(reset)
+
+    def load_review(self, reset):
         if reset:
             self.reset_range()
         recover(self.workspace)
@@ -247,7 +265,7 @@ class QuickImageReview(ttk.Frame):
         self.reset_range()
         self.select_group(page)
 
-    def select_group(self, page=0, remember=True):
+    def select_group(self, page=0, remember=True, reset_scroll=True):
         source = (range_indexes(self.rows, self.active_range) if self.active_range
                   else self.groups[self.batch_box.current()][1])
         self.indexes = [i for i in source if self.filter.get() == 'ทั้งหมด' or self.status(i) == self.filter.get()]
@@ -255,7 +273,7 @@ class QuickImageReview(ttk.Frame):
             return len({self.rows[i]['imageId'] for i in indexes if self.rows[i].get('imageId')})
         self.image_counts = f'{count_ids(self.indexes)}/{count_ids(source)} รหัสรูป'
         self.position = min(page, max(0, (len(self.indexes) - 1) // int(self.page_size.get())))
-        self.show()
+        self.show(reset_scroll=reset_scroll)
         if remember: self.remember()
 
     def move(self, step):
@@ -271,11 +289,21 @@ class QuickImageReview(ttk.Frame):
             if self.resize_job: self.after_cancel(self.resize_job)
             self.resize_job = self.after(100, self.reflow)
 
+    def destroy(self):
+        if self.resize_job:
+            self.after_cancel(self.resize_job)
+            self.resize_job = None
+        super().destroy()
+
     def reflow(self):
         self.resize_job = None
         self.show(reset_scroll=False)
 
     def show(self, reset_scroll=True):
+        with self.loading.task('กำลังโหลดรูป'):
+            self.render_cards(reset_scroll)
+
+    def render_cards(self, reset_scroll):
         for child in self.grid_frame.winfo_children(): child.destroy()
         self.photos, self.cards = [], {}
         size = {'เล็ก': 140, 'กลาง': 180, 'ใหญ่': 250}[self.card_size.get()]
@@ -285,6 +313,8 @@ class QuickImageReview(ttk.Frame):
         for col in range(columns): self.grid_frame.columnconfigure(col, weight=1, uniform='cards')
         start = self.position * int(self.page_size.get())
         self.page_indexes = self.indexes[start:start + int(self.page_size.get())]
+        if self.page_indexes:
+            self.loading.phase('กำลังโหลดรูป', len(self.page_indexes))
         for offset, index in enumerate(self.page_indexes):
             row = self.rows[index]
             card = ttk.Frame(self.grid_frame, padding=8, relief='solid', borderwidth=1)
@@ -302,19 +332,17 @@ class QuickImageReview(ttk.Frame):
             color = {'ยืนยันแล้ว':'#176139', 'รอตรวจ':'#855000', 'ไม่มีรูป':'#9b302b'}[self.status(index)]
             status_label = ttk.Label(card, text=self.status(index), foreground=color, anchor='center'); status_label.pack(fill='x')
             buttons = ttk.Frame(card); buttons.pack(pady=(5, 0))
-            confirm = ttk.Button(buttons, text='ยืนยัน', width=7, command=lambda i=index: self.run(lambda: self.confirm([i])))
+            confirm = StudioButton(buttons, text='ยืนยัน', width=7, command=lambda i=index: self.run(lambda: self.confirm([i])))
             confirm.pack(side='left')
             confirm.configure(state='normal' if self.status(index)=='รอตรวจ' else 'disabled')
-            delete = ttk.Button(buttons, text='ลบรูป', width=7, command=lambda i=index: self.run(lambda: self.delete(i)))
+            delete = StudioButton(buttons, text='ลบรูป', width=7, command=lambda i=index: self.run(lambda: self.delete(i)))
             delete.pack(side='left', padx=(4, 0)); delete.configure(state='normal' if row.get('imageId') else 'disabled')
-            edit = ttk.Button(card, text='แก้ไขคำศัพท์', command=lambda i=index: self.run(lambda: self.edit_word(i)))
+            edit = StudioButton(card, text='แก้ไขคำศัพท์', command=lambda i=index: self.run(lambda: self.edit_word(i)))
             edit.pack(fill='x', pady=(4, 0))
             self.cards[index] = dict(status=status_label, confirm=confirm, edit=edit, image=label)
-            def wheel_tags(widget):
-                widget.bindtags(('QuickReviewWheel',) + widget.bindtags())
-                for child in widget.winfo_children(): wheel_tags(child)
-            wheel_tags(card)
+            self.loading.step(offset + 1)
         if not self.page_indexes: ttk.Label(self.grid_frame, text='ไม่มีรายการในตัวกรองนี้', padding=30).pack()
+        self.tag_scroll_area(self.grid_frame)
         self.update_counter()
         if reset_scroll: self.canvas.yview_moveto(0)
 
@@ -332,15 +360,27 @@ class QuickImageReview(ttk.Frame):
     def confirm(self, indexes):
         self.state.confirm(self.level_key, [self.rows[i] for i in indexes], self.fingerprints,
                            repo=self.repo, view=self.view_settings())
-        for i in indexes:
-            if i in self.cards:
-                self.cards[i]['status'].configure(text=self.status(i), foreground='#176139')
-                self.cards[i]['confirm'].configure(state='disabled')
-        self.update_counter()
+        if self.filter.get() == 'รอตรวจ':
+            old_page = self.position
+            self.select_group(page=old_page, reset_scroll=False)
+            if self.position != old_page:
+                self.canvas.yview_moveto(0)
+        else:
+            for i in indexes:
+                if i in self.cards:
+                    self.cards[i]['status'].configure(text=self.status(i), foreground='#176139')
+                    self.cards[i]['confirm'].configure(state='disabled')
+            self.update_counter()
         self.notice.configure(text='บันทึกสถานะแล้ว • การ์ดอยู่ที่เดิมจนเปลี่ยนตัวกรองหรือโหลดใหม่')
 
+    def load_preview(self, index):
+        with self.loading.task('กำลังเปิดรูป'):
+            picture = read_picture(self.workspace, self.rows[index])
+            self.loading.step(1)
+            return picture
+
     def expand(self, index):
-        picture = read_picture(self.workspace, self.rows[index])
+        picture = self.load_preview(index)
         if picture is None: return
         popup = tk.Toplevel(self); popup.title('ขยายภาพ — ' + self.rows[index]['word'])
         bound = min(self.winfo_screenwidth()-100, self.winfo_screenheight()-150)
@@ -357,7 +397,7 @@ class QuickImageReview(ttk.Frame):
         popup = tk.Toplevel(self); popup.title('ตรวจผลกระทบก่อนลบรูป'); popup.transient(self.winfo_toplevel())
         popup.grab_set()
         popup.bind('<Escape>', lambda _: popup.destroy())
-        im = read_picture(self.workspace, self.rows[index])
+        im = self.load_preview(index)
         if im:
             im.thumbnail((200, 200)); photo = ImageTk.PhotoImage(im, master=popup)
             label = ttk.Label(popup, image=photo); label.image=photo; label.pack(pady=8)
@@ -375,10 +415,10 @@ class QuickImageReview(ttk.Frame):
             if messagebox.askyesno('ยืนยันการลบ', detail + '\nดำเนินการหรือไม่?', parent=popup):
                 apply_delete(self.workspace, fresh); popup.destroy(); self.refresh_cards()
                 self.event_generate('<<QuickImagesChanged>>')
-        ttk.Button(popup, text='ถอนเฉพาะคำนี้' if len(plan['shared'])>1 else 'ถอนการผูกและลบรูป', command=lambda:self.run(lambda:execute(False))).pack(pady=6)
+        StudioButton(popup, text='ถอนเฉพาะคำนี้' if len(plan['shared'])>1 else 'ถอนการผูกและลบรูป', command=lambda:self.run(lambda:execute(False))).pack(pady=6)
         if len(plan['shared'])>1:
-            ttk.Button(popup, text='ถอนทุกคำที่ใช้และลบไฟล์รูป', command=lambda:self.run(lambda:execute(True))).pack(pady=6)
-        ttk.Button(popup, text='ยกเลิก', command=popup.destroy).pack(pady=6)
+            StudioButton(popup, text='ถอนทุกคำที่ใช้และลบไฟล์รูป', command=lambda:self.run(lambda:execute(True))).pack(pady=6)
+        StudioButton(popup, text='ยกเลิก', command=popup.destroy).pack(pady=6)
 
     def undo(self):
         undo_delete(self.workspace); self.refresh_cards()
@@ -402,6 +442,10 @@ class QuickImageReview(ttk.Frame):
             raise ValueError('ข้อมูลหรือรูปเปลี่ยนหลังเปิดชุด กรุณาโหลดล่าสุดก่อน')
 
     def refresh_cards(self):
+        with self.loading.task('กำลังอ่านรายการรูป'):
+            self.refresh_catalog()
+
+    def refresh_catalog(self):
         self.repo = Repository(self.workspace)
         self.rows = catalog_rows(self.repo, self.level_key)
         self.state = ReviewState(self.workspace)

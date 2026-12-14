@@ -418,6 +418,50 @@ class StudioTests(unittest.TestCase):
         finally:
             if root.winfo_exists():root.destroy()
 
+    def test_main_page_tabs_hover_cursor_and_current_page(self):
+        import vocab_studio as studio
+        root = studio.tk.Tk()
+        try:
+            app = studio.Studio(root, self.root)
+            root.update()
+            tabs = app.tabs
+            self.assertIsInstance(tabs, studio.StudioNotebook)
+            self.assertEqual(len(tabs.tabs()), 5)
+            style = studio.ttk.Style(root)
+            name = 'Studio.TNotebook.Tab'
+            colors = [style.lookup(name, 'background', states)
+                      for states in ((), ('active',), ('selected',), ('selected', 'active'))]
+            self.assertEqual(len(set(colors)), 4)
+            self.assertEqual(style.lookup(name, 'foreground', ('selected',)), '#123152')
+            self.assertEqual(style.layout(name)[0][0], 'Studio.Notebook.tab')
+            def hit(x, y):
+                try:
+                    return tabs.index(f'@{x},{y}')
+                except studio.tk.TclError:
+                    return None
+
+            for index in range(5):
+                # Stay well inside the current tab outline; selection can shift its border.
+                points = [(x, y) for y in range(8, 35, 3)
+                          for x in range(10, min(900, tabs.winfo_width()), 10)
+                          if hit(x, y) == index and hit(x+5, y+3) == index
+                          and hit(x-5, y-3) == index]
+                self.assertTrue(points, index)
+                x, y = points[len(points)//2]
+                tabs.event_generate('<Motion>', x=x, y=y)
+                self.assertEqual(str(tabs.cget('cursor')), 'hand2')
+                tabs.event_generate('<Button-1>', x=x, y=y)
+                tabs.event_generate('<ButtonRelease-1>', x=x, y=y)
+                root.update()
+                self.assertEqual(tabs.index('current'), index)
+            tabs.select(app.prepare_tab)
+            root.update()
+            self.assertEqual(tabs.index('current'), 0)
+            tabs.event_generate('<Motion>', x=tabs.winfo_width()//2, y=100)
+            self.assertEqual(str(tabs.cget('cursor')), '')
+        finally:
+            root.destroy()
+
     def test_gui_pilot_and_cutter_bridge(self):
         import vocab_studio as studio
         root=studio.tk.Tk();root.withdraw()

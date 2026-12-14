@@ -1,6 +1,7 @@
 """Manual, cross-level review of current image bindings."""
 import tkinter as tk
 from tkinter import ttk, messagebox
+from studio_widgets import StudioButton, ImageLoading
 
 from PIL import ImageTk
 from quick_image_review import LEVEL_NAMES, read_picture
@@ -59,8 +60,6 @@ def detach(repo, level, row, expected):
 
 class SharedImageReview(tk.Toplevel):
     def __init__(self, grid):
-        repo = Repository(grid.workspace)
-        state = ReviewState(grid.workspace)
         super().__init__(grid)
         self.grid_view = grid
         self.changed = self.catalog_changed = False
@@ -87,8 +86,8 @@ class SharedImageReview(tk.Toplevel):
         ttk.Label(bar, text='ค้นหารหัสรูป คำ หรือความหมาย').pack(side='left', padx=8)
         self.query = tk.StringVar(self)
         ttk.Entry(bar, textvariable=self.query).pack(side='left', fill='x', expand=True)
-        ttk.Button(bar, text='โหลดล่าสุด', command=lambda: self.run(self.reload)).pack(side='left', padx=8)
-        ttk.Button(bar, text='กลับไปกริด', command=self.close).pack(side='right')
+        StudioButton(bar, text='โหลดล่าสุด', command=lambda: self.run(self.reload)).pack(side='left', padx=8)
+        StudioButton(bar, text='กลับไปกริด', command=self.close).pack(side='right')
         left = ttk.Frame(self, padding=(10, 0))
         left.grid(row=1, column=0, sticky='ns')
         self.images = tk.Listbox(left, width=36, exportselection=False, activestyle='dotbox',
@@ -103,23 +102,21 @@ class SharedImageReview(tk.Toplevel):
         self.preview.pack(pady=6)
         self.heading = ttk.Label(right)
         self.heading.pack()
-        self.bulk = tk.Button(right, bg='#137443', fg='white', activebackground='#105c37',
-                              activeforeground='white', disabledforeground='#cbe7d6',
-                              relief='flat', pady=6, font=('Leelawadee UI', 12, 'bold'),
-                              command=lambda: self.run(self.confirm_all))
+        self.bulk = StudioButton(right, emphasis=True, padding=(10, 8), state='disabled',
+                                 command=lambda: self.run(self.confirm_all))
         self.bulk.pack(fill='x', pady=6)
         nav = ttk.Frame(right)
         nav.pack(side='bottom', fill='x', pady=(6, 0))
-        self.previous = ttk.Button(nav, text='◀ ก่อนหน้า', command=lambda: self.move(-1))
+        self.previous = StudioButton(nav, text='◀ ก่อนหน้า', command=lambda: self.move(-1))
         self.previous.pack(side='left')
-        self.next = ttk.Button(nav, text='ถัดไป ▶', command=lambda: self.move(1))
+        self.next = StudioButton(nav, text='ถัดไป ▶', command=lambda: self.move(1))
         self.next.pack(side='right')
         actions = ttk.Frame(right)
         actions.pack(side='bottom', fill='x')
         self.actions = []
         for label, method in [('ยืนยันคำนี้', self.confirm), ('ดูประโยคตัวอย่าง', self.example),
                               ('แก้ไขคำศัพท์', self.edit_word), ('ถอดรูปจากคำนี้', self.unlink)]:
-            button = ttk.Button(actions, text=label, command=lambda fn=method: self.run(fn))
+            button = StudioButton(actions, text=label, command=lambda fn=method: self.run(fn))
             button.pack(side='left', padx=3)
             self.actions.append(button)
         self.detail = ttk.Label(right, wraplength=580, padding=8)
@@ -137,12 +134,20 @@ class SharedImageReview(tk.Toplevel):
         self.scrolled(table, self.words)
         self.words.bind('<<TreeviewSelect>>', lambda _: self.describe())
         self.words.bind('<Double-1>', lambda _: self.run(self.example))
-        self.repo, self.review = repo, state
+        self.loading = ImageLoading(self)
         self.retained = set()
-        self.load_groups()
+        self.current = None
+        try:
+            with self.loading.task('กำลังอ่านรายการรูปที่ใช้ร่วมกัน'):
+                self.repo = Repository(grid.workspace)
+                self.review = ReviewState(grid.workspace)
+                self.load_groups()
+                self.populate()
+        except Exception:
+            self.destroy()
+            raise
         self.query.trace_add('write', lambda *_: self.populate())
         self.mode.trace_add('write', lambda *_: self.populate())
-        self.populate()
         self.grab_set()
 
     @staticmethod
@@ -163,13 +168,20 @@ class SharedImageReview(tk.Toplevel):
         self.retained.intersection_update(self.groups)
         saved = self.review.data['confirmed']
         self.counts = {}
-        for key, rows in self.groups.items():
+        self.loading.phase('กำลังตรวจรายการรูปที่ใช้ร่วมกัน', len(self.groups))
+        for i, (key, rows) in enumerate(self.groups.items(), 1):
             self.counts[key] = sum(
                 bool(saved.get(binding(level, row))) and
                 saved[binding(level, row)] == fingerprint(self.repo.root, row)
                 for level, row in rows)
+            if i % 8 == 0 or i == len(self.groups):
+                self.loading.step(i)
 
     def reload(self, keep=None, index=0):
+        with self.loading.task('กำลังอ่านรายการรูปที่ใช้ร่วมกัน'):
+            self.reload_groups(keep, index)
+
+    def reload_groups(self, keep, index):
         repo = Repository(self.repo.root)
         self.review = ReviewState(repo.root)
         self.repo = repo
@@ -235,9 +247,17 @@ class SharedImageReview(tk.Toplevel):
                 self.select_image(pos)
 
     def show(self, index=0):
+        selected = self.images.curselection()
+        if selected:
+            with self.loading.task('กำลังเปิดรูปที่ใช้ร่วมกัน', 2):
+                self.render_image(index, selected)
+                self.loading.step(2)
+        else:
+            self.render_image(index, selected)
+
+    def render_image(self, index, selected):
         self.words.delete(*self.words.get_children())
         self.detail.configure(text='')
-        selected = self.images.curselection()
         pos = selected[0] if selected else -1
         self.previous.configure(state='normal' if pos > 0 else 'disabled')
         self.next.configure(state='normal' if 0 <= pos < len(self.ids)-1 else 'disabled')
@@ -259,6 +279,7 @@ class SharedImageReview(tk.Toplevel):
             return self.populate(key, index)
         extensions = {row.get('imageExtension', 'webp') for _, row in self.rows}
         conflict = len(extensions) > 1
+        self.loading.step(1)
         picture = None if conflict else read_picture(self.repo.root, self.rows[0][1])
         self.photo = None
         if picture:
