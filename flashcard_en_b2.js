@@ -724,7 +724,7 @@ window.flashVocabDataEnB2 = [
 { word:"worse (B2)", meaning:"สภาพที่แย่ลง (the worse)", sentence: "His health took a turn for the worse.", translate: "สุขภาพของเขาทรุดลง" },
 { word:"worst (B2)", meaning:"สิ่งที่เลวร้ายที่สุด (the worst)", sentence: "We hoped for the best but prepared for the worst.", translate: "เราหวังให้ดีที่สุด แต่ก็เตรียมรับมือกับสิ่งที่เลวร้ายที่สุด" },
 { word:"worth (B2)", meaning:"ปริมาณที่มีมูลค่าตามที่ระบุ", sentence: "I bought twenty pounds' worth of fruit.", translate: "ฉันซื้อผลไม้มูลค่ายี่สิบปอนด์" },
-{ word:"wound", meaning:"บาดแผล", sentence: "Put a clean bandage over the wound.", translate: "ปิดแผลด้วยผ้าพันแผลที่สะอาดนะ" },
+{ word:"wound", meaning:"บาดแผล", sentence: "Put a clean bandage over the wound.", translate: "ปิดแผลด้วยผ้าพันแผลที่สะอาดนะ", imageId: "0767" },
 { word:"wrap", meaning:"ห่อ", sentence: "Let's wrap the birthday gift in blue paper.", translate: "มาห่อของขวัญวันเกิดด้วยกระดาษสีฟ้ากันเถอะ" },
 { word:"wrong (B2)", meaning:"การกระทำที่ไม่ถูกต้อง, ความผิด", sentence: "He tried to make up for the wrongs he had done.", translate: "เขาพยายามชดเชยความผิดที่เคยทำ" },
 { word:"yet (B2)", meaning:"แต่, ถึงอย่างนั้น", sentence: "The task was difficult, yet she refused to give up.", translate: "งานยาก แต่เธอก็ไม่ยอมแพ้" },

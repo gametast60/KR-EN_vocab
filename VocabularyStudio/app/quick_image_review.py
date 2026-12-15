@@ -344,7 +344,11 @@ class QuickImageReview(ttk.Frame):
         if not self.page_indexes: ttk.Label(self.grid_frame, text='ไม่มีรายการในตัวกรองนี้', padding=30).pack()
         self.tag_scroll_area(self.grid_frame)
         self.update_counter()
-        if reset_scroll: self.canvas.yview_moveto(0)
+        if reset_scroll:
+            # Resize the scroll region before moving; the old page may have been much taller.
+            self.grid_frame.update_idletasks()
+            self.canvas.configure(scrollregion=self.canvas.bbox('all'))
+            self.canvas.yview_moveto(0)
 
     def update_counter(self):
         pages = max(1, (len(self.indexes)+int(self.page_size.get())-1)//int(self.page_size.get()))
@@ -355,23 +359,42 @@ class QuickImageReview(ttk.Frame):
         self.next.configure(state='normal' if self.position+1<pages else 'disabled')
 
     def confirm_page(self):
-        self.confirm([i for i in self.page_indexes if self.status(i)=='รอตรวจ'])
+        self.confirm([i for i in self.page_indexes if self.status(i)=='รอตรวจ'], advance=True)
 
-    def confirm(self, indexes):
+    def confirm(self, indexes, *, advance=False):
+        if not indexes:
+            return
         self.state.confirm(self.level_key, [self.rows[i] for i in indexes], self.fingerprints,
                            repo=self.repo, view=self.view_settings())
+        old_page = self.position
         if self.filter.get() == 'รอตรวจ':
-            old_page = self.position
-            self.select_group(page=old_page, reset_scroll=False)
-            if self.position != old_page:
+            # Confirmed cards disappear, so the following cards shift into the same page.
+            self.select_group(page=old_page, reset_scroll=advance)
+            if not advance and self.position != old_page:
                 self.canvas.yview_moveto(0)
+        elif advance:
+            size = int(self.page_size.get())
+            split = (old_page + 1) * size
+            # In "All", confirmed cards stay visible. Find the next page with pending cards.
+            next_pending = next((n for n in (*range(split, len(self.indexes)), *range(min(split, len(self.indexes))))
+                                 if self.status(self.indexes[n]) == 'รอตรวจ'), None)
+            if next_pending is not None:
+                self.position = next_pending // size
+            self.show(reset_scroll=next_pending is not None)
+            if self.position != old_page:
+                self.remember()
         else:
             for i in indexes:
                 if i in self.cards:
                     self.cards[i]['status'].configure(text=self.status(i), foreground='#176139')
                     self.cards[i]['confirm'].configure(state='disabled')
             self.update_counter()
-        self.notice.configure(text='บันทึกสถานะแล้ว • การ์ดอยู่ที่เดิมจนเปลี่ยนตัวกรองหรือโหลดใหม่')
+        notice = 'บันทึกสถานะแล้ว'
+        if advance:
+            remaining = sum(self.status(i) == 'รอตรวจ' for i in self.indexes)
+            notice += (f' • แสดงชุดรอตรวจถัดไป เหลือ {remaining} คำ' if remaining
+                       else ' • ตรวจครบแล้วในรายการที่เลือก')
+        self.notice.configure(text=notice)
 
     def load_preview(self, index):
         with self.loading.task('กำลังเปิดรูป'):

@@ -175,6 +175,47 @@ class QuickReviewActions(unittest.TestCase):
         finally:
             window.destroy()
 
+    def _confirm_latest_80_in_two_batches(self, show_filter):
+        rows = [dict(word=f'w{i}', meaning='test', imageId=f'{i:04}') for i in range(1, 81)]
+        (self.root/FILES['topik1']).write_text('var flashVocabData1 = ' + json.dumps(rows) + ';',
+                                                encoding='utf-8')
+        images = self.root/'visual/images'
+        for row in rows[30:]:
+            shutil.copyfile(images/'0001.webp', images/(row['imageId']+'.webp'))
+        window = tk.Tk()
+        window.geometry('640x560')
+        try:
+            view = QuickImageReview(window, self.root)
+            view.pack(fill='both', expand=True)
+            view.reload()
+            view.page_size.set('50')
+            view.latest_limit.set('100')
+            view.filter.set(show_filter)
+            view.change_limit()
+            window.update()
+            self.assertEqual(view.page_indexes, list(range(50)))
+            view.canvas.yview_moveto(1)
+            self.assertGreater(view.canvas.yview()[0], 0)
+            view.confirm_all.invoke()
+            self.assertEqual(view.page_indexes, list(range(50, 80)))
+            self.assertEqual(view.canvas.yview()[0], 0)
+            self.assertEqual(view.latest_limit.get(), '100')
+            self.assertEqual(view.filter.get(), show_filter)
+            self.assertEqual(len(ReviewState(self.root).data['confirmed']), 50)
+            self.assertIn('เหลือ 30 คำ', view.notice.cget('text'))
+            view.confirm_all.invoke()
+            self.assertEqual(len(ReviewState(self.root).data['confirmed']), 80)
+            self.assertIn('ตรวจครบแล้ว', view.notice.cget('text'))
+            self.assertTrue(view.confirm_all.instate(['disabled']))
+        finally:
+            window.destroy()
+
+    def test_bulk_confirmation_advances_pending_latest_80(self):
+        self._confirm_latest_80_in_two_batches('รอตรวจ')
+
+    def test_bulk_confirmation_advances_all_latest_80(self):
+        self._confirm_latest_80_in_two_batches('ทั้งหมด')
+
     def test_mouse_wheel_scrolls_grid_gap_canvas_and_card(self):
         window = tk.Tk()
         window.geometry('640x560')
@@ -265,9 +306,10 @@ class QuickReviewActions(unittest.TestCase):
             self.assertEqual(view.page_indexes,original)
             view.confirm_page()
             self.assertEqual(len(ReviewState(self.root).data['confirmed']),25)
-            self.assertEqual(view.page_indexes,original)
+            self.assertEqual(view.indexes, list(range(30)))
+            self.assertEqual(view.page_indexes, list(range(25, 30)))
             self.assertEqual(view.status(25),'รอตรวจ')
-            view.move(1);view.card_size.set('เล็ก');view.layout_change();window.update()
+            view.card_size.set('เล็ก');view.layout_change();window.update()
             view.expand(25);window.update()
             reopened=QuickImageReview(window,self.root);reopened.reload()
             self.assertEqual(reopened.card_size.get(),'เล็ก')
