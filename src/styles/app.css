@@ -644,6 +644,124 @@ dialog::backdrop {
   background: #07070dbb;
   backdrop-filter: blur(4px);
 }
+dialog.decision {
+  margin: auto;
+  width: min(420px, calc(100% - 32px));
+  border-radius: 22px;
+  overflow-wrap: anywhere;
+}
+.decision h2 {
+  font-size: 20px;
+}
+.decision p {
+  margin: 12px 0 22px;
+  color: var(--muted);
+}
+.decision .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.decision button.danger {
+  background: #a3293c;
+  color: white;
+}
+#pending-list .grow {
+  min-width: 0;
+  flex: 1;
+}
+.pending-tools {
+  display: flex;
+  gap: 5px;
+}
+.pending-tool {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  color: var(--muted);
+}
+.pending-tool svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  width: 20px;
+  height: 20px;
+}
+.pending-tool[data-action='edit'] {
+  color: #91c6ff;
+}
+.pending-tool[data-action='undo-word'] {
+  color: var(--red);
+}
+#editor-undo {
+  margin-left: auto;
+  font-size: 14px;
+}
+#dialog-message {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--panel2);
+  box-shadow: 0 4px 15px #0002;
+}
+@media (max-width: 480px) {
+  .dialog-heading:has(#editor-undo) {
+    flex-wrap: wrap;
+  }
+  #editor-undo {
+    order: 3;
+    width: 100%;
+  }
+  #pending-list .word-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #pending-list .grow {
+    flex-basis: 135px;
+  }
+  .pending-tools {
+    margin-left: auto;
+  }
+}
+@media (prefers-color-scheme: light) {
+  dialog,
+  #toast {
+    color-scheme: light;
+    --panel: #fff;
+    --panel2: #f4f4fb;
+    --bg: #fafafe;
+    --text: #242434;
+    --muted: #505268;
+    --red: #ad2135;
+    --line: #d5d5e4;
+    --purple: #6242ae;
+    --gold: #805900;
+    --green: #116642;
+  }
+  .pending-tool[data-action='edit'] {
+    color: #1655a6;
+  }
+  dialog button.primary {
+    color: white;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open],
+  #toast:not([hidden]),
+  #dialog-message {
+    animation: popup-in 0.16s ease-out;
+  }
+  @keyframes popup-in {
+    from {
+      opacity: 0;
+      translate: 0 7px;
+    }
+  }
+}
 .dialog-heading {
   display: flex;
   align-items: center;

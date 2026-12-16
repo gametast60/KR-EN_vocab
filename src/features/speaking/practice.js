@@ -252,7 +252,9 @@
     };
   }
   function add(s, c, kind, attempt = 0) {
-    const t = { key: s.id + ':' + s.tasks.length, id: c.id, kind, attempt, status: 'pending' };
+    let n = s.tasks.length;
+    while (s.tasks.some((t) => t.key === s.id + ':' + n)) n++;
+    const t = { key: s.id + ':' + n, id: c.id, kind, attempt, status: 'pending' };
     if (kind === 'order') t.ordering = root.SentenceEngine.makeOrder(c.exercise);
     s.tasks.push(t);
   }
@@ -419,7 +421,34 @@
       );
     }
   }
+  function removeCard(p, id) {
+    const s = p.session;
+    if (!s?.cards.some((c) => c.id === id)) return;
+    const current = s.tasks[s.cursor]?.id === id;
+    s.cards = s.cards.filter((c) => c.id !== id);
+    if (!s.cards.length) {
+      p.session = null;
+      return;
+    }
+    s.cursor = s.tasks.slice(0, s.cursor).filter((t) => t.id !== id).length;
+    s.tasks = s.tasks.filter((t) => t.id !== id);
+    s.pending = s.pending.filter((t) => t.id !== id);
+    for (const t of s.pending) t.seen = t.seen.filter((k) => k !== id);
+    if (current) {
+      if (s.cursor === s.tasks.length && s.pending.length) {
+        const wait = s.pending.shift();
+        add(
+          s,
+          s.cards.find((c) => c.id === wait.id),
+          'order',
+          wait.attempt,
+        );
+      }
+      s.phase = s.cursor === s.tasks.length ? 'summary' : 'question';
+    }
+  }
   root.SpeakingPractice = {
+    removeCard,
     inlineSpeech,
     defaults,
     validate,

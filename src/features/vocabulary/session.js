@@ -24,7 +24,7 @@
   };
   function add(session, card, stage, assess = false, attempt = 0) {
     session.tasks.push({
-      id: `${session.id}:${session.tasks.length}`,
+      id: `${session.id}:${session.compacted ? uid() : session.tasks.length}`,
       cardId: card.id,
       stage,
       assess,
@@ -452,7 +452,60 @@
     for (let i = session.cursor; i < session.tasks.length; i++)
       if (session.tasks[i].cardId === cardId) session.tasks[i].invalidated = true;
   }
+  // Remove only the selected custom card. Keep surviving task IDs and their order.
+  function removeCard(state, id) {
+    delete state.items[id];
+    const s = state.session;
+    if (s?.cards.some((c) => c.id === id)) {
+      const removed = new Set(s.tasks.filter((t) => t.cardId === id).map((t) => t.id));
+      const currentRemoved = removed.has(s.tasks[s.cursor]?.id);
+      s.cursor = s.tasks.slice(0, s.cursor).filter((t) => !removed.has(t.id)).length;
+      s.compacted = true;
+      s.cards = s.cards.filter((c) => c.id !== id);
+      s.tasks = s.tasks.filter((t) => !removed.has(t.id));
+      s.events = s.events.filter((e) => e.cardId !== id && !removed.has(e.id));
+      for (const key of removed) delete s.before?.[key];
+      s.contextStarted = s.contextStarted.filter((key) => key !== id);
+      for (const key of ['active', 'round'])
+        if (s.batches?.[key]) s.batches[key] = s.batches[key].filter((k) => !removed.has(k));
+      for (const t of s.tasks)
+        if (t.wordSpacing) t.wordSpacing.seen = t.wordSpacing.seen.filter((k) => k !== id);
+      s.pendingContext = (s.pendingContext || []).filter((p) => p.cardId !== id);
+      for (const p of s.pendingContext) p.seen = p.seen.filter((k) => k !== id);
+      if (!s.cards.length) state.session = null;
+      else if (currentRemoved) {
+        s.draft = '';
+        s.recognition = false;
+        if (s.phase !== 'summary') {
+          if (s.batches) selectBatch(s);
+          else {
+            releaseContext(s);
+            releaseWords(s);
+          }
+          s.phase = s.cursor >= s.tasks.length ? 'summary' : 'question';
+        }
+      }
+    }
+    const p = state.speaking;
+    if (!p) return;
+    delete p.records[id];
+    p.order = p.order.filter((k) => k !== id);
+    const combined = p.combined;
+    if (combined) {
+      delete combined.attempts[id];
+      for (const visits of Object.values(combined.visits)) delete visits[id];
+      root.SpeakingPractice.removeCard(combined, id);
+    }
+    const voice = p.session;
+    if (voice?.ids.includes(id)) {
+      voice.ids = voice.ids.filter((k) => k !== id);
+      voice.cursor = voice.tasks.slice(0, voice.cursor).filter((t) => t.id !== id).length;
+      voice.tasks = voice.tasks.filter((t) => t.id !== id);
+      if (!voice.tasks.length) p.session = null;
+    }
+  }
   root.FiveStageSession = Object.freeze({
+    removeCard,
     contextGap,
     create,
     complete,

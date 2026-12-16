@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {JSDOM,VirtualConsole}=require('jsdom'),{IDBFactory}=require('fake-indexeddb');
 const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-async function boot({factory=new IDBFactory(),local={},session={},hash='#today',spoken=null}={}){
+async function boot({factory=new IDBFactory(),local={},session={},hash='#today',spoken=null,publish=null}={}){
   const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
   const dom=new JSDOM(html,{url:'https://test.invalid/'+hash,runScripts:'outside-only',virtualConsole:vc}),w=dom.window;
   w.indexedDB=factory;w.scrollTo=()=>{};w.console.error=e=>errors.push(e.message);
@@ -13,6 +13,7 @@ async function boot({factory=new IDBFactory(),local={},session={},hash='#today',
   for(const script of w.document.querySelectorAll('script[src]')){
     const file=script.getAttribute('src');
     if(file==='src/app/app.js'){
+      if(publish) w[w.VocabularyCatalog.levels.english_a1].push(publish);
       const open=w.FiveStageDatabase.open;w.FiveStageDatabase.open=async(...args)=>{w.testStore=await open(...args);return w.testStore;};
     }
     await w.eval(fs.readFileSync(path.join(root,file),'utf8'));
@@ -1057,10 +1058,10 @@ test('run badges distinguish levels without changing study state or speaking the
  }finally{await a.close();}
 });
 
-test('AI review queues without exposure or edits and exports self-contained Markdown',async()=>{
+test('Local save queues edits without dictionary exposure and exports self-contained Markdown',async()=>{
   const a=await boot();
   try{
-    const w=a.w,id='english_a1|bank%20(A1)',note='ตรวจคำแปล <bank> & ภาพ';
+    const w=a.w,id='english_a1|bank%20(A1)';
     let blob,filename;
     w.Blob=Blob;
     w.URL.createObjectURL=b=>{blob=b;return 'blob:test';};
@@ -1076,20 +1077,20 @@ test('AI review queues without exposure or edits and exports self-contained Mark
     };
     const before=w.testStore.read().items[id];
     await openEditor();
-    await a.click('[name=reviewTopic]');a.input('[name=reviewNote]',note);
-    await a.click('[data-action=queue-review]');
+    assert.equal(w.document.querySelector('[name=reviewTopic],[name=reviewNote],[data-action=queue-review]'),null);
+    a.input('[name=meaning]','ธนาคารเดิม');await a.submit('#edit-form');
     const state=w.testStore.read();
-    assert.deepEqual(state.items[id],before);assert.equal(state.edits[id],undefined);
-    assert.equal(state.pending[id].type,'review');
+    assert.deepEqual(state.items[id],before);
+    assert.equal(state.pending[id].type,'edit');
     await openTasks();await a.click('[data-action=export-level]');
     assert.match(filename,/^AI-Vocab-Task-ENGLISH_A1-.*\.md$/);
     const md=await blob.text();
     assert.match(md,/build-service-worker.cjs --check/);assert.doesNotMatch(md,/AGENTS\.md/);
     const task=JSON.parse(md.split('~~~json')[1].split('~~~')[0]);
-    assert.equal(task.note,note);assert.equal(task.requests.length,1);
+    assert.equal(task.current.meaning,'ธนาคารเดิม');assert.doesNotMatch(md,/requests|reviewNote|รอ AI ตรวจ/);
     assert.equal(task.source.word,task.current.word);assert.equal(task.id,id);
     await a.click('[data-action=close-dialog]');await openEditor();
-    assert.equal(w.document.querySelector('[name=reviewNote]').value,note);
+    assert.equal(w.document.querySelector('[name=meaning]').value,'ธนาคารเดิม');
     a.input('[name=meaning]','ธนาคารทดสอบ');await a.submit('#edit-form');
     await openTasks();await a.click('[data-action=clear-exported]');await a.click('[data-action=confirm]');
     assert.equal(w.testStore.read().pending[id].type,'edit');
@@ -1097,4 +1098,111 @@ test('AI review queues without exposure or edits and exports self-contained Mark
     assert.match(filename,/Task-ALL-.*\.md$/);assert.match(await blob.text(),/ธนาคารทดสอบ/);
     assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
+});
+
+test('restore keeps same-level English history visible after level labels are added',async()=>{
+  const a=await boot({hash:'#settings'});
+  try {
+    const w=a.w, file=w.document.querySelector('#restore-file'), backup=w.testStore.backup();
+    const id='english_b1|coach';
+    backup.data.items[id]={...w.FiveStageScheduler.blank(),box:3,nextReview:'2026-12-20'};
+    Object.defineProperty(file,'files',{value:[{size:1000,text:async()=>JSON.stringify(backup)}]});
+    file.dispatchEvent(new w.Event('change'));
+    await new Promise(resolve=>setTimeout(resolve,10));
+    await a.click('[data-action=confirm-restore]');
+    await a.click('[data-page=progress]');
+    assert.match(w.document.querySelector('.teacher-progress strong').textContent,/^1 /);
+    assert.equal(w.testStore.read().items[id].box,3);
+    assert.deepEqual(a.errors,[]);
+  } finally {await a.close();}
+});
+
+test('TOPIK export keeps sentense and implicit WebP when only Thai translations change',async()=>{
+  const a=await boot();
+  try{
+    const w=a.w;
+    let blob;
+    w.Blob=Blob;
+    w.URL.createObjectURL=b=>{blob=b;return 'blob:test';};
+    w.URL.revokeObjectURL=()=>{};
+    const click=w.HTMLAnchorElement.prototype.click;
+    w.HTMLAnchorElement.prototype.click=function(){if(!this.download) click.call(this);};
+    await a.click('[data-page=library]');
+    const level=w.document.querySelector('#level');
+    level.value='topik1';level.dispatchEvent(new w.Event('change',{bubbles:true}));
+    a.input('#search','가게');
+    await a.click('[data-action=detail]');await a.click('[data-action=edit]');
+    assert.equal(w.document.querySelector('[name=word]').value,'가게');
+    a.input('[name=meaning]','ร้านค้า 000');a.input('[name=translate]','ฉันซื้อนมที่ร้านค้า 555');
+    await a.submit('#edit-form');
+    await a.click('[data-page=settings]');await a.click('[data-action=pending]');await a.click('[data-action=export-all]');
+    const task=JSON.parse((await blob.text()).split('~~~json')[1].split('~~~')[0]);
+    assert.equal(task.source.imageId,'0001');
+    assert.ok(task.source.sentense);
+    assert.deepEqual(task.current,{...task.before,meaning:'ร้านค้า 000',translate:'ฉันซื้อนมที่ร้านค้า 555'});
+    const saved=w.testStore.read().edits[task.id];
+    assert.equal(saved.sentense,task.source.sentense);
+    assert.equal(saved.imageExtension,undefined);
+    assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+});
+
+test('custom word keeps one card and its SRS after publication, edit and undo',async()=>{
+  let a=await boot({hash:'#settings'});
+  try {
+    await a.click('[data-action=add]');
+    a.input('[name=word]','qa-stable');a.input('[name=meaning]','first');
+    await a.submit('#edit-form');
+    const id=Object.keys(a.w.testStore.read().pending)[0];
+    await a.click('[data-page=library]');a.input('#search','qa-stable');
+    assert.equal(a.w.document.querySelector('[data-action=detail]').dataset.id,id);
+    const list=async()=>{await a.click('[data-page=settings]');await a.click('[data-action=pending]');await a.click('[data-action=pending-details]');};
+    await list();await a.click('#pending-list [data-action=edit]');
+    a.input('[name=meaning]','final');await a.submit('#edit-form');
+    assert.equal(a.w.testStore.read().pending[id].type,'add');
+    const publish={...a.w.testStore.read().edits[id],learningId:id,sentence:'A qa-stable example.'};
+    a.w.testStore.transact(d=>{
+      d.items[id]={...a.w.FiveStageScheduler.blank(),box:4,nextReview:'2027-01-12',history:[{at:200,id:'old',status:'correct',skill:'word'}]};
+      delete d.pending[id];
+    });
+    const prior=JSON.stringify(a.w.testStore.read().items[id]),factory=a.factory;
+    await a.close();
+    a=await boot({factory,publish,hash:'#library'});
+    a.input('#search','qa-stable');
+    const matches=a.w.document.querySelectorAll('[data-action=detail]');
+    assert.equal(matches.length,1);assert.equal(matches[0].dataset.id,id);
+    assert.equal(a.w.testStore.read().edits[id],undefined);
+    await a.click('[data-action=detail]');await a.click('[data-action=edit]');
+    assert.equal(a.w.document.querySelector('#editor-undo'),null);
+    a.input('[name=meaning]','changed');await a.submit('#edit-form');
+    assert.equal(a.w.testStore.read().pending[id].type,'edit');
+    await list();await a.click('#pending-list [data-action=undo-word]');
+    await a.click('.decision button:last-child');
+    const d=a.w.FiveStageStore.preview(a.w.testStore.backup());
+    assert.equal(d.pending[id],undefined);assert.equal(d.edits[id],undefined);
+    assert.equal(JSON.stringify(d.items[id]),prior);assert.deepEqual(a.errors,[]);
+  } finally {await a.close();}
+});
+
+test('remove a custom word from active lesson without losing other progress',async()=>{
+  const a=await boot();
+  try {
+    const w=a.w,d=w.testStore.read(),id='english_a1|custom-QA';
+    const cards=w.VisualEngine.getCards('english_a1',w[w.VocabularyCatalog.levels.english_a1],w.visualImageMap,w.sentenceExerciseMap).slice(0,3);
+    cards[0].id=id;
+    d.session=w.FiveStageSession.create(cards,d.items,{level:'english_a1',mode:'new'},Date.now());
+    const others=d.session.tasks.filter(t=>t.cardId!==id).map(t=>t.id);
+    for(const c of cards)d.items[c.id]={...w.FiveStageScheduler.blank(),box:1,nextReview:'2026-12-20'};
+    d.speaking=w.FiveStageSpeaking.defaults();
+    d.speaking.combined=w.SpeakingPractice.defaults();
+    d.speaking.combined.attempts[id]=55;
+    d.speaking.combined.visits.word[id]='qa';
+    w.FiveStageSession.removeCard(d,id);
+    w.FiveStageStore.validate(d);
+    assert.deepEqual(d.session.tasks.map(t=>t.id),others);
+    assert.equal(JSON.stringify(d).includes(id),false);
+    assert.equal(d.items[cards[1].id].box,1);
+    for (const c of cards.slice(1))w.FiveStageSession.removeCard(d,c.id);
+    assert.equal(d.session,null);
+  } finally {await a.close();}
 });
