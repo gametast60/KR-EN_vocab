@@ -109,7 +109,7 @@ window.flashVocabDataEnA1 = [
 { word:"brown", meaning:"สีน้ำตาล", imageId: "0031", sentence: "She is wearing brown shoes.", translate: "เธอกำลังสวมรองเท้าสีน้ำตาล" },
 { word:"build", meaning:"สร้าง", sentence: "They plan to build a new library here.", translate: "พวกเขาวางแผนจะสร้างห้องสมุดใหม่ที่นี่" },
 { word:"building", meaning:"ตึก, อาคาร", imageId: "0069", sentence: "That tall building has many windows.", translate: "อาคารสูงหลังนั้นมีหน้าต่างหลายบาน" },
-{ word:"Buffet", meaning:"บัฟเฟ่ต์", sentence: "We went to a seafood buffet for dinner.", translate: "เราไปกินบุฟเฟ่ต์อาหารทะเลมื้อเย็น", imageId: "0690" },
+{ word:"Buffet", meaning:"บุฟเฟ่ต์", sentence: "We went to a seafood buffet for dinner.", translate: "เราไปกินบุฟเฟ่ต์อาหารทะเลมื้อเย็น", imageId: "0690" },
 { word:"bus", meaning:"รถเมล์, รถบัส", sentence: "I take the bus to work every morning.", translate: "ฉันนั่งรถเมล์ไปทำงานทุกเช้า", imageId: "0649" },
 { word:"business", meaning:"ธุรกิจ", sentence: "He runs a small coffee business.", translate: "เขาทำธุรกิจร้านกาแฟเล็กๆ" },
 { word:"busy", meaning:"ยุ่ง, ไม่ว่าง", sentence: "Sorry, I am very busy right now.", translate: "ขอโทษนะ ตอนนี้ฉันยุ่งมากเลย", imageId: "0610" },

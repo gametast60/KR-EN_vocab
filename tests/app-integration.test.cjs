@@ -1085,6 +1085,8 @@ test('Local save queues edits without dictionary exposure and exports self-conta
     await openTasks();await a.click('[data-action=export-level]');
     assert.match(filename,/^AI-Vocab-Task-ENGLISH_A1-.*\.md$/);
     const md=await blob.text();
+    assert.match(md,/A-Z.*가나다/);
+    assert.match(md,/แก้ word ในแถวเดิม.*ไม่ต้องรออนุมัติ/);
     assert.match(md,/build-service-worker.cjs --check/);assert.doesNotMatch(md,/AGENTS\.md/);
     const task=JSON.parse(md.split('~~~json')[1].split('~~~')[0]);
     assert.equal(task.current.meaning,'ธนาคารเดิม');assert.doesNotMatch(md,/requests|reviewNote|รอ AI ตรวจ/);
@@ -1094,8 +1096,18 @@ test('Local save queues edits without dictionary exposure and exports self-conta
     a.input('[name=meaning]','ธนาคารทดสอบ');await a.submit('#edit-form');
     await openTasks();await a.click('[data-action=clear-exported]');await a.click('[data-action=confirm]');
     assert.equal(w.testStore.read().pending[id].type,'edit');
+    const checkSettings=count=>{
+      assert.equal(w.document.querySelector('#dialog').open,false);
+      assert.equal(w.location.hash,'#settings');
+      assert.equal(w.document.querySelector('main [data-action=pending] span').textContent,String(count));
+    };
+    checkSettings(1);
+    await a.click('main [data-action=pending]');
     await a.click('[data-action=export-all]');
     assert.match(filename,/Task-ALL-.*\.md$/);assert.match(await blob.text(),/ธนาคารทดสอบ/);
+    await a.click('[data-action=clear-exported]');await a.click('[data-action=confirm]');
+    checkSettings(0);
+    assert.equal(w.testStore.read().edits[id].meaning,'ธนาคารทดสอบ');
     assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
 });
@@ -1158,7 +1170,9 @@ test('custom word keeps one card and its SRS after publication, edit and undo',a
     assert.equal(a.w.document.querySelector('[data-action=detail]').dataset.id,id);
     const list=async()=>{await a.click('[data-page=settings]');await a.click('[data-action=pending]');await a.click('[data-action=pending-details]');};
     await list();await a.click('#pending-list [data-action=edit]');
+    a.input('[name=word]','qa-stable-fixed');
     a.input('[name=meaning]','final');await a.submit('#edit-form');
+    assert.equal(a.w.testStore.read().edits[id].word,'qa-stable-fixed');
     assert.equal(a.w.testStore.read().pending[id].type,'add');
     const publish={...a.w.testStore.read().edits[id],learningId:id,sentence:'A qa-stable example.'};
     a.w.testStore.transact(d=>{
