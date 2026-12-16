@@ -1056,3 +1056,45 @@ test('run badges distinguish levels without changing study state or speaking the
   assert.deepEqual(a.errors,[]);
  }finally{await a.close();}
 });
+
+test('AI review queues without exposure or edits and exports self-contained Markdown',async()=>{
+  const a=await boot();
+  try{
+    const w=a.w,id='english_a1|bank%20(A1)',note='ตรวจคำแปล <bank> & ภาพ';
+    let blob,filename;
+    w.Blob=Blob;
+    w.URL.createObjectURL=b=>{blob=b;return 'blob:test';};
+    w.URL.revokeObjectURL=()=>{};
+    const clickAnchor=w.HTMLAnchorElement.prototype.click;
+    w.HTMLAnchorElement.prototype.click=function(){if(this.download) filename=this.download;else clickAnchor.call(this);};
+    const openEditor=async()=>{
+      await a.click('[data-page=library]');a.input('#search','bank (A1)');
+      await a.click('[data-action=detail]');await a.click('[data-action=edit]');
+    };
+    const openTasks=async()=>{
+      await a.click('[data-page=settings]');await a.click('[data-action=pending]');
+    };
+    const before=w.testStore.read().items[id];
+    await openEditor();
+    await a.click('[name=reviewTopic]');a.input('[name=reviewNote]',note);
+    await a.click('[data-action=queue-review]');
+    const state=w.testStore.read();
+    assert.deepEqual(state.items[id],before);assert.equal(state.edits[id],undefined);
+    assert.equal(state.pending[id].type,'review');
+    await openTasks();await a.click('[data-action=export-level]');
+    assert.match(filename,/^AI-Vocab-Task-ENGLISH_A1-.*\.md$/);
+    const md=await blob.text();
+    assert.match(md,/build-service-worker.cjs --check/);assert.doesNotMatch(md,/AGENTS\.md/);
+    const task=JSON.parse(md.split('~~~json')[1].split('~~~')[0]);
+    assert.equal(task.note,note);assert.equal(task.requests.length,1);
+    assert.equal(task.source.word,task.current.word);assert.equal(task.id,id);
+    await a.click('[data-action=close-dialog]');await openEditor();
+    assert.equal(w.document.querySelector('[name=reviewNote]').value,note);
+    a.input('[name=meaning]','ธนาคารทดสอบ');await a.submit('#edit-form');
+    await openTasks();await a.click('[data-action=clear-exported]');await a.click('[data-action=confirm]');
+    assert.equal(w.testStore.read().pending[id].type,'edit');
+    await a.click('[data-action=export-all]');
+    assert.match(filename,/Task-ALL-.*\.md$/);assert.match(await blob.text(),/ธนาคารทดสอบ/);
+    assert.deepEqual(a.errors,[]);
+  }finally{await a.close();}
+});

@@ -42,13 +42,21 @@ test('source names specify the level; sense-specific sentences and pictures diff
   assert.equal(w.VisualEngine.checkWord(a2, 'run (A2)').status, 'correct');
 });
 test('source sense labels are unique; pronunciation and spelling use the bare word', () => {
-  const [ring, otherRing] = [...cards.values()].filter((c) => c.word.startsWith('ring (A2) '));
-  assert.match(ring.displayWord, /^ring \(A2\) /);
-  assert.notEqual(ring.displayWord, otherRing.displayWord);
-  assert.equal(ring.headword, 'ring');
-  assert.equal(w.VisualEngine.checkWord(ring, 'ring').status, 'correct');
-  assert.equal(w.VisualEngine.checkWord(ring, 'ring1').status, 'incorrect');
-  const last = cards.get('english_a1|' + encodeURIComponent('last (A1)'));
+    const noun = cards.get('english_a2|' + encodeURIComponent('ring (A2)'));
+  const verb = cards.get('english_a2|' + encodeURIComponent('ring (A2) (โทร)'));
+  assert.ok(noun, 'Missing A2 card for ring as jewelry');
+  assert.ok(verb, 'Missing A2 card for ring as a phone call');
+  assert.notEqual(noun.id, verb.id);
+  assert.equal(noun.displayWord, 'ring (A2)');
+  assert.equal(verb.displayWord, 'ring (A2) (โทร)');
+  assert.match(noun.exercise.sentence, /silver ring/);
+  assert.match(verb.exercise.sentence, /ring you/);
+  for (const ring of [noun, verb]) {
+    assert.equal(ring.headword, 'ring');
+    assert.equal(w.VisualEngine.checkWord(ring, 'ring').status, 'correct');
+    assert.equal(w.VisualEngine.checkWord(ring, 'ring1').status, 'incorrect');
+  }
+const last = cards.get('english_a1|' + encodeURIComponent('last (A1)'));
   assert.equal(last.headword, 'last');
   assert.match(last.displayWord, /^last \(A1\)/);
   assert.equal(

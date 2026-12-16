@@ -199,7 +199,7 @@ fs.mkdirSync(output,{recursive:true});
   await p.goto(url+'/#settings');await p.locator('#restore-file').setInputFiles(backupPath);await p.getByRole('button',{name:'กู้คืนข้อมูล',exact:true}).click();
   assert.equal(await p.evaluate(async()=>(await testReadState()).items['english_a1|bank%20(A1)'].box),1);
   await p.goto(url+'/#settings');await p.getByRole('button',{name:'รายการแก้ไขและส่งออก',exact:false}).click();
-  const exported=p.waitForEvent('download');await p.getByRole('button',{name:'ส่งออกทั้งหมด',exact:true}).click();assert.ok((await exported).suggestedFilename().endsWith('.json'));
+  const exported=p.waitForEvent('download');await p.getByRole('button',{name:'ส่งออกทั้งหมด (.md)',exact:true}).click();assert.ok((await exported).suggestedFilename().endsWith('.md'));
   await p.getByRole('button',{name:'ล้างสถานะรายการที่ส่งออกแล้ว',exact:true}).click();await p.getByRole('button',{name:'ยืนยัน',exact:true}).click();
   assert.equal(await p.evaluate(async()=>Object.keys((await testReadState()).pending).length),0);
   await p.getByRole('button',{name:'ปิด',exact:true}).click();await p.getByRole('button',{name:'ซิงก์และตรวจคลังคำศัพท์',exact:false}).click();const readyCount=await p.evaluate(()=>Object.entries(VocabularyCatalog.levels).reduce((n,[level,key])=>n+VisualEngine.getCards(level,window[key],window.visualImageMap,window.sentenceExerciseMap).length,0));await p.getByText('พร้อมเรียน '+readyCount.toLocaleString()+' คำ',{exact:true}).waitFor();
