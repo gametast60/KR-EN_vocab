@@ -632,14 +632,13 @@ test('silent automatic speech unlocks study after its start deadline without cha
   }finally{await a.close();}
 });
 
-test('dictionary and grammar listen buttons replay while other controls remain locked and recover from silence',async()=>{
-  for(const grammar of [false,true]){
-    const a=await boot({hash:grammar?'#grammar-lesson/ko.stem.basic':'#library'});try{
-      if(grammar)await a.click('[data-g-action=learn]');
-      else {a.input('#search','bank (A1)');await a.click('[data-action=detail]');}
+test('dictionary listen buttons replay while other controls remain locked and recover from silence',async()=>{
+  {
+    const a=await boot({hash:'#library'});try{
+      {a.input('#search','bank (A1)');await a.click('[data-action=detail]');}
       const doc=a.w.document,spoken=installSpeakingSpeech(a),timers=captureSpeechStartTimers(a.w);
-      const selectors=grammar?['[data-g-action=read-example]']:['[data-action=detail-speak]','[data-action=sentence-speak]'];
-      const other=grammar?'[data-g-action=learn-next]':'[data-action=edit]';
+      const selectors=['[data-action=detail-speak]','[data-action=sentence-speak]'];
+      const other='[data-action=edit]';
       const before=JSON.stringify(a.w.testStore.read().items);
       for(const selector of selectors){
         await a.click(selector);const stale=spoken.at(-1),count=spoken.length;
@@ -677,76 +676,37 @@ test('deferred dialog close keeps the first study audio alive; cancelling a dial
   }finally{await a.close();}
 });
 
-const courseIds=JSON.parse(fs.readFileSync(path.join(root,'grammar/manifest.json'))).lessons.map(entry=>JSON.parse(fs.readFileSync(path.join(root,'grammar',entry.lesson))).id);
-test('upgraded legacy guided work returns to the route without inventing exposure or erasing a pass',async()=>{
-  let a=await boot({hash:'#grammar-today'});try{
-    const id='ko.go.want',now=Date.now(),S=a.w.GrammarScheduler;
-    const previous=S.assess(S.blank(),{id:'legacy-pass',at:now-10000,startedAt:now-10000,mode:'checkpoint',status:'completed',use:5,understand:5,perSkill:5});
-    a.w.testStore.transact(d=>{d.grammar.items[id]=previous;d.grammar.guided={id,cursor:1,answer:'고 싶어요',feedback:false};});
-    const before=JSON.stringify(a.w.testStore.read().grammar.items[id]);
-    await a.w.testStore.flush();const args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#grammar-guided'};await a.close();a=await boot(args);
-    await new Promise(r=>setTimeout(r,30));
-    assert.equal(a.w.location.hash,'#grammar-lesson/'+id);
-    assert.equal(a.w.testStore.read().grammar.guided,null);
-    assert.equal(JSON.stringify(a.w.testStore.read().grammar.items[id]),before);
-    assert.match(a.w.document.querySelector('main').textContent,/ผ่านแบบทดสอบแล้ว/);
-    assert.match(a.w.document.querySelector('main').textContent,/เนื้อหาใหม่ยังเรียนไม่ครบ/);
-    assert.deepEqual(a.errors,[]);
-  }finally{await a.close();}
-});
+test('Lab keeps legacy progress, resumes by ID and backs up drafts independently of vocabulary',async()=>{
+ let a=await boot({hash:'#grammar-today'})
+ try{
+ const old={version:1,track:'topik2',items:{'ko.go.want':{stage:2,dueAt:123,passedAt:100,lastExposure:99,lastRatedAt:100,learnedAt:90,needsPractice:false,seen:{},history:[{id:'attempt1',at:100,mode:'checkpoint',status:'completed',rated:true,use:5,understand:5,perSkill:5}],reports:[]}},session:null,guided:{id:'ko.go.want',cursor:1,answer:'고 싶어요',feedback:false}}
+ a.w.testStore.transact(d=>{d.grammar=old})
+ const query=sel=>a.w.document.querySelector('#grammar-lab').shadowRoot.querySelector(sel)
+ const click=async sel=>{assert.ok(query(sel),sel);query(sel).click();await new Promise(r=>setTimeout(r,15))}
+ const items=JSON.stringify(a.w.testStore.read().items)
+ await click('.levels button:last-child')
+ await click('.rail button:nth-child(2)')
+ await click('.stage:nth-child(3)')
+ const input=query('input');input.value='도착한';input.dispatchEvent(new a.w.Event('input',{bubbles:true}))
+ a.w.dispatchEvent(new a.w.Event('pagehide'))
+ const args={factory:a.factory,local:snapshot(a.w.localStorage),hash:a.w.location.hash}
+ assert.equal(args.hash,'#grammar-study/ko.topik2.002/2')
+ assert.deepEqual(a.errors,[])
+ await a.close();a=await boot(args)
+ assert.equal(query('input').value,'도착한')
+ await click('#go');assert.match(query('#result').textContent,/ถูกต้อง/)
+ await click('#go');await click('#reveal');await click('#go');await click('#skip')
+ const backup=a.w.testStore.backup(),lab=backup.data.grammarLab
+ assert.equal(lab.records['ko.topik2.002'].runs[2].cursor,3)
+ assert.equal(JSON.stringify(backup.data.grammar),JSON.stringify(old))
+ assert.equal(JSON.stringify(backup.data.items),items)
+ const preview=a.w.testStore.preview(backup,false)
+ assert.equal(JSON.stringify(preview.grammarLab),JSON.stringify(lab))
+ assert.equal(JSON.stringify(preview.grammar),JSON.stringify(old))
+ assert.deepEqual(a.errors,[])
+ }finally{await a.close()}
+})
 
-test('course home prioritizes a ready-to-test lesson over untouched earlier lessons',async()=>{
-  let a=await boot({hash:'#grammar-today'});try{
-    const id='ko.future.plan',l=a.w.GrammarContent.lessons.find(l=>l.id===id),now=Date.now();
-    a.w.testStore.transact(d=>{const p=a.w.GrammarLearning.begin(d.grammar,l,now);p.step=5;p.readSteps=l.learningPath.steps.map(s=>s.id);p.readAt=now;p.guidedAt=now;d.grammar.items[id].lastExposure=now;});
-    await a.w.testStore.flush();const args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#grammar-library'};await a.close();a=await boot(args);
-    assert.equal(a.w.document.querySelectorAll('[data-lesson]').length,12);
-    a.w.location.hash='#grammar-today';await new Promise(r=>setTimeout(r,20));
-    assert.equal(a.w.document.querySelector('.hero [data-g-action]').dataset.gAction,'checkpoint');
-    assert.equal(a.w.document.querySelector('.hero [data-g-action]').dataset.id,id);
-    assert.ok(a.w.document.querySelectorAll('[data-lesson]').length<=3);
-    assert.deepEqual(a.errors,[]);
-  }finally{await a.close();}
-});
-
-for(const id of courseIds)test(id+' workflow resumes reading and guided choices, then checkpoints without hints',async()=>{
-  let a=await boot({hash:'#grammar-lesson/'+id});try{
-    await a.click('[data-g-action=learn][data-id="'+id+'"]');
-    await a.click('[data-g-action=learn-next]');
-    assert.equal(a.w.testStore.read().grammar.items[id].learning.step,1);
-    await a.w.testStore.flush();let args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#grammar-lesson/'+id};await a.close();a=await boot(args);
-    await a.click('[data-g-action=learn][data-id="'+id+'"]');
-    assert.equal(a.w.testStore.read().grammar.items[id].learning.step,1);
-    for(let n=1;n<6;n++)await a.click('[data-g-action=learn-next]');
-    assert.ok(a.w.testStore.read().grammar.items[id].learning.readAt);
-    assert.equal(a.w.testStore.read().grammar.items[id].passedAt,null);
-    const order=JSON.stringify(a.w.testStore.read().grammar.guided.choiceOrder);
-    await a.w.testStore.flush();args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#grammar-lesson/'+id};await a.close();a=await boot(args);
-    await a.click('[data-g-action=resume-guided]');
-    assert.equal(JSON.stringify(a.w.testStore.read().grammar.guided.choiceOrder),order);
-    for(let n=0;n<8;n++){
-      const g=a.w.testStore.read().grammar.guided,q=a.w.GrammarContent.lessons.find(l=>l.id===id).questions.find(q=>q.id===g.questionIds[g.cursor]);
-      if(q.type==='type')a.input('#g-answer',q.accepted[0]);
-      else {const radio=Array.from(a.w.document.querySelectorAll('[name=grammar-choice]')).find(r=>r.value===q.accepted[0]);radio.checked=true;radio.dispatchEvent(new a.w.Event('change',{bubbles:true}));}
-      await a.submit('#guided-answer');assert.ok(a.w.document.querySelector('[data-g-action=guided-next]'));await a.click('[data-g-action=guided-next]');
-    }
-    assert.ok(a.w.testStore.read().grammar.items[id].learning.guidedAt);
-    assert.equal(a.w.testStore.read().grammar.items[id].stage,0);
-    await a.click('[data-g-action=checkpoint]');
-    for(let n=0;n<10;n++){
-      const s=a.w.testStore.read().grammar.session,q=s.questions[s.cursor];
-      assert.equal(a.w.document.querySelector('.g-word-bank'),null);
-      assert.ok(!a.w.document.querySelector('main').textContent.includes('ขอคำใบ้'));
-      if(q.type==='type')a.input('#g-answer',q.accepted[0]);
-      else {const radio=Array.from(a.w.document.querySelectorAll('[name=grammar-choice]')).find(r=>r.value===q.accepted[0]);radio.checked=true;radio.dispatchEvent(new a.w.Event('change',{bubbles:true}));}
-      await a.submit('#grammar-answer');
-    }
-    assert.ok(a.w.testStore.read().grammar.items[id].passedAt);
-    const nextId=courseIds[courseIds.indexOf(id)+1]||courseIds[0];
-    assert.ok(a.w.document.querySelector('[data-g-action=learn][data-id="'+nextId+'"]'));
-    assert.deepEqual(a.errors,[]);
-  }finally{await a.close();}
-});
 test('dictionary is read-only; typing does not transact; draft survives reload and pause',async()=>{
   let a=await boot();try{
     const revision=a.w.testStore.read().revision;

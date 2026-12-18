@@ -22,3 +22,5 @@ Approved product constraints:
   and queues repair practice. Never infer approval from identical Thai meanings.
 - Preserve all learning history when migrating storage. Keep original localStorage
   as recovery data; never silently reset on migration or persistence failure.
+
+For grammar authoring, read `ไวยากรณ์1-4/AGENTS.md` first if the authoring folder is present.

@@ -50,10 +50,8 @@
     for (const row of [...Object.values(data?.edits || {}), ...(data?.session?.cards || [])])
       if (!aliases(row?.wordAcceptedAnswers) || !aliases(row?.wordAlternatives))
         throw Error('คำตอบทางเลือกต้องเป็นรายการคำที่ตรวจแล้ว');
-    if (data && root.GrammarScheduler) {
-      if (data.grammar === undefined) data.grammar = root.GrammarScheduler.defaults();
-      root.GrammarScheduler.validate(data.grammar);
-    }
+    if (data?.grammarLab !== undefined && root.GrammarLabState)
+      root.GrammarLabState.validate(data.grammarLab);
     if (
       !data ||
       data.version !== 1 ||
@@ -431,9 +429,6 @@
               new Date(item[field] + 'T12:00:00').getTime(),
               delta,
             );
-      if (next.grammar)
-        for (const item of Object.values(next.grammar.items))
-          if (item.dueAt) item.dueAt += delta * 86400000;
     }
     return validate(next);
   }

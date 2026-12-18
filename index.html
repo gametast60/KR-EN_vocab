@@ -9,6 +9,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="stylesheet" href="src/styles/app.css">
+  <link rel="stylesheet" href="src/styles/grammar.css" media="not all">
 </head>
 <body>
   <div id="shell">
@@ -29,7 +30,7 @@
         </select>
       </label>
     </header>
-    <div id="mode-switch" class="mode-switch" role="navigation" aria-label="เลือกวิชา">
+    <div id="mode-switch" class="mode-switch" role="navigation" aria-label="เลือกวิชา" hidden>
       <a href="#today" data-mode="vocabulary">คำศัพท์</a>
       <a href="#grammar-today" data-mode="grammar">ไวยากรณ์</a>
     </div>
@@ -65,21 +66,17 @@
   <script src="src/features/vocabulary/card-engine.js"></script>
   <script src="src/features/vocabulary/scheduler.js"></script>
   <script src="src/features/vocabulary/personal-teacher.js"></script>
-  <script src="src/features/grammar/scheduler.js"></script>
   <script src="src/features/speaking/session.js"></script>
   <script src="src/features/speaking/practice.js"></script>
   <script src="src/features/speaking/practice-ui.js"></script>
   <script src="src/platform/recorder.js"></script>
   <script src="src/features/speaking/ui.js"></script>
+  <script src="src/features/grammar/state.js"></script>
   <script src="src/storage/store.js"></script>
   <script src="src/storage/database.js"></script>
   <script src="src/features/vocabulary/session.js"></script>
   <script src="src/platform/audio.js"></script>
   <script src="grammar/generated/content.js"></script>
-  <script src="src/features/grammar/catalog.js"></script>
-  <script src="src/features/grammar/session.js"></script>
-  <script src="src/features/grammar/learning.js"></script>
-  <script src="src/features/grammar/integration.js"></script>
   <script src="src/features/grammar/ui.js"></script>
   <script src="src/platform/updater.js"></script>
   <script src="src/app/draft.js"></script>

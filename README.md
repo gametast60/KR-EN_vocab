@@ -1,6 +1,6 @@
 # 5 Stage MVP 6.1
 
-Grammar MVP is available from the subject switch. See [the grammar content guide](grammar/README.md) for the 12 pilot objectives, separate lesson/question JSON files, source inventory, SRS policy, game adapter, and update workflow. Grammar progress is stored and backed up alongside vocabulary under a separately versioned `grammar` field. Run `node tools/build-grammar.cjs --check` when verifying source changes.
+Grammar Lab V2.7 is available from the subject switch. Read [the authoring workflow](ไวยากรณ์1-4/AGENTS.md) before adding lessons. Progress is stored by lesson ID in grammarLab, independently of vocabulary. Run `node tools/lint-grammar.cjs --next` to check content and find the next lessons.
 
 Mobile-first static application for Korean and English vocabulary. The four tabs are Today, Library, Progress and Settings. The original six vocabulary files and VocabularyStudio remain the source content; images are optional.
 
@@ -33,20 +33,20 @@ second runtime asset list to maintain. Keep those local paths explicit in the en
 
 Local preview: `http://127.0.0.1:8787`. For an installed mobile app, deploy the static files to the existing HTTPS origin so its browser storage is retained. This change does not publish a site or add a backend. Offline operation becomes available after the service worker finishes its first installation; speech availability depends on installed device voices.
 
-Browser integration tests use Playwright and Microsoft Edge with an isolated temporary profile:
+Browser integration tests use Playwright and Chrome or Microsoft Edge with an isolated temporary profile:
 
 ```sh
 node tests/mobile-browser.cjs
 node tests/grammar-browser.cjs
 ```
 
-Install/provide Playwright outside the application or put its package directory on `NODE_PATH`. Set `BROWSER_CHANNEL=chrome` to use Chrome. Test screenshots/backups go to the system temporary `five-stage-mobile-qa` directory (override with `FIVE_STAGE_TEST_OUTPUT`). No browser testing dependency ships to users.
+Install/provide Playwright outside the application or put its package directory on `NODE_PATH`. Set `BROWSER_CHANNEL=chrome` or `BROWSER_CHANNEL=msedge` to select a browser. Test screenshots/backups go to the system temporary `five-stage-mobile-qa` directory (override with `FIVE_STAGE_TEST_OUTPUT`). No browser testing dependency ships to users.
 
 ## Structure
 
 - `src/app/`: boot, routing, application workflows, and resumable input drafts.
 - `src/features/vocabulary/`: catalog, card/sentence engines, SRS, queue, and vocabulary views.
-- `src/features/grammar/`: grammar catalog validation, SRS, sessions, learning, and UI.
+- `src/features/grammar/`: Grammar Lab UI and progress validation.
 - `src/features/speaking/`: speaking queue and UI.
 - `src/storage/`: validation, legacy backup compatibility, IndexedDB, and durable pending writes.
 - `src/platform/`: native speech, microphone recording, and PWA update lifecycle.

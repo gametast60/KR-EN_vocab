@@ -179,19 +179,6 @@
     });
     return data;
   }
-  function exposeWords(words) {
-    const ids = catalog.filter((c) => words.includes(c.word)).map((c) => c.id);
-    if (ids.length)
-      save((d) => {
-        for (const id of ids) {
-          Session.exposeWord(d, id);
-          d.items[id] ||= S.blank();
-          PersonalTeacher.markStarted(d.items[id], Date.now());
-          d.items[id].lastExposure = Date.now();
-          d.items[id].contextExposure = Date.now();
-        }
-      });
-  }
   // Keep saved IDs stable across level-label changes, including unfinished rounds.
   const previousIds = new Map();
   for (const [level, rows] of Object.entries(original)) {
@@ -523,6 +510,7 @@
   function render(target = page) {
     if (page === 'study' && target !== 'study') leaveStudy();
     if (page === 'speaking' && target !== 'speaking') speakingUI?.leave();
+    grammarUI?.flush();
     const grammar = target.startsWith('grammar-');
     page = grammar
       ? target
@@ -536,14 +524,11 @@
     syncStudyViewport();
     document.body.classList.toggle(
       'studying',
-      page === 'study' ||
-        page === 'grammar-study' ||
-        page === 'grammar-guided' ||
-        page.startsWith('grammar-learn/'),
+      page === 'study' || page.startsWith('grammar-study/'),
     );
     $('level').value = data.settings.level;
     $('level').closest('label').hidden = grammar || page === 'speaking' || page === 'today';
-    $('mode-switch').hidden = document.body.classList.contains('studying');
+    $('mode-switch').hidden = page !== 'today' && page !== 'grammar-today';
     document
       .querySelectorAll('#mode-switch a')
       .forEach((a) =>
@@ -1564,7 +1549,7 @@ node --test tests/*.test.cjs
             d.items = {};
             delete d.settings.teacher;
             d.session = null;
-            d.grammar = GrammarScheduler.defaults();
+            d.grammarLab = GrammarLabState.defaults();
             d.speaking = FiveStageSpeaking.defaults();
           });
           go('today');
@@ -1804,6 +1789,7 @@ node --test tests/*.test.cjs
   document.addEventListener('visibilitychange', () => {
     try {
       if (document.hidden) {
+        grammarUI?.flush();
         flushDraft();
         flushExposures();
         stop();
@@ -1830,6 +1816,7 @@ node --test tests/*.test.cjs
   }, 60000);
   window.addEventListener('unload', () => clearInterval(teacherRefresh));
   window.addEventListener('pagehide', () => {
+    grammarUI?.flush();
     try {
       flushDraft();
       flushExposures();
@@ -1851,16 +1838,7 @@ node --test tests/*.test.cjs
     store = await FiveStageDatabase.open(localStorage, { onError: handleError });
     data = store.read();
     restoreDraft();
-    grammarUI = GrammarUI.create({
-      read: () => data,
-      save,
-      go,
-      notify,
-      main,
-      showDialog,
-      closeDialog,
-      exposeWords,
-    });
+    grammarUI = GrammarUI.create({ read: () => data, save, go, main, handleError });
     speakingUI = FiveStageSpeakingUI.create({
       read: () => data,
       save,
