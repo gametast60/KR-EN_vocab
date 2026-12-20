@@ -848,6 +848,7 @@
       }</details>`,
     );
     // Dictionary lookup does not change SRS exposure times.
+    window.VocabMotion?.copyButtons(c.displayWord, sentence && c.exercise.sentence);
   }
   const field = (name, label, value = '', type = 'text') =>
     `<label class="field">${label}<input name="${name}" type="${type}" value="${esc(value)}" ${['word', 'meaning'].includes(name) ? 'required' : ''}></label>`;
@@ -1260,8 +1261,13 @@ node --test tests/*.test.cjs
       renderLibraryResults();
     },
     'clear-selection': () => {
+      const previous = [...selected];
       selected.clear();
       renderLibraryResults();
+      window.VocabMotion?.undoSelection(() => {
+        previous.forEach((id) => selected.add(id));
+        renderLibraryResults();
+      });
     },
     'selected-practice': () => {
       const ids = [...selected],
@@ -1379,7 +1385,7 @@ node --test tests/*.test.cjs
             .join(' · ')
         : `${row.displayWord || row.word} — ${row.meaning} · เรียนคำได้ ยังไม่มีโจทย์ประโยค`;
     },
-    'save-settings': () => {
+    'save-settings': async (button) => {
       const count = Number($('setting-count').value),
         warning = Number($('setting-warning').value);
       if (
@@ -1399,7 +1405,17 @@ node --test tests/*.test.cjs
           autoNext: $('setting-next').checked,
         }),
       );
-      notify('บันทึกการตั้งค่าแล้ว');
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      try {
+        await store.flush?.();
+        notify('บันทึกการตั้งค่าแล้ว');
+        button.classList.add('saved-settings');
+        setTimeout(() => button.classList.remove('saved-settings'), 1400);
+      } finally {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+      }
     },
     'save-teacher': () => {
       const count = Number($('teacher-count').value),
@@ -1649,7 +1665,14 @@ node --test tests/*.test.cjs
       flushExposures();
       if (await studyAction(b)) return;
       if (!b.isConnected || b.disabled) return;
-      await actions[b.dataset.action]?.(b);
+      if (b.dataset.action === 'update') {
+        b.setAttribute('aria-busy', 'true');
+        try {
+          await actions.update(b);
+        } finally {
+          b.removeAttribute('aria-busy');
+        }
+      } else await actions[b.dataset.action]?.(b);
     } catch (error) {
       handleError(error);
     }

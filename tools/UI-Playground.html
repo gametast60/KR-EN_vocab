@@ -1,0 +1,62 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V5 • ห้องทดลอง UI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#202844;font:16px/1.55 Tahoma,system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:20px 14px 100px}header{background:radial-gradient(circle at 95% 120%,#7961ec,transparent 55%),#22274e;color:white;padding:28px;border-radius:24px}small{letter-spacing:2px;color:#aeeedc;font-weight:bold}h1{font-size:clamp(26px,5vw,40px);margin:10px 0}header p{margin:0;color:#e6e9ff}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:15px;margin-top:18px}article{background:white;border:1px solid #e1e6f2;padding:19px;border-radius:20px;box-shadow:0 4px 10px #25387a06}article:has(.pick:checked){border-color:#6756df;box-shadow:0 0 0 1px #6756df}h2,footer,.row{display:flex;align-items:center;gap:9px}h2{font-size:17px;margin:0}i{font: bold 13px monospace;color:#604ed3;background:#efedff;padding:6px;border-radius:9px}label{cursor:pointer;margin-left:auto;font-size:14px}.pick{accent-color:#6450df;width:17px;height:17px;vertical-align:middle}p{color:#606982;font-size:14px}.demo{display:grid;place-items:center;min-height:124px;background:#f6f7fc;border-radius:14px;padding:12px;text-align:center}button,input,textarea{font:inherit;border:0;border-radius:12px;padding:10px 14px}button{background:#5746ce;color:white;cursor:pointer;transition:transform .14s;touch-action:manipulation}button:active{transform:scale(.96)}button:disabled{opacity:.6}input:not(.pick),textarea{min-width:0;width:100%;border:1px solid #ccd3e4;transition:.2s}input:focus,button:focus-visible{outline:3px solid #a7a0ff;box-shadow:0 0 0 6px #7567ff22}output{font-size:14px;color:#116853}.bad{color:#b32d42}.switch{width:66px;padding:4px;border-radius:30px;background:#778199}.switch:before{display:block;content:'';background:white;width:29px;height:29px;border-radius:50%;transition:.22s}.switch[aria-pressed=true]{background:#14866e}.switch[aria-pressed=true]:before{transform:translateX(29px)}#press{position:relative;overflow:hidden;padding:15px 36px}em{position:absolute;width:340px;height:340px;border-radius:50%;background:#ffffff66;transform:translate(-50%,-50%);pointer-events:none;animation:wave .55s forwards}@keyframes wave{from{scale:.01;transform-origin:0 0}to{opacity:0;transform-origin:0 0}}#badge{display:inline-block;background:#ffe0df;color:#b43551;padding:2px 12px;border-radius:20px}#pic{font-size:40px;width:100%;border-radius:10px}.loading{background:linear-gradient(100deg,#dee3ee 35%,white,#dee3ee 65%) 0/300%;animation:shine .9s infinite}@keyframes shine{to{background-position:100%}}.spin:before{content:'';display:inline-block;width:14px;height:14px;border:2px solid;border-right-color:transparent;border-radius:50%;margin-right:8px;animation:spin .6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#card{width:90%;background:white;color:#493bc0;box-shadow:0 4px 12px #23236418;font-size:22px}progress{width:94%;accent-color:#14866e}footer{position:fixed;bottom:0;left:0;right:0;justify-content:center;background:#fffffffa;padding:13px;box-shadow:0 -5px 22px #19234912;z-index:2}dialog{width:min(92%,420px);border:0;border-radius:20px;padding:22px}dialog::backdrop{background:#151a3f88}textarea{margin:14px 0}#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#202844;color:white;border-radius:14px;padding:10px 18px;white-space:nowrap}button.light{background:#eae7ff;color:#4637ae}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main><header><small>VOCAB V5　/　UI LAB</small><h1>ลองเล่น เลือกแบบที่ชอบ</h1><p>ติ๊ก “ชอบ” แล้วคัดลอกเลขที่เลือกไปส่งในแชท • ข้อมูลจำลองทั้งหมด รีเฟรชเพื่อเริ่มใหม่</p></header><section></section></main>
+<footer><strong id="count">เลือกแล้ว 0/15</strong><button id="summary">ดูรายการที่เลือก ↗</button></footer>
+<div id="toast" role="status" hidden></div>
+<dialog><h2>ลูกเล่นที่ชอบ</h2><textarea readonly rows="7"></textarea><div class="row"><button id="copyList">คัดลอกรายการ</button><button class="light" onclick="this.closest('dialog').close()">กลับไปลอง</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),by=id=>$('#'+id),btn=(id,t)=>'<button id="'+id+'">'+t+'</button>',field=(id,t)=>'<input autocomplete="off" id="'+id+'" aria-label="'+t+'" placeholder="'+t+'">',out=id=>'<output id="'+id+'"></output>'
+const items=[
+['คลื่นสัมผัส','แตะกลางปุ่มหรือริมปุ่มเพื่อเทียบจุดเริ่มคลื่น',btn('press','เริ่มเรียน →')],
+['สวิตช์เสียง','ลองเปิดและปิดการอ่านอัตโนมัติ (จำลอง)','<div class="row"><button class="switch" aria-label="อ่านอัตโนมัติ" aria-pressed="false"></button>'+out('voice')+'</div>'],
+['เพิ่มลดจำนวน','แตะ − หรือ + หรือพิมพ์เองได้ 1–200 คำ','<div class="row">'+btn('less','−')+'<input type="number" aria-label="จำนวนคำ" min="1" max="200" value="20" id="qty" style="width:95px;text-align:center">'+btn('more','+')+'</div>'],
+['กรอบโฟกัส','ลองแตะช่องค้นหา แล้วแตะด้านนอก',field('search','ค้นหาคำศัพท์…')],
+['ตรวจตรงช่อง','ลองกรอก 학교 ที่มีอยู่แล้ว หรือคำอื่น',field('word','คำศัพท์เกาหลี')+out('valid')],
+['วัดความยาว','ลองพิมพ์ประโยคให้ครบ 20 ตัวอักษร',field('phrase','ประโยคตัวอย่าง')+'<progress max="20" value="0"></progress>'+out('lengthOut')],
+['ปุ่มระหว่างรอ','ลองกดซ้ำระหว่างจำลองการสำรองข้อมูล',btn('save','สำรองข้อมูล')],
+['โครงรอภาพ','ลองโหลดภาพจำลองซ้ำเพื่อดูแสงวิ่ง','<div id="pic">🍎</div>'+btn('load','โหลดภาพใหม่')],
+['แสดงผลทันที','จำลองปักดาวแล้วบันทึกล้มเหลว ดูการคืนค่า',btn('star','☆ ปักดาว')+out('statusOut')],
+['ตัวเลขเด้ง','เพิ่มคำเข้ากล่องคำผิดจำลอง','<div class="row">คำผิด <b id="badge">0</b>'+btn('add','+ เพิ่มคำ')+'</div>'],
+['คัดลอก','ลองคัดลอกแล้ววางในช่องค้นหาข้อ 04','<div class="row">사과 '+btn('copy','คัดลอก')+'</div>'],
+['พลิกการ์ด','แตะการ์ดเพื่อสลับคำศัพท์และคำแปล',btn('card','학교')],
+['ตรวจคำตอบ','ลองตอบ cat หรือคำอื่น แล้วกดตรวจ','<div class="row">'+field('answer','แมว ภาษาอังกฤษ')+btn('check','ตรวจ')+'</div>'+out('result')],
+['ความคืบหน้า','ทำครบ 5 คำเพื่อดูผล แล้วลองซ้ำ','<div style="width:100%;background:#dce2ee;border-radius:9px"><div id="bar" style="height:10px;width:0;background:#169a82;border-radius:9px;transition:width .35s"></div></div>'+btn('next','ทำต่อ · 0/5')],
+['แจ้งเตือนย้อนกลับ','นำคำออก แล้วลองกดย้อนกลับภายใน 4 วินาที',out('item')+btn('remove','นำออก')]
+]
+$('section').innerHTML=items.map(([name,hint,html],i)=>'<article><h2><i>'+String(i+1).padStart(2,'0')+'</i>'+name+'<label><input type="checkbox" class="pick">ชอบ</label></h2><p>'+hint+'</p><div class="demo">'+html+'</div></article>').join('')
+const click=(id,fn)=>by(id).onclick=()=>fn(by(id)),motion=(el,frames,duration=340)=>el.animate(frames,matchMedia('(prefers-reduced-motion: reduce)').matches?0:duration)
+by('press').onclick=e=>{let r=e.currentTarget.getBoundingClientRect(),a=document.createElement('em');a.style.left=(e.detail?e.clientX-r.left:r.width/2)+'px';a.style.top=(e.detail?e.clientY-r.top:r.height/2)+'px';e.currentTarget.append(a);setTimeout(()=>a.remove(),560)}
+by('voice').value='ปิดเสียง'
+$('.switch').onclick=function(){let on=this.getAttribute('aria-pressed')==='false';this.setAttribute('aria-pressed',on);by('voice').value=on?'เปิดเสียง':'ปิดเสียง'}
+let q=by('qty')
+function change(n){q.value=Math.max(1,Math.min(200,Math.round(+q.value)+n));by('less').disabled=q.value==1;by('more').disabled=q.value==200;motion(q,{transform:['translateY(4px)','none']},150)}
+q.onchange=()=>change(0);click('less',()=>change(-1));click('more',()=>change(1))
+by('word').oninput=e=>{let w=e.target.value.trim(),o=by('valid');o.className=!w||w==='학교'?'bad':'';o.value=!w?'กรุณากรอกคำศัพท์':w==='학교'?'มีคำนี้ใน TOPIK 1 แล้ว':'✓ ไม่ซ้ำในชุดทดลอง'}
+by('phrase').oninput=e=>{let n=Array.from(e.target.value).length;$('progress').value=n;by('lengthOut').value=n+' / 20 '+(n>=20?'✓':'')}
+function busy(id,start,end,delay=1400){click(id,b=>{b.disabled=true;start(b);setTimeout(()=>{end(b);b.disabled=false},delay)})}
+busy('save',b=>{b.className='spin';b.textContent='กำลังสำรอง'},b=>{b.className='';b.textContent='✓ สำเร็จ · ลองอีกครั้ง'})
+let pic=by('pic'),fruit=false
+busy('load',()=>{pic.className='loading';pic.innerHTML='&nbsp;'},()=>{pic.className='';pic.textContent=(fruit=!fruit)?'🍊':'🍎';motion(pic,{opacity:[0,1]})})
+busy('star',b=>{b.textContent='★ ปักแล้ว';by('statusOut').value='กำลังบันทึก…'},b=>{b.textContent='☆ ปักดาว';by('statusOut').value='บันทึกไม่ได้ คืนค่าเดิมแล้ว'})
+click('add',()=>{let b=by('badge');b.textContent++;motion(b,{transform:['scale(1)','scale(1.4)','scale(1)']})})
+async function copyText(b,t){let old=b.textContent;b.disabled=true;try{await navigator.clipboard.writeText(t);b.textContent='✓ คัดลอกแล้ว'}catch{if(b.id==='copyList')$('textarea').select();b.textContent='เลือกข้อความเพื่อคัดลอกเอง'}setTimeout(()=>{b.disabled=false;b.textContent=old},1600)}
+click('copy',b=>copyText(b,'사과'))
+busy('card',b=>motion(b,{transform:['none','rotateY(90deg)']},150),b=>{b.textContent=b.textContent==='학교'?'โรงเรียน':'학교';motion(b,{transform:['rotateY(-90deg)','none']},150)},150)
+let a=by('answer'),o=by('result')
+a.oninput=()=>{o.value='';a.style.borderColor=''}
+a.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)by('check').click()}
+click('check',()=>{let ok=a.value.trim().toLowerCase()==='cat';o.value=ok?'✓ ถูกต้อง':'ลองอีกครั้ง';o.className=ok?'':'bad';a.style.borderColor=ok?'green':'crimson';if(!ok)motion(a,{transform:[0,-5,5,-4,4,0].map(x=>'translateX('+x+'px)')})})
+let n=0
+click('next',b=>{n=(n+1)%6;by('bar').style.width=n*20+'%';b.textContent=n===5?'✓ ครบ 5 คำ · เริ่มใหม่':'ทำต่อ · '+n+'/5'})
+let toast=by('toast'),timer
+function reset(){clearTimeout(timer);toast.hidden=true;by('item').value='바다 · ทะเล';by('remove').textContent='นำออก'}
+reset()
+click('remove',b=>{if(by('item').value==='นำออกแล้ว')return reset();by('item').value='นำออกแล้ว';b.textContent='เริ่มใหม่';toast.innerHTML='นำ 바다 ออกแล้ว '+btn('undo','ย้อนกลับ');toast.hidden=false;click('undo',reset);timer=setTimeout(()=>toast.hidden=true,4000)})
+const selected=()=>items.map(([name],i)=>document.querySelectorAll('.pick')[i].checked?(i+1)+' '+name:'').filter(Boolean)
+$('section').onchange=()=>by('count').textContent='เลือกแล้ว '+selected().length+'/15'
+click('summary',()=>{$('textarea').value=selected().join('\n')||'ยังไม่ได้เลือก';by('copyList').disabled=!selected().length;$('dialog').showModal()})
+click('copyList',b=>copyText(b,$('textarea').value))
+</script></html>
