@@ -484,7 +484,7 @@ window.flashVocabDataEnB2 = [
 { word:"plot (B2)", meaning:"วางแผนลับ, สมคบคิด", sentence: "The characters plot to steal a famous painting.", translate: "ตัวละครวางแผนลับเพื่อขโมยภาพวาดชื่อดัง" },
 { word:"plus (B2)", meaning:"อีกทั้ง, แถมยัง", sentence: "This bike is cheap, plus it comes with a lock.", translate: "จักรยานคันนี้ราคาถูก แถมยังมีกุญแจล็อกมาให้ด้วย" },
 { word:"pointed", meaning:"แหลม", sentence: "Be careful with that pointed umbrella tip.", translate: "ระวังปลายร่มที่แหลมๆ อันนั้นด้วยนะ" },
-{ word:"popularity", meaning:"ความนิยม", sentence: "This street food stall is growing in popularity.", translate: "ร้านอาหารริมทางร้านนี้กำลังได้รับความนิยมมากขึ้น" },
+{ word:"popularity", meaning:"ความนิยม", sentence: "This street food stall is growing in popularity.", translate: "ร้านอาหารริมทางร้านนี้กำลังได้รับความนิยมมากขึ้น", imageId: "1204" },
 { word:"pose", meaning:"ก่อให้เกิด, โพสท่า", sentence: "Stand by the fountain and pose for a photo.", translate: "ไปยืนข้างน้ำพุแล้วโพสท่าถ่ายรูปสิ" },
 { word:"position (B2)", meaning:"จัดตำแหน่ง, วางให้เข้าที่", sentence: "Position the camera so that everyone is in the picture.", translate: "จัดตำแหน่งกล้องให้ทุกคนอยู่ในภาพ" },
 { word:"positive (B2)", meaning:"ข้อดี, ด้านบวก", sentence: "One positive of the new schedule is that we start later.", translate: "ข้อดีอย่างหนึ่งของตารางใหม่คือเราเริ่มงานสายขึ้น" },
