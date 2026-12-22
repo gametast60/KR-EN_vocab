@@ -40,7 +40,7 @@ fs.mkdirSync(output,{recursive:true});
     const d=await testReadState(),S=FiveStageScheduler;d.settings.autoAudio=false;d.settings.autoNext=false;
     d.settings.teacher={...PersonalTeacher.defaults(),newGoal:2,count:6};
     for(const level of ['topik1','english_a1']){
-      const c=VisualEngine.getCards(level,window[VocabularyCatalog.levels[level]],window.visualImageMap,window.sentenceExerciseMap)[0];
+      const c=VisualEngine.getCards(level,window[VocabularyCatalog.levels[level]],window.visualImageMap,window.sentenceExerciseMap).find(card=>card.file);
       d.items[c.id]={...S.blank(),box:2,nextReview:S.date(Date.now())};
     }
     await FiveStageDatabase.recover(d,localStorage);
@@ -65,7 +65,26 @@ fs.mkdirSync(output,{recursive:true});
   assert.match(await gp.locator('#teacher-source-note').innerText(),/รอบนี้ทวน 2 คำ/);
   await gp.locator('#teacher-source-start').click();await gp.locator('#answer').waitFor();
   const guidedState=await gp.evaluate(async()=>{const s=(await testReadState()).session;return {id:s.id,mode:s.mode,levels:s.levels,cards:s.cards.map(c=>c.id),tasks:s.tasks};});
-  assert.equal(guidedState.mode,'due');assert.equal(guidedState.levels.length,2);assert.equal(guidedState.cards.length,2);
+  assert.equal(guidedState.mode,'due');assert.equal(guidedState.levels.length,2);
+  for(const [width,height] of [[390,844],[320,420],[390,390]]){
+    await gp.setViewportSize({width,height});
+    await gp.locator('#answer').focus();
+    await gp.waitForFunction(()=>Math.abs(parseFloat(document.documentElement.style.getPropertyValue('--study-height'))-visualViewport.height)<1);
+    const current=await gp.locator('.study-label').evaluate(el=>{
+      const [title,badge,stage]=el.children;
+      const img=document.querySelector('.study-card img')?.getBoundingClientRect();
+      const meaning=document.querySelector('.study-card .meaning').getBoundingClientRect();
+      const answer=document.querySelector('#answer').getBoundingClientRect();
+      const rect=badge.getBoundingClientRect();
+      return {title:title.textContent,badge:badge.textContent,stage:stage.textContent,background:getComputedStyle(badge).backgroundColor,imgRight:img?.right,meaningLeft:meaning.left,answerBottom:answer.bottom,badgeTop:rect.top,badgeRight:rect.right,overflow:document.documentElement.scrollWidth>innerWidth+1};
+    });
+    assert.equal(current.title,'พิมพ์คำศัพท์');assert.equal(current.stage,'Stage 3');
+    assert.match(current.badge,/^(เกาหลี · TOPIK 1|อังกฤษ · A1)$/);
+    assert.equal(current.background,current.badge.startsWith('เกาหลี')?'rgb(228, 95, 105)':'rgb(187, 239, 170)');
+    assert.ok(!current.overflow&&current.badgeTop>=0&&current.badgeRight<=width+1&&current.answerBottom<=height+1,JSON.stringify(current));
+    if(height<540&&current.imgRight!=null)assert.ok(current.imgRight<=current.meaningLeft,'compact image stays left');
+  }
+  await gp.setViewportSize({width:390,height:844});assert.equal(guidedState.cards.length,2);
   await gp.locator('#answer').fill('unfinished');await gp.reload();await gp.locator('#answer').waitFor();
   assert.equal(await gp.locator('#answer').inputValue(),'unfinished');
   assert.deepEqual(await gp.evaluate(async()=>{const s=(await testReadState()).session;return {id:s.id,mode:s.mode,levels:s.levels,cards:s.cards.map(c=>c.id),tasks:s.tasks};}),guidedState);
@@ -91,6 +110,7 @@ fs.mkdirSync(output,{recursive:true});
   assert.ok((await page.locator('#library-results').innerText()).includes('ธนาคาร (ทดสอบ)'));
   await page.locator('[data-select]').first().check();await page.getByRole('button',{name:'ฝึกคำที่เลือก'}).click();
   await page.locator('[name=format]').selectOption('word');await page.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();await page.locator('#answer').waitFor();
+  assert.equal(await page.locator('.study-level-badge--en').innerText(),'อังกฤษ · A1');
   await page.locator('#answer').fill('ban');await page.reload();await page.locator('#answer').waitFor();assert.equal(await page.locator('#answer').inputValue(),'ban');
   await page.locator('#answer').fill('bank');await page.getByRole('button',{name:'ตรวจคำตอบ',exact:true}).click();await page.getByRole('heading',{name:'ถูกต้อง',exact:true}).waitFor();
   assert.equal(await page.evaluate(async()=>(await testReadState()).items['english_a1|bank%20(A1)'].box),0);
@@ -103,6 +123,7 @@ fs.mkdirSync(output,{recursive:true});
   await page.getByRole('button',{name:'ดูตัวอย่างโจทย์',exact:true}).click();assert.ok((await page.locator('#editor-preview').innerText()).includes('เรียงประโยค:'));
   await page.getByRole('button',{name:'บันทึกในเครื่อง',exact:true}).click();await page.selectOption('#level','topik1');await page.locator('#search').fill('테스트단어');
   await page.locator('[data-select]').first().check();await page.getByRole('button',{name:'ฝึกคำที่เลือก'}).click();await page.getByRole('button',{name:'เริ่มเรียน',exact:true}).click();await page.locator('#answer').waitFor();
+  assert.equal(await page.locator('.study-level-badge--ko').innerText(),'เกาหลี · TOPIK 1');
   await page.locator('#answer').fill('테스');
   const compositionAllowed=await page.locator('#answer').evaluate(el=>el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true,cancelable:true})));
   assert.equal(compositionAllowed,false,'IME composition Enter must cancel native submission');

@@ -189,6 +189,10 @@
         5: 'เรียงประโยค',
         6: 'ฟังแล้วพิมพ์คำ',
       };
+      const typingLevel =
+        t.stage === 3 && labels[c.levelId]
+          ? `<span class="study-level-badge study-level-badge--${c.language === 'ko' ? 'ko' : 'en'}">${c.language === 'ko' ? 'เกาหลี' : 'อังกฤษ'} · ${esc(labels[c.levelId].replace(/^English /, ''))}</span>`
+          : '';
       main.classList.toggle('sentence-study', t.stage === 5);
       let content = '';
       if (t.stage === 1 || t.stage === 3)
@@ -199,7 +203,7 @@
         content = root.VocabularyViewHelpers.sentenceContent(c, t.stage, feedback);
       if (t.stage === 6)
         content = `<p class="word" aria-hidden="true">♫</p><p>ฟังคำศัพท์ แล้วลองพิมพ์</p>${button('ฟังอีกครั้ง', 'speak')}`;
-      main.innerHTML = `<div class="study-head"><div><p class="eyebrow">${esc(sessionLabel(s))}${s.levels?.length > 1 ? ` · ${esc(labels[c.levelId])}` : ''}</p><p class="small muted">เรียนครบแล้ว ${finished}/${s.cards.length} คำ</p></div><div class="study-tools">${button('เพิ่มเติม', 'study-menu', '', 'quiet')}${button('พัก', 'pause', '', 'quiet')}</div></div><div class="study-progress" role="progressbar" aria-label="คำที่เรียนครบแล้วในรอบนี้" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${(finished / s.cards.length) * 100}%"></span></div><p class="small muted study-retry" role="status">รอฝึกซ้ำ ${retryCount} คำ</p><div class="study-label"><h2>${titles[t.stage]}</h2><span class="badge">${t.stage === 6 ? 'ฝึกฟัง' : 'Stage ' + t.stage}</span></div><p class="study-context muted small">${(c.studyMode || s.mode) === 'new' ? 'เรียนคำใหม่ · ฝึกให้คุ้นเคย' : t.assess && t.stage !== 5 ? 'ทวนตามกำหนด · ประเมินก่อนเห็นเฉลย' : 'ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ'}</p><section class="panel study-card">${content}</section><p id="audio-status" class="muted small" role="status"></p>`;
+      main.innerHTML = `<div class="study-head"><div><p class="eyebrow">${esc(sessionLabel(s))}${s.levels?.length > 1 ? ` · ${esc(labels[c.levelId])}` : ''}</p><p class="small muted">เรียนครบแล้ว ${finished}/${s.cards.length} คำ</p></div><div class="study-tools">${button('เพิ่มเติม', 'study-menu', '', 'quiet')}${button('พัก', 'pause', '', 'quiet')}</div></div><div class="study-progress" role="progressbar" aria-label="คำที่เรียนครบแล้วในรอบนี้" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${(finished / s.cards.length) * 100}%"></span></div><p class="small muted study-retry" role="status">รอฝึกซ้ำ ${retryCount} คำ</p><div class="study-label${typingLevel ? ' study-label--typing' : ''}"><h2>${titles[t.stage]}</h2>${typingLevel}<span class="badge">${t.stage === 6 ? 'ฝึกฟัง' : 'Stage ' + t.stage}</span></div><p class="study-context muted small">${(c.studyMode || s.mode) === 'new' ? 'เรียนคำใหม่ · ฝึกให้คุ้นเคย' : t.assess && t.stage !== 5 ? 'ทวนตามกำหนด · ประเมินก่อนเห็นเฉลย' : 'ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ'}</p><section class="panel study-card">${content}</section><p id="audio-status" class="muted small" role="status"></p>`;
       if (!feedback && t.shortWordGap)
         main.insertAdjacentHTML(
           'beforeend',
