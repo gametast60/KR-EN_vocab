@@ -499,6 +499,7 @@ test('word and both modes auto-read each word when auto audio is enabled',async(
    const args={factory:a.factory,local:snapshot(w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);
    const spoken=installSpeakingSpeech(a),timers=captureSpeechStartTimers(a.w);await a.click('[data-practice=resume]');
    assert.equal(spoken.length,1);assert.equal(spoken[0].text,card.displayWord);
+   assert.equal(a.w.document.querySelector('#combined-audio-status').textContent,'','Playback must not insert a status row');
    const before=JSON.stringify(a.w.testStore.read().speaking.combined.session);
    assert.equal(a.w.document.querySelector('[data-practice=sample]').disabled,false);
    await a.click('[data-practice=sample]');assert.equal(spoken.length,2);
@@ -533,6 +534,7 @@ test('speech locks study controls and Enter until all parts finish, and releases
     a.w.speechSynthesis={speak:u=>spoken.push(u),cancel:()=>{}};
     await startPractice(a);
     const doc=a.w.document,revision=a.w.testStore.read().revision;
+    assert.equal(doc.querySelector('#audio-status').textContent,'','Playback must not insert a status row');
     for(const action of ['skip','reveal','pause','study-menu'])assert.equal(doc.querySelector('[data-action='+action+']').disabled,true,action);
     assert.equal(doc.querySelector('[data-action=speak]').disabled,false);
     const staleReplay=spoken.at(-1),count=spoken.length;
@@ -547,6 +549,7 @@ test('speech locks study controls and Enter until all parts finish, and releases
     await a.submit('#answer-form');
     assert.ok(doc.querySelector('.feedback.correct'));
     const first=spoken.at(-1);
+    assert.equal(doc.querySelector('#audio-status').textContent,'','Feedback playback must not insert a status row');
     assert.equal(doc.querySelector('[data-action=next]').disabled,true);
     first.onend();
     assert.equal(doc.querySelector('[data-action=next]').disabled,true,'Thai part still playing');

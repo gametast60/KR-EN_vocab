@@ -518,6 +518,10 @@ body.studying .level-picker {
   height: 100%;
   background: var(--purple);
 }
+#audio-status:empty,
+#combined-audio-status:empty {
+  display: none;
+}
 .study-label {
   display: flex;
   justify-content: space-between;
@@ -1045,8 +1049,6 @@ body.vocab-study .app-header {
     font-size: 20px;
     line-height: 1.5;
   }
-  .vocab-study #audio-status:empty,
-  .vocab-study #combined-audio-status:empty,
   .vocab-study #answer-error:empty {
     display: none;
   }

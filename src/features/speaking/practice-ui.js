@@ -43,7 +43,7 @@
         locked.clear();
       }
       const status = main.querySelector('#combined-audio-status');
-      if (status) status.textContent = value ? 'กำลังอ่านออกเสียง · กดฟังซ้ำเพื่อเริ่มใหม่ได้' : '';
+      if (status) status.textContent = '';
     });
     function stop() {
       inlineTask = null;

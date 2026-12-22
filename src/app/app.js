@@ -56,7 +56,7 @@
     }
     const status = $('audio-status');
     if (status) {
-      status.textContent = busy ? 'กำลังอ่านออกเสียง · กดฟังซ้ำเพื่อเริ่มใหม่ได้' : '';
+      status.textContent = '';
     }
   });
   // Capture also blocks keyboard submission and synthetic clicks on locked actions.
