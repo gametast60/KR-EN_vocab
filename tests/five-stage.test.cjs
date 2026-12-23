@@ -223,11 +223,11 @@ test('only reviewed aliases are correct; other reviewed words are neutral and qu
   assert.equal(updated.box,4);assert.equal(updated.nextReview,old.nextReview);assert.equal(updated.needsWord,false);assert.equal(updated.lastExposure,at(1));assert.equal(updated.history.at(-1).rated,false);
   assert.deepEqual(Array.from(state.session.tasks,t=>t.stage),[3,1,2,3]);assert.equal(Store.validate({...Store.defaults(),items:state.items,session:state.session}).session.phase,'feedback');
 });
-test('disputed answer rolls back this penalty, preserves exposure and queues, never approves an alias',()=>{
-  const c=card(),old={...S.blank(),box:4,nextReview:'2026-11-01'},state={items:{[c.id]:old},session:Session.create([c],{[c.id]:old},{level:c.levelId,mode:'due'},at(1))};
-  Session.complete(state,'incorrect','another word',at(1));assert.equal(state.items[c.id].box,1);
-  Session.reportAnswer(state,at(1)+100);assert.equal(state.items[c.id].box,4);assert.equal(state.items[c.id].lastExposure,at(1));assert.equal(state.items[c.id].answerReports.length,1);assert.equal(state.session.cards[0].wordAcceptedAnswers,undefined);assert.equal(state.session.tasks.length,4);
-  Session.reportAnswer(state,at(1)+200);assert.equal(state.items[c.id].answerReports.length,1);
+test('wrong Stage 3 retains its penalty and old backup records remain readable',()=>{
+  const c=card(),old={...S.blank(),box:4,nextReview:'2026-11-01',answerReports:[{id:'legacy',answer:'old',at:at(0)}]},state={items:{[c.id]:old},session:Session.create([c],{[c.id]:old},{level:c.levelId,mode:'due'},at(1))};
+  Session.complete(state,'incorrect','another word',at(1));assert.equal(state.items[c.id].box,1);assert.equal(state.items[c.id].lastExposure,at(1));assert.equal(state.session.events.at(-1).status,'incorrect');assert.equal(state.session.tasks.length,4);
+  assert.equal(Session.reportAnswer,undefined);
+  const restored=Store.validate({...Store.defaults(),items:state.items,session:state.session});assert.equal(restored.items[c.id].answerReports[0].id,'legacy');
 });
 test('100 points requires both spaced history and seven days, with box 5 ceiling',()=>{const first=S.assess(S.blank(),event('a',1));const next=S.assess(first,event('b',8));assert.equal(next.box,4);assert.equal(next.history[1].score,100);assert.equal(next.nextReview,'2026-11-22');const last=S.assess(next,event('c',22));assert.equal(last.box,5);assert.equal(last.nextReview,'2026-12-22');});
 test('wrong/reveal resets to box 1; retry never erases first failure',()=>{for(const status of ['incorrect','revealed']){const old={...S.blank(),box:5,nextReview:'2026-11-01',lastExposure:at(1)-30*S.DAY,lastCold:{at:at(1)-30*S.DAY,correct:true}};const failed=S.assess(old,event('a',1,{status}));assert.equal(failed.box,1);assert.equal(failed.needsWord,true);const retry=S.assess(failed,event('b',1));assert.equal(retry.box,1);assert.equal(retry.lastCold.correct,false);assert.equal(retry.history[1].rated,false);}});

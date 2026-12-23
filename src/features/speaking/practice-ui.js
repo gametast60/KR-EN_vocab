@@ -231,7 +231,7 @@
       if (view !== 'exercise') return;
       const el = main.querySelector('#combined-audio');
       if (!el) return;
-      el.innerHTML = `<p role="status">${esc(audio.error || (audio.state === 'recording' ? `กำลังอัด ${audio.elapsed} วินาที` : audio.hasAudio ? 'อัดแล้ว · ฟังเทียบได้' : 'พร้อมลองพูด'))}</p><div class="speaking-actions">${b('ฟังตัวอย่าง', 'sample', busy())}${b(audio.hasAudio ? 'อัดใหม่' : 'เริ่มอัดเสียง', 'record', busy(), `class="${audio.hasAudio ? 'record-again' : 'record-start'}"`)}${audio.state === 'recording' ? b('หยุดอัด', 'stop', false, 'class="record-stop"') : ''}${b('ฟังเสียงฉัน', 'play', !audio.hasAudio || busy(), 'class="record-playback"')}${b('บันทึกการฝึกและไปต่อ', 'spoken', !audio.hasAudio || busy())}${b('ข้ามการฝึกพูด', 'skip')}</div>`;
+      el.innerHTML = `<p role="status">${esc(audio.error || (audio.state === 'recording' ? `กำลังอัด ${audio.elapsed} วินาที` : audio.hasAudio ? 'อัดแล้ว · ฟังเทียบได้' : 'พร้อมลองพูด'))}</p><div class="speaking-actions">${b('ฟังตัวอย่าง', 'sample', busy())}${b(audio.hasAudio ? 'อัดใหม่' : 'เริ่มอัดเสียง', 'record', busy(), `class="${audio.hasAudio ? 'record-again' : 'record-start'}"`)}${audio.state === 'recording' ? b('หยุดอัด', 'stop', false, 'class="record-stop"') : ''}${b('ฟังเสียงฉัน', 'play', !audio.hasAudio || busy(), 'class="record-playback"')}${b('ถัดไป', 'speech-next', busy() || voiceBusy, 'class="primary"')}</div>`;
     }
     function exercise() {
       let { s, t, c } = current();
@@ -413,25 +413,18 @@
         main.querySelector('.study-footer').hidden = true;
         main.querySelector('[data-practice="inline-open"]').hidden = true;
         main.querySelector('#combined-inline').innerHTML =
-          '<h3>ลองพูดประโยคนี้</h3><p class="small muted">อัดได้สูงสุด 20 วินาที · ฟังเปรียบเทียบด้วยตัวเอง ไม่มีคะแนนออกเสียง</p><div id="combined-audio"></div>' +
-          b('กลับ', 'inline-back');
+          '<h3>ลองพูดประโยคนี้</h3><p class="small muted">อัดได้สูงสุด 20 วินาที · ฟังเปรียบเทียบด้วยตัวเอง ไม่มีคะแนนออกเสียง</p><div id="combined-audio"></div>';
         controls();
-        return;
-      }
-      if (name === 'inline-back') {
-        inlineTask = null;
-        recorder.clear();
-        A.stop();
-        exercise();
         return;
       }
       if (
         inlineTask === t.key &&
         s.phase === 'feedback' &&
-        (name === 'skip' || (name === 'spoken' && recorder.hasAudio() && !busy()))
+        name === 'speech-next' &&
+        !busy()
       ) {
         save((d) => {
-          E.inlineSpeech(d, name === 'spoken' ? 'done' : 'skipped');
+          E.inlineSpeech(d, recorder.hasAudio() ? 'done' : 'skipped');
           E.next(d);
         });
         stop();
@@ -471,12 +464,11 @@
       if (name === 'skip') result = 'skipped';
       if (name === 'learned' && t.kind === 'learn') result = 'done';
       if (
-        name === 'spoken' &&
+        name === 'speech-next' &&
         ['word', 'sentence'].includes(t.kind) &&
-        recorder.hasAudio() &&
         !busy()
       )
-        result = 'done';
+        result = recorder.hasAudio() ? 'done' : 'skipped';
       if (name === 'reveal' && t.kind === 'order') result = 'revealed';
       if (
         name === 'check' &&

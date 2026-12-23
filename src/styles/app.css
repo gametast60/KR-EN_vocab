@@ -570,6 +570,12 @@ body.studying .level-picker {
   object-fit: contain;
   border-radius: 15px;
 }
+.study-picture {
+  display: contents;
+}
+.study-picture:has(img[hidden]) {
+  display: none;
+}
 .study-card .word {
   font-size: clamp(28px, 8vw, 40px);
   font-weight: 700;
@@ -1034,6 +1040,29 @@ body.vocab-study .app-header {
     flex-shrink: 0;
     object-fit: contain;
   }
+  /* Keep the prompt text in the card; shrink the image before allowing page scroll. */
+  .vocab-study .study-card--visual {
+    min-height: min-content;
+    overflow: visible;
+  }
+  .vocab-study .study-card--visual :is(.word, .meaning) {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+  .vocab-study .study-picture:not(:has(img[hidden])) {
+    display: block;
+    position: relative;
+    flex: 1 1 0px;
+    width: min(210px, 100%);
+    min-height: 64px;
+    max-height: 210px;
+  }
+  .vocab-study .study-picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
   .vocab-study .study-card p {
     margin: 0;
     overflow-wrap: anywhere;
@@ -1130,6 +1159,23 @@ body.vocab-study .app-header {
     height: 64px;
     max-width: 30%;
     border-radius: 8px;
+  }
+  .vocab-study.study-compact .study-card--visual {
+    min-height: min-content;
+    flex-wrap: nowrap;
+  }
+  .vocab-study.study-compact .study-card--visual:has(.word) {
+    flex-wrap: wrap;
+  }
+  .vocab-study.study-compact .study-picture:not(:has(img[hidden])) {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    max-width: 30%;
+  }
+  .vocab-study.study-compact .study-picture img {
+    height: 100%;
+    max-width: 100%;
   }
   .vocab-study.study-compact .study-card .meaning {
     flex: 1;

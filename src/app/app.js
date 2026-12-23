@@ -1135,44 +1135,6 @@ node --test tests/*.test.cjs
     );
   }
   const actions = {
-    'report-answer': () => {
-      const { t, c, s } = current();
-      const e = s.events.find((x) => x.id === t.id);
-      if (s.phase !== 'feedback' || e?.status !== 'incorrect' || t.stage !== 3) return;
-      showDialog(
-        'ขอทบทวนคำตอบ',
-        `<p>คำตอบของคุณ: ${esc(e.answer)}</p><p>คำเป้าหมาย: ${esc(c.displayWord)}</p><p class="notice">ยกเลิกผลประเมินข้อนี้และบันทึกคำตอบไว้ตรวจ คำตอบนี้ยังไม่ถูกเพิ่มเป็นคำตอบที่ยอมรับ การเห็นเฉลยยังนับตามเดิม</p><div class="actions">${button('ยกเลิก', 'close-dialog')}${button('ส่งทบทวนผล', 'confirm-report-answer', '', 'primary')}</div>`,
-      );
-    },
-    'confirm-report-answer': () => {
-      save((d) => Session.reportAnswer(d, Date.now()));
-      closeDialog();
-      renderStudy();
-      notify('บันทึกคำตอบไว้ทบทวนแล้ว ไม่เพิ่มเป็นคำตอบถาวร');
-    },
-    'resolve-answer-report': (b) => {
-      save((d) => {
-        const r = d.items[b.dataset.id]?.answerReports?.find((r) => r.id === b.dataset.report);
-        if (r) r.reviewedAt = Date.now();
-      });
-      actions['answer-reports']();
-    },
-    'answer-reports': () =>
-      showDialog(
-        'คำตอบรอตรวจ',
-        `<div class="stack">${
-          Object.entries(data.items)
-            .flatMap(([id, i]) =>
-              (i.answerReports || [])
-                .filter((r) => !r.reviewedAt)
-                .map(
-                  (r) =>
-                    `<div class="panel"><p>${esc(catalog.find((c) => c.id === id)?.displayWord || id)} — ตอบว่า ${esc(r.answer)}</p><p class="small muted">${esc(S.date(r.at))} · ยังไม่อนุมัติ</p>${button('ตรวจและแก้คำตอบทางเลือก', 'edit', `data-id="${esc(id)}"`)}${button('ตรวจเสร็จแล้ว', 'resolve-answer-report', `data-id="${esc(id)}" data-report="${esc(r.id)}"`, 'quiet')}</div>`,
-                ),
-            )
-            .join('') || '<p>ไม่มีคำตอบรอตรวจ</p>'
-        }</div>`,
-      ),
     'study-menu': () => {
       const { c } = current();
       showDialog(

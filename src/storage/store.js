@@ -169,19 +169,6 @@
         !item.history.every(eventOK)
       )
         throw Error('ข้อมูลกล่องหรือวันทวนไม่ถูกต้อง');
-      if (
-        item.answerReports !== undefined &&
-        (!Array.isArray(item.answerReports) ||
-          !item.answerReports.every(
-            (r) =>
-              r &&
-              typeof r.id === 'string' &&
-              typeof r.answer === 'string' &&
-              Number.isFinite(r.at) &&
-              (r.reviewedAt === undefined || Number.isFinite(r.reviewedAt)),
-          ))
-      )
-        throw Error('รายการคำตอบรอตรวจไม่ถูกต้อง');
       for (const time of [
         item.lastExposure,
         item.contextExposure,

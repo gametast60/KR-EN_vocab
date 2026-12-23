@@ -363,38 +363,6 @@
     session.phase = 'feedback';
     session.draft = '';
   }
-  function reportAnswer(state, now) {
-    const s = state.session,
-      t = s?.tasks[s.cursor],
-      event = s?.events.find((e) => e.id === t?.id);
-    if (
-      s?.phase !== 'feedback' ||
-      t?.stage !== 3 ||
-      event?.status !== 'incorrect' ||
-      !s.before?.[t.id]
-    )
-      return;
-    const current = state.items[t.cardId],
-      restored = JSON.parse(JSON.stringify(s.before[t.id]));
-    // Undo this result only; revealing the target remains a learning exposure.
-    restored.lastExposure = current.lastExposure;
-    restored.contextExposure = current.contextExposure;
-    restored.answerReports = [
-      ...(current.answerReports || []),
-      { id: t.id, answer: event.answer, at: now },
-    ];
-    const neutral = {
-      ...event,
-      status: 'invalidated',
-      rated: false,
-      score: null,
-      parts: undefined,
-      to: restored.box,
-    };
-    restored.history.push(neutral);
-    state.items[t.cardId] = restored;
-    s.events[s.events.indexOf(event)] = neutral;
-  }
   function next(state) {
     const session = state.session;
     if (!session || session.phase !== 'feedback') return;
@@ -511,7 +479,6 @@
     complete,
     next,
     invalidate,
-    reportAnswer,
     upgradeSentences,
     upgradeWordSpacing,
     exposeWord,

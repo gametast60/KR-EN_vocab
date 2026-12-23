@@ -261,10 +261,10 @@ test('ordering resumes tiles, requires all words, records exposure and offers in
     assert.equal(a.w.testStore.read().items[card.id].box,3);
     assert.equal(a.w.testStore.read().items[card.id].nextReview,'2099-01-01');
     const mic=installSpeakingMic(a);
-    await a.click('[data-action=inline-open]');assert.ok(a.w.document.querySelector('[data-action=inline-save]').disabled);
-    await a.click('[data-action=inline-record]');await a.click('[data-action=inline-stop]');
-    assert.equal(a.w.document.querySelector('[data-action=inline-save]').disabled,false);
-    await a.click('[data-action=inline-save]');
+    await a.click('[data-action=inline-open]');assert.equal(a.w.document.querySelector('[data-action=inline-next]').disabled,false);assert.equal(a.w.document.querySelector('[data-action=inline-next]').textContent,'ถัดไป');assert.equal(a.w.document.querySelector('[data-action=inline-back]'),null);assert.equal(a.w.document.querySelector('[data-action=inline-skip]'),null);
+    await a.click('[data-action=inline-record]');assert.equal(a.w.document.querySelector('[data-action=inline-next]').disabled,true);await a.click('[data-action=inline-stop]');
+    assert.equal(a.w.document.querySelector('[data-action=inline-next]').disabled,false);
+    await a.click('[data-action=inline-next]');
     state=a.w.testStore.read();assert.equal(state.session.phase,'summary');
     assert.equal(state.speaking.records[card.id].sentenceCount,1);assert.equal(state.speaking.records[card.id].wordCount,0);
     assert.equal(JSON.stringify(state.speaking.session),queue);
@@ -296,7 +296,7 @@ test('incorrect ordering offers the correct sentence for speaking and preserves 
     await a.click('[data-action=inline-sample]');assert.equal(spoken.length,2);
     spoken[0].onend();assert.equal(a.w.document.querySelector('[data-action=inline-record]').disabled,true);
     a.w.FiveStageAudio.stop();
-    await a.click('[data-action=inline-record]');await a.click('[data-action=inline-stop]');await a.click('[data-action=inline-save]');
+    await a.click('[data-action=inline-record]');await a.click('[data-action=inline-stop]');await a.click('[data-action=inline-next]');
     const after=a.w.testStore.read();
     assert.equal(after.speaking.records[card.id].sentenceCount,1);
     assert.equal(after.speaking.records[card.id].wordCount,0);
@@ -319,7 +319,7 @@ test('legacy cloze session upgrades without losing history and microphone failur
     for(let i=0;i<card.exercise.tokens.length;i++)await a.click('[data-action=order-add][data-token="'+i+'"]');
     await a.click('[data-action=order-check]');await a.click('[data-action=inline-open]');await a.click('[data-action=inline-record]');
     assert.match(a.w.document.querySelector('#inline-speaking').textContent,/อัดเสียงไม่ได้/);
-    await a.click('[data-action=inline-skip]');
+    await a.click('[data-action=inline-next]');
     assert.equal(a.w.testStore.read().session.phase,'summary');
     assert.equal(a.w.testStore.read().speaking.records[card.id].sentenceCount,0);assert.deepEqual(a.errors,[]);
   } finally {await a.close();}
@@ -392,8 +392,8 @@ test('combined sentence stages share tiles and auto speech, unlock on errors and
    await a.click('[data-practice=check]');assert.equal(a.w.testStore.read().speaking.combined.session.phase,'feedback');
    if(autoAudio){assert.equal(spoken.at(-1).text,card.exercise.sentence);assert.equal(doc.querySelector('[data-practice=next]').disabled,true);spoken.at(-1).onerror({error:'synthesis-failed'});}
    assert.equal(doc.querySelector('[data-practice=next]').disabled,false);
-   await a.click('[data-practice=inline-open]');const mic=installSpeakingMic(a);await a.click('[data-practice=record]');await a.click('[data-practice=stop]');await a.click('[data-practice=spoken]');
-   const d=a.w.testStore.read();assert.equal(d.speaking.combined.session.phase,'summary');assert.equal(d.speaking.records[card.id].sentenceCount,1);assert.equal(d.items[card.id].needsContext,false);assert.equal(mic.revoked,1);assert.deepEqual(a.errors,[]);
+   await a.click('[data-practice=inline-open]');const mic=installSpeakingMic(a);assert.equal(doc.querySelector('[data-practice=speech-next]').textContent,'ถัดไป');assert.equal(doc.querySelector('[data-practice=inline-back]'),null);assert.equal(doc.querySelector('[data-practice=skip]'),null);if(autoAudio){await a.click('[data-practice=record]');assert.equal(doc.querySelector('[data-practice=speech-next]').disabled,true);await a.click('[data-practice=stop]');}await a.click('[data-practice=speech-next]');
+   const d=a.w.testStore.read();assert.equal(d.speaking.combined.session.phase,'summary');assert.equal(d.speaking.records[card.id].sentenceCount,autoAudio?1:0);assert.equal(d.items[card.id].needsContext,false);assert.equal(mic.revoked,autoAudio?1:0);assert.deepEqual(a.errors,[]);
    assert.equal(doc.body.classList.contains('vocab-study'),false);
   }finally{await a.close();}
  }
@@ -432,7 +432,7 @@ test('combined lesson uses exact cards, keeps SRS and disposes recording on navi
   await a.click('[data-action=speaking-lesson]');await a.click('[data-speaking=lesson-both]');
   assert.deepEqual(Array.from(a.w.testStore.read().speaking.combined.session.cards,c=>c.id),Array.from(lesson.cards,c=>c.id));
   const spoken=installSpeakingSpeech(a);await a.click('[data-practice=sample]');assert.equal(spoken[0].text,word.displayWord);spoken[0].onend();
-  const mic=installSpeakingMic(a);await a.click('[data-practice=record]');await a.click('[data-practice=stop]');await a.click('[data-practice=spoken]');assert.equal(mic.stopped,1);assert.equal(mic.revoked,1);
+  const mic=installSpeakingMic(a);await a.click('[data-practice=record]');await a.click('[data-practice=stop]');await a.click('[data-practice=speech-next]');assert.equal(mic.stopped,1);assert.equal(mic.revoked,1);
   assert.match(a.w.document.querySelector('h1').textContent,/Stage 4/);if(spoken.length>1){spoken[1].onend();spoken[2].onend();}await a.click('[data-practice=learned]');
   for(let i=word.exercise.tokens.length-1;i>=0;i--)await a.click('[data-practice=tile][data-token="'+i+'"]');
   await a.click('[data-practice=check]');if(spoken.length>3)spoken[3].onend();
@@ -451,7 +451,7 @@ test('combined selector is read-only, scoped, permits due-word practice and pres
   for(const el of a.w.document.querySelectorAll('[name=practice-level]'))el.checked=el.value==='english_a1';a.w.document.querySelector('[name=practice-level]').dispatchEvent(new a.w.Event('change',{bubbles:true}));
   a.input('#combined-setup [name=count]','0');assert.equal(a.w.document.querySelector('[data-practice=start]').disabled,true);
   a.input('#combined-setup [name=count]','5');assert.equal(JSON.stringify(a.w.testStore.read().items),before);await a.click('[data-practice=start]');
-  const original=a.w.testStore.read().speaking.combined.session;assert.equal(original.cards.length,5);assert.ok(original.cards.every(c=>c.levelId==='english_a1'));await a.click('[data-practice=skip]');await a.click('[data-practice=home]');
+  const original=a.w.testStore.read().speaking.combined.session;assert.equal(original.cards.length,5);assert.ok(original.cards.every(c=>c.levelId==='english_a1'));await a.click('[data-practice=speech-next]');assert.equal(a.w.testStore.read().speaking.combined.session.tasks[0].status,'skipped');await a.click('[data-practice=home]');
   args={factory:a.factory,local:snapshot(a.w.localStorage),hash:'#speaking'};await a.close();a=await boot(args);await a.click('[data-practice=resume]');
   const s=a.w.testStore.read().speaking.combined.session;assert.equal(s.cursor,1);assert.deepEqual(Array.from(s.tasks,t=>t.key),Array.from(original.tasks,t=>t.key));assert.deepEqual(a.errors,[]);
  }finally{await a.close();}
@@ -505,7 +505,7 @@ test('word and both modes auto-read each word when auto audio is enabled',async(
    await a.click('[data-practice=sample]');assert.equal(spoken.length,2);
    spoken[0].onend();assert.equal(a.w.document.querySelector('[data-practice=record]').disabled,true);
    timers.at(-1)();assert.equal(a.w.document.querySelector('[data-practice=record]').disabled,false);
-   assert.equal(a.w.document.querySelector('[data-practice=spoken]').disabled,true,'recording is still required');
+   assert.equal(a.w.document.querySelector('[data-practice=speech-next]').disabled,false,'can skip with Next when no recording exists');
    assert.equal(JSON.stringify(a.w.testStore.read().speaking.combined.session),before);
    assert.match(a.w.document.querySelector('#combined-audio-status').textContent,/ยังเล่นเสียงไม่ได้/);
    assert.deepEqual(a.errors,[]);
@@ -730,18 +730,17 @@ test('page-hide durably saves the latest draft even if sessionStorage is not res
     assert.equal(a.w.document.querySelector('#answer').value,'bank draft');assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
 });
-test('reviewed alternative answers render neutral feedback, and unreviewed disputes are inspectable',async()=>{
+test('reviewed alternative answers remain neutral and incorrect answers cannot be disputed',async()=>{
   const a=await boot();try{
     await a.click('[data-page=library]');a.input('#search','bank (A1)');await a.click('[data-action=detail]');await a.click('[data-action=edit]');
     a.input('[name=wordAcceptedAnswers]','target-alias\nsecond-alias');a.input('[name=wordAlternatives]','other-word');await a.submit('#edit-form');
     await startPractice(a);a.input('#answer','other-word');await a.submit('#answer-form');assert.ok(a.w.document.querySelector('.feedback.alternative'));assert.match(a.w.document.querySelector('.feedback').textContent,/ไม่เพิ่มหรือลดกล่อง/);
     // New practice round replaces the existing round through the existing confirmation.
     await a.click('[data-action=pause]');await a.click('[data-action=finish]');await a.click('[data-action=replay]');await a.submit('#setup-form');
-    a.input('#answer','unreviewed-word');await a.submit('#answer-form');await a.click('[data-action=report-answer]');await a.click('[data-action=confirm-report-answer]');
-    const state=a.w.testStore.read(),id=state.session.cards[0].id;assert.equal(state.items[id].answerReports.length,1);assert.equal(state.session.events.at(-1).rated,false);
+    a.input('#answer','unreviewed-word');await a.submit('#answer-form');assert.ok(a.w.document.querySelector('.feedback.incorrect'));assert.equal(a.w.document.querySelector('[data-action=report-answer]'),null);
+    const state=a.w.testStore.read(),id=state.session.cards[0].id;assert.equal(state.items[id].answerReports,undefined);assert.equal(state.session.events.at(-1).status,'incorrect');
     assert.deepEqual(Array.from(state.edits[id].wordAcceptedAnswers),['target-alias','second-alias']);
-    await a.click('[data-action=pause]');await a.click('[data-action=suspend]');await a.click('[data-page=settings]');await a.click('[data-action=answer-reports]');assert.match(a.w.document.querySelector('#dialog-body').textContent,/unreviewed-word/);
-    await a.click('[data-action=resolve-answer-report]');assert.match(a.w.document.querySelector('#dialog-body').textContent,/ไม่มีคำตอบรอตรวจ/);assert.deepEqual(a.errors,[]);
+    await a.click('[data-action=pause]');await a.click('[data-action=suspend]');await a.click('[data-page=settings]');assert.equal(a.w.document.querySelector('[data-action=answer-reports]'),null);assert.deepEqual(a.errors,[]);
   }finally{await a.close();}
 });
 

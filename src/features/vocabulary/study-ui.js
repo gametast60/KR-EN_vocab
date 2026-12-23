@@ -76,9 +76,7 @@
         ) +
         (recording.state === 'recording' ? control('หยุดอัด', 'stop', false, 'record-stop') : '') +
         control('ฟังเสียงฉัน', 'play', !recording.hasAudio || busy(), 'record-playback') +
-        control('บันทึกการฝึกและไปต่อ', 'save', !recording.hasAudio || busy()) +
-        control('ข้ามการฝึกพูด', 'skip') +
-        control('กลับ', 'back') +
+        control('ถัดไป', 'next', busy(), 'primary') +
         '</div>';
     }
     async function studyAction(b) {
@@ -115,11 +113,6 @@
         inlineTask = t.id;
         renderSpeaking();
       } else if (inlineTask === t.id) {
-        if (name === 'inline-back') leaveStudy();
-        if (name === 'inline-skip') {
-          leaveStudy();
-          advance();
-        }
         if (name === 'inline-sample' && !busy()) {
           recorder.pausePlayback();
           speakCurrent();
@@ -133,8 +126,9 @@
           root.FiveStageAudio.stop();
           await recorder.play();
         }
-        if (name === 'inline-save' && recorder.hasAudio() && !busy()) {
-          save((d) => root.FiveStageSpeaking.finishInline(d, c, t.id, Date.now()));
+        if (name === 'inline-next' && !busy()) {
+          if (recorder.hasAudio())
+            save((d) => root.FiveStageSpeaking.finishInline(d, c, t.id, Date.now()));
           leaveStudy();
           advance();
         }
@@ -194,16 +188,17 @@
           ? `<span class="study-level-badge study-level-badge--${c.language === 'ko' ? 'ko' : 'en'}">${c.language === 'ko' ? 'เกาหลี' : 'อังกฤษ'} · ${esc(labels[c.levelId].replace(/^English /, ''))}</span>`
           : '';
       main.classList.toggle('sentence-study', t.stage === 5);
+      const visualWord = [1, 3].includes(t.stage);
       let content = '';
-      if (t.stage === 1 || t.stage === 3)
-        content = `${c.file ? `<img src="${esc(c.file)}" alt="ภาพประกอบโจทย์" width="210" height="210">` : ''}${t.stage === 1 ? `<p class="word" lang="${c.language}">${esc(c.displayWord)}</p>` : ''}<p class="meaning">${esc(c.meaning)}</p>`;
+      if (visualWord)
+        content = `${c.file ? `<div class="study-picture"><img src="${esc(c.file)}" alt="ภาพประกอบโจทย์" width="210" height="210"></div>` : ''}${t.stage === 1 ? `<p class="word" lang="${c.language}">${esc(c.displayWord)}</p>` : ''}<p class="meaning">${esc(c.meaning)}</p>`;
       if (t.stage === 2)
         content = `<p class="word" lang="${c.language}">${esc(c.displayWord)}</p><p class="muted">${s.recognition ? 'อีกสักครู่จะได้ลองพิมพ์คำนี้' : 'ลองนึกความหมายก่อนเปิดเฉลย'}</p>${s.recognition ? `<p class="meaning">${esc(c.meaning)}</p>` : ''}`;
       if ([4, 5].includes(t.stage))
         content = root.VocabularyViewHelpers.sentenceContent(c, t.stage, feedback);
       if (t.stage === 6)
         content = `<p class="word" aria-hidden="true">♫</p><p>ฟังคำศัพท์ แล้วลองพิมพ์</p>${button('ฟังอีกครั้ง', 'speak')}`;
-      main.innerHTML = `<div class="study-head"><div><p class="eyebrow">${esc(sessionLabel(s))}${s.levels?.length > 1 ? ` · ${esc(labels[c.levelId])}` : ''}</p><p class="small muted">เรียนครบแล้ว ${finished}/${s.cards.length} คำ</p></div><div class="study-tools">${button('เพิ่มเติม', 'study-menu', '', 'quiet')}${button('พัก', 'pause', '', 'quiet')}</div></div><div class="study-progress" role="progressbar" aria-label="คำที่เรียนครบแล้วในรอบนี้" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${(finished / s.cards.length) * 100}%"></span></div><p class="small muted study-retry" role="status">รอฝึกซ้ำ ${retryCount} คำ</p><div class="study-label${typingLevel ? ' study-label--typing' : ''}"><h2>${titles[t.stage]}</h2>${typingLevel}<span class="badge">${t.stage === 6 ? 'ฝึกฟัง' : 'Stage ' + t.stage}</span></div><p class="study-context muted small">${(c.studyMode || s.mode) === 'new' ? 'เรียนคำใหม่ · ฝึกให้คุ้นเคย' : t.assess && t.stage !== 5 ? 'ทวนตามกำหนด · ประเมินก่อนเห็นเฉลย' : 'ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ'}</p><section class="panel study-card">${content}</section><p id="audio-status" class="muted small" role="status"></p>`;
+      main.innerHTML = `<div class="study-head"><div><p class="eyebrow">${esc(sessionLabel(s))}${s.levels?.length > 1 ? ` · ${esc(labels[c.levelId])}` : ''}</p><p class="small muted">เรียนครบแล้ว ${finished}/${s.cards.length} คำ</p></div><div class="study-tools">${button('เพิ่มเติม', 'study-menu', '', 'quiet')}${button('พัก', 'pause', '', 'quiet')}</div></div><div class="study-progress" role="progressbar" aria-label="คำที่เรียนครบแล้วในรอบนี้" aria-valuemin="0" aria-valuemax="${s.cards.length}" aria-valuenow="${finished}"><span style="width:${(finished / s.cards.length) * 100}%"></span></div><p class="small muted study-retry" role="status">รอฝึกซ้ำ ${retryCount} คำ</p><div class="study-label${typingLevel ? ' study-label--typing' : ''}"><h2>${titles[t.stage]}</h2>${typingLevel}<span class="badge">${t.stage === 6 ? 'ฝึกฟัง' : 'Stage ' + t.stage}</span></div><p class="study-context muted small">${(c.studyMode || s.mode) === 'new' ? 'เรียนคำใหม่ · ฝึกให้คุ้นเคย' : t.assess && t.stage !== 5 ? 'ทวนตามกำหนด · ประเมินก่อนเห็นเฉลย' : 'ฝึกเพิ่มเติม · ไม่เลื่อนกล่องซ้ำ'}</p><section class="panel study-card${visualWord ? ' study-card--visual' : ''}">${content}</section><p id="audio-status" class="muted small" role="status"></p>`;
       if (!feedback && t.shortWordGap)
         main.insertAdjacentHTML(
           'beforeend',
@@ -225,7 +220,7 @@
         }[status];
         main.insertAdjacentHTML(
           'beforeend',
-          `<section class="feedback ${status}" role="status"><h3 class="${status === 'correct' ? 'success' : status === 'incorrect' ? 'error' : ''}">${title}</h3>${['skipped', 'invalidated'].includes(status) ? '<p class="muted">ไม่เปลี่ยนกล่องจากข้อนี้</p>' : `<p class="answer" lang="${c.language}">${esc(t.stage >= 4 && t.stage !== 6 ? c.exercise.sentence : c.displayWord)}</p><p>${esc(c.meaning)}</p>${event?.answer && status === 'incorrect' ? `<p class="muted small">คุณตอบ: ${esc(event.answer)}</p>` : ''}<p class="small">${status === 'alternative' ? 'ไม่เพิ่มหรือลดกล่อง · ฝึกคำเป้าหมายต่อ' : event?.rated && t.skill === 'word' ? `กล่อง ${event.from} → ${event.to} · ทวน ${esc(i.nextReview)}` : t.skill === 'context' ? sentenceSchedule(i, event, s.before?.[t.id]) : event?.enrolled ? 'เริ่มกล่อง 1 · ทวนพรุ่งนี้' : 'บันทึกการฝึกแล้ว'}</p>${scoreExplanation(event || {})}`}</section><div class="study-footer">${button('ฟังคำตอบ', 'speak', '', 'quiet')}${button(status === 'correct' ? 'คำถัดไป' : 'ฝึกต่อ', 'next', '', 'primary')}</div>${['correct', 'incorrect'].includes(status) && t.stage === 5 ? button('ฝึกพูดประโยคนี้', 'inline-open', '', 'primary wide section-title') + '<section id="inline-speaking" class="section-title"></section>' : ''}${status === 'incorrect' && t.stage === 3 ? button('คำตอบนี้ใช้ได้ · ขอทบทวนผล', 'report-answer', '', 'quiet wide section-title') : ''}`,
+          `<section class="feedback ${status}" role="status"><h3 class="${status === 'correct' ? 'success' : status === 'incorrect' ? 'error' : ''}">${title}</h3>${['skipped', 'invalidated'].includes(status) ? '<p class="muted">ไม่เปลี่ยนกล่องจากข้อนี้</p>' : `<p class="answer" lang="${c.language}">${esc(t.stage >= 4 && t.stage !== 6 ? c.exercise.sentence : c.displayWord)}</p><p>${esc(c.meaning)}</p>${event?.answer && status === 'incorrect' ? `<p class="muted small">คุณตอบ: ${esc(event.answer)}</p>` : ''}<p class="small">${status === 'alternative' ? 'ไม่เพิ่มหรือลดกล่อง · ฝึกคำเป้าหมายต่อ' : event?.rated && t.skill === 'word' ? `กล่อง ${event.from} → ${event.to} · ทวน ${esc(i.nextReview)}` : t.skill === 'context' ? sentenceSchedule(i, event, s.before?.[t.id]) : event?.enrolled ? 'เริ่มกล่อง 1 · ทวนพรุ่งนี้' : 'บันทึกการฝึกแล้ว'}</p>${scoreExplanation(event || {})}`}</section><div class="study-footer">${button('ฟังคำตอบ', 'speak', '', 'quiet')}${button(status === 'correct' ? 'คำถัดไป' : 'ฝึกต่อ', 'next', '', 'primary')}</div>${['correct', 'incorrect'].includes(status) && t.stage === 5 ? button('ฝึกพูดประโยคนี้', 'inline-open', '', 'primary wide section-title') + '<section id="inline-speaking" class="section-title"></section>' : ''}`,
         );
         if (!['skipped', 'invalidated'].includes(status) && data.settings.autoAudio)
           speakCurrent(() => autoNext(event));

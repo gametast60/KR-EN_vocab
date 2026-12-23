@@ -112,7 +112,7 @@ Typed vocabulary drafts are stored separately in sessionStorage, without committ
 
 ## Reviewed answers
 
-Word edits support `wordAcceptedAnswers` (approved target aliases, counted correct) and `wordAlternatives` (reviewed different words with valid meaning, neutral). Neutral results preserve box, due date and prior evidence, record exposure, and append the existing repair stages. Identical Thai meanings never imply automatic approval. A learner can dispute an incorrect Stage 3 result while feedback is open: only that result is rolled back, exposure remains, and the answer is added to Settings → คำตอบรอตรวจ. Reviewing/editing aliases and marking a report reviewed are explicit separate actions. No vocabulary aliases are invented by this implementation.
+Word edits support `wordAcceptedAnswers` (approved target aliases, counted correct) and `wordAlternatives` (reviewed different words with valid meaning, neutral). Neutral results preserve box, due date and prior evidence, record exposure, and append the existing repair stages. Identical Thai meanings never imply automatic approval. Approved alternatives can still be edited explicitly in the vocabulary editor; incorrect answers retain their normal assessment. No vocabulary aliases are invented by this implementation.
 
 On first load, legacy `topik_srs_<level>_v1` boxes/dates, wrong-word lists and staged vocabulary edits migrate without deleting old keys. Future box-5 borrowing is retired. Invalid legacy entries are reported and their original storage remains available for raw backup. No personal browser data is touched by repository tests.
 
